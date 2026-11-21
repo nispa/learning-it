@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header id="top"></header>
+<main id="main"></main>
+<footer id="foot"></footer>
+
+<!-- Nucleo -->
+<script src="src/core/util.js"></script>
+<script src="src/core/progress.js"></script>
+<script src="src/core/games.js"></script>
+
+<!-- Componenti riutilizzabili -->
+<script src="src/components/command-anatomy.js"></script>
+<script src="src/components/shell.js"></script>
+<script src="src/components/explorer.js"></script>
+<script src="src/components/vim.js"></script>
+<script src="src/components/preprocessor.js"></script>
+<script src="src/components/c-to-js.js"></script>
+<script src="src/components/computer-svg.js"></script>
+<script src="src/components/folder-tree.js"></script>
+<script src="src/components/check-steps.js"></script>
+
+<!-- Il programma: aree e percorsi, nell'ordine del menu iniziale -->
+<script src="src/catalog.js"></script>
+
+<!-- Progetto: prima di sedersi (com'è fatto un computer) -->
+<script src="src/projects/computer/project.js"></script>
+<script src="src/projects/computer/missions/m1-pezzi.js"></script>
+
+<!-- Progetto: il laboratorio (computer del corso, terminale, vim) -->
+<script src="src/projects/ambiente/project.js"></script>
+<script src="src/projects/ambiente/commands.js"></script>
+<script src="src/projects/ambiente/missions/m1-computer.js"></script>
+<script src="src/projects/ambiente/missions/m2-terminale.js"></script>
+<script src="src/projects/ambiente/missions/m3-comandi.js"></script>
+<script src="src/projects/ambiente/missions/m4-vim.js"></script>
+
+<!-- Progetto: C base -->
+<script src="src/projects/c-base/project.js"></script>
+<script src="src/projects/c-base/commands.js"></script>
+<script src="src/projects/c-base/missions/m0-attrezzi.js"></script>
+<script src="src/projects/c-base/missions/m1-compilazione.js"></script>
+<script src="src/projects/c-base/missions/m2-variabili.js"></script>
+<script src="src/projects/c-base/missions/m3-funzioni.js"></script>
+<script src="src/projects/c-base/missions/m4-gcc.js"></script>
+<script src="src/projects/c-base/missions/m5-preprocessore.js"></script>
+
+<!-- Avvio dell'interfaccia (sempre per ultimo) -->
+<script src="src/core/app.js"></script>
+</body>
+</html>

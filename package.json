@@ -1,0 +1,8 @@
+{
+  "name": "learning-it",
+  "private": true,
+  "description": "Percorsi di informatica trasformati in gioco, nel browser, per gli studenti.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
