@@ -11,9 +11,14 @@
 (function (root) {
 const LI = root.LI;
 
-// Spiegazioni delle risposte sbagliate (obbligatorie, vedi AGENTS.md)
-LI.feedback.q['m6-q'] = [ { 0: 'perché l\'opzione 0 della domanda 1 non va', 2: '...' }, /* domanda 2 */ ];
-LI.feedback.c['m6-cls'] = { d: ['cosa vuol dire la categoria 1', '...'], h: ['indizio elemento 1', '...'] };
+// I pezzi del disegno e le verifiche. Per ogni pezzo sbagliato una spiegazione (why),
+// un esempio diverso dalla teoria (ex), la frase della risposta giusta (ok): vedi AGENTS.md, regole 3 e 12.
+const PARTS = { a: { name: 'pezzo A' }, b: { name: 'pezzo B' } };
+const CHECKS = [
+  { q: '<b>Clicca il pezzo</b> che…', a: ['a'],
+    why: { b: 'perché il pezzo B non va' },
+    ex: 'Un altro esempio: …', ok: 'Giusto: …' },
+];
 
 LI.mission('c-base', {
   id: 'm6',                 // va nell'indirizzo (#m6) e nelle chiavi delle stelle: non cambiarlo mai
@@ -24,19 +29,28 @@ LI.mission('c-base', {
   html: String.raw`
  <h1>Missione 6 · I puntatori</h1>
  <div class="goals"><h3>Cosa imparerai</h3><ul><li>...</li></ul></div>
- ...
- <div id="g-m6"></div>
- <div class="remember"><h3>Ricorda</h3><ul><li>...</li></ul></div>
+ <p>Una frase, poi il disegno.</p>
+ <div id="g-m6a"></div>
+ <div class="card lock" data-until="m6-a"><p style="margin:0">La parte successiva si apre quando finisci…</p></div>
+ <div data-after="m6-a">
+  ...prova sulla macchina vera, «E in C++?», Approfondimenti...
+  <div class="remember"><h3>Ricorda</h3><ul><li>...</li></ul></div>
+ </div>
 `,
   init() {
-    const { $, quiz, classify } = LI;
-    quiz($('#g-m6'), 'm6-q', 'm6', 'Titolo della prova', [
-      { q: 'Domanda?', o: ['opzione 0', 'opzione 1', 'opzione 2'], a: 1, w: 'Perché la 1 è giusta.' },
-    ]);
+    const { $, gameBox } = LI;
+    $('#g-m6a').innerHTML = gameBox('m6-a', 'm6', 'Titolo della prova', 'Clicca ogni pezzo. Poi fai la verifica.');
+    LI.exploreCheck($('#g-m6a .gb'), {
+      svg: '<div>…disegno con <button class="part" data-p="a" tabindex="0">…</button>…</div>',
+      parts: PARTS, checks: CHECKS, star: 'm6-a',
+      start: '<p>Comincia da…</p>',
+      show: id => `<p>${PARTS[id].name}: cosa fa</p>`,
+      done: '<p>Fatto. Sotto si è aperta la parte successiva.</p>' });
   },
 });
 })(typeof window !== 'undefined' ? window : globalThis);
 ```
+
 
 4. Gli `id` degli elementi HTML devono essere unici in tutto il progetto (c'è un test).
    Prefissali con l'id della missione se serve.
@@ -46,11 +60,10 @@ LI.mission('c-base', {
 
 | Prova | Come | Stella quando |
 |---|---|---|
-| Domande a scelta | `LI.quiz(host, idStella, idMissione, titolo, domande)` | tutte risolte |
-| Classificazione | `LI.classify(host, idStella, idMissione, titolo, istruzioni, categorie, elementi)` | tutti gli elementi a posto |
 | Comando parola per parola | `<div data-anat="chiave">` + `LI.commands.chiave` | — (spiegazione) |
 | Esploratore di cartelle | `LI.explorer(el, { mission, make, start, groups })` | tutti i compiti di un gruppo |
 | Simulatore di vim | `LI.vim(el, { mission, star, file, lines, row, target, start })` | tutti i compiti |
+| Disegno da esplorare, poi verifica | `LI.exploreCheck(el, { svg, parts, checks, star, start, show, done, onCheck })` (pezzi: `class="part" data-p tabindex="0"`) | tutte le verifiche giuste |
 | Prova su misura | `LI.gameBox(...)` per la cornice, poi `LI.give(idStella)` | quando decidi tu |
 
 ## …un progetto

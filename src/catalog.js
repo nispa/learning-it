@@ -26,7 +26,7 @@ LI.area({
   desc: 'Il linguaggio C, dalla prima riga di codice alla memoria del computer.',
   items: [
     'c-base',
-    { title: 'Dati e operatori', desc: 'Come il computer conserva i numeri e le lettere. Tipi di dato, costanti, operazioni.' },
+    'c-dati',
     { title: 'Decisioni e cicli', desc: 'Far scegliere al programma cosa fare, e fargli ripetere delle istruzioni.' },
     { title: 'Puntatori, vettori e stringhe', desc: 'Lavorare con gli indirizzi della memoria, con le liste di valori e con il testo.' },
     { title: 'Funzioni e memoria', desc: 'Passare dati alle funzioni e chiedere memoria mentre il programma gira.' },
@@ -50,6 +50,7 @@ LI.area({
   title: 'Altri linguaggi',
   desc: 'Dopo il C, un altro linguaggio. Quello che hai imparato in C ti servirà anche qui.',
   items: [
+    'cpp-base',
     { title: 'Un nuovo linguaggio', desc: 'Il linguaggio si sceglie con il docente.' },
   ],
 });

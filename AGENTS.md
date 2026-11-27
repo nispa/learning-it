@@ -7,7 +7,8 @@ prevedibile, niente fretta, ogni parola spiegata, ogni errore spiegato.
 I progetti, nell'ordine del programma: **computer** (Prima di sedersi: com'è fatto un
 computer, i pezzi fuori e dentro il case, cosa fa ognuno), **ambiente** (Il laboratorio: il computer del corso, cioè la
 VM Vagrant + VirtualBox con Ubuntu e i laboratori in `/lab`, il terminale, i comandi, vim; non parla
-di C) e **c-base** (C-Quest: dal file `.c` al programma). Tutto sulla dispensa
+di C), **c-base** (C-Quest: dal file `.c` al programma) e **cpp-base** (Dal C al C++: per chi
+passa al C++ o lo studia insieme al C; fonte lo standard e cppreference.com). Tutto sulla dispensa
 [2cornot2c](https://github.com/TheBitPoets/2cornot2c). L'obiettivo è trasformare via via
 l'intero programma del corso in gioco, un progetto alla volta.
 
@@ -25,7 +26,7 @@ index.html                         carica css e <script> nell'ordine giusto; il 
 css/app.css                        stile (temi chiaro e scuro con light-dark())
 src/core/util.js                   LI.esc, $, $$, registro di aree (LI.area), progetti (LI.project) e missioni (LI.mission)
 src/core/progress.js               stelle in localStorage (LI.regStar, LI.give, LI.count)
-src/core/games.js                  prove riutilizzabili: LI.quiz, LI.classify, LI.codeLines, LI.feedback
+src/core/games.js                  pezzi comuni alle prove: LI.gameBox (cornice e stella), LI.codeLines
 src/core/app.js                    interfaccia: menu iniziale; per un progetto intestazione, menu, pagine, glossario, navigazione (#id)
 src/catalog.js                     il programma: aree e percorsi in ordine (pronti o «In arrivo»)
 src/components/                    componenti riutilizzabili da ogni progetto
@@ -38,6 +39,8 @@ src/components/                    componenti riutilizzabili da ogni progetto
   computer-svg.js                  disegno di un computer, fuori e dentro il case, con i pezzi cliccabili (LI.pcSvg)
   folder-tree.js                   albero di cartelle con «tu sei qui» e i percorsi (LI.folderTree, logica con test)
   check-steps.js                   verifiche a blocchi: quella fatta resta verde, sotto compare la successiva (LI.checkSteps)
+  explore-check.js                 disegno da esplorare pezzo per pezzo, poi verifica cliccando il disegno (LI.exploreCheck)
+  bit-switches.js                  interruttori (bit) con i pesi, anche con segno; «fai il numero…» (LI.bitSwitches, bits con test)
 src/projects/<id>/                 un progetto
   project.js                       titolo, storageKey, desc (scheda nel menu), pagina iniziale, piè di pagina, glossario,
                                    uses (progetti di cui mostra anche il glossario), importStars (stelle spostate da un altro progetto)
@@ -45,6 +48,7 @@ src/projects/<id>/                 un progetto
   missions/mN-nome.js              una missione per file: html + init() + spiegazioni degli errori
 tests/                             node:test (tests/load.js carica src/ come fa index.html)
 docs/aggiungere.md                 come si aggiunge una missione, un progetto, un componente
+docs/note-dispensa.md              per il docente del corso: dove le pagine semplificano o correggono la dispensa
 ```
 
 I file in `src/` sono moduli UMD: si caricano con `<script>` nel browser e con `require` in Node,
@@ -63,20 +67,30 @@ Sono nate lavorando con un docente su uno studente reale. Valgono per ogni proge
    alla missione che lo spiega. Se lo usi, aggiungilo al glossario del progetto.
 2. **Mai dare per scontato un comando.** Un comando si spiega parola per parola: cosa vuol dire
    ogni parola, perché lo scrivo, cosa ottengo. Usa `data-anat` e `LI.commands`.
-3. **Ogni risposta sbagliata ha la sua spiegazione.** Nei quiz, per ogni opzione sbagliata
-   (`LI.feedback.q` o `x` nella domanda); nelle classificazioni, cosa vuol dire ogni categoria
-   e un indizio per ogni elemento (`LI.feedback.c`). Mai «Sbagliato, riprova» e basta:
+3. **Ogni risposta sbagliata ha la sua spiegazione.** In ogni verifica, per ogni pezzo del disegno
+   che non è la risposta giusta, una spiegazione (`why`), più un esempio diverso (`ex`) e la frase
+   della risposta giusta (`ok`): `LI.exploreCheck` scrive in console un errore se ne manca una.
+   Mai «Sbagliato, riprova» e basta:
    la spiegazione dice perché *quella* scelta non va e come ragionare.
 4. **Nessuno resta bloccato.** Dopo 2 errori sulla stessa domanda si mostra la risposta giusta,
-   con la spiegazione (già in `games.js`). Niente punti tolti, niente tempo limite, niente timer.
+   con la spiegazione (già in `LI.exploreCheck`). Niente punti tolti, niente tempo limite, niente timer.
 5. **Struttura prevedibile.** Ogni missione: «Cosa imparerai», spiegazione con disegni, prove,
    riquadro giallo «Ricorda». I colori hanno sempre lo stesso significato (vedi `css/app.css`:
    le 4 fasi della compilazione, globale/locale, prototipo/definizione/chiamata).
 6. **Linguaggio letterale.** Frasi brevi, un concetto per volta, «tu». Le metafore solo se
    dichiarate («È come…») e mai al posto della spiegazione vera.
-7. **Approfondimenti chiusi, non ripetizioni.** Quello che è facoltativo va in
-   `<details class="deep">`, con i rimandi alla dispensa e alle altre missioni.
+   I numeri grandi si scrivono con i punti delle migliaia e con la loro lettura a parole:
+   «4.294.967.295 (circa 4 miliardi)». Nel codice JavaScript c'è `LI.num(n)` (e `LI.circa(n)`).
+7. **Approfondimenti chiusi, non ripetizioni.** Quello che è facoltativo va in un solo
+   `<details class="deep"><summary>Approfondimenti</summary>` per missione: il titolo è sempre e solo
+   «Approfondimenti», dentro un `<h4>` per argomento. Ci vanno estratti brevi della dispensa che aiutano
+   ad approfondire la teoria (`<blockquote>` con `<cite>`, sezione e link; una o due frasi, perché la
+   dispensa non ha licenza) e i rimandi alle altre missioni.
    Non ripetere in un approfondimento quello che è già spiegato in una missione: collegalo.
+   Nelle missioni di C, dove il C++ è diverso, c'è anche un riquadro chiuso
+   `<details class="cpp"><summary>E in C++?</summary>`, prima degli Approfondimenti: solo le differenze,
+   in poche righe, con il rimando al percorso «Dal C al C++». Fonte per il C++: lo standard e
+   cppreference.com (non c'è una dispensa).
 8. **Le simulazioni dicono cosa è successo.** Dopo ogni comando o tasto, una nota in italiano
    spiega l'effetto e, se è un errore, cosa scrivere invece (spazio mancante, maiuscole, Windows...).
 9. **Contenuti fedeli alla dispensa.** Si semplifica, non si inventa. La fonte è il repository del docente:
@@ -95,14 +109,17 @@ Sono nate lavorando con un docente su uno studente reale. Valgono per ogni proge
 12. **Verifiche dentro il disegno, non domande schematiche.** Si risponde cliccando il disegno.
     Al primo errore: perché quella scelta non va, più **un esempio diverso** da quello della teoria
     (se la teoria usa il simulatore di guida, l'esempio usa il videogioco, il telefono, il quaderno).
-    Al secondo errore: si mostra la risposta e lo studente la clicca. Le domande sono blocchi impilati
+    Al secondo errore: si mostra la risposta e lo studente la clicca. **Durante la verifica il disegno
+    non dà la risposta**: gli aiuti dell'esplorazione (colori, righe evidenziate, la memoria del simulatore)
+    si tolgono (`onCheck` di `LI.exploreCheck`) e si ragiona su quello che resta. Le domande sono blocchi impilati
     (`LI.checkSteps`): la risposta giusta resta verde e ferma, sotto compare la domanda dopo.
     In fondo a ogni missione c'è «Vai avanti» (lo mette `app.js`). Modello: Il laboratorio, Missione 1.
 
 Chi legge: prima lo studente; poi il docente di sostegno, che non conosce l'informatica ma ragiona
-bene con matematica e fisica. Per lui un `<details class="deep">` breve con l'analogia tecnica
-(es. «per chi conosce la simulazione numerica»). Se la pagina corregge la
-   dispensa (es. ordine delle fasi), dillo al docente.
+bene con matematica e fisica. Per lui, negli Approfondimenti, un `<h4>` breve con l'analogia tecnica
+(es. «Per chi conosce la simulazione numerica»), scritto con parole già spiegate. Mai un riquadro
+«per il docente»: la pagina è dello studente. Se la pagina semplifica o corregge la dispensa, non lo
+dice lì: lo scrivi in `docs/note-dispensa.md`, per il docente del corso.
 
 ## Come scrivere codice qui
 
@@ -110,7 +127,7 @@ Prima leggi il codice e segui il flusso vero. Poi sali questa scala e fermati al
 che risolve il problema:
 
 1. Serve davvero? Se no, non farlo.
-2. C'è già nel progetto? Riusalo (`LI.esc`, `LI.quiz`, `LI.classify`, `LI.shell`, `LI.explorer`...).
+2. C'è già nel progetto? Riusalo (`LI.esc`, `LI.exploreCheck`, `LI.checkSteps`, `LI.shell`, `LI.explorer`...).
 3. Lo fa JavaScript o il browser? Usalo.
 4. Basta una riga? Una riga.
 5. Solo allora: il minimo che funziona, scritto come il codice intorno.
@@ -139,8 +156,9 @@ serve a una missione; si generalizza quando arriva il secondo caso che lo usa.
   - glossario senza doppioni e con missioni esistenti;
   - ogni progetto è nel catalogo una volta sola, e ogni id del catalogo esiste;
   - shell, preprocessore e laboratorio delle funzioni.
-- Nel browser, `games.js` scrive in console un errore se a una domanda manca la spiegazione
-  di un'opzione sbagliata: apri la console e controlla che sia vuota.
+- Nel browser, `LI.exploreCheck` scrive in console un errore se in una verifica manca la spiegazione
+  di un pezzo sbagliato, l'esempio diverso o la frase della risposta giusta: apri la console e
+  controlla che sia vuota.
 - Correggi un bug della logica scrivendo prima un test in `tests/` che lo riproduce.
 - Commenti in italiano, brevi, che spiegano il perché, non il cosa.
 - Per vedere un cambiamento apri la pagina e prova davvero la prova che hai toccato,

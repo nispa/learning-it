@@ -25,6 +25,18 @@ test('computer: storageKey e id delle missioni non sono cambiati', () => {
   assert.deepEqual(p.missions.map(m => m.id), ['m1']);
 });
 
+test('c-dati: storageKey e id delle missioni non sono cambiati', () => {
+  const p = LI.projects['c-dati'];
+  assert.equal(p.storageKey, 'learning-it-c-dati-v1');
+  assert.deepEqual(p.missions.map(m => m.id), ['m1', 'm2', 'm3', 'm4', 'm5', 'm6']);
+});
+
+test('cpp-base: storageKey e id delle missioni non sono cambiati', () => {
+  const p = LI.projects['cpp-base'];
+  assert.equal(p.storageKey, 'learning-it-cpp-base-v1');
+  assert.deepEqual(p.missions.map(m => m.id), ['m1', 'm2']);
+});
+
 // Un link a un altro progetto si scrive ?progetto=<id>#<missione> (oppure #home, #glossario).
 const linkOk = (href, p) => {
   const m = href.match(/^\?progetto=([a-z0-9-]+)#(.+)$/) || href.match(/^#(.*)$/) && [null, p.id, href.slice(1)];
@@ -81,9 +93,39 @@ for (const p of Object.values(LI.projects)) {
   });
 }
 
-test('spiegazioni delle classificazioni: una descrizione per categoria e un indizio per elemento', () => {
-  for (const [id, x] of Object.entries(LI.feedback.c)) {
-    assert.ok(Array.isArray(x.d) && x.d.length > 0, `${id}: manca d`);
-    assert.ok(Array.isArray(x.h) && x.h.length > 0, `${id}: manca h`);
+test('ogni missione: init(), show(), onCheck() e verifiche di exploreCheck senza errori', () => {
+  const errs = [];
+  const origErr = console.error;
+  console.error = (...a) => errs.push(a.join(' '));
+  const stubEl = () => {
+    const el = {
+      innerHTML: '', outerHTML: '', textContent: '', value: '', hidden: false, disabled: false,
+      style: {}, dataset: { p: 'a', i: '0' },
+      classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
+      setAttribute() {}, getAttribute: () => '', addEventListener() {}, appendChild() {}, focus() {}, scrollIntoView() {},
+      getBoundingClientRect: () => ({ top: 0, bottom: 0 }),
+      insertAdjacentHTML() {},
+      querySelector: () => stubEl(),
+      querySelectorAll: () => [stubEl(), stubEl()],
+    };
+    el.parentElement = { parentElement: el, classList: el.classList };
+    el.lastElementChild = el;
+    return el;
+  };
+  global.document = { querySelector: () => stubEl(), querySelectorAll: () => [], createElement: () => stubEl() };
+  global.innerHeight = 800;
+  const origEC = LI.exploreCheck;
+  LI.exploreCheck = (G, o) => {
+    const r = origEC(G, o);
+    for (const k of Object.keys(o.parts)) o.show(k);
+    if (o.onCheck) o.onCheck();
+    return r;
+  };
+  try {
+    for (const p of Object.values(LI.projects)) for (const m of p.missions) m.init();
+  } finally {
+    console.error = origErr;
+    LI.exploreCheck = origEC;
   }
+  assert.deepEqual(errs, []);
 });

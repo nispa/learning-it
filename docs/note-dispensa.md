@@ -1,0 +1,85 @@
+# Note sulla dispensa
+
+Per il docente del corso. Sono i punti in cui le pagine di Learning IT semplificano o correggono la
+dispensa [2cornot2c](https://github.com/TheBitPoets/2cornot2c) (README.md). Le pagine per lo studente non ne
+parlano: negli «Approfondimenti» ci sono solo estratti della dispensa che aiutano a capire.
+
+Le sezioni hanno lo stesso nome dei titoli della dispensa. Controllato il 27/11/2026.
+
+## Laboratori · laboratorio 0
+
+- **Comando con i nomi scambiati.** Un esercizio scrive «Compila il sorgente con: `gcc -o 0_hello bin/0_hello`».
+  Il comando giusto è `gcc -o bin/0_hello 0_hello.c`, come nel resto della dispensa e nel commento di
+  `0_hello.c`. Con il comando sbagliato gcc prova a leggere `bin/0_hello` come file da compilare.
+  Dove: c-base, Missione 0 (si usa la forma giusta).
+
+## Il processo di compilazione
+
+- **«File oggetto» per l'eseguibile.** La dispensa scrive che `-o` «specifica il nome del file oggetto (il
+  file binario eseguibile)» e che il linker crea «un unico file oggetto (il file eseguibile)».
+  Le pagine tengono separati i due nomi: **file oggetto** = `.o`, non si avvia; **eseguibile** = il programma.
+  Per lo studente sono due cose diverse, e la Missione 1 ha una prova proprio su questa differenza.
+- **`printf.o`.** La dispensa dice che il linker unisce `hello.o` e «il file oggetto relativo al codice della
+  funzione printf(): printf.o». Il codice di `printf` sta nella libreria C (una raccolta di file oggetto),
+  non in un file `printf.o`. Le pagine dicono «la libreria C».
+- **`-masm=intel`.** La dispensa usa `gcc -S -masm=intel hello.c`. Le pagine usano `gcc -S hello.c`:
+  `-masm=intel` cambia solo il modo di scrivere l'assembly, e sarebbe una parola in più da spiegare.
+
+## Mapping signed - unsigned
+
+Le pagine (Dati e operatori, Missione 2) usano i valori giusti. Nella dispensa:
+- nella tabella, per W = 4 la codifica senza segno ha intervallo `[0, 16]`: è `[0, 15]` (`[0, 2^W - 1]`).
+- «Per ottenere il valore della stessa sequenza nella codifica in complemento basta **sommare** a 14 il
+  valore 16»: va **sottratto** (14 − 16 = −2), come mostra la formula subito dopo.
+- «`1110 = -2 + 14`»: è `-2 + 16` = 14.
+
+## Altri tipi interi, Stampare altri tipi di interi, Overflow int
+
+Le pagine (Dati e operatori, Missione 3) usano i valori della macchina del corso. Nella dispensa:
+- la tabella delle dimensioni dice che a 64 bit `long` è di 32 bit. Su Linux a 64 bit (la VM del corso,
+  Ubuntu 24.04, sia x86-64 sia arm64) `long` è di **64 bit**, come `long long`. È Windows a 64 bit che
+  tiene `long` a 32 bit.
+- nella tabella dei segnaposto, `%ux`, `%uo`, `%hux`, `%huo`, `%lux`, `%luo` non esistono: `%x` e `%o`
+  leggono già il numero senza segno (`%x`, `%hx`, `%lx`). E per `short` il segnaposto è `%hd`, non `%h`.
+- l'overflow dei numeri **con segno** è mostrato come il giro del contachilometri. In C è «comportamento non
+  definito»: di solito si vede il giro, ma non è garantito (con le ottimizzazioni il compilatore può
+  comportarsi diversamente). Per i numeri senza segno invece il giro è garantito. Le pagine lo dicono
+  negli Approfondimenti.
+
+## Cast (conversione per assegnamento)
+
+- Nell'esempio di 259 in un `unsigned char`, la dispensa scrive l'`int` come
+  `00000000 00000000 0000001 00000011`: il terzo byte ha 7 bit. È `00000000 00000000 00000001 00000011`.
+
+## char, Stampare un char, Costanti
+
+- **`char` con o senza segno.** La dispensa dice che in `char` «il carattere viene memorizzato come un intero
+  senza segno». In C `char` senza `signed` o `unsigned` ha segno deciso dall'architettura: su Linux x86-64 è
+  **con segno** (−128 … 127), su Linux arm64 è **senza segno** (0 … 255). Per i codici ASCII (0 … 127) il
+  valore è lo stesso in entrambi i casi.
+- **Esponente in `0X41`.** Nella sezione «Stampare un `char`» c'è `0X41 = 0100 0001 = 1*2 + 1*2^0 = 64 + 1 = 65`:
+  manca l'esponente 6 su `1*2^6`.
+- **Sezione «Costanti».** Nella dispensa il paragrafo «Costanti» contiene solo `TODO`. La Missione 6 riprende
+  la definizione di `const` data nell'«Introduzione» della dispensa e l'esempio `op_assegnamento.c` (`const int tre = 3;`).
+
+## Da usare nelle prossime missioni
+
+- **Funzioni · `int somma();`.** Nell'esempio `2_variabili.c` la dispensa chiama prototipo `int somma();`.
+  In C le parentesi vuote non dicono niente sui parametri: il compilatore non può controllare le chiamate.
+  Il prototipo completo è `int somma(int, int);`. c-base, Missione 3 insegna solo la forma completa
+  (come `1_funzioni.c`: `int sottrazione(int, int);`) e non mostra `int somma();`. Attenzione: lo
+  studente apre `2_variabili.c` nella prova sulla macchina vera di c-base M2 e lì vede `int somma();`.
+  Se chiede, la risposta è: funziona, ma senza i tipi dei parametri il compilatore non controlla le chiamate.
+- **Variabili globali con External Linkage · `extern int esterna = 2;`.** La dispensa la segna come
+  «DICHIARAZIONE ERRORE». In C è una **definizione** valida (gcc dà solo un warning): diventa un errore
+  del linker se `esterna` è definita anche in un altro file, come nell'esempio. Da decidere per il
+  percorso «Funzioni e memoria».
+- **Header con una definizione.** La dispensa dice: «Nei file header .h devono essere inserite solo le
+  definizioni dei tipi e i prototipi». Ma `4_variabili.h` e `5_variabili.h` contengono
+  `const int NUM_ITERATIONS = 2;`, che è una definizione. Se l'header fosse incluso da due file `.c`
+  dello stesso programma, il linker darebbe errore. Da decidere per c-base, Missione 3/4.
+
+## Licenza
+
+Il repository della dispensa non ha un file di licenza. Per questo gli estratti nelle pagine sono brevi
+(una o due frasi), tra virgolette, con la sezione e il link: sono citazioni, non copie.
