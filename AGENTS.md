@@ -7,7 +7,8 @@ prevedibile, niente fretta, ogni parola spiegata, ogni errore spiegato.
 I progetti, nell'ordine del programma: **computer** (Prima di sedersi: com'è fatto un
 computer, i pezzi fuori e dentro il case, cosa fa ognuno), **ambiente** (Il laboratorio: il computer del corso, cioè la
 VM Vagrant + VirtualBox con Ubuntu e i laboratori in `/lab`, il terminale, i comandi, vim; non parla
-di C), **c-base** (C-Quest: dal file `.c` al programma) e **cpp-base** (Dal C al C++: per chi
+di C), **c-base** (C-Quest: dal file `.c` al programma), **c-dati** (Dati e operatori: bit e byte,
+numeri negativi in complemento a due, tipi interi, cast, `char` e ASCII, costanti e operatori) e **cpp-base** (Dal C al C++: per chi
 passa al C++ o lo studia insieme al C; fonte lo standard e cppreference.com). Tutto sulla dispensa
 [2cornot2c](https://github.com/TheBitPoets/2cornot2c). L'obiettivo è trasformare via via
 l'intero programma del corso in gioco, un progetto alla volta.
