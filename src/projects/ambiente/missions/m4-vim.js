@@ -85,6 +85,12 @@ LI.mission('ambiente', {
   <div id="vimHost"></div>
  </div>
 
+ <details class="deep" data-after="m0-vim"><summary>Approfondimenti</summary><div>
+  <h4>Dalla dispensa</h4>
+  <blockquote>«Salva il contenuto premendo la combinazione: Esc + :wq.»
+   <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#il-processo-di-compilazione">Il processo di compilazione</a></cite></blockquote>
+  <p>Il «+» non vuol dire «insieme»: i tasti vanno uno dopo l'altro. Prima <code>Esc</code> (torni alla modalità normale), poi <code>:</code> (apri la riga dei comandi), poi <code>wq</code> (<i>write</i>, salva, e <i>quit</i>, esci), poi Invio. È la sequenza che hai provato qui sopra.</p></div></details>
+
  <div data-after="m0-vim" class="remember"><h3>Ricorda</h3><ul>
   <li>vim si apre in <b>NORMALE</b>: i tasti sono comandi, non scrivono.</li>
   <li><code>i</code> per scrivere, <code>Esc</code> per smettere.</li>

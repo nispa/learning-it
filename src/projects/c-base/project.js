@@ -7,13 +7,19 @@ LI.project({
   title: 'C-Quest · dal codice al programma',
   storageKey: 'cquest-v1',
   uses: ['ambiente'], // il glossario mostra anche le parole del laboratorio (terminale, comandi, vim)
-  desc: 'Cosa succede quando scrivi un file <code>.c</code> e lo trasformi in un programma. gcc parola per parola, le 4 fasi, le variabili, le funzioni, il preprocessore.',
+  desc: 'Cosa succede quando scrivi un file <code>.c</code> e lo trasformi in un programma. gcc, le 4 fasi, le variabili, le funzioni, più file, il preprocessore.',
   home: String.raw`
  <h1>Dal file <code>.c</code> al programma che gira</h1>
- <p class="lead">Ci sono 6 missioni, da 0 a 5. Ogni missione ha la stessa struttura: <b>1.</b> cosa imparerai, <b>2.</b> spiegazione con disegni, <b>3.</b> prove, <b>4.</b> riquadro giallo «Ricorda».</p>
+ <p class="lead">Ci sono 6 missioni, da 0 a 5. Si guarda, si clicca, si prova. Ogni missione è fatta sempre allo stesso modo.</p>
+ <div class="card"><h3 style="margin-top:0">Com'è fatta una missione</h3>
+  <ol><li><b>Cosa imparerai</b>: due o tre righe in alto.</li>
+   <li>Un <b>disegno</b>: clicca ogni pezzo e leggi cosa fa.</li>
+   <li>La <b>verifica</b>: si risponde cliccando il disegno. Quando una parte è finita, sotto si apre la parte dopo.</li>
+   <li><b>Prova sulla macchina vera</b>: le stesse cose nella macchina virtuale del corso, senza i comandi scritti.</li>
+   <li>In fondo, chiusi: <b>E in C++?</b> (cosa cambia nel C++), <b>Approfondimenti</b> (estratti della dispensa e curiosità), e il riquadro giallo <b>Ricorda</b>.</li></ol></div>
  <div class="grid2">
   <div class="card"><h3 style="margin-top:0">Come funzionano le prove</h3>
-   <ul><li>Non c'è un tempo limite.</li><li>Se sbagli, leggi la spiegazione e riprova. Non perdi niente.</li><li>Quando una prova è completa, ottieni una <b style="color:#c99a00">★</b>.</li><li>Le stelle restano salvate in questo browser.</li></ul></div>
+   <ul><li>Non c'è un tempo limite.</li><li>Se sbagli, leggi perché e riprova. Al secondo errore la risposta giusta si illumina: la clicchi tu.</li><li>Quando una prova è completa, ottieni una <b style="color:#c99a00">★</b>.</li><li>Le stelle restano salvate in questo browser.</li></ul></div>
   <div class="card"><h3 style="margin-top:0">I colori hanno sempre lo stesso significato</h3>
    <p style="margin:0"><span class="tag t-pp">Preprocessore</span> <span class="tag t-cc">Compilatore</span> <span class="tag t-as">Assemblatore</span> <span class="tag t-ld">Linker</span></p>
    <p style="margin:.6em 0 0"><span class="tag t-g">variabile globale</span> <span class="tag t-l">variabile locale</span></p>
@@ -36,7 +42,8 @@ LI.project({
  ['Definizione di variabile','L\'istruzione che crea la variabile in memoria.','m2'],
  ['Dichiarazione','Annuncia al compilatore nome e tipo (di una variabile o di una funzione) senza crearla. Per le funzioni è il prototipo.','m2'],
  ['Direttiva','Una riga che inizia con <code>#</code>: un ordine per il preprocessore (<code>#include</code>, <code>#define</code>, <code>#if</code>…).','m5'],
- ['Eseguibile','Il file finale, creato dal linker, che si può avviare con <code>./nome</code>.','m1'],
+ ['Eseguibile','Il file finale, creato dal linker, che si può avviare con <code>./nome</code>.','m0'],
+ ['extern','Parola del C che vuol dire «esiste da un\'altra parte». Si usa per <b>dichiarare</b> una variabile globale creata in un altro file.','m2'],
  ['Espansione','Quando il preprocessore sostituisce il nome di una macro con il suo testo.','m5'],
  ['Estensione','La parte del nome di un file dopo il punto: <code>.c</code>, <code>.h</code>, <code>.o</code>. Indica il tipo di file.','m0'],
  ['File oggetto (.o)','Codice macchina di un solo file sorgente, non ancora completo. Lo crea l\'assemblatore (<code>gcc -c</code>). Non si può avviare.','m1'],
@@ -49,6 +56,7 @@ LI.project({
  ['Macro','Un nome a cui colleghi un pezzo di testo con <code>#define</code>. Il preprocessore sostituisce il nome con il testo.','m5'],
  ['Parametro','Una variabile locale di una funzione che riceve il valore passato nella chiamata.','m3'],
  ['Preprocessore (cpp)','La fase 1: lavora sul testo. Esegue le direttive <code>#</code>, sostituisce le macro, toglie i commenti. Crea il file <code>.i</code>.','m5'],
+ ['Protezione dell\'header','Tre righe intorno a un file <code>.h</code> (<code>#ifndef NOME_H</code>, <code>#define NOME_H</code>, <code>#endif</code>) che lo fanno copiare una volta sola, anche se è incluso più volte.','m5'],
  ['Prototipo','La dichiarazione di una funzione: tipo di ritorno, nome, tipi dei parametri e <code>;</code>. Serve al compilatore per controllare le chiamate.','m3'],
  ['Tempo di vita','Il periodo, durante l\'esecuzione, in cui una variabile esiste in memoria.','m2'],
  ['Tipo','Dice che genere di dato contiene una variabile e quanti byte occupa: <code>int</code>, <code>char</code>, <code>double</code>.','m2'],

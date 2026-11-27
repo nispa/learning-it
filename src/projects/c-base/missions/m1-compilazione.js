@@ -1,138 +1,251 @@
-/* Missione 1 del progetto c-base: Il processo di compilazione. */
+/* Missione 1 del progetto c-base: il processo di compilazione.
+   Un solo disegno per quasi tutta la missione: la catena di montaggio delle 4 fasi (metafora dichiarata).
+   Si usa in tre modi, una parte alla volta (regole 11 e 12 di AGENTS.md):
+   1. le fasi (stazioni) da esplorare, poi «clicca la fase che…»;
+   2. i file che escono da ogni fase, poi «clicca il file che…»;
+   3. dove fermarsi con -E, -S, -c, poi «vuoi questo: clicca dove fermarti».
+   4. Oggetto o eseguibile: tre scatole (file oggetto, libreria C, eseguibile).
+   5. Dalla simulazione alla macchina vera: la cartella /lab/0_intro dopo i comandi, poi una prova senza comandi scritti.
+   La teoria usa hello.c; le verifiche usano meteo.c e conversioni.c (regola 10).
+   Le stelle tengono i loro id: m1-order (le fasi), m1-out (i file), m1-why (dove fermarsi),
+   m1-obj (oggetto o eseguibile), m1-q (ora: il passaggio alla macchina vera). */
 (function (root) {
 const LI = root.LI;
-// Spiegazioni delle risposte sbagliate (vedi src/core/games.js)
-LI.feedback.q['m1-q'] = [{0:'Per fermarsi dopo una fase serve un\'opzione (<code>-E</code>, <code>-S</code>, <code>-c</code>). In questo comando non ce n\'è nessuna.',2:'Il linking è solo l\'ultima fase. Prima gcc deve preparare il file oggetto, quindi fa anche le fasi precedenti.'},{0:'<code>-c</code> si ferma più tardi: dopo l\'assemblatore (fase 3), e crea il <code>.o</code>.',1:'<code>-S</code> si ferma dopo il compilatore (fase 2) e crea il <code>.s</code>. Cerchiamo la fase 1.'},{}];
-LI.feedback.q['m1-why'] = [{1:'<code>-c</code> crea il file oggetto: è codice macchina binario e non si legge come testo. Non vedresti la macro.',2:'Così ottieni il programma finito: il lavoro del preprocessore non lo vedi.'},{0:'<code>-S</code> si ferma prima, all\'assembly (<code>.s</code>). Per unire i file il linker vuole i <code>.o</code>.',2:'<code>-E</code> si ferma dopo il preprocessore: ottieni codice C, non un file oggetto.'},{1:'<code>-c</code> crea il <code>.o</code>: codice macchina binario, non leggibile come testo.',2:'<code>cat hello.c</code> mostra il tuo codice C, non l\'assembly.'},{2:'<code>-E</code> si ferma alla prima fase: non arrivi al programma.'},{0:'Il comando è corretto: manca solo dove mettere il risultato.',2:'Il file lo crea il terminale grazie a <code>&gt;</code>. Senza <code>&gt;</code>, nessun file.'},{0:'Maiuscole e minuscole sono diverse: <code>-s</code> e <code>-S</code> sono due opzioni distinte.'}];
-LI.feedback.c['m1-out'] = {d:['codice C con le righe # già eseguite','assembly: istruzioni per la CPU scritte come parole','file oggetto: codice macchina non ancora completo','il programma finito, che si avvia'],h:['Il preprocessore lavora solo sul testo: il suo risultato è ancora codice C.','Il compilatore traduce il C in un altro linguaggio, ancora scritto come testo.','L\'assemblatore produce codice macchina, ma il programma non è ancora completo.','È l\'ultima fase: dopo di lei il programma è pronto.']};
-LI.feedback.c['m1-obj'] = {d:['codice macchina non completo, creato dall\'assemblatore','il programma completo, creato dal linker','la frase vale per entrambi'],h:['Pensa all\'ordine delle fasi: l\'assemblatore è la fase 3.','Il linker è l\'ultima fase: che file crea?','Prova a chiederti: il file eseguibile contiene codice macchina? E il file oggetto?','Si può avviare solo un file completo.','Il codice della libreria lo aggiunge il linker: prima di lui manca.','<code>-c</code> si ferma prima del linker.','Il linker unisce file non ancora completi.']};
+
+const ST = [
+ {k:'pp',n:'Preprocessore',p:'cpp',in:'hello.c',what:'Lavora sul <b>testo</b>. Esegue le righe che iniziano con <code>#</code>: per esempio <code>#include &lt;stdio.h&gt;</code> copia dentro il file <code>stdio.h</code>. Toglie i commenti. Le righe <code>#</code> le vedi nella <a href="#m5">Missione 5</a>.'},
+ {k:'cc',n:'Compilatore',p:'cc',in:'hello.i',what:'Traduce il codice C in <b>assembly</b>: istruzioni per la CPU scritte con parole brevi, come <code>mov</code> e <code>call</code>. Intanto <b>controlla</b> il codice: errori e warning arrivano da qui.'},
+ {k:'as',n:'Assemblatore',p:'as',in:'hello.s',what:'Traduce l\'assembly in <b>codice macchina</b>: numeri in binario, che la CPU sa eseguire.'},
+ {k:'ld',n:'Linker',p:'ld',in:'hello.o',what:'<b>Unisce</b> il tuo file oggetto con il codice della <b>libreria C</b>, dove c\'è il codice di <code>printf</code>. Crea un unico file: il programma.'}];
+// I file che escono da ogni fase. i = indice della fase che li crea.
+const OUT = {
+ i:{name:'hello.i',i:0,what:'<b>Ancora codice C</b>, ma molto più lungo: dentro c\'è anche tutto <code>stdio.h</code>. Senza commenti.'},
+ s:{name:'hello.s',i:1,what:'<b>Assembly</b>: testo, con istruzioni come <code>mov</code> (sposta un valore) e <code>call printf</code> (chiama printf).'},
+ o:{name:'hello.o',i:2,what:'<b>File oggetto</b>: codice macchina. Chiama <code>printf</code>, ma il codice di <code>printf</code> non c\'è ancora. <b>Non si può avviare.</b>'},
+ x:{name:'hello',i:3,what:'<b>Eseguibile</b>: il programma completo. Si avvia con <code>./hello</code>.'}};
+// Dove fermarsi: il comando che lascia ogni file (stessi pezzi del disegno dei file).
+const STOP = {
+ i:{name:'dopo il preprocessore',cmd:'gcc -E hello.c > hello.i',how:'<code>-E</code> (E <b>maiuscola</b>): fai solo la fase 1. gcc scrive il risultato sullo schermo; <code>&gt; hello.i</code> dice al terminale di metterlo in un file.',use:'Per vedere cosa ha fatto il preprocessore, per esempio con una macro.'},
+ s:{name:'dopo il compilatore',cmd:'gcc -S hello.c',how:'<code>-S</code> (S <b>maiuscola</b>): fai le fasi 1 e 2. gcc crea da solo <code>hello.s</code>.',use:'Per studiare come il C diventa assembly.'},
+ o:{name:'dopo l\'assemblatore',cmd:'gcc -c hello.c',how:'<code>-c</code> (c <b>minuscola</b>): fai le fasi 1, 2 e 3, fermati prima del linker. gcc crea da solo <code>hello.o</code>.',use:'Quando il programma è fatto da più file: un <code>.o</code> per ogni file <code>.c</code>, poi li unisci (<a href="#m4">Missione 4</a>).'},
+ x:{name:'fino alla fine',cmd:'gcc -o hello hello.c',how:'Nessuna di queste opzioni: gcc fa tutte e 4 le fasi. I file in mezzo li crea e poi li butta via.',use:'Per avere il programma da avviare. È il comando di tutti i giorni.'}};
+
+// La catena: con on = 'st' le fasi sono pezzi cliccabili, con on = 'file' lo sono i file in uscita.
+const pipe = on => {
+  const f = (name, id) => on === 'file' && id ? `<button class="file part" data-p="${id}" tabindex="0" aria-label="Il file ${name}">${name}</button>` : `<div class="file">${name}</div>`;
+  const st = (s, i) => on === 'st'
+    ? `<button class="station s-${s.k} part" data-p="${s.k}" tabindex="0" aria-label="Fase ${i + 1}: ${s.n}"><b>${i + 1}. ${s.n}</b><small>${s.p}</small></button>`
+    : `<div class="station s-${s.k}"><b>${i + 1}. ${s.n}</b><small>${s.p}</small></div>`;
+  const ids = ['i', 's', 'o', 'x'];
+  return `<div class="pipe" role="group" aria-label="La catena delle 4 fasi">${f('hello.c')}${ST.map((s, i) => `<span class="arrow" aria-hidden="true">→</span>${st(s, i)}<span class="arrow" aria-hidden="true">→</span>${f(OUT[ids[i]].name, ids[i])}`).join('')}</div>
+    <p class="libbox">Il linker prende anche il codice della <b>libreria C</b>, dove c'è <code>printf</code>.</p>`;
+};
+const PHASES = Object.fromEntries(ST.map((s, i) => [s.k, { name: `${i + 1}. ${s.n}` }]));
+
+const ST_CHECKS = [
+ { q: 'Nel file <code>meteo.c</code> c\'è un commento. <b>Clicca la fase</b> che lo toglie.', a: ['pp'],
+   why: { cc: 'Quando il file arriva al compilatore, i commenti non ci sono già più.', as: 'L\'assemblatore riceve assembly: i commenti del C sono spariti prima.', ld: 'Il linker lavora su codice macchina: i commenti sono spariti molto prima.' },
+   ex: 'Un altro esempio: in panetteria si setaccia la farina <b>prima</b> di impastare, non dopo la cottura. Anche qui la pulizia del testo si fa per prima.',
+   ok: 'Giusto: il preprocessore toglie i commenti, prima di tutto il resto.' },
+ { q: 'Compili <code>meteo.c</code> e compare un <b>warning</b>. <b>Clicca la fase</b> che l\'ha scritto.', a: ['cc'],
+   why: { pp: 'Il preprocessore lavora sul testo: non controlla se il C è scritto bene.', as: 'L\'assemblatore vede solo assembly: il codice C non c\'è più.', ld: 'Il linker ha errori suoi, come <code>undefined reference</code> (Missione 4). I warning sul C non vengono da lui.' },
+   ex: 'Un altro esempio: gli errori di grammatica di una traduzione li trova il traduttore, che conosce la lingua. Chi stampa il libro non li vede.',
+   ok: 'Giusto: il compilatore controlla il codice C, quindi errori e warning arrivano da lui.' },
+ { q: '<b>Clicca la fase</b> che aggiunge a <code>meteo</code> il codice di <code>printf</code>.', a: ['ld'],
+   why: { pp: '<code>#include &lt;stdio.h&gt;</code> copia solo l\'header: lì il codice di <code>printf</code> non c\'è.', cc: 'Il compilatore traduce il tuo codice, non quello della libreria.', as: 'L\'assemblatore crea il <code>.o</code>: lì <code>printf</code> è chiamata, ma il suo codice non c\'è.' },
+   ex: 'Un altro esempio: chi monta un mobile unisce i pezzi di legno con le viti comprate in negozio. Le viti non le costruisce lui: le aggiunge alla fine.',
+   ok: 'Giusto: il linker unisce il tuo codice con quello della libreria C.' }];
+
+const OUT_CHECKS = [
+ { q: '<b>Clicca il file</b> che è ancora codice C, ma con dentro anche <code>stdio.h</code>.', a: ['i'],
+   why: { s: 'È assembly: non è più C.', o: 'È codice macchina: non è più C.', x: 'È il programma finito: codice macchina.' },
+   ex: 'Un altro esempio: un tema con dentro delle citazioni copiate è ancora un tema in italiano, solo più lungo.',
+   ok: 'Giusto: il <code>.i</code> è il codice C dopo il preprocessore.' },
+ { q: '<b>Clicca il file</b> scritto con istruzioni come <code>mov</code> e <code>call</code>.', a: ['s'],
+   why: { i: 'È ancora codice C.', o: 'È codice macchina: numeri, non parole.', x: 'È codice macchina: numeri, non parole.' },
+   ex: 'Un altro esempio: una ricetta tradotta in inglese è sempre testo da leggere, ma in un\'altra lingua. L\'assembly è testo, in un\'altra lingua.',
+   ok: 'Giusto: il <code>.s</code> è l\'assembly.' },
+ { q: '<b>Clicca il file</b> in codice macchina che però <b>non puoi ancora avviare</b>.', a: ['o'],
+   why: { i: 'È ancora codice C.', s: 'È assembly, non codice macchina.', x: 'Questo si avvia: è completo.' },
+   ex: 'Un altro esempio: un puzzle con un pezzo mancante. I pezzi sono veri, ma il quadro non è completo.',
+   ok: 'Giusto: al <code>.o</code> manca ancora il lavoro del linker.' }];
+
+const STOP_CHECKS = [
+ { q: 'In <code>meteo.c</code> una riga <code>#define</code> non fa quello che pensi. Vuoi vedere cosa ha fatto il preprocessore. <b>Clicca dove</b> gcc deve fermarsi.', a: ['i'],
+   why: { s: 'Qui il C è già diventato assembly: il lavoro del preprocessore non si legge più bene.', o: 'Il <code>.o</code> è codice macchina: non si legge come testo.', x: 'Il programma finito non mostra il lavoro del preprocessore.' },
+   ex: 'Un altro esempio: per controllare se la farina è stata setacciata bene, guardi la farina subito dopo, non il pane già cotto.',
+   ok: 'Giusto: <code>gcc -E meteo.c &gt; meteo.i</code>, poi leggi <code>meteo.i</code>.' },
+ { q: 'Vuoi creare il file oggetto di <code>conversioni.c</code>, per unirlo dopo ad altri file. <b>Clicca dove</b> fermarti.', a: ['o'],
+   why: { i: 'Qui hai ancora codice C, non un file oggetto.', s: 'Qui hai assembly. Il linker vuole file oggetto.', x: 'Andando fino alla fine gcc vuole già un programma completo, e da solo <code>conversioni.c</code> non lo è.' },
+   ex: 'Un altro esempio: in una fabbrica di biciclette le ruote si fanno a parte e si fermano prima del montaggio. Si montano dopo, tutte insieme.',
+   ok: 'Giusto: <code>gcc -c conversioni.c</code> crea <code>conversioni.o</code>.' },
+ { q: 'Vuoi leggere le istruzioni <b>assembly</b> di <code>meteo.c</code>. <b>Clicca dove</b> fermarti.', a: ['s'],
+   why: { i: 'Qui hai ancora codice C.', o: 'Qui l\'assembly è già diventato codice macchina.', x: 'Il programma finito è codice macchina.' },
+   ex: 'Un altro esempio: per leggere la traduzione di un libro, la prendi quando è finita la traduzione, prima che vada in stampa.',
+   ok: 'Giusto: <code>gcc -S meteo.c</code>, con la S maiuscola, crea <code>meteo.s</code>.' },
+ { q: 'Vuoi il programma <code>meteo</code>, pronto da avviare. <b>Clicca dove</b> fermarti.', a: ['x'],
+   why: { i: 'Qui hai ancora codice C.', s: 'Qui hai assembly.', o: 'Il <code>.o</code> non si avvia: manca il linker.' },
+   ex: 'Un altro esempio: per guidare la bicicletta serve la bicicletta montata, non le ruote da sole.',
+   ok: 'Giusto: <code>gcc -o meteo meteo.c</code> fa tutte e 4 le fasi.' }];
+
+const OBJ = {
+ obj:{name:'meteo.o',what:'Il <b>file oggetto</b>, creato dall\'assemblatore con <code>gcc -c meteo.c</code>. C\'è il tuo codice, in codice macchina. Chiama <code>printf</code>, ma il codice di <code>printf</code> <b>manca</b>. Non si può avviare.'},
+ lib:{name:'libreria C',what:'La <b>libreria C</b>: codice già scritto e già compilato. Dentro c\'è il codice di <code>printf</code> e di tante altre funzioni. Sta già nel computer: non la scrivi tu.'},
+ exe:{name:'meteo',what:'L\'<b>eseguibile</b>, creato dal linker: il tuo codice più il codice di <code>printf</code> preso dalla libreria. È completo: si avvia con <code>./meteo</code>.'}};
+const OBJ_CHECKS = [
+ { q: '<b>Clicca il file</b> che puoi avviare.', a: ['exe'],
+   why: { obj: 'Manca ancora il codice di <code>printf</code>: non si può avviare.', lib: 'La libreria non è un programma: è codice che usano i programmi.' },
+   ex: 'Un altro esempio: una lettera senza francobollo è scritta, ma non può partire. Il francobollo lo aggiunge l\'ufficio postale.',
+   ok: 'Giusto: l\'eseguibile è completo.' },
+ { q: '<b>Clicca il file</b> creato da <code>gcc -c meteo.c</code>.', a: ['obj'],
+   why: { exe: 'L\'eseguibile lo crea il linker, e <code>-c</code> si ferma prima del linker.', lib: 'La libreria c\'è già: gcc non la crea.' },
+   ex: 'Un altro esempio: un dolce tolto dal forno prima della decorazione è cotto, ma non è ancora pronto da servire.',
+   ok: 'Giusto: <code>-c</code> si ferma all\'assemblatore e lascia il <code>.o</code>.' },
+ { q: '<b>Clicca da dove</b> arriva il codice di <code>printf</code>.', a: ['lib'],
+   why: { obj: 'Nel <code>.o</code> c\'è solo la chiamata a <code>printf</code>, non il suo codice.', exe: 'Nell\'eseguibile c\'è, ma ci è arrivato da un\'altra parte: chiediti da dove.' },
+   ex: 'Un altro esempio: il pane del tuo panino non lo fai tu, lo compri dal panettiere. Tu metti il resto.',
+   ok: 'Giusto: dalla libreria C. Lo aggiunge il linker.' }];
+const objPic = () => `<div class="olink" role="group" aria-label="File oggetto, libreria C, eseguibile">
+  <button class="obox part" data-p="obj" tabindex="0" aria-label="Il file oggetto meteo.o"><h4>meteo.o</h4><span class="blk">il tuo codice</span><span class="blk miss">printf: manca</span></button>
+  <span class="arrow" aria-hidden="true">+</span>
+  <button class="obox part" data-p="lib" tabindex="0" aria-label="La libreria C"><h4>libreria C</h4><span class="blk lib">printf</span><span class="blk lib">altre funzioni…</span></button>
+  <span class="arrow" aria-hidden="true">→</span>
+  <button class="obox part" data-p="exe" tabindex="0" aria-label="L'eseguibile meteo"><h4>meteo</h4><span class="blk">il tuo codice</span><span class="blk lib">printf</span></button></div>
+  <p class="libbox">Il segno <b>+</b> e la freccia sono il lavoro del <span class="tag t-ld">linker</span>.</p>`;
+
+// La cartella vera, dopo aver provato le fasi una per una.
+const REAL = {
+ '0_hello.c': { name: '0_hello.c', ic: '📝', what: 'Il sorgente del primo esempio.' },
+ '0_hello.i': { name: '0_hello.i', ic: '📝', what: 'Estensione <code>.i</code>.' },
+ '0_hello.s': { name: '0_hello.s', ic: '📝', what: 'Estensione <code>.s</code>.' },
+ '0_hello.o': { name: '0_hello.o', ic: '⚙️', what: 'Estensione <code>.o</code>.' },
+ bin: { name: 'bin', ic: '📁', what: 'La cartella dei programmi del laboratorio. Dentro c\'è <code>0_hello</code>.' } };
+const REAL_CHECKS = [
+ { q: 'Nella simulazione il file era <code>hello.o</code>. Qui hai scritto <code>gcc -c 0_hello.c</code>. <b>Clicca il file</b> nuovo.', a: ['0_hello.o'],
+   why: { '0_hello.c': 'Questo è il file che gcc ha letto.', '0_hello.i': 'Il <code>.i</code> lo crea <code>-E</code>, non <code>-c</code>.', '0_hello.s': 'Il <code>.s</code> lo crea <code>-S</code>, non <code>-c</code>.', bin: 'Il programma in <code>bin</code> c\'era già. <code>-c</code> si ferma prima del linker: lì non crea niente.' },
+   ex: 'Un altro esempio: sul telefono le foto finiscono con <code>.jpg</code>, qualunque sia il loro nome. I file oggetto finiscono tutti con <code>.o</code>.',
+   ok: 'Giusto: stesso nome, estensione <code>.o</code>.' },
+ { q: 'Vuoi controllare cosa ha copiato <code>#include</code>. <b>Clicca il file</b> da aprire con vim.', a: ['0_hello.i'],
+   why: { '0_hello.c': 'Qui c\'è solo la riga <code>#include</code>: la copia non è ancora stata fatta.', '0_hello.s': 'Qui il C è già diventato assembly.', '0_hello.o': 'Codice macchina: non si legge con vim.', bin: 'È una cartella.' },
+   ex: 'Un altro esempio: per vedere se una fotocopia è venuta bene guardi la copia, non l\'originale.',
+   ok: 'Giusto: nel <code>.i</code> c\'è il risultato del preprocessore. Il tuo codice è in fondo, dopo tutto <code>stdio.h</code>.' },
+ { q: 'Hai scritto <code>gcc -o bin/0_hello 0_hello.c</code>. <b>Clicca dove</b> trovi il programma.', a: ['bin'],
+   why: { '0_hello.c': 'È il sorgente.', '0_hello.i': 'È un file in mezzo alla catena.', '0_hello.s': 'È un file in mezzo alla catena.', '0_hello.o': 'Questo non si avvia: è il file oggetto.' },
+   ex: 'Un altro esempio: «metti il quaderno nello zaino» dice cosa e dove. <code>bin/0_hello</code> dice dove e il nome.',
+   ok: 'Giusto: il programma è <code>bin/0_hello</code>. Come in Missione 0.' }];
 
 LI.mission('c-base', {
   id: 'm1', num: 1, nav: 'Compilazione', title: 'Il processo di compilazione',
-  desc: '4 fasi, cosa produce ognuna, oggetto ed eseguibile.',
+  desc: '4 fasi, cosa produce ognuna, come fermarsi a metà, oggetto ed eseguibile.',
   html: String.raw`
  <h1>Missione 1 · Il processo di compilazione</h1>
  <div class="goals"><h3>Cosa imparerai</h3><ul>
-  <li>Il processo ha <b>4 fasi</b>, sempre in questo ordine.</li>
-  <li>Cosa <b>produce</b> ogni fase (il file in uscita).</li>
-  <li>La differenza tra <b>file oggetto</b> (<code>.o</code>) e <b>file eseguibile</b>.</li></ul></div>
- <p>Hai scritto il tuo programma nel file <code>hello.c</code>. Il computer però non sa eseguire il codice C: sa eseguire solo <b>codice macchina</b>. Per trasformare il file, nel terminale scrivi questo comando. <b>Clicca su ogni parola</b> per sapere cosa vuol dire:</p>
- <div data-anat="gcc"></div>
- <p class="howto">Non ti è chiaro cos'è un comando o un'opzione? Guarda <a href="?progetto=ambiente#m3">Il laboratorio, missione 3</a>.</p>
- <p>Il comando è uno solo, ma dentro gcc il file passa da 4 programmi, uno dopo l'altro. Ogni programma riceve un file e ne produce uno nuovo.</p>
- <p><b>Clicca su ogni fase</b> per vedere cosa fa. Oppure premi «Avanti» per seguire il file passo per passo.</p>
- <div class="pipe" id="pipe"></div>
- <p class="libbox" id="libnote">Il linker prende anche i <b>file oggetto della libreria C</b> (dove c'è il codice di <code>printf</code>).</p>
- <div class="row"><button class="btn" id="stepBtn">Avanti ▶</button><button class="btn ghost" id="stepReset">Ricomincia</button></div>
- <div class="detail" id="detail" aria-live="polite"></div>
+  <li>Le <b>4 fasi</b> che trasformano il tuo file <code>.c</code> in un programma.</li>
+  <li>Il <b>file</b> che esce da ogni fase.</li>
+  <li>Come fermare gcc a metà, e la differenza tra <b>file oggetto</b> e <b>eseguibile</b>.</li></ul></div>
 
- <h2>Fermarsi a metà: <code>-E</code>, <code>-S</code>, <code>-c</code></h2>
- <p>Quando scrivi <code>gcc -o hello hello.c</code>, gcc fa tutte e 4 le fasi. I file intermedi (<code>.i</code>, <code>.s</code>, <code>.o</code>) vengono creati e poi <b>buttati via</b>: tu vedi solo il programma finale.</p>
- <p>Con le opzioni <code>-E</code>, <code>-S</code> e <code>-c</code> dici a gcc: «<b>fermati a questa fase</b> e lasciami il file». Sono come i pulsanti di pausa della catena di montaggio. Attenzione alle maiuscole: <code>-E</code> e <code>-S</code> sono <b>maiuscole</b>, <code>-c</code> è <b>minuscola</b>.</p>
- <div class="stopc" style="border-color:var(--pp)"><h3><span class="tag t-pp">Fase 1</span> Fermarsi dopo il preprocessore: <code>-E</code></h3>
-  <div data-anat="gccE"></div>
-  <dl><dt>Perché scrivo questo comando?</dt><dd>Per <b>vedere cosa ha fatto il preprocessore</b>: se una macro è stata sostituita come pensavi, cosa è arrivato nel file con <code>#include</code>. Lo usi quando un <code>#define</code> non fa quello che ti aspetti.</dd>
-  <dt>Cosa ottengo?</dt><dd>Il file <code>hello.i</code>: è ancora codice C, ma lunghissimo (centinaia di righe, perché dentro c'è <code>stdio.h</code>). Puoi leggerlo con <code>vim hello.i</code>.</dd>
-  <dt>E se dimentico <code>&gt; hello.i</code>?</dt><dd>Non succede niente di male: il risultato viene scritto sullo schermo invece che in un file, e scorre via velocissimo.</dd></dl></div>
- <div class="stopc" style="border-color:var(--cc)"><h3><span class="tag t-cc">Fase 2</span> Fermarsi dopo il compilatore: <code>-S</code></h3>
-  <div data-anat="gccS"></div>
-  <dl><dt>Perché scrivo questo comando?</dt><dd>Per <b>curiosità e per studiare</b>: vedere come il tuo codice C diventa istruzioni per la CPU. Nel lavoro di tutti i giorni si usa poco.</dd>
-  <dt>Cosa ottengo?</dt><dd>Il file <code>hello.s</code>: testo in linguaggio assembly, con istruzioni come <code>mov</code> (sposta un valore) e <code>call printf</code> (chiama printf).</dd></dl></div>
- <div class="stopc" style="border-color:var(--as)"><h3><span class="tag t-as">Fase 3</span> Fermarsi dopo l'assemblatore: <code>-c</code></h3>
-  <div data-anat="gccc"></div>
-  <dl><dt>Perché scrivo questo comando?</dt><dd>È quello che userai <b>davvero</b>. Serve quando il programma è fatto da <b>più file</b>: crei un file oggetto per ogni file <code>.c</code> e poi li unisci con il linker (lo fai nella <a href="#m4">Missione 4</a>).</dd>
-  <dt>Cosa ottengo?</dt><dd>Il file oggetto <code>hello.o</code>. Contiene codice macchina, ma <b>non si può avviare</b>: manca ancora il lavoro del linker.</dd></dl></div>
- <div class="stopc" style="border-color:var(--ld)"><h3><span class="tag t-ld">Fino alla fine</span> Nessuna di queste opzioni</h3>
-  <p style="margin:0"><code>gcc -o hello hello.c</code> fa tutte e 4 le fasi e crea il programma <code>hello</code>. Se scrivi solo <code>gcc hello.c</code> (senza <code>-o</code>), il programma si chiama <code>a.out</code>.</p></div>
+ <p>La CPU sa eseguire solo <b>codice macchina</b>, non il C. Il comando <code>gcc -o hello hello.c</code> (<a href="#m0">Missione 0</a>) fa passare il tuo file da 4 programmi, uno dopo l'altro.</p>
+ <p><b>È come una catena di montaggio:</b> ogni stazione riceve un pezzo, lo lavora e passa alla stazione dopo un pezzo nuovo. Clicca ogni fase.</p>
+ <div id="g-m1a"></div>
 
- <h2>Oggetto o eseguibile?</h2>
- <div class="grid2">
-  <div class="card"><h3 style="margin-top:0"><span class="tag t-as">hello.o</span> file oggetto</h3>
-   <ul><li>Lo produce l'<b>assemblatore</b>.</li><li>Contiene codice macchina, ma <b>non è completo</b>: chiama <code>printf</code> ma il codice di <code>printf</code> non c'è.</li><li><b>Non</b> si può avviare.</li><li>Si ottiene con <code>gcc -c hello.c</code>.</li></ul></div>
-  <div class="card"><h3 style="margin-top:0"><span class="tag t-ld">hello</span> file eseguibile</h3>
-   <ul><li>Lo produce il <b>linker</b>.</li><li>Unisce il tuo <code>.o</code> con i <code>.o</code> della libreria: ora è <b>completo</b>.</li><li>Si avvia con <code>./hello</code>.</li><li>Si ottiene con <code>gcc -o hello hello.c</code>.</li></ul></div>
+ <div class="card lock" data-until="m1-order"><p style="margin:0">La parte successiva si apre quando finisci <b>Le 4 fasi</b>, qui sopra.</p></div>
+ <div data-after="m1-order">
+  <h2>Cosa esce da ogni fase</h2>
+  <p>Ogni fase crea un file nuovo, con un'estensione nuova. Clicca ogni file.</p>
+  <div id="g-m1b"></div>
+  <div class="card lock" data-until="m1-out"><p style="margin:0">La parte successiva si apre quando finisci <b>Cosa esce da ogni fase</b>, qui sopra.</p></div>
  </div>
 
- <div id="g-m1"></div>
-<details class="deep"><summary>Approfondimento · vedere le 4 fasi con i tuoi occhi (in laboratorio)</summary><div>
-  <p>Prova questi comandi uno alla volta nella macchina virtuale. Dopo ognuno, scrivi <code>ls</code> per vedere il file nuovo.</p>
-<pre><code>gcc -E hello.c &gt; hello.i     # fase 1: crea hello.i
-wc -l hello.c hello.i         # conta le righe: hello.i è molto più lungo!
-gcc -S hello.c                # fasi 1-2: crea hello.s
-cat hello.s                   # leggi l'assembly
-gcc -c hello.c                # fasi 1-3: crea hello.o
-gcc -o hello hello.o          # fase 4: il linker crea l'eseguibile
-./hello                       # avvia il programma</code></pre>
-  <p>Tutto quello che c'è dopo <code>#</code> su ogni riga è un commento per te: non scriverlo nel terminale. <code>wc -l</code> (<i>word count</i>, con l'opzione <code>-l</code> = <i>lines</i>) conta le righe di un file.</p>
-  <p class="refs">Per saperne di più: dispensa, <a href="https://github.com/TheBitPoets/2cornot2c#il-processo-di-compilazione">Il processo di compilazione</a> · <a href="?progetto=ambiente#m3">Il laboratorio, missione 3</a> (come si legge un comando) · <a href="#m0">Missione 0</a> (gcc parola per parola) · <a href="#m5">Missione 5</a> (cosa fa il preprocessore).</p></div></details>
-  <div class="remember"><h3>Ricorda</h3><ol>
-  <li><span class="tag t-pp">Preprocessore</span> → <code>.i</code> (codice C con le righe <code>#</code> già eseguite)</li>
-  <li><span class="tag t-cc">Compilatore</span> → <code>.s</code> (assembly)</li>
-  <li><span class="tag t-as">Assemblatore</span> → <code>.o</code> (file oggetto)</li>
-  <li><span class="tag t-ld">Linker</span> → eseguibile (tutti i <code>.o</code> uniti)</li></ol>
-  <p style="margin:0">Fermarsi prima: <code>gcc -E</code> (dopo il preprocessore), <code>gcc -S</code> (dopo il compilatore), <code>gcc -c</code> (dopo l'assemblatore).</p></div>
+ <div data-after="m1-out">
+  <h2>Fermarsi a metà: <code>-E</code>, <code>-S</code>, <code>-c</code></h2>
+  <p>Di solito gcc fa tutte le fasi e butta via i file in mezzo. Con un'opzione gli dici: <b>fermati qui</b> e lasciami il file. Clicca ogni file per vedere il comando che lo lascia.</p>
+  <div id="g-m1c"></div>
+  <div class="card lock" data-until="m1-why"><p style="margin:0">La parte successiva si apre quando finisci <b>Fermarsi a metà</b>, qui sopra.</p></div>
+ </div>
+
+ <div data-after="m1-why">
+  <h2>Oggetto o eseguibile?</h2>
+  <p>Il file oggetto e l'eseguibile contengono tutti e due codice macchina. Cosa li rende diversi? Clicca ogni scatola.</p>
+  <div id="g-m1d"></div>
+  <div class="card lock" data-until="m1-obj"><p style="margin:0">La parte successiva si apre quando finisci <b>Oggetto o eseguibile</b>, qui sopra.</p></div>
+ </div>
+
+ <div data-after="m1-obj">
+  <h2>Dalla simulazione alla macchina vera</h2>
+  <p>Nella macchina vera i nomi cambiano, le fasi no. Questa è <code>/lab/0_intro</code> dopo aver provato le fasi una per una. Clicca ogni file.</p>
+  <div id="g-m1e"></div>
+  <div class="card" data-after="m1-q"><h3 style="margin-top:0">Prova sulla macchina vera</h3>
+   <p>In laboratorio, nella cartella del primo laboratorio, fai questi passi. Dopo ognuno guarda quali file ci sono.</p>
+   <ol><li>Ferma gcc dopo il preprocessore e salva il risultato in <code>0_hello.i</code>. Apri il file con vim: dove trovi il tuo codice?</li>
+    <li>Ferma gcc dopo il compilatore. Leggi il file nuovo: trovi la parola <code>printf</code>?</li>
+    <li>Ferma gcc dopo l'assemblatore.</li>
+    <li>Fai tutte le fasi: il programma va in <code>bin</code>, con il nome <code>0_hello</code>. Avvialo.</li></ol>
+   <p>Poi chiediti: quale file è il più lungo? Quale non si legge?</p>
+   <details><summary>Se ti blocchi</summary><p>Le opzioni sono le tre di questa missione: una lettera maiuscola, un'altra maiuscola, una minuscola. Per mettere il risultato del preprocessore in un file serve <code>&gt;</code>. L'ultimo comando è lo stesso della <a href="#m0">Missione 0</a>.</p></details></div>
+ </div>
+
+ <div data-after="m1-q">
+ <details class="cpp"><summary>E in C++?</summary><div>
+  <p>Le 4 fasi sono le stesse, e anche le opzioni: <code>g++ -E</code>, <code>g++ -S</code>, <code>g++ -c</code>. Per esempio <code>g++ -c hello.cpp</code> crea <code>hello.o</code>.</p>
+  <p style="margin:0">Una differenza nel linker: g++ aggiunge anche la <b>libreria del C++</b>, dove c'è per esempio <code>std::cout</code>, che in C++ si usa al posto di <code>printf</code>. Per questo un programma C++ si crea con <code>g++</code>: con <code>gcc</code> il linker non trova quel codice.</p></div></details>
+ <details class="deep"><summary>Approfondimenti</summary><div>
+  <h4>Dalla dispensa</h4>
+  <blockquote>«la CPU è in grado di comprendere solo il linguaggio macchina, esclusivamente sequenze di bit e nient'altro.»
+   <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#il-processo-di-compilazione">Il processo di compilazione</a></cite></blockquote>
+  <p>Per questo serve tutta la catena: alla fine il tuo codice C deve diventare bit.</p>
+  <blockquote>«il preprocessore (cpp) esegue sostituzioni di testo, disabilita/abilita condizionalmente parti di codice in fase di compilazione.»
+   <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#il-processo-di-compilazione">Il processo di compilazione</a></cite></blockquote>
+  <p>Le «sostituzioni di testo» sono le macro e <code>#include</code>; le parti di codice accese e spente sono <code>#if</code>. Le vedi tutte nella <a href="#m5">Missione 5</a>.</p>
+  <h4>Per chi ragiona per trasformazioni</h4>
+  <p>Ogni fase è una funzione: prende un tipo di file e ne restituisce un altro. Testo C → testo C senza righe <code>#</code> → testo assembly → codice macchina incompleto → programma. Solo l'ultima fase prende più ingressi: il tuo file e la libreria. Per questo i programmi grandi si compilano un file alla volta (<code>-c</code>) e si uniscono alla fine: se cambi un file, ricompili solo quello (<a href="#m4">Missione 4</a>).</p></div></details>
+
+ <div class="remember"><h3>Ricorda</h3><ol>
+  <li><span class="tag t-pp">Preprocessore</span> → <code>.i</code>: ancora codice C, con le righe <code>#</code> già eseguite.</li>
+  <li><span class="tag t-cc">Compilatore</span> → <code>.s</code>: assembly. Errori e warning arrivano da qui.</li>
+  <li><span class="tag t-as">Assemblatore</span> → <code>.o</code>: file oggetto, non si avvia.</li>
+  <li><span class="tag t-ld">Linker</span> → eseguibile: il tuo <code>.o</code> più la libreria C.</li></ol>
+  <p style="margin:0">Fermarsi prima: <code>-E</code> dopo la fase 1, <code>-S</code> dopo la 2, <code>-c</code> dopo la 3. Maiuscole e minuscole contano.</p></div>
+ </div>
 `,
   init() {
-  const { $, $$, esc, quiz, classify, codeLines, gameBox, regStar, give } = LI;
-  const stars = LI.progress.stars;
-  /* ================= M1 ================= */
-  const ST=[
-   {k:'pp',n:'Preprocessore',p:'cpp',in:'hello.c',out:'hello.i',what:'Lavora sul <b>testo</b>. Esegue le righe che iniziano con <code>#</code>: copia dentro i file <code>.h</code> (<code>#include</code>), sostituisce le <b>macro</b> (nomi creati con <code>#define</code>: le vedrai nella Missione 5), elimina il codice spento (<code>#if</code>) e toglie i commenti.',outd:'<code>hello.i</code>: è ancora codice C, ma molto più lungo (dentro c\'è anche il contenuto di <code>stdio.h</code>).',cmd:'gcc -E hello.c > hello.i'},
-   {k:'cc',n:'Compilatore',p:'cc',in:'hello.i',out:'hello.s',what:'Traduce il codice C in <b>assembly</b>: istruzioni per la CPU scritte con parole (<code>mov</code>, <code>call</code>…). Qui controlla anche il codice: <b>errori e warning</b> arrivano da questa fase.',outd:'<code>hello.s</code>: un file di testo in linguaggio assembly.',cmd:'gcc -S hello.c'},
-   {k:'as',n:'Assemblatore',p:'as',in:'hello.s',out:'hello.o',what:'Traduce l\'assembly in <b>codice macchina</b> (numeri binari che la CPU capisce).',outd:'<code>hello.o</code>: il <b>file oggetto</b>. È codice macchina, ma non è completo: il codice di <code>printf</code> non c\'è ancora.',cmd:'gcc -c hello.c'},
-   {k:'ld',n:'Linker',p:'ld',in:'hello.o + libreria C',out:'hello',what:'<b>Unisce</b> il tuo file oggetto con i file oggetto della libreria C (dove c\'è il codice di <code>printf</code>) e crea un unico file.',outd:'<code>hello</code>: il <b>file eseguibile</b>. Si avvia con <code>./hello</code>.',cmd:'gcc -o hello hello.c (fa tutte e 4 le fasi)'}];
-  const files=['hello.c','hello.i','hello.s','hello.o','hello'];
-  $('#pipe').innerHTML=files.map((f,i)=>`<div class="file" id="f${i}">${f}</div>`+(i<4?`<span class="arrow" aria-hidden="true">→</span><button class="station s-${ST[i].k}" data-s="${i}"><b>${i+1}. ${ST[i].n}</b><small>${ST[i].p}</small></button><span class="arrow" aria-hidden="true">→</span>`:'')).join('');
-  let step=-1;
-  function showSt(i){$$('.station').forEach(b=>b.classList.toggle('sel',+b.dataset.s===i));$$('.pipe .file').forEach((f,j)=>f.classList.toggle('lit',i>=0&&(j===i||j===i+1)));
-   const s=ST[i],d=$('#detail');d.style.borderLeftColor=`var(--${s.k})`;
-   d.innerHTML=`<h3 style="margin:0"><span class="tag t-${s.k}">Fase ${i+1}</span> ${s.n} <span class="mono" style="color:var(--soft)">(${s.p})</span></h3><p style="margin:.5em 0 0">${s.what}</p><dl><dt>Entra</dt><dd><code>${s.in}</code></dd><dt>Esce</dt><dd>${s.outd}</dd><dt>Comando</dt><dd><code>${s.cmd}</code></dd></dl>`}
-  $$('.station').forEach(b=>b.onclick=()=>{step=+b.dataset.s;showSt(step)});
-  $('#stepBtn').onclick=()=>{step=Math.min(3,step+1);showSt(step)};
-  $('#stepReset').onclick=()=>{step=0;showSt(0)};
-  showSt(0);step=0;
-  
-  const g1=$('#g-m1');
-  // gioco ordine
-  (function(){const id='m1-order';g1.insertAdjacentHTML('beforeend',gameBox(id,'m1','Metti le fasi in ordine','Clicca le fasi nell\'ordine giusto: prima la fase 1, poi la 2, e così via.'));
-   const box=g1.lastElementChild.querySelector('.gb');const right=['Preprocessore','Compilatore','Assemblatore','Linker'];
-   const mix=['Linker','Compilatore','Preprocessore','Assemblatore'];let pos=0;
-   box.innerHTML=`<div class="slots">${right.map((r,i)=>`<div class="slot" id="sl${i}"><b>${i+1}.</b></div>`).join('')}</div><div class="opts">${mix.map(m=>`<button class="opt" data-n="${m}">${m}</button>`).join('')}</div><div class="fb"></div><button class="btn ghost" style="margin-top:8px">Ricomincia</button>`;
-   const fb=box.querySelector('.fb');
-   const reset=()=>{pos=0;right.forEach((r,i)=>$('#sl'+i).innerHTML=`<b>${i+1}.</b>`);box.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.className='opt'});fb.className='fb'};
-   box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    if(b.dataset.n===right[pos]){const k=ST[pos].k;$('#sl'+pos).innerHTML=`<b>${pos+1}.</b><span class="tag t-${k}">${b.dataset.n}</span>`;b.disabled=true;b.classList.add('right');pos++;fb.className='fb';
-     if(pos===4){fb.className='fb show ok';fb.innerHTML='<b>Perfetto.</b> Preprocessore → Compilatore → Assemblatore → Linker.';give(id)}}
-    else{fb.className='fb show ko';fb.innerHTML=`<b>Non ancora.</b> Al posto ${pos+1} non va «${b.dataset.n}». ${pos===0?'La prima fase lavora sulle righe con #.':pos===1?'Dopo il preprocessore il codice C va tradotto in assembly.':pos===2?'Ora l\'assembly diventa codice macchina (.o).':'L\'ultima fase unisce i file oggetto.'}`}});
-   box.querySelector('.btn').onclick=reset;
-   if(stars[id]){right.forEach((r,i)=>$('#sl'+i).innerHTML=`<b>${i+1}.</b><span class="tag t-${ST[i].k}">${r}</span>`);box.querySelectorAll('.opt').forEach(b=>b.disabled=true)}
-  })();
-  classify(g1,'m1-out','m1','Chi produce cosa?','Per ogni fase, scegli il file che esce.',['.i','.s','.o','eseguibile'],[
-   {t:'<span class="tag t-pp">Preprocessore</span>',c:0,w:'Il preprocessore produce il file <code>.i</code>.',x:'Il preprocessore lavora sul testo: il suo file è ancora codice C.'},
-   {t:'<span class="tag t-cc">Compilatore</span>',c:1,w:'Il compilatore produce l\'assembly <code>.s</code>.',x:'Il compilatore traduce il C in assembly.'},
-   {t:'<span class="tag t-as">Assemblatore</span>',c:2,w:'L\'assemblatore produce il file oggetto <code>.o</code>.',x:'L\'assemblatore crea codice macchina, ma non ancora completo.'},
-   {t:'<span class="tag t-ld">Linker</span>',c:3,w:'Il linker produce l\'eseguibile.',x:'Il linker è l\'ultima fase.'}]);
-  classify(g1,'m1-obj','m1','File oggetto o file eseguibile?','Leggi la frase e scegli a cosa si riferisce.',['File oggetto (.o)','File eseguibile','Tutti e due'],[
-   {t:'Lo produce l\'assemblatore.',c:0,w:'L\'assemblatore crea il <code>.o</code>.'},
-   {t:'Lo produce il linker.',c:1,w:'Il linker crea l\'eseguibile.'},
-   {t:'Contiene codice macchina.',c:2,w:'Tutti e due contengono codice macchina. La differenza è che il <code>.o</code> non è completo.'},
-   {t:'Lo puoi avviare con <code>./nome</code>.',c:1,w:'Solo l\'eseguibile si può avviare.'},
-   {t:'Chiama <code>printf</code>, ma il codice di <code>printf</code> dentro non c\'è.',c:0,w:'Nel <code>.o</code> manca ancora il codice della libreria: lo aggiunge il linker.'},
-   {t:'Si ottiene con <code>gcc -c</code>.',c:0,w:'<code>-c</code> si ferma dopo l\'assemblatore.'},
-   {t:'Si può unire con altri file <code>.o</code> per formare un programma.',c:0,w:'Il linker unisce più file oggetto.'}]);
-  quiz(g1,'m1-q','m1','Domande veloci',[
-   {q:'Cosa fa il comando <code>gcc -o hello hello.c</code>?',o:['Solo la fase di compilazione','Tutte e 4 le fasi, fino all\'eseguibile <code>hello</code>','Solo il linking'],a:1,w:'Senza opzioni per fermarsi, gcc fa tutte le fasi. <code>-o hello</code> dà il nome al file finale.'},
-   {q:'Quale opzione ferma gcc <b>dopo il preprocessore</b>?',o:['<code>-c</code>','<code>-S</code>','<code>-E</code>'],a:2,w:'<code>-E</code> = solo preprocessore. <code>-S</code> si ferma all\'assembly, <code>-c</code> al file oggetto.'},
-   {q:'In quale fase arrivano i <b>warning</b> sul codice C, ad esempio una funzione senza prototipo?',o:['Compilatore','Assemblatore','Linker'],a:0,w:'È il compilatore che controlla il codice C.',x:{1:'L\'assemblatore lavora sull\'assembly, non vede più il C.',2:'Il linker unisce file oggetto: i suoi errori sono diversi (ad esempio <code>undefined reference</code>).'}}]);
-  
-  /* ================= M1: perché scrivo questo comando ================= */
-  quiz($('#g-m1'),'m1-why','m1','Quale comando scrivo se voglio…',[
-   {q:'…controllare se la macro <code>#define MAX 10</code> è stata sostituita bene.',o:['<code>gcc -E hello.c &gt; hello.i</code>','<code>gcc -c hello.c</code>','<code>gcc -o hello hello.c</code>'],a:0,w:'Le macro le sostituisce il preprocessore. Con <code>-E</code> ti fermi lì e guardi il risultato in <code>hello.i</code>.'},
-   {q:'…creare il file oggetto di <code>operazioni.c</code>, perché poi lo unirò ad altri file.',o:['<code>gcc -S operazioni.c</code>','<code>gcc -c operazioni.c</code>','<code>gcc -E operazioni.c</code>'],a:1,w:'<code>-c</code> crea <code>operazioni.o</code> e si ferma prima del linker.'},
-   {q:'…vedere le istruzioni assembly del mio programma.',o:['<code>gcc -S hello.c</code>','<code>gcc -c hello.c</code>','<code>cat hello.c</code>'],a:0,w:'<code>-S</code> si ferma dopo il compilatore e lascia il file <code>hello.s</code>.'},
-   {q:'…avere il programma pronto da avviare.',o:['<code>gcc -c hello.c</code>','<code>gcc -o hello hello.c</code>','<code>gcc -E hello.c</code>'],a:1,w:'Senza opzioni per fermarsi, gcc fa tutte le fasi fino all\'eseguibile.',x:{0:'Con <code>-c</code> ottieni <code>hello.o</code>, che non si può avviare.'}},
-   {q:'Ho scritto <code>gcc -E hello.c</code> e ho dimenticato <code>&gt; hello.i</code>. Cosa succede?',o:['Errore','Il risultato viene scritto sullo schermo e nessun file viene creato','gcc crea comunque <code>hello.i</code>'],a:1,w:'È <code>&gt;</code> che dice al terminale di mettere il risultato in un file.'},
-   {q:'Ho scritto <code>gcc -s hello.c</code> con la <b>s minuscola</b>. Ottengo <code>hello.s</code>?',o:['Sì','No: maiuscole e minuscole sono diverse. <code>-s</code> è un\'altra opzione e gcc crea <code>a.out</code>'],a:1,w:'<code>-S</code> maiuscola = fermati all\'assembly. <code>-s</code> minuscola = un\'opzione diversa: gcc fa tutte le fasi e crea il programma <code>a.out</code>.'}]);
+    const { $, gameBox } = LI;
+    const H = (title, body) => `<h3 style="margin-top:0">${title}</h3>${body}`;
+
+    $('#g-m1a').innerHTML = gameBox('m1-order', 'm1', 'Le 4 fasi', 'Clicca ogni fase della catena. Quando le hai viste tutte, fai la verifica.');
+    LI.exploreCheck($('#g-m1a .gb'), {
+      svg: pipe('st'), parts: PHASES, checks: ST_CHECKS, star: 'm1-order', bar: false, wide: true,
+      start: '<p style="margin:0">Comincia dalla fase 1: il file <code>hello.c</code> entra da sinistra.</p>',
+      show: k => { const i = ST.findIndex(s => s.k === k), s = ST[i]; return H(`<span class="tag t-${s.k}">Fase ${i + 1}</span> ${s.n}`, `<p>${s.what}</p><p style="margin:0">Riceve <code>${s.in}</code>${i < 3 ? '' : ' e la libreria C'}. Il file che crea lo vedi nella parte dopo.</p>`); },
+      done: '<p><b>Sai cosa fa ogni fase.</b> Sotto si è aperta la parte successiva.</p>' });
+
+    $('#g-m1b').innerHTML = gameBox('m1-out', 'm1', 'Cosa esce da ogni fase', 'Clicca ogni file della catena. Poi fai la verifica.');
+    LI.exploreCheck($('#g-m1b .gb'), {
+      svg: pipe('file'), parts: OUT, checks: OUT_CHECKS, star: 'm1-out', bar: false, wide: true,
+      start: '<p style="margin:0">Comincia da <code>hello.i</code>, il file dopo la fase 1.</p>',
+      show: id => H(`<code>${OUT[id].name}</code> <span class="tag t-${ST[OUT[id].i].k}">esce dal ${ST[OUT[id].i].n.toLowerCase()}</span>`, `<p style="margin:0">${OUT[id].what}</p>`),
+      done: '<p><b>Sai cosa contiene ogni file.</b> Sotto si è aperta la parte successiva.</p>' });
+
+    $('#g-m1c').innerHTML = gameBox('m1-why', 'm1', 'Fermarsi a metà', 'Clicca ogni file: vedi il comando che ferma gcc lì. Poi fai la verifica.');
+    LI.exploreCheck($('#g-m1c .gb'), {
+      svg: pipe('file'), parts: Object.fromEntries(Object.entries(STOP).map(([k, v]) => [k, { name: v.name }])), checks: STOP_CHECKS, star: 'm1-why', bar: false, wide: true,
+      start: '<p style="margin:0">Clicca <code>hello.i</code>: è il primo punto dove puoi fermare gcc.</p>',
+      show: id => H(`Fermarsi ${STOP[id].name}`, `<pre class="gccout" style="margin:0 0 8px">$ ${LI.esc(STOP[id].cmd)}</pre><p>${STOP[id].how}</p><p style="margin:0"><b>Quando serve:</b> ${STOP[id].use}</p>`),
+      done: '<p><b>Sai dove fermare gcc, e perché.</b> Sotto si è aperta la parte successiva.</p>' });
+
+    $('#g-m1d').innerHTML = gameBox('m1-obj', 'm1', 'Oggetto o eseguibile', 'Clicca ogni scatola. Poi fai la verifica.');
+    LI.exploreCheck($('#g-m1d .gb'), {
+      svg: objPic(), parts: OBJ, checks: OBJ_CHECKS, star: 'm1-obj', bar: false, wide: true,
+      start: '<p style="margin:0">Comincia dal file oggetto, a sinistra.</p>',
+      show: id => H(`<code>${OBJ[id].name}</code>`, `<p style="margin:0">${OBJ[id].what}</p>`),
+      done: '<p><b>Sai perché un file oggetto non si avvia.</b> Sotto si è aperta la parte successiva.</p>' });
+
+    $('#g-m1e').innerHTML = gameBox('m1-q', 'm1', 'Dalla simulazione alla macchina vera', 'Clicca ogni file della cartella vera. Poi fai la verifica.');
+    LI.exploreCheck($('#g-m1e .gb'), {
+      svg: `<div class="fpic" role="group" aria-label="La cartella /lab/0_intro"><span class="fl">/lab/0_intro</span>${Object.entries(REAL).map(([id, f]) => LI.fileCard(id, f.ic, f.name)).join('')}</div>`,
+      parts: REAL, checks: REAL_CHECKS, star: 'm1-q', bar: false,
+      start: '<p style="margin:0">Clicca ogni file. Che cosa è, lo dice l\'estensione.</p>',
+      show: id => H(`<code>${id}</code>`, `<p style="margin:0">${REAL[id].what}</p>`),
+      done: '<p><b>Hai portato le 4 fasi sulla macchina vera.</b> Sotto trovi la prova da fare in laboratorio e il riassunto.</p>' });
   },
 });
 })((typeof window !== 'undefined' ? window : globalThis));

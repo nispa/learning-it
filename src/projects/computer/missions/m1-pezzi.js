@@ -45,50 +45,6 @@ const IN_CHECKS = [
   ex:'Un altro esempio: in una calcolatrice, chi conta è un chip nascosto sotto i tasti. I tasti servono a far entrare i numeri, lo schermo a farli uscire.',
   ok:'Giusto: i calcoli li fa il processore.'}];
 
-/* Un disegno da esplorare e poi da usare per la verifica.
-   G = contenitore; o = { svg, parts, checks, star, show(id) -> HTML della spiegazione, done }. */
-function explore(G, o) {
-  const { give, hasStar } = LI, ids = Object.keys(o.parts), seen = {};
-  G.innerHTML = `<div class="pcwrap"><div>${o.svg}<div class="seenbar" role="group" aria-label="I pezzi del disegno"></div></div>
-    <div><div class="detail pdet" aria-live="polite"></div><div class="row"><button class="btn" hidden>Ho visto tutto: verifica</button></div></div></div>`;
-  const det = G.querySelector('.pdet'), go = G.querySelector('.row .btn'), svg = G.querySelector('svg');
-  let mode = 'explore', ci = 0, errs = 0;
-  // I nomi sotto il disegno sono anche pulsanti grandi: sul telefono i pezzi disegnati sono piccoli.
-  G.querySelector('.seenbar').innerHTML = ids.map(i => `<button data-p="${i}"><span class="ck" aria-hidden="true"></span>${o.parts[i].name}</button>`).join('');
-  G.querySelectorAll('.seenbar button').forEach(b => { b.onclick = () => pick(b.dataset.p); });
-  const bar = () => G.querySelectorAll('.seenbar button').forEach(b => { const ok = !!seen[b.dataset.p]; b.classList.toggle('ok', ok); b.querySelector('.ck').textContent = ok ? '✓ ' : ''; });
-  const V = LI.checkSteps(det, { total: o.checks.length, question: i => `<p>${o.checks[i].q}</p>` });
-    const ask = () => { det.style.borderLeftColor = 'var(--star)'; V.start(); };
-  const see = () => { const r = det.getBoundingClientRect(); if (r.top > innerHeight - 80 || r.bottom < 0) det.scrollIntoView({ block: 'nearest' }); };
-  const pick = id => {
-    if (mode === 'explore') {
-      seen[id] = 1; LI.pcSvg.mark(svg, id, seen); bar();
-      det.style.borderLeftColor = 'var(--cc)'; det.innerHTML = o.show(id);
-      const all = ids.every(i => seen[i]);
-      if (all && go.hidden) { go.hidden = false; det.innerHTML += '<p class="howto">Hai visto tutti i pezzi. Quando vuoi, premi «Ho visto tutto: verifica».</p>'; }
-      return see();
-    }
-    const c = o.checks[ci];
-    if (c.a.includes(id)) {
-      LI.pcSvg.mark(svg, id, seen); ci++; errs = 0;
-      if (ci < o.checks.length) { V.right(c.ok); return see(); }
-      mode = 'explore'; give(o.star); go.hidden = false;
-      V.right(c.ok); V.done(`${o.done}`); return see();
-    }
-    errs++; LI.pcSvg.mark(svg, id, seen);
-    const name = o.parts[id].name;
-    if (errs === 1) V.wrong(`<b>${name}</b>: non ancora. ${c.why[id] || ''}<br>${c.ex}`);
-    else { LI.pcSvg.mark(svg, c.a[0], seen); V.wrong(`<b>${name}</b>: no. ${c.why[id] || ''}<br>Nel disegno ora è evidenziata la risposta giusta: <b>${o.parts[c.a[0]].name}</b>. Clicca tu quel pezzo.`); }
-    see();
-  };
-  go.onclick = () => { mode = 'check'; ci = 0; errs = 0; go.hidden = true; LI.pcSvg.mark(svg, null, seen); ask(); svg.querySelector('.part[tabindex]').focus(); };
-  LI.pcSvg.wire(G, pick);
-  if (hasStar(o.star)) ids.forEach(i => { seen[i] = 1; });
-  bar(); LI.pcSvg.mark(svg, null, seen);
-  det.innerHTML = o.start;
-  go.hidden = !ids.every(i => seen[i]);
-}
-
 LI.mission('computer', {
   id: 'm1', num: 1, nav: 'I pezzi', title: 'Com\'è fatto un computer',
   desc: 'Fuori: monitor, tastiera, mouse, casse. Dentro: processore, RAM, disco e gli altri pezzi.',
@@ -111,7 +67,8 @@ LI.mission('computer', {
  </div>
 
  <div data-after="pc-dentro">
- <details class="deep"><summary>Approfondimento · per chi ragiona con i numeri</summary><div>
+ <details class="deep"><summary>Approfondimenti</summary><div>
+  <h4>Per chi ragiona con i numeri</h4>
   <p>Ogni pezzo è un compromesso tra <b>quanto contiene</b> e <b>quanto è veloce</b>. Valori tipici di un computer di oggi:</p>
   <div class="scroll"><table style="border-collapse:collapse;margin:8px 0" cellpadding="7">
    <tr><th align="left">Dove</th><th align="left">Quanto contiene</th><th align="left">Tempo per arrivare a un dato</th></tr>
@@ -132,13 +89,13 @@ LI.mission('computer', {
   init() {
     const { $, gameBox } = LI;
     $('#g-fuori').innerHTML = gameBox('pc-fuori', 'm1', 'Sulla scrivania', 'Clicca ogni pezzo del disegno. Quando li hai visti tutti, fai la verifica.');
-    explore($('#g-fuori .gb'), {
+    LI.exploreCheck($('#g-fuori .gb'), {
       svg: LI.pcSvg.outside({ interactive: true }), parts: OUT, checks: OUT_CHECKS, star: 'pc-fuori',
       start: '<p style="margin:0">Comincia da un pezzo qualsiasi: clicca il disegno.</p>',
       show: id => `<h3 style="margin-top:0">${OUT[id].name}</h3><p>${OUT[id].what}</p>${OUT[id].io ? `<p>${IO[OUT[id].io]}</p>` : ''}`,
       done: '<p><b>Hai capito cosa c\'è sulla scrivania.</b> Sotto si è aperta la parte successiva: dentro il case.</p>' });
     $('#g-dentro').innerHTML = gameBox('pc-dentro', 'm1', 'Dentro il case', 'Clicca ogni pezzo del disegno. Quando li hai visti tutti, fai la verifica.');
-    explore($('#g-dentro .gb'), {
+    LI.exploreCheck($('#g-dentro .gb'), {
       svg: LI.pcSvg.inside({ interactive: true }), parts: IN, checks: IN_CHECKS, star: 'pc-dentro',
       start: '<p style="margin:0">Comincia dal pezzo più grande: la scheda verde.</p>',
       show: id => `<h3 style="margin-top:0">${IN[id].name}</h3><p>${IN[id].what}</p><p><b>Nella cucina:</b> ${IN[id].like}</p>`,

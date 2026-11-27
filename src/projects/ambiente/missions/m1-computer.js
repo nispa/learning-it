@@ -70,7 +70,15 @@ LI.mission('ambiente', {
  </div>
 
  <div data-after="amb-file">
- <details class="deep"><summary>Approfondimento · per chi conosce la simulazione numerica</summary><div>
+ <details class="deep"><summary>Approfondimenti</summary><div>
+  <h4>Dalla dispensa</h4>
+  <blockquote>«La macchina virtuale usa Ubuntu 24.04 e contiene già compilatore, debugger e interfaccia grafica.»
+   <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#introduzione">Introduzione</a></cite></blockquote>
+  <p>Il compilatore è gcc (<a href="?progetto=c-base#m0">C-Quest</a>). Il debugger è un programma che fa avanzare un programma una riga alla volta: lo vedrai più avanti.</p>
+  <blockquote>«i file salvati lì restano anche sul computer reale.»
+   <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#cartelle-condivise">Cartelle condivise</a></cite></blockquote>
+  <p>«Lì» sono <code>/lab</code> e <code>/lab2</code>: è quello che hai provato con «Dove finiscono i tuoi file».</p>
+  <h4>Per chi conosce la simulazione numerica</h4>
   <p>Una simulazione numerica gira su un computer vero e descrive un sistema che non c'è. Una macchina virtuale è simile, con una differenza importante: le istruzioni dei programmi della macchina virtuale le esegue <b>davvero</b> il processore del PC. VirtualBox non le simula una per una. Le separa dal resto e simula solo il contorno: dischi, schermo, rete.</p>
   <p>Per questo una macchina virtuale è veloce quasi come un PC vero. E per questo il suo disco è <b>un file</b> sul disco del PC: se cancelli quel file, cancelli il disco della macchina virtuale, con tutto quello che c'era dentro.</p>
   <p>Dispensa: <a href="https://github.com/TheBitPoets/2cornot2c">Introduzione e Installare l'ambiente di sviluppo</a>.</p></div></details>

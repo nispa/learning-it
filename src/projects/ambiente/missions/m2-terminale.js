@@ -85,7 +85,7 @@ function treeGame(G, o) {
     if (FT().same(a, c.a)) {
       sel = a; ci++; errs = 0;
       if (ci < o.checks.length) { sel = null; V.right(c.ok); goTo(ci); draw(); return; }
-      mode = 'explore'; give(o.star); draw();
+      mode = 'explore'; give(o.star); go.textContent = 'Rifai la verifica'; go.hidden = false; draw();
       V.right(c.ok); V.done(o.done); return;
     }
     errs++;
@@ -97,7 +97,7 @@ function treeGame(G, o) {
   go.onclick = () => { mode = 'check'; ci = 0; errs = 0; sel = null; go.hidden = true; G.querySelector('.tbtns').hidden = true; det.style.borderLeftColor = 'var(--star)'; goTo(0); V.start(); draw(); G.querySelector('.fnode').focus(); };
   if (o.buttons) o.buttons(G.querySelector('.tbtns'), { get here() { return here; }, set here(v) { here = v; }, draw, det, done: () => { n++; if (n >= (o.min || 3)) go.hidden = false; } });
   else G.querySelector('.tbtns').hidden = true;
-  if (LI.hasStar(o.star)) go.hidden = false;
+  if (LI.hasStar(o.star)) { go.hidden = false; go.textContent = 'Rifai la verifica'; } // la prova è finita: il pulsante serve a rifarla
   draw(); det.innerHTML = o.start;
 }
 
@@ -149,6 +149,12 @@ LI.mission('ambiente', {
    <p>Poi chiediti: <b>cosa era diverso</b> rispetto all'esploratore? <b>Cosa era uguale?</b></p>
    <details><summary>Se ti blocchi</summary><p>Rileggi i compiti A dell'esploratore: i passi sono gli stessi, cambiano solo i nomi. L'albero qui sopra ti dice dove sono le cartelle vere.</p></details></div>
  </div>
+
+ <details class="deep" data-after="amb-vero"><summary>Approfondimenti</summary><div>
+  <h4>Dalla dispensa</h4>
+  <blockquote>«All'interno della cartella /lab nella macchina Linux troverai il codice su cui lavorare.»
+   <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#laboratori">Laboratori</a></cite></blockquote>
+  <p>Ogni laboratorio ha la sua cartella, con un numero e un nome: <code>/lab/0_intro</code> è il primo. Dentro ci sono i file del C e una cartella <code>bin</code> per i programmi (<a href="?progetto=c-base#m0">C-Quest, Missione 0</a>).</p></div></details>
 
  <div data-after="amb-vero" class="remember"><h3>Ricorda</h3><ul>
   <li>Le cartelle sono un albero. La radice è <code>/</code>. La tua casa è <code>/home/vagrant</code>, in breve <code>~</code>.</li>

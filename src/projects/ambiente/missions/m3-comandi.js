@@ -50,6 +50,11 @@ LI.mission('ambiente', {
   <div id="g-legge"></div>
  </div>
 
+ <details class="deep" data-after="amb-cmd"><summary>Approfondimenti</summary><div>
+  <h4>Gli stessi pezzi nei comandi della dispensa</h4>
+  <p>La dispensa elenca anche i comandi per gestire la macchina virtuale dal PC, per chi non usa il menu «Ambiente 2cornot2c». Hanno la stessa forma: <code>vagrant up</code> (avvia), <code>vagrant ssh</code> (apre un terminale nella macchina virtuale), <code>vagrant halt</code> (spegne). Il programma è <code>vagrant</code>; la seconda parola è un argomento che dice cosa fare.</p>
+  <p>Dispensa: <a href="https://github.com/TheBitPoets/2cornot2c#virtualbox-su-windows">VirtualBox su Windows</a>.</p></div></details>
+
  <div data-after="amb-cmd" class="remember"><h3>Ricorda</h3><ul>
   <li>Prima parola = <b>programma</b>. Parole con <code>-</code> = <b>opzioni</b>. Le altre = <b>argomenti</b> (file, cartelle).</li>
   <li>Gli <b>spazi</b> separano le parole: senza spazio, due parole diventano una sola.</li>
