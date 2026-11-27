@@ -33,3 +33,19 @@ test('con localStorage rotto non si blocca', () => {
   store['cquest-v1'] = '{non è json';
   assert.doesNotThrow(() => LI.progress.migrate(Object.values(LI.projects)));
 });
+
+/* Il menu iniziale conta le stelle di un progetto senza caricarlo. Se una prova è stata tolta,
+   la sua stella resta salvata: non deve contare, altrimenti il menu mostra più stelle del totale. */
+test('il menu conta solo le stelle delle prove che esistono ancora', () => {
+  for (const k of Object.keys(store)) delete store[k];
+  store['cquest-v1'] = JSON.stringify({ 'm0-q': 1, 'vecchia-prova': 1 });
+  LI.progress.saveTotal('c-base', ['m0-q', 'm0-ext']);
+  assert.equal(LI.progress.totals()['c-base'], 2);
+  assert.equal(LI.progress.peek('cquest-v1', 'c-base'), 1);
+});
+
+test('un totale salvato come numero (versione vecchia) funziona ancora', () => {
+  store['learning-it-totali'] = JSON.stringify({ 'c-base': 28 });
+  assert.equal(LI.progress.totals()['c-base'], 28);
+  assert.equal(LI.progress.peek('cquest-v1', 'c-base'), 2); // senza elenco si contano tutte
+});

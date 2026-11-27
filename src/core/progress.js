@@ -12,11 +12,21 @@ P.clear = () => { for (const k of Object.keys(P.stars)) delete P.stars[k]; P.sav
 
 /* Per il menu iniziale: stelle prese in un progetto senza caricarlo.
    Il totale si conosce solo dopo che le missioni sono partite, quindi lo ricordiamo
-   l'ultima volta che il progetto è stato aperto. */
+   l'ultima volta che il progetto è stato aperto: l'elenco degli id delle stelle, così le stelle di prove
+   tolte (che restano salvate) non si contano. Le versioni vecchie salvavano solo il numero. */
 const TOT = 'learning-it-totali';
-P.peek = key => { try { return Object.keys(JSON.parse(localStorage.getItem(key) || '{}')).length; } catch (e) { return 0; } };
-P.totals = () => { try { return JSON.parse(localStorage.getItem(TOT) || '{}'); } catch (e) { return {}; } };
-P.saveTotal = (projectId, n) => { const t = P.totals(); if (t[projectId] === n) return; t[projectId] = n; try { localStorage.setItem(TOT, JSON.stringify(t)); } catch (e) { /* idem */ } };
+const saved = () => { try { return JSON.parse(localStorage.getItem(TOT) || '{}'); } catch (e) { return {}; } };
+P.totals = () => Object.fromEntries(Object.entries(saved()).map(([p, v]) => [p, Array.isArray(v) ? v.length : v]));
+P.peek = (key, projectId) => {
+  try {
+    const got = Object.keys(JSON.parse(localStorage.getItem(key) || '{}')), ids = saved()[projectId];
+    return Array.isArray(ids) ? got.filter(i => ids.includes(i)).length : got.length;
+  } catch (e) { return 0; }
+};
+P.saveTotal = (projectId, ids) => {
+  const t = saved(); if (JSON.stringify(t[projectId]) === JSON.stringify(ids)) return;
+  t[projectId] = ids; try { localStorage.setItem(TOT, JSON.stringify(t)); } catch (e) { /* idem */ }
+};
 
 /* Quando una missione passa da un progetto a un altro, le sue stelle restano salvate sotto il vecchio
    storageKey. Un progetto può dichiarare importStars: { from: 'vecchio storageKey', ids: [...] }:

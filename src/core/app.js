@@ -22,7 +22,7 @@ function bootMenu() {
   const { $, esc } = LI;
   const tot = LI.progress.totals();
   let last = null; try { last = LI.projects[localStorage.getItem(LAST)]; } catch (e) { /* idem */ }
-  const got = Object.values(LI.projects).reduce((s, p) => s + LI.progress.peek(p.storageKey), 0);
+  const got = Object.values(LI.projects).reduce((s, p) => s + LI.progress.peek(p.storageKey, p.id), 0);
   document.title = 'Learning IT';
 
   $('#top').innerHTML = `<div class="top">
@@ -33,7 +33,7 @@ function bootMenu() {
   const card = (it, n) => {
     const p = typeof it === 'string' && LI.projects[it];
     if (!p) return `<div class="mcard soon"><div class="num">Percorso ${n}</div><h3>${esc(it.title)}</h3><div>${esc(it.desc)}</div><span class="badge">In arrivo</span></div>`;
-    const k = LI.progress.peek(p.storageKey), t = tot[p.id];
+    const k = LI.progress.peek(p.storageKey, p.id), t = tot[p.id];
     return `<a class="mcard" href="?progetto=${p.id}"><div class="num">Percorso ${n} · ${p.missions.length} missioni</div><h3>${p.title}</h3><div>${p.desc || ''}</div>
       <div class="st">★ ${k}${t ? ' / ' + t : ''}</div>${t && k >= t ? '<span class="badge">Completato</span>' : ''}</a>`;
   };
@@ -105,7 +105,7 @@ function bootProject(P) {
   // Stelle e schede delle missioni nella pagina iniziale
   LI.refresh = () => {
     const c = LI.count();
-    LI.progress.saveTotal(P.id, c.total); // per il menu iniziale
+    LI.progress.saveTotal(P.id, Object.keys(LI.progress.all)); // per il menu iniziale
     // Si passa avanti dopo aver capito: data-after="stella" si apre con la stella, data-until="stella" si chiude.
     $$('[data-after]').forEach(e => { e.hidden = !LI.hasStar(e.dataset.after); });
     $$('[data-until]').forEach(e => { e.hidden = LI.hasStar(e.dataset.until); });
