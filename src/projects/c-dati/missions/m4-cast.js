@@ -129,6 +129,13 @@ LI.mission('c-dati', {
     <li>Fai lo stesso con <code>troncamento_bit.c</code>.</li></ol>
    <details><summary>Se ti blocchi</summary><p>−12345 è negativo, quindi il bit di segno è 1: lo <code>short</code> è con segno e si copia il segno. I 16 bit nuovi sono tutti 1, cioè <code>ffff</code>. Poi i 32 bit si leggono <b>senza segno</b>: esce un numero enorme, 4.294.954.951 (circa 4 miliardi).</p></details></div>
 
+  <div class="card"><h3 style="margin-top:0">Altre prove nella stessa cartella</h3>
+   <p>Sempre in <code>/lab/3_datatype</code>. Per ogni file: leggilo, scrivi su un foglio cosa stamperà, poi compilalo e avvialo.</p>
+   <ol><li><code>estensione_della_rappresentazione_binaria.c</code>: lo stesso −12345 passa in quattro variabili, con e senza segno, da 16 e da 32 bit. In quali righe l'esadecimale comincia con <code>ffff</code>? (<code>%#hx</code> stampa in esadecimale un numero di 16 bit.)</li>
+    <li><code>cast_esplicito_implicito.c</code>: trova i cast scritti tra parentesi (espliciti) e quelli che fa il compilatore da solo (impliciti). Le righe che cominciano con <code>ux =</code> e <code>ux_ =</code> stampano gli stessi numeri?</li>
+    <li><code>cast_tra_signed_unsigned.c</code> e <code>cast_tra_unsigned_signed.c</code>: i bit non cambiano, cambia la lettura. Quanto vale −27 letto senza segno in 16 bit? E 65.535 letto con segno?</li></ol>
+   <details><summary>Se ti blocchi</summary><p>Estensione: comincia con <code>ffff</code> solo la riga di <code>x</code>, l'<code>int</code> con segno: si copia il bit di segno. L'<code>unsigned</code> <code>ux</code> si riempie di 0, e <code>printf</code> non scrive gli 0 davanti. Cast: esplicito o implicito, il risultato è lo stesso (−1 da 4.294.967.295). Con 16 bit le due letture differiscono di 65.536: −27 + 65.536 = 65.509, e 65.535 − 65.536 = −1.</p></details></div>
+
   <details class="cpp"><summary>E in C++?</summary><div>
    <p>Le regole sono le stesse. Il C++ ha anche un modo più chiaro di scrivere il cast: <code>static_cast&lt;int&gt;(u)</code> al posto di <code>(int) u</code>. Si vede meglio nel codice, ed è più facile cercarlo.</p>
    <p style="margin:0">E con le graffe il C++ blocca i travasi pericolosi: <code>char c{300};</code> è un errore, perché 300 non sta in un byte. Con <code>char c = 300;</code> invece il programma viene creato lo stesso: il troncamento avviene, al massimo con un warning.</p></div></details>

@@ -32,6 +32,7 @@ LI.project({
  ['Complemento a due','Il modo in cui il computer scrive i numeri negativi: il bit più a sinistra ha un peso negativo. Con 4 bit vale −8, quindi <code>1011</code> = −8 + 2 + 1 = −5.','m2'],
  ['Bit di segno','Il bit più a sinistra, nel complemento a due. Se è 1, il numero è negativo.','m2'],
  ['Con segno, senza segno','Due modi di leggere la stessa fila di bit. Senza segno (<i>unsigned</i>): solo numeri da 0 in su. Con segno (<i>signed</i>): anche negativi, in complemento a due.','m2'],
+ ['Riporto','Nella somma in colonna, quello che non ci sta in una colonna e passa alla colonna a sinistra. In binario 1 + 1 = <code>10</code>: scrivi 0 e riporti 1. Il riporto che esce dall\'ultima colonna a sinistra si butta via.','m2'],
  ['short, long, long long','Tipi per i numeri interi, più piccoli o più grandi di <code>int</code>. Sulla macchina del corso: <code>short</code> 2 byte, <code>long</code> e <code>long long</code> 8 byte.','m3'],
  ['unsigned','Parola del C che rende un tipo <b>senza segno</b>: niente numeri negativi, ma arriva più in alto. <code>unsigned int</code> va da 0 a 4.294.967.295.','m3'],
  ['Segnaposto','Il pezzo che comincia con <code>%</code> nella frase di <code>printf</code>, come <code>%d</code>: il posto dove va il valore, e il modo di leggerlo.','m3'],

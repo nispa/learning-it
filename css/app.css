@@ -445,6 +445,18 @@ button.file{color:var(--ink);font:inherit;font-family:"JetBrains Mono",monospace
 .xval{margin:6px 0 0;min-height:1.6em;text-align:center}
 .xfill{justify-content:center}
 @media(max-width:620px){.xb{width:20px;height:30px;font-size:13px}.xlab{width:calc(8 * 22px)}}
+/* Somma in colonna (c-dati M2): etichetta + 5 colonne; la prima è il posto del riporto che esce, in rosso */
+.sumpic{display:grid;grid-template-columns:auto repeat(5,28px);gap:3px 2px;align-items:center;justify-content:center;margin:8px 0}
+.sumpic .sl{padding-right:8px;text-align:right;color:var(--soft);font-size:14px}
+.sumpic .xb.cy{height:24px;font-size:14px;font-weight:700;color:var(--cc);background:none}
+.sumpic .xb.nob{background:none}
+.sumpic .xb.top{box-shadow:0 -2px 0 var(--ink)}
+.sumpic .xb.lost:not(:empty){color:var(--no);border:2px solid var(--no);font-weight:700}
+.sumpic .xb.res{background:light-dark(#d9f3e5,#173a28)}
+.sumpic .xb.cur{background:light-dark(#fff1c2,#3a3110);outline:2px solid var(--star)}
+.sumpic .xb.cy.cur{background:none;outline:0}
+.obox .sumpic{margin:4px 0 0}
+@media(max-width:620px){.sumpic{grid-template-columns:auto repeat(5,20px)}.sumpic .sl{font-size:13px;padding-right:4px}}
 /* Le due regole dell'estensione affiancate nel riassunto */
 .extt{margin:0}.extt td:first-child{color:var(--soft)}
 /* Tessere ASCII ed espressioni: il codice/risultato sotto si nasconde durante la verifica */

@@ -151,8 +151,9 @@ LI.mission('c-dati', {
    <p>In laboratorio vai nella cartella <code>/lab/4_operators</code>: contiene tutti gli esempi della dispensa sugli operatori.</p>
    <ol><li>Apri <code>op_assegnamento.c</code> con vim. Prova a compilarlo così com'è: leggi l'errore di gcc sulla riga <code>tre = due + 1;</code>. Poi metti quella riga tra commenti (<code>/* ... */</code>), ricompila e verifica che compili senza errori.</li>
     <li>Apri <code>op_divisione.c</code> e <code>pre_post_incremento.c</code>: prima di avviarli, scrivi su un foglio cosa stamperanno, poi compilali in <code>bin/</code> e controlla.</li>
+    <li>Apri <code>op_incremento_decremento.c</code>: tre variabili aumentano di 1 in tre modi diversi (<code>i++</code>, <code>++j</code>, <code>z = z + 1</code>), quattro volte. Da sole su una riga, le tre forme fanno la stessa cosa: cosa stampa alla fine?</li>
     <li>Apri <code>sizeof.c</code> e aggiungici una riga che stampa anche <code>sizeof(char)</code> e <code>sizeof(long)</code>.</li></ol>
-   <details><summary>Se ti blocchi</summary><p>In <code>op_divisione.c</code>, <code>5/4</code> tra interi stampa <code>1</code>, mentre <code>5.0/4.0</code> e <code>5.0/4</code> stampano <code>1.25</code>. In <code>pre_post_incremento.c</code> la prima riga stampa <code>i=1, ii=0</code> e la seconda <code>j=1, jj=1</code>.</p></details></div>
+   <details><summary>Se ti blocchi</summary><p>In <code>op_divisione.c</code>, <code>5/4</code> tra interi stampa <code>1</code>, mentre <code>5.0/4.0</code> e <code>5.0/4</code> stampano <code>1.25</code>. In <code>pre_post_incremento.c</code> la prima riga stampa <code>i=1, ii=0</code> e la seconda <code>j=1, jj=1</code>. <code>op_incremento_decremento.c</code> stampa <code>i=4, j=4, z=4</code>.</p></details></div>
 
   <details class="cpp"><summary>E in C++?</summary><div>
    <p>Tutti gli operatori (<code>=</code>, <code>+ - * / %</code>, <code>sizeof</code>, <code>++ --</code>) funzionano esattamente allo stesso modo.</p>
