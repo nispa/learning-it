@@ -30,7 +30,7 @@ LI.area({
     'c-flusso',
     'c-puntatori',
     'c-memoria',
-    { title: 'Matrici e strutture', desc: 'Tabelle di valori e dati composti da più parti.' },
+    'c-strutture',
     { title: 'Programmi in più file', desc: 'Dividere un programma in moduli e cercare gli errori con un debugger.' },
     { title: 'Assembly', desc: 'Il linguaggio più vicino alla CPU.' },
   ],

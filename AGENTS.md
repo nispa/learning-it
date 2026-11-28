@@ -12,7 +12,8 @@ numeri negativi in complemento a due e somme in binario, tipi interi, cast, `cha
 (Decisioni e cicli: condizioni, `if`/`else`, `switch`, `while`, `do-while`, `for`, `break` e `continue`), **c-puntatori**
 (Puntatori, vettori e stringhe: indirizzi, `&` e `*`, `NULL`, vettori, aritmetica dei puntatori, stringhe e `\0`,
 vettore o puntatore), **c-memoria** (Funzioni e memoria: copie e stack, passaggio per indirizzo, vettori
-alle funzioni e `const`, `malloc` e `free`, le zone della memoria e `static`) e **cpp-base** (Dal C al C++: per chi
+alle funzioni e `const`, `malloc` e `free`, le zone della memoria e `static`), **c-strutture** (Matrici e strutture: matrici, liste di stringhe,
+matrici con `malloc`, `struct`, strutture e funzioni) e **cpp-base** (Dal C al C++: per chi
 passa al C++ o lo studia insieme al C; fonte lo standard e cppreference.com). Tutto sulla dispensa
 [2cornot2c](https://github.com/TheBitPoets/2cornot2c). L'obiettivo è trasformare via via
 l'intero programma del corso in gioco, un progetto alla volta.

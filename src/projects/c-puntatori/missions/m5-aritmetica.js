@@ -60,7 +60,7 @@ LI.traceMission('c-puntatori', {
   game: { star: 'p5-arit', title: 'Passo dopo passo', howto: 'Premi «Avanti» fino alla fine. Poi la verifica su un altro vettore.' },
   trace: { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], wide: true, mem: (v, hi) => LI.memBoxes(LI.memBoxes.of(MEM, v, hi)) },
   check: {
-    intro: '<p>Un vettore di <code>double</code>, <code>prezzi</code>: ogni elemento occupa 8 byte. Clicca ogni scatola e leggi dove comincia. Poi la verifica.</p>',
+    intro: '<p>Un vettore di <code>double</code> (numeri con la virgola, come 1.5), <code>prezzi</code>: ogni elemento occupa 8 byte. Clicca ogni scatola e leggi dove comincia. Poi la verifica.</p>',
     svg: LI.memBoxes(CELLS, 'La memoria del vettore prezzi'), parts: PARTS, checks: CHECKS, bar: false, wide: true,
     start: '<p style="margin:0">Comincia dalla prima scatola a sinistra.</p>',
     what: WHAT,

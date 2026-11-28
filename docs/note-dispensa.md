@@ -138,6 +138,26 @@ Le pagine (Dati e operatori, Missione 3) usano i valori della macchina del corso
   statica»: è una variabile locale `static`, non automatica (automatica vuol dire nello stack). Le pagine dicono
   «static dentro una funzione».
 
+## Matrici e strutture
+
+- **«il nome della matrice è un puntatore doppio».** Non lo è: `int mat[6][7]`, in un calcolo, diventa un puntatore
+  alla prima riga, di tipo `int (*)[7]`, non `int **`. `*mat` è la riga 0 (un `int[7]`), che diventa l'indirizzo
+  di `mat[0][0]`: per questo `*(*mat + k)` funziona. Le pagine (Matrici e strutture, Missione 1) dicono solo che una
+  riga è un vettore e che la matrice in memoria è una fila sola; il `char **` lo usano solo per la matrice con malloc.
+- **`11_pointers.c` · letterali e `free`.** Il commento dice che i letterali sono nel «DATA segment che è a sola
+  lettura» e che `free()` «proverà a scrivere» lì. Più preciso: i letterali stanno in una parte in sola lettura
+  (di solito `.rodata`), e `free` di un indirizzo che non viene da `malloc` è un comportamento non definito (glibc di
+  solito ferma il programma con «free(): invalid pointer»). In più le righe chieste con malloc vanno perse. Missione 3
+  lo spiega in «Se ti blocchi».
+- **`9_pointers.c`, `10_pointers.c` · nessun controllo sul mese.** Con 13 o con 0 l'indice è fuori dal vettore.
+  Missione 2 lo fa provare nella prova sulla macchina vera.
+- **`1_structs.c` nel README · `i->media / 10;te`.** Nel README c'è un «te» in più dopo il punto e virgola: così non
+  si compila. Il file del laboratorio è giusto. Nella funzione c'è anche `float media = 0.0;`, che non si usa: il
+  calcolo usa il campo `i->media`, e funziona solo perché main lo mette a 0 prima.
+- **«passate per riferimento».** La dispensa dice che le struct si passano «per riferimento, cioè passando […] un
+  puntatore». In C non ci sono riferimenti: è il passaggio per indirizzo (il riferimento è del C++, `conto &c`). Le
+  pagine dicono «per indirizzo» e mettono il riferimento in «E in C++?».
+
 ## Licenza
 
 Il repository della dispensa non ha un file di licenza. Per questo gli estratti nelle pagine sono brevi

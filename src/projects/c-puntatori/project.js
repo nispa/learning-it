@@ -42,6 +42,7 @@ LI.project({
  ['Vettore (array)','Tanti valori dello stesso tipo, uno dopo l\'altro in memoria, con un nome solo: <code>int gol[4];</code> ha 4 <b>elementi</b>.','m4'],
  ['Indice','Il numero tra quadre che sceglie un elemento: <code>gol[0]</code> è il primo. Con N elementi gli indici vanno da 0 a N - 1.','m4'],
  ['Aritmetica dei puntatori','Fare <code>+</code> e <code>-</code> con un puntatore: <code>p + 1</code> è l\'indirizzo dell\'elemento dopo, cioè tanti byte più avanti quanti ne occupa un elemento.','m5'],
+ ['float, double','I tipi per i numeri con la virgola, come <code>2.5</code>. Un <code>float</code> occupa 4 byte, un <code>double</code> 8 ed è più preciso. Si stampano con <code>%f</code>; <code>%.1f</code> stampa una sola cifra dopo la virgola.','m5'],
  ['Stringa','Un testo. In C è un vettore di <code>char</code> che finisce con il carattere <code>\0</code>. Si scrive tra virgolette doppie: <code>"ciao"</code>.','m6'],
  ['Carattere di fine stringa (\\0)','Il <code>char</code> che vale 0 e chiude ogni stringa. Non si stampa. È diverso dal carattere <code>\'0\'</code>, che in ASCII vale 48.','m6'],
  ['%s','Il segnaposto di <code>printf</code> per stampare una stringa: parte dall\'indirizzo che gli dai e stampa i caratteri fino al <code>\\0</code>.','m6'],
