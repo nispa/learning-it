@@ -46,13 +46,22 @@ LI.traceMission = (project, d) => {
       const { $, gameBox } = LI, c = d.check;
       $('#' + box).innerHTML = gameBox(star, d.id, d.game.title, d.game.howto);
       const G = $(`#${box} .gb`);
-      G.innerHTML = `<div class="trace"></div><div class="tgame" hidden><h4>Ora tocca a te</h4>${c.intro}<div class="tg"></div></div>`;
-      const show = () => { G.querySelector('.tgame').hidden = false; };
+      G.innerHTML = `<div class="trace"></div><p class="howto tpend" aria-live="polite"></p><div class="tgame" hidden><h4>Ora tocca a te</h4>${c.intro}<div class="tg"></div></div>`;
+      const pend = G.querySelector('.tpend');
+      const show = () => { G.querySelector('.tgame').hidden = false; pend.hidden = true; };
       if (d.gdb) LI.gdbSim(G.querySelector('.trace'), { ...d.gdb, onEnd: show });
       else {
         // La verifica si apre quando hai seguito il programma fino alla fine, in tutti gli avvii.
         const runs = d.trace.runs, ended = new Set();
-        LI.codeTrace(G.querySelector('.trace'), { code: runs[0].code, ...d.trace, onEnd: ri => { ended.add(ri); if (ended.size === runs.length) show(); } });
+        // Con più avvii la verifica si apre solo alla fine di tutti: una riga dice quanti ne mancano, e i pulsanti
+        // degli avvii già seguiti prendono una ✓. Così non sembra che la verifica non ci sia.
+        const tell = () => {
+          G.querySelectorAll('.ctruns .btn').forEach((b, i) => { if (runs[i]) b.textContent = (ended.has(i) ? '✓ ' : '') + runs[i].label; });
+          const miss = runs.filter((r, i) => !ended.has(i)).map(r => `«${r.label}»`);
+          pend.innerHTML = runs.length > 1 ? `Avvii seguiti fino alla fine: <b>${ended.size} di ${runs.length}</b>. La verifica si apre quando li hai seguiti tutti: ${miss.length > 1 ? 'mancano' : 'manca'} ${miss.join(', ')}.` : 'La verifica si apre quando arrivi all\'ultimo passo.';
+        };
+        LI.codeTrace(G.querySelector('.trace'), { code: runs[0].code, ...d.trace, onEnd: ri => { ended.add(ri); if (ended.size === runs.length) show(); else tell(); } });
+        tell();
       }
       if (LI.hasStar(star)) show();
       const tg = G.querySelector('.tg'), { intro, what, hide, ...opts } = c;
