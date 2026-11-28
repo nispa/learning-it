@@ -1,16 +1,12 @@
-/* Fase 0 della migrazione (docs/migrazione-react.md): una pagina che dice dove siamo e porta al sito attuale,
-   copiato in legacy/ durante il build. Le fasi dopo sostituiscono questa pagina con il menu vero. */
-import { num } from '../engine/num';
+/* La v2.0. Gli indirizzi sono quelli della v1.0: senza ?progetto= il menu, con ?progetto=<id> il progetto, e dopo # la
+   vista (home, glossario o una missione). Un progetto che non esiste porta al menu, come nella v1.0. */
+import { projects } from '../model/content';
+import { Menu } from './Menu';
+import { ProjectPage } from './ProjectPage';
+import { useRoute } from './state';
 
 export function App() {
-  const n = num(71);
-  return (
-    <main style={{ maxWidth: 980, margin: '0 auto', padding: '24px 16px' }}>
-      <h1>Learning IT</h1>
-      <p className="lead">La nuova versione, con React e TypeScript, è in costruzione. Intanto tutte le missioni sono nel sito attuale.</p>
-      <div className="card" style={{ border: '2px solid var(--star)' }}>
-        <p style={{ margin: 0 }}><a href="./legacy/index.html"><b>Vai al sito attuale</b></a>: {n.text} missioni, dal computer al C++.</p>
-      </div>
-    </main>
-  );
+  const r = useRoute();
+  const p = r.project ? projects[r.project] : undefined;
+  return p ? <ProjectPage p={p} view={r.view} /> : <Menu />;
 }

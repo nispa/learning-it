@@ -37,8 +37,16 @@ chiama `index.html`, `src/…`, `tests/…`). La versione nuova, React + TypeScr
 fase per fase: vedi `docs/migrazione-react.md`.
 - `npm run dev`: la versione nuova in sviluppo. `npm run build`: crea `dist/`, con dentro anche `legacy/`.
 - `npm test`: Vitest (versione nuova) e poi i test di `legacy/` con `node --test`. Tutti e due devono essere verdi.
-- Le correzioni ai contenuti si fanno ancora in `legacy/`, finché la missione non è convertita.
-- Su questo ramo le dipendenze npm sono permesse (Vite, React, TypeScript, Vitest): ogni dipendenza nuova va motivata.
+- Le correzioni ai contenuti si fanno ancora in `legacy/` (meglio: su `master`, poi merge), finché la missione non è
+  convertita. Dopo una correzione a un progetto o al catalogo si rifà `node scripts/convert-old.ts`, che riscrive
+  `content/` (serve Edge installato; con un altro browser: `BROWSER=chrome`).
+- Su questo ramo le dipendenze npm sono permesse, ogni dipendenza nuova va motivata: Vite, React, TypeScript, Vitest;
+  `zod` per controllare i JSON di `content/`; `playwright-core` (solo sviluppo) per la conversione e le prove nel browser,
+  con il browser già installato.
+- Fatto finora (fase 1): `content/` (catalogo e progetti in JSON, con le stelle di ogni missione), `src/model/` (schema e
+  validazione, gli stessi controlli dei test di `legacy/`), `src/engine/progress.ts` (stelle, `importStars`,
+  esporta/importa), `src/app/` (menu, progetto, glossario, testo grande, azzera stelle, «I tuoi progressi»). Le missioni
+  si aprono ancora nella v1.0, in `legacy/`: stesso indirizzo, quindi stesse stelle.
 
 ## Struttura
 

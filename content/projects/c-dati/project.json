@@ -1,0 +1,209 @@
+{
+  "id": "c-dati",
+  "title": "Dati e operatori",
+  "storageKey": "learning-it-c-dati-v1",
+  "desc": "Come il computer conserva i numeri e le lettere. Bit e byte, tipi di dato, costanti, operazioni.",
+  "home": "\n <h1>Dati e operatori</h1>\n <p class=\"lead\">Dentro il computer ogni cosa è fatta di 0 e di 1: i numeri, le lettere, le immagini. Qui scopri come, e cosa vuol dire per i tuoi programmi in C.</p>\n <div class=\"card\" style=\"border:2px solid var(--star)\"><p style=\"margin:0\">Questo percorso viene dopo <a href=\"?progetto=c-base#home\">C-Quest</a>: usa gcc, le variabili e <code>printf</code>. Se una parola non la conosci, cercala nel <a href=\"#glossario\">Glossario</a>.</p></div>\n",
+  "footer": "Contenuti tratti e semplificati dalla dispensa <a href=\"https://github.com/TheBitPoets/2cornot2c\">2cornot2c</a>. Gli interruttori e la memoria di questa pagina sono disegni semplificati.",
+  "uses": [
+    "c-base",
+    "ambiente"
+  ],
+  "missions": [
+    {
+      "id": "m1",
+      "num": 1,
+      "nav": "Bit e byte",
+      "title": "Bit e byte",
+      "desc": "Il bit, i numeri in binario e in esadecimale, la memoria fatta di celle.",
+      "stars": [
+        "d1-bit",
+        "d1-hex",
+        "d1-mem"
+      ]
+    },
+    {
+      "id": "m2",
+      "num": 2,
+      "nav": "Negativi",
+      "title": "I numeri negativi",
+      "desc": "Il complemento a due: come il computer scrive i numeri negativi. Gli stessi bit, letti in due modi.",
+      "stars": [
+        "d2-neg",
+        "d2-two",
+        "d2-byte",
+        "d2-sum"
+      ]
+    },
+    {
+      "id": "m3",
+      "num": 3,
+      "nav": "Tipi interi",
+      "title": "I tipi interi",
+      "desc": "short, int, unsigned, long: quanta memoria occupano. Il segnaposto giusto per printf. L'overflow.",
+      "stars": [
+        "d3-size",
+        "d3-fmt",
+        "d3-over"
+      ]
+    },
+    {
+      "id": "m4",
+      "num": 4,
+      "nav": "Cambiare tipo",
+      "title": "Cambiare tipo",
+      "desc": "Da un tipo piccolo a uno grande e viceversa: estensione e troncamento. Il cast, esplicito e implicito.",
+      "stars": [
+        "d4-ext",
+        "d4-trunc",
+        "d4-cast"
+      ]
+    },
+    {
+      "id": "m5",
+      "num": 5,
+      "nav": "Il tipo char",
+      "title": "Il tipo char",
+      "desc": "Come il computer conserva le lettere e i simboli: la tabella ASCII, gli apici singoli, %c e %d.",
+      "stars": [
+        "d5-ascii",
+        "d5-quote",
+        "d5-print"
+      ]
+    },
+    {
+      "id": "m6",
+      "num": 6,
+      "nav": "Operatori",
+      "title": "Costanti e operatori",
+      "desc": "L'assegnamento = e le costanti const. Divisione intera /, resto %, sizeof, incremento ++ e decremento --.",
+      "stars": [
+        "d6-assign",
+        "d6-div",
+        "d6-inc"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "Bit",
+      "html": "La cosa più piccola che il computer conserva: vale 0 oppure 1, come un interruttore spento o acceso.",
+      "mission": "m1"
+    },
+    {
+      "word": "Byte",
+      "html": "Un gruppo di 8 bit. È la grandezza di una cella di memoria.",
+      "mission": "m1"
+    },
+    {
+      "word": "Binario",
+      "html": "Il modo di scrivere i numeri con due sole cifre, 0 e 1. Ogni posizione vale il doppio di quella alla sua destra: 1, 2, 4, 8…",
+      "mission": "m1"
+    },
+    {
+      "word": "Esadecimale",
+      "html": "Il modo di scrivere i numeri con 16 simboli, da 0 a 9 e da A a F. Un simbolo vale 4 bit. In C si scrive con <code>0x</code> davanti: <code>0x1A</code>.",
+      "mission": "m1"
+    },
+    {
+      "word": "Cella di memoria",
+      "html": "Un posto nella memoria grande un byte. Ogni cella ha un indirizzo.",
+      "mission": "m1"
+    },
+    {
+      "word": "Complemento a due",
+      "html": "Il modo in cui il computer scrive i numeri negativi: il bit più a sinistra ha un peso negativo. Con 4 bit vale −8, quindi <code>1011</code> = −8 + 2 + 1 = −5.",
+      "mission": "m2"
+    },
+    {
+      "word": "Bit di segno",
+      "html": "Il bit più a sinistra, nel complemento a due. Se è 1, il numero è negativo.",
+      "mission": "m2"
+    },
+    {
+      "word": "Con segno, senza segno",
+      "html": "Due modi di leggere la stessa fila di bit. Senza segno (<i>unsigned</i>): solo numeri da 0 in su. Con segno (<i>signed</i>): anche negativi, in complemento a due.",
+      "mission": "m2"
+    },
+    {
+      "word": "Riporto",
+      "html": "Nella somma in colonna, quello che non ci sta in una colonna e passa alla colonna a sinistra. In binario 1 + 1 = <code>10</code>: scrivi 0 e riporti 1. Il riporto che esce dall'ultima colonna a sinistra si butta via.",
+      "mission": "m2"
+    },
+    {
+      "word": "short, long, long long",
+      "html": "Tipi per i numeri interi, più piccoli o più grandi di <code>int</code>. Sulla macchina del corso: <code>short</code> 2 byte, <code>long</code> e <code>long long</code> 8 byte.",
+      "mission": "m3"
+    },
+    {
+      "word": "unsigned",
+      "html": "Parola del C che rende un tipo <b>senza segno</b>: niente numeri negativi, ma arriva più in alto. <code>unsigned int</code> va da 0 a 4.294.967.295.",
+      "mission": "m3"
+    },
+    {
+      "word": "Segnaposto",
+      "html": "Il pezzo che comincia con <code>%</code> nella frase di <code>printf</code>, come <code>%d</code>: il posto dove va il valore, e il modo di leggerlo.",
+      "mission": "m3"
+    },
+    {
+      "word": "Overflow",
+      "html": "Quando un numero è troppo grande per il suo tipo: come un contachilometri, ricomincia dal più piccolo.",
+      "mission": "m3"
+    },
+    {
+      "word": "Estensione di un numero",
+      "html": "Quando un numero passa in un tipo più grande, i bit nuovi a sinistra si riempiono: con 0 se il tipo è senza segno, con copie del bit di segno se è con segno. Il numero non cambia.",
+      "mission": "m4"
+    },
+    {
+      "word": "Troncamento",
+      "html": "Quando un numero passa in un tipo più piccolo, restano solo i bit a destra. Se il numero non ci sta, cambia: 259 in 8 bit diventa 3.",
+      "mission": "m4"
+    },
+    {
+      "word": "Cast",
+      "html": "Il cambio di tipo di un valore. Esplicito: si scrive il tipo tra parentesi, <code>(int) u</code>. Implicito: lo fa il compilatore da solo, per esempio quando metti un valore in una variabile di un altro tipo.",
+      "mission": "m4"
+    },
+    {
+      "word": "Indirizzo",
+      "html": "Il numero di una cella di memoria. Serve per leggerla e scriverla. Di solito si scrive in esadecimale: <code>0x100</code>.",
+      "mission": "m1"
+    },
+    {
+      "word": "char",
+      "html": "Il tipo per un singolo carattere, grande 1 byte. In memoria conserva un numero: il codice del carattere nella tabella ASCII. Si scrive tra apici singoli: <code>'A'</code>.",
+      "mission": "m5"
+    },
+    {
+      "word": "ASCII",
+      "html": "La tabella che associa un numero (da 0 a 127) a ogni carattere: per esempio <code>'A'</code> = 65, <code>'a'</code> = 97, <code>'0'</code> = 48.",
+      "mission": "m5"
+    },
+    {
+      "word": "Costante (const)",
+      "html": "Una variabile con la parola <code>const</code> davanti (es. <code>const int tre = 3;</code>): riceve un valore quando viene creata e non può più essere modificata.",
+      "mission": "m6"
+    },
+    {
+      "word": "Operatore",
+      "html": "Un simbolo (come <code>=</code>, <code>+</code>, <code>/</code>, <code>%</code>, <code>++</code>) o una parola (<code>sizeof</code>) che fa un'operazione su uno o due valori, detti <b>operandi</b>.",
+      "mission": "m6"
+    },
+    {
+      "word": "lvalue, rvalue",
+      "html": "In un assegnamento <code>a = b</code>, <b>lvalue</b> (da <i>left</i>, sinistra) è la variabile in memoria che riceve il valore; <b>rvalue</b> (da <i>right</i>, destra) è il valore o il calcolo da metterci dentro.",
+      "mission": "m6"
+    },
+    {
+      "word": "Modulo (%)",
+      "html": "L'operatore <code>%</code> che calcola il <b>resto</b> della divisione tra due interi: <code>9 % 2</code> vale 1.",
+      "mission": "m6"
+    },
+    {
+      "word": "sizeof",
+      "html": "Operatore del C che restituisce quanti <b>byte</b> occupa un tipo o una variabile: <code>sizeof(int)</code> vale 4.",
+      "mission": "m6"
+    }
+  ]
+}

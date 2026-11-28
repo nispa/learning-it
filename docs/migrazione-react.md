@@ -166,18 +166,30 @@ rifacendo la conversione, per le missioni-dati, o a mano.
   un'anteprima per ogni push.
 - **Correzioni alla v1.0:** si fanno su `master`, poi si fa il merge di `master` in `react`. Git segue lo spostamento dei
   file in `legacy/`.
-
-### Prossimi passi
-
-1. Collegare Cloudflare Pages (lo fa il proprietario del repository).
-2. Fase 1, da cui si comincia:
-   - il README di `react` parla della v2.0;
-   - i tipi delle missioni e la validazione;
-   - i progressi compatibili, con «Esporta / Importa i progressi»;
-   - menu, glossario e temi in React;
-   - la logica in `engine/`, con i test.
 - **Al cambio (fase 5):** `react` diventa `master`; GitHub Pages passa a «GitHub Actions» con un passo di pubblicazione di
   `dist/` nel workflow; Cloudflare passa al ramo `master`.
+
+### A che punto siamo (28/11/2026)
+
+1. Collegare Cloudflare Pages (lo fa il proprietario del repository).
+2. **Fase 1, fatta in parte:**
+   - [x] il README di `react` parla della v2.0;
+   - [x] `content/`: catalogo e 13 progetti in JSON, con l'elenco delle missioni e le stelle di ognuna (71 missioni,
+     123 stelle). Li scrive `scripts/convert-old.ts`, che apre la v1.0 in Edge con `playwright-core`: le stelle si
+     registrano solo quando le missioni partono, nel browser;
+   - [x] `src/model/`: schema con `zod` e validazione fra i file (catalogo, glossario, `uses`, link interni, stelle doppie),
+     con i test;
+   - [x] `src/engine/progress.ts`: stesse chiavi e stesso formato della v1.0, `importStars`, esporta/importa (importare
+     aggiunge e non toglie mai), con i test;
+   - [x] `src/app/`: menu, pagina del progetto, glossario con ricerca, testo grande, azzera stelle, «I tuoi progressi».
+     Gli indirizzi sono quelli di prima (`?progetto=<id>#<vista>`). Una missione si apre nella v1.0 (`legacy/`), sullo
+     stesso indirizzo: stesse stelle. Provato con Edge: menu, progetto, glossario, missione e ritorno, esporta e importa,
+     375 px in chiaro e in scuro, console vuota;
+   - [ ] la logica pura in `engine/`, con i test in Vitest: shell, preprocessore, `folderTree`, `cToJs`, `gdbSim`,
+     `regBoxes`, `memBoxes`, `codeTrace.record`. Si porta insieme ai componenti che la usano (fasi 2 e 4);
+   - [ ] le prove nel browser come test (Playwright), invece che a mano.
+
+Nella v1.0 il link «Menu» di una missione porta al menu della v1.0: va bene finché le missioni non sono in React.
 
 ## Test e controlli (in CI, a ogni push)
 

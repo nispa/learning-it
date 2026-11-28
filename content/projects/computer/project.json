@@ -1,0 +1,114 @@
+{
+  "id": "computer",
+  "title": "Prima di sedersi · com'è fatto un computer",
+  "storageKey": "learning-it-computer-v1",
+  "desc": "I pezzi del computer, fuori e dentro: a cosa serve ognuno, come lavorano insieme, e cosa succede quando lo accendi.",
+  "home": "\n <h1>Prima di sedersi</h1>\n <p class=\"lead\">Accendere un computer è facile. Qui scopri cosa c'è dentro e cosa fa ogni pezzo. Si guarda, si clicca, si prova.</p>\n",
+  "footer": "I disegni sono semplificati: un computer vero ha più pezzi e più cavi.",
+  "uses": [],
+  "missions": [
+    {
+      "id": "m1",
+      "num": 1,
+      "nav": "I pezzi",
+      "title": "Com'è fatto un computer",
+      "desc": "Fuori: monitor, tastiera, mouse, casse. Dentro: processore, RAM, disco e gli altri pezzi.",
+      "stars": [
+        "pc-fuori",
+        "pc-dentro"
+      ]
+    },
+    {
+      "id": "m2",
+      "num": 2,
+      "nav": "Insieme",
+      "title": "Come lavorano insieme",
+      "desc": "Cosa succede quando apri un programma: dal disco alla RAM, la CPU che esegue, la scheda video e il monitor.",
+      "stars": [
+        "pc-insieme"
+      ]
+    },
+    {
+      "id": "m3",
+      "num": 3,
+      "nav": "Accensione",
+      "title": "Quando accendi il computer",
+      "desc": "Dal pulsante al desktop: alimentatore, firmware, il sistema operativo che passa dal disco alla RAM, l'accesso.",
+      "stars": [
+        "pc-avvio"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "Alimentatore",
+      "html": "Il pezzo che prende la corrente dalla presa e la dà a tutti gli altri pezzi del computer.",
+      "mission": "m1"
+    },
+    {
+      "word": "Case",
+      "html": "La scatola del computer. Dentro ci sono i pezzi che fanno funzionare il computer.",
+      "mission": "m1"
+    },
+    {
+      "word": "Disco",
+      "html": "Il pezzo che conserva file e programmi anche a computer spento. Più grande della RAM, ma più lento.",
+      "mission": "m1"
+    },
+    {
+      "word": "Entrata (input)",
+      "html": "Le informazioni che entrano nel computer, ad esempio dalla tastiera o dal mouse.",
+      "mission": "m1"
+    },
+    {
+      "word": "Periferica",
+      "html": "Un apparecchio collegato al computer: monitor, tastiera, mouse, casse, stampante.",
+      "mission": "m1"
+    },
+    {
+      "word": "Processore (CPU)",
+      "html": "Il pezzo che fa i calcoli e segue le istruzioni dei programmi, una dopo l'altra.",
+      "mission": "m1"
+    },
+    {
+      "word": "RAM (memoria)",
+      "html": "Il pezzo che tiene quello che stai usando adesso. È velocissima, ma si svuota quando spegni il computer.",
+      "mission": "m1"
+    },
+    {
+      "word": "Scheda madre",
+      "html": "La scheda grande a cui sono collegati tutti gli altri pezzi. Porta i dati da un pezzo all'altro.",
+      "mission": "m1"
+    },
+    {
+      "word": "Scheda video",
+      "html": "Il pezzo che prepara le immagini da mandare al monitor.",
+      "mission": "m1"
+    },
+    {
+      "word": "Programma",
+      "html": "Un elenco di istruzioni per la CPU, salvato in un file sul disco. Per usarlo, passa dal disco alla RAM.",
+      "mission": "m2"
+    },
+    {
+      "word": "Firmware (UEFI, BIOS)",
+      "html": "Il piccolo programma che sta in un chip della scheda madre: è il primo che parte quando accendi. Controlla i pezzi e cerca il sistema operativo.",
+      "mission": "m3"
+    },
+    {
+      "word": "Avvio (boot)",
+      "html": "Tutto quello che succede dall'accensione al desktop: firmware, sistema operativo, accesso.",
+      "mission": "m3"
+    },
+    {
+      "word": "Utente",
+      "html": "La persona che usa il computer, con il suo nome, la sua password, i suoi file e le sue impostazioni.",
+      "mission": "m3"
+    },
+    {
+      "word": "Uscita (output)",
+      "html": "Le informazioni che escono dal computer verso di te, ad esempio sul monitor o dalle casse.",
+      "mission": "m1"
+    }
+  ]
+}

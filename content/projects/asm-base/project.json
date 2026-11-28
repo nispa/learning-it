@@ -1,0 +1,177 @@
+{
+  "id": "asm-base",
+  "title": "Assembly",
+  "storageKey": "learning-it-asm-base-v1",
+  "desc": "Il linguaggio più vicino alla CPU: i registri, mov e la memoria, i flag, i salti, e un programma che scrive da solo sul terminale.",
+  "home": "\n <h1>Assembly</h1>\n <p class=\"lead\">Il compilatore trasforma il tuo C in <b>assembly</b> (<a href=\"?progetto=c-base#m1\">C-Quest, Missione 1</a>): istruzioni brevi, una per riga, che la CPU sa fare. Qui le leggi e le segui una alla volta: dove la CPU tiene i numeri (i <b>registri</b>), come legge e scrive la memoria, come decide e come ripete.</p>\n <div class=\"card\" style=\"border:2px solid var(--star)\"><p style=\"margin:0\">Questo percorso viene dopo <a href=\"?progetto=c-moduli#home\">Programmi in più file</a>. Usa l'esadecimale e il complemento a due (<a href=\"?progetto=c-dati#home\">Dati e operatori</a>), gli indirizzi (<a href=\"?progetto=c-puntatori#home\">Puntatori</a>) e GDB (<a href=\"?progetto=c-moduli#m4\">Programmi in più file, Missione 4</a>). Se una parola non la conosci, cercala nel <a href=\"#glossario\">Glossario</a>.</p></div>\n",
+  "footer": "Contenuti tratti e semplificati dalla dispensa <a href=\"https://github.com/TheBitPoets/2cornot2c\">2cornot2c</a> (Programmazione Assembly). Gli indirizzi dei disegni sono piccoli e inventati, per leggerli bene.",
+  "uses": [
+    "c-moduli",
+    "c-strutture",
+    "c-memoria",
+    "c-puntatori",
+    "c-flusso",
+    "c-dati",
+    "c-base",
+    "ambiente"
+  ],
+  "missions": [
+    {
+      "id": "m1",
+      "num": 1,
+      "nav": "Registri",
+      "title": "I registri",
+      "desc": "Le scatole dentro la CPU: rax, rbx… e i nomi dei loro pezzi (eax, ax, ah, al). mov copia da destra a sinistra.",
+      "stars": [
+        "a1-reg"
+      ]
+    },
+    {
+      "id": "m2",
+      "num": 2,
+      "nav": "Memoria",
+      "title": "mov e la memoria",
+      "desc": "Un'etichetta è un indirizzo; le parentesi quadre leggono o scrivono la memoria. Quanti byte, e in che ordine.",
+      "stars": [
+        "a2-mem"
+      ]
+    },
+    {
+      "id": "m3",
+      "num": 3,
+      "nav": "Flag",
+      "title": "I flag",
+      "desc": "Dopo ogni calcolo la CPU accende o spegne dei flag: zero (ZF), segno (SF), riporto (CF), overflow (OF).",
+      "stars": [
+        "a3-flag"
+      ]
+    },
+    {
+      "id": "m4",
+      "num": 4,
+      "nav": "Salti",
+      "title": "Salti e cicli",
+      "desc": "Le etichette nel codice, jmp, cmp, e i salti che guardano i flag: così si fanno gli if e i cicli in assembly.",
+      "stars": [
+        "a4-jmp"
+      ]
+    },
+    {
+      "id": "m5",
+      "num": 5,
+      "nav": "Primo programma",
+      "title": "Il primo programma",
+      "desc": "Un programma assembly completo: le sezioni, _start, i dati con db ed equ, e due syscall per scrivere sul terminale e uscire.",
+      "stars": [
+        "a5-sys"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "Registro",
+      "html": "Una scatola di memoria <b>dentro la CPU</b>: velocissima, ma ce ne sono poche. Nella CPU x86-64 ci sono 16 registri per i dati, di 64 bit (8 byte): <code>rax</code>, <code>rbx</code>, <code>rcx</code>, <code>rdx</code>, <code>rsi</code>, <code>rdi</code>, <code>rbp</code>, <code>rsp</code>, e da <code>r8</code> a <code>r15</code>.",
+      "mission": "m1"
+    },
+    {
+      "word": "Parti di un registro (eax, ax, ah, al)",
+      "html": "Nomi per un pezzo di un registro: in <code>rax</code>, <code>eax</code> sono i 4 byte a destra, <code>ax</code> i 2 byte a destra, <code>al</code> l'ultimo byte, <code>ah</code> il byte prima. Non sono altri registri: sono pezzi dello stesso.",
+      "mission": "m1"
+    },
+    {
+      "word": "mov",
+      "html": "Copia un valore: <code>mov destinazione,sorgente</code>. La destinazione è a <b>sinistra</b>. La sorgente non cambia.",
+      "mission": "m1"
+    },
+    {
+      "word": "Suffisso h",
+      "html": "In NASM <code>0A1B2h</code> è un numero esadecimale: la <code>h</code> finale lo dice. Lo 0 davanti serve quando il numero comincerebbe con una lettera.",
+      "mission": "m1"
+    },
+    {
+      "word": "Etichetta (label)",
+      "html": "Un nome per un indirizzo: <code>Nome: db \"lupo\"</code> dà un nome al primo byte; <code>Giro:</code> dà un nome a un punto del codice. Si scrive con i due punti dove nasce, senza dove si usa.",
+      "mission": "m2"
+    },
+    {
+      "word": "Parentesi quadre [ ]",
+      "html": "<code>[Nome]</code> vuol dire «quello che c'è in memoria a quell'indirizzo». Senza parentesi, <code>Nome</code> è l'indirizzo. È come <code>*</code> in C.",
+      "mission": "m2"
+    },
+    {
+      "word": "Dato immediato",
+      "html": "Un numero scritto dentro l'istruzione: in <code>mov rax,5</code>, il 5.",
+      "mission": "m2"
+    },
+    {
+      "word": "db, dw, dd, dq",
+      "html": "Definiscono dati in memoria: 1 byte (db), 2 (dw), 4 (dd), 8 (dq). Con db si scrivono anche le stringhe: <code>db \"ciao\",10</code>.",
+      "mission": "m2"
+    },
+    {
+      "word": "byte, word, dword, qword",
+      "html": "Dicono a NASM quanti byte scrivere in memoria quando non lo può capire da solo: 1, 2, 4, 8. Es. <code>mov byte [rsi],'L'</code>.",
+      "mission": "m2"
+    },
+    {
+      "word": "Little endian",
+      "html": "Il modo in cui la CPU x86 mette in memoria un numero di più byte: il byte meno significativo (quello a destra) all'indirizzo più basso.",
+      "mission": "m2"
+    },
+    {
+      "word": "Flag",
+      "html": "Un bit del registro dei flag (RFLAGS) che la CPU accende o spegne da sola dopo un calcolo. I più usati: ZF, SF, CF, OF.",
+      "mission": "m3"
+    },
+    {
+      "word": "ZF, SF, CF, OF",
+      "html": "<b>ZF</b> (zero): il risultato è 0. <b>SF</b> (segno): il bit più a sinistra del risultato è 1, cioè è negativo se è con segno. <b>CF</b> (carry, riporto): il calcolo senza segno non ci sta. <b>OF</b> (overflow): il calcolo con segno non ci sta.",
+      "mission": "m3"
+    },
+    {
+      "word": "inc, dec, add, sub",
+      "html": "Aumenta di 1, diminuisce di 1, somma, sottrae: il risultato va nella destinazione, a sinistra. Cambiano i flag; inc e dec non cambiano CF.",
+      "mission": "m3"
+    },
+    {
+      "word": "jmp",
+      "html": "Salto: la CPU continua dall'etichetta scritta dopo <code>jmp</code>, sempre.",
+      "mission": "m4"
+    },
+    {
+      "word": "cmp",
+      "html": "Confronta due valori: fa la sottrazione, butta via il risultato e tiene solo i flag. Dopo <code>cmp</code> c'è un salto condizionato.",
+      "mission": "m4"
+    },
+    {
+      "word": "Salto condizionato",
+      "html": "Salta solo se i flag dicono di sì: <code>je</code>/<code>jz</code> (uguale, zero), <code>jne</code>/<code>jnz</code> (diverso), <code>jg</code> (maggiore), <code>jl</code> (minore). Se no, la CPU va alla riga sotto.",
+      "mission": "m4"
+    },
+    {
+      "word": "Sezione (.data, .bss, .text)",
+      "html": "Le parti di un programma assembly: <code>.data</code> i dati con un valore, <code>.bss</code> lo spazio per dati senza valore, <code>.text</code> le istruzioni.",
+      "mission": "m5"
+    },
+    {
+      "word": "_start",
+      "html": "L'etichetta da dove parte un programma assembly per Linux. Con <code>global _start</code> la vede anche il linker.",
+      "mission": "m5"
+    },
+    {
+      "word": "equ",
+      "html": "Dà un nome a un numero, calcolato quando si assembla: <code>Lungo: equ $-Saluto</code>. Non occupa memoria.",
+      "mission": "m5"
+    },
+    {
+      "word": "syscall",
+      "html": "L'istruzione che chiede un servizio a Linux: in <code>rax</code> il numero del servizio (1 scrivi, 60 esci), negli altri registri i dettagli.",
+      "mission": "m5"
+    },
+    {
+      "word": "NASM",
+      "html": "L'assemblatore della dispensa: trasforma un file <code>.asm</code> in un file oggetto <code>.o</code>. Poi <code>ld</code>, il linker, fa il programma.",
+      "mission": "m5"
+    }
+  ]
+}

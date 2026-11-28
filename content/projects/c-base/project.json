@@ -1,0 +1,280 @@
+{
+  "id": "c-base",
+  "title": "C-Quest · dal codice al programma",
+  "storageKey": "cquest-v1",
+  "desc": "Cosa succede quando scrivi un file <code>.c</code> e lo trasformi in un programma. gcc, le 4 fasi, le variabili, le funzioni, più file, il preprocessore.",
+  "home": "\n <h1>Dal file <code>.c</code> al programma che gira</h1>\n <p class=\"lead\">Ci sono 6 missioni, da 0 a 5. Si guarda, si clicca, si prova. Ogni missione è fatta sempre allo stesso modo.</p>\n <div class=\"grid2\">\n  <div class=\"card\"><h3 style=\"margin-top:0\">I colori hanno sempre lo stesso significato</h3>\n   <p style=\"margin:0\"><span class=\"tag t-pp\">Preprocessore</span> <span class=\"tag t-cc\">Compilatore</span> <span class=\"tag t-as\">Assemblatore</span> <span class=\"tag t-ld\">Linker</span></p>\n   <p style=\"margin:.6em 0 0\"><span class=\"tag t-g\">variabile globale</span> <span class=\"tag t-l\">variabile locale</span></p>\n   <p style=\"margin:.6em 0 0\"><span class=\"tag t-p\">prototipo</span> <span class=\"tag t-d\">definizione</span> <span class=\"tag t-c\">chiamata</span></p></div>\n </div>\n <div class=\"card\" style=\"border:2px solid var(--star)\"><p style=\"margin:0\">Prima di questo percorso fai <a href=\"?progetto=ambiente#home\">Il laboratorio</a>: spiega il computer del corso, il terminale, com'è fatto un comando e vim. Poi comincia dalla <b>Missione 0</b>. Se trovi una parola che non conosci, cercala nel <a href=\"#glossario\">Glossario</a>.</p></div>\n",
+  "footer": "Contenuti tratti e semplificati dalla dispensa <a href=\"https://github.com/TheBitPoets/2cornot2c\">2cornot2c</a>. Il terminale e il compilatore di questa pagina sono simulazioni.",
+  "uses": [
+    "ambiente"
+  ],
+  "missions": [
+    {
+      "id": "m0",
+      "num": 0,
+      "nav": "Attrezzi",
+      "title": "Gli attrezzi del C",
+      "desc": "Il comando gcc parola per parola, le estensioni dei file, ./ per avviare un programma.",
+      "stars": [
+        "m0-parts",
+        "m0-ext",
+        "m0-build",
+        "m0-q"
+      ]
+    },
+    {
+      "id": "m1",
+      "num": 1,
+      "nav": "Compilazione",
+      "title": "Il processo di compilazione",
+      "desc": "4 fasi, cosa produce ognuna, come fermarsi a metà, oggetto ed eseguibile.",
+      "stars": [
+        "m1-order",
+        "m1-out",
+        "m1-why",
+        "m1-obj",
+        "m1-q"
+      ]
+    },
+    {
+      "id": "m2",
+      "num": 2,
+      "nav": "Variabili",
+      "title": "Variabili e proprietà",
+      "desc": "Tipo, identificatore, visibilità, tempo di vita. Globali e locali. Definizione e dichiarazione.",
+      "stars": [
+        "m2-props",
+        "m2-hunt",
+        "m2-vis",
+        "m2-def"
+      ]
+    },
+    {
+      "id": "m3",
+      "num": 3,
+      "nav": "Funzioni",
+      "title": "Le funzioni",
+      "desc": "Prototipo, definizione, chiamata. Come una funzione riceve i valori. Il file .h e il linker.",
+      "stars": [
+        "m3-cls",
+        "m3-par",
+        "m3-lib",
+        "m3-lab-somma",
+        "m3-lab-differenza",
+        "m3-lab-quadrato",
+        "m3-lab-potenza"
+      ]
+    },
+    {
+      "id": "m4",
+      "num": 4,
+      "nav": "gcc",
+      "title": "Compilare con gcc",
+      "desc": "Un programma in più file: in un solo comando o in due passi. L'errore undefined reference.",
+      "stars": [
+        "m4-q",
+        "m4-t1",
+        "m4-t2",
+        "m4-t3",
+        "m4-t4",
+        "m4-t5",
+        "m4-t6",
+        "m4-t7"
+      ]
+    },
+    {
+      "id": "m5",
+      "num": 5,
+      "nav": "Preprocessore",
+      "title": "Il preprocessore",
+      "desc": "#include, #define e le macro, #if 0, la protezione degli header.",
+      "stars": [
+        "m5-q",
+        "m5-par",
+        "m5-guard"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "a.out",
+      "html": "Il nome che gcc dà al programma quando non scegli un nome con <code>-o</code>.",
+      "mission": "m0"
+    },
+    {
+      "word": "Assemblatore (as)",
+      "html": "La fase 3 della compilazione. Trasforma l'assembly in codice macchina e crea il file oggetto <code>.o</code>.",
+      "mission": "m1"
+    },
+    {
+      "word": "Assembly",
+      "html": "Linguaggio con istruzioni per la CPU scritte come parole brevi (<code>mov</code>, <code>call</code>). Si trova nei file <code>.s</code>.",
+      "mission": "m1"
+    },
+    {
+      "word": "Blocco",
+      "html": "Un gruppo di istruzioni tra <code>{</code> e <code>}</code>. Il corpo di una funzione è un blocco.",
+      "mission": "m2"
+    },
+    {
+      "word": "Chiamata di funzione",
+      "html": "Il punto del codice in cui usi una funzione: <code>somma(2, 3)</code>.",
+      "mission": "m3"
+    },
+    {
+      "word": "Codice macchina",
+      "html": "Le istruzioni in binario (0 e 1) che la CPU sa eseguire direttamente.",
+      "mission": "m1"
+    },
+    {
+      "word": "Codice sorgente",
+      "html": "Il testo del programma scritto da te in linguaggio C, nei file <code>.c</code> e <code>.h</code>.",
+      "mission": "m0"
+    },
+    {
+      "word": "Compilatore",
+      "html": "La fase 2: traduce il codice C in assembly e controlla gli errori. Spesso si chiama «compilatore» anche tutto gcc.",
+      "mission": "m1"
+    },
+    {
+      "word": "Definizione di funzione",
+      "html": "Intestazione più corpo <code>{ }</code>: dice cosa fa la funzione.",
+      "mission": "m3"
+    },
+    {
+      "word": "Definizione di variabile",
+      "html": "L'istruzione che crea la variabile in memoria.",
+      "mission": "m2"
+    },
+    {
+      "word": "Dichiarazione",
+      "html": "Annuncia al compilatore nome e tipo (di una variabile o di una funzione) senza crearla. Per le funzioni è il prototipo.",
+      "mission": "m2"
+    },
+    {
+      "word": "Direttiva",
+      "html": "Una riga che inizia con <code>#</code>: un ordine per il preprocessore (<code>#include</code>, <code>#define</code>, <code>#if</code>…).",
+      "mission": "m5"
+    },
+    {
+      "word": "Eseguibile",
+      "html": "Il file finale, creato dal linker, che si può avviare con <code>./nome</code>.",
+      "mission": "m0"
+    },
+    {
+      "word": "extern",
+      "html": "Parola del C che vuol dire «esiste da un'altra parte». Si usa per <b>dichiarare</b> una variabile globale creata in un altro file.",
+      "mission": "m2"
+    },
+    {
+      "word": "Espansione",
+      "html": "Quando il preprocessore sostituisce il nome di una macro con il suo testo.",
+      "mission": "m5"
+    },
+    {
+      "word": "Estensione",
+      "html": "La parte del nome di un file dopo il punto: <code>.c</code>, <code>.h</code>, <code>.o</code>. Indica il tipo di file.",
+      "mission": "m0"
+    },
+    {
+      "word": "File oggetto (.o)",
+      "html": "Codice macchina di un solo file sorgente, non ancora completo. Lo crea l'assemblatore (<code>gcc -c</code>). Non si può avviare.",
+      "mission": "m1"
+    },
+    {
+      "word": "Funzione",
+      "html": "Un gruppo di istruzioni con un nome, che svolge un compito. Riceve parametri e restituisce un valore.",
+      "mission": "m3"
+    },
+    {
+      "word": "gcc",
+      "html": "Il programma che compila il codice C. Esegue le 4 fasi: preprocessore, compilatore, assemblatore, linker.",
+      "mission": "m0"
+    },
+    {
+      "word": "Header (.h)",
+      "html": "File di intestazione: contiene prototipi. Si copia nel codice con <code>#include</code>.",
+      "mission": "m3"
+    },
+    {
+      "word": "Identificatore",
+      "html": "Il nome di una variabile o di una funzione.",
+      "mission": "m2"
+    },
+    {
+      "word": "Libreria",
+      "html": "Raccolta di funzioni già scritte e già compilate (in file oggetto), ad esempio <code>printf</code> della libreria C.",
+      "mission": "m3"
+    },
+    {
+      "word": "Linker (ld)",
+      "html": "La fase 4: unisce i file oggetto (i tuoi e quelli della libreria) e crea l'eseguibile.",
+      "mission": "m1"
+    },
+    {
+      "word": "Macro",
+      "html": "Un nome a cui colleghi un pezzo di testo con <code>#define</code>. Il preprocessore sostituisce il nome con il testo.",
+      "mission": "m5"
+    },
+    {
+      "word": "Parametro",
+      "html": "Una variabile locale di una funzione che riceve il valore passato nella chiamata.",
+      "mission": "m3"
+    },
+    {
+      "word": "Preprocessore (cpp)",
+      "html": "La fase 1: lavora sul testo. Esegue le direttive <code>#</code>, sostituisce le macro, toglie i commenti. Crea il file <code>.i</code>.",
+      "mission": "m5"
+    },
+    {
+      "word": "Protezione dell'header",
+      "html": "Tre righe intorno a un file <code>.h</code> (<code>#ifndef NOME_H</code>, <code>#define NOME_H</code>, <code>#endif</code>) che lo fanno copiare una volta sola, anche se è incluso più volte.",
+      "mission": "m5"
+    },
+    {
+      "word": "Prototipo",
+      "html": "La dichiarazione di una funzione: tipo di ritorno, nome, tipi dei parametri e <code>;</code>. Serve al compilatore per controllare le chiamate.",
+      "mission": "m3"
+    },
+    {
+      "word": "Tempo di vita",
+      "html": "Il periodo, durante l'esecuzione, in cui una variabile esiste in memoria.",
+      "mission": "m2"
+    },
+    {
+      "word": "Tipo",
+      "html": "Dice che genere di dato contiene una variabile e quanti byte occupa: <code>int</code>, <code>char</code>, <code>double</code>.",
+      "mission": "m2"
+    },
+    {
+      "word": "Undefined reference",
+      "html": "Errore del linker: una funzione è usata, ma il linker non trova il suo codice in nessun file oggetto.",
+      "mission": "m4"
+    },
+    {
+      "word": "Valore di ritorno",
+      "html": "Il risultato che una funzione restituisce con <code>return</code>.",
+      "mission": "m3"
+    },
+    {
+      "word": "Variabile globale",
+      "html": "Definita fuori da tutte le funzioni. Visibile in tutto il file (dalla sua riga in giù) e vive per tutto il programma.",
+      "mission": "m2"
+    },
+    {
+      "word": "Variabile locale",
+      "html": "Definita dentro un blocco (anche i parametri). Visibile solo nel blocco, vive solo mentre il blocco è in esecuzione.",
+      "mission": "m2"
+    },
+    {
+      "word": "Visibilità (scope)",
+      "html": "Le righe di codice in cui puoi usare il nome di una variabile.",
+      "mission": "m2"
+    },
+    {
+      "word": "Warning",
+      "html": "Un avviso del compilatore: il programma viene creato, ma probabilmente c'è un errore da correggere.",
+      "mission": "m3"
+    }
+  ]
+}

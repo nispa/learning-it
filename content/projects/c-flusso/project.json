@@ -1,0 +1,153 @@
+{
+  "id": "c-flusso",
+  "title": "Decisioni e cicli",
+  "storageKey": "learning-it-c-flusso-v1",
+  "desc": "Far scegliere al programma cosa fare, e fargli ripetere delle istruzioni. Condizioni, if, switch, cicli.",
+  "home": "\n <h1>Decisioni e cicli</h1>\n <p class=\"lead\">Finora i tuoi programmi facevano le righe una dopo l'altra, dalla prima all'ultima. Qui impari a far <b>scegliere</b> al programma quali righe fare, e a fargli <b>ripetere</b> delle righe.</p>\n <div class=\"card\" style=\"border:2px solid var(--star)\"><p style=\"margin:0\">Questo percorso viene dopo <a href=\"?progetto=c-dati#home\">Dati e operatori</a>: usa le variabili, <code>printf</code>, <code>char</code>, gli operatori <code>%</code> e <code>++</code>. Se una parola non la conosci, cercala nel <a href=\"#glossario\">Glossario</a>.</p></div>\n",
+  "footer": "Contenuti tratti e semplificati dalla dispensa <a href=\"https://github.com/TheBitPoets/2cornot2c\">2cornot2c</a>. I programmi da seguire sono disegni semplificati: il computer vero fa le stesse cose, molto più in fretta.",
+  "uses": [
+    "c-dati",
+    "c-base",
+    "ambiente"
+  ],
+  "missions": [
+    {
+      "id": "m1",
+      "num": 1,
+      "nav": "Condizioni",
+      "title": "Vero o falso",
+      "desc": "Le condizioni: confrontare due valori, e unire le condizioni con && (e), || (o), ! (non).",
+      "stars": [
+        "f1-cmp",
+        "f1-log"
+      ]
+    },
+    {
+      "id": "m2",
+      "num": 2,
+      "nav": "if / else",
+      "title": "Scegliere la strada: if ed else",
+      "desc": "if, else, else if: il programma controlla una condizione e fa solo le righe della strada giusta.",
+      "stars": [
+        "f2-if"
+      ]
+    },
+    {
+      "id": "m3",
+      "num": 3,
+      "nav": "switch",
+      "title": "Tante strade: switch",
+      "desc": "switch, case, break, default: saltare alla strada giusta secondo un valore intero.",
+      "stars": [
+        "f3-sw"
+      ]
+    },
+    {
+      "id": "m4",
+      "num": 4,
+      "nav": "while",
+      "title": "Ripetere: while e do-while",
+      "desc": "I cicli while e do-while: ripetere delle righe finché una condizione è vera.",
+      "stars": [
+        "f4-loop"
+      ]
+    },
+    {
+      "id": "m5",
+      "num": 5,
+      "nav": "for",
+      "title": "Contare i giri: for",
+      "desc": "Il ciclo for: inizio, condizione e passo sulla stessa riga. Ogni for si può scrivere con un while.",
+      "stars": [
+        "f5-for"
+      ]
+    },
+    {
+      "id": "m6",
+      "num": 6,
+      "nav": "break, continue",
+      "title": "Uscire e saltare: break e continue",
+      "desc": "break esce da un ciclo; continue salta al giro dopo.",
+      "stars": [
+        "f6-bc"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "Condizione",
+      "html": "Una domanda a cui il programma risponde sì o no, per esempio <code>x &lt; 10</code>. In C la risposta è un numero: 1 se è vera, 0 se è falsa.",
+      "mission": "m1"
+    },
+    {
+      "word": "Vero e falso",
+      "html": "In C <b>falso</b> è 0. <b>Vero</b> è ogni numero diverso da 0; un confronto vero vale 1.",
+      "mission": "m1"
+    },
+    {
+      "word": "Operatori di confronto",
+      "html": "<code>&lt;</code> minore, <code>&gt;</code> maggiore, <code>&lt;=</code> minore o uguale, <code>&gt;=</code> maggiore o uguale, <code>==</code> uguale, <code>!=</code> diverso. La dispensa li chiama <b>operatori relazionali</b>.",
+      "mission": "m1"
+    },
+    {
+      "word": "Operatori logici",
+      "html": "Uniscono o capovolgono le condizioni. <code>&amp;&amp;</code> (e): vera solo se tutte e due sono vere. <code>||</code> (o): vera se almeno una è vera. <code>!</code> (non): capovolge, il vero diventa falso.",
+      "mission": "m1"
+    },
+    {
+      "word": "if, else",
+      "html": "<code>if (condizione) { … }</code>: le righe tra le graffe si fanno solo se la condizione è vera. Con <code>else { … }</code> dopo: le righe dell'else si fanno solo se è falsa.",
+      "mission": "m2"
+    },
+    {
+      "word": "else if",
+      "html": "Una scelta tra più strade: <code>if (…) { … } else if (…) { … } else { … }</code>. Si controllano le condizioni in ordine; si fa solo la strada della prima vera.",
+      "mission": "m2"
+    },
+    {
+      "word": "switch, case",
+      "html": "<code>switch (valore) { case 1: … }</code>: il programma salta al <code>case</code> che ha lo stesso valore. Il valore deve essere un numero intero (anche un <code>char</code>).",
+      "mission": "m3"
+    },
+    {
+      "word": "break",
+      "html": "Esce subito dallo <code>switch</code> o dal ciclo in cui si trova. Senza <code>break</code>, in uno switch si continua con le righe del case dopo.",
+      "mission": "m3"
+    },
+    {
+      "word": "default",
+      "html": "Nello <code>switch</code>, la strada da fare quando nessun <code>case</code> ha il valore giusto. Si può non scrivere.",
+      "mission": "m3"
+    },
+    {
+      "word": "Ciclo",
+      "html": "Un gruppo di righe che il programma ripete. Ogni ripetizione è un <b>giro</b> (la dispensa dice <i>iterazione</i>). In inglese <i>loop</i>.",
+      "mission": "m4"
+    },
+    {
+      "word": "while",
+      "html": "<code>while (condizione) { … }</code>: controlla la condizione; se è vera fa le righe tra le graffe e torna a controllare. Se è falsa già all'inizio, non fa nessun giro.",
+      "mission": "m4"
+    },
+    {
+      "word": "do-while",
+      "html": "<code>do { … } while (condizione);</code>: come il <code>while</code>, ma la condizione si controlla alla fine del giro. Quindi fa sempre almeno un giro.",
+      "mission": "m4"
+    },
+    {
+      "word": "Ciclo infinito",
+      "html": "Un ciclo la cui condizione resta sempre vera: non finisce mai. Nel terminale si ferma con Ctrl+C.",
+      "mission": "m4"
+    },
+    {
+      "word": "for",
+      "html": "<code>for (inizio; condizione; passo) { … }</code>: un ciclo con le tre parti sulla stessa riga. L'inizio si fa una volta; la condizione prima di ogni giro; il passo alla fine di ogni giro.",
+      "mission": "m5"
+    },
+    {
+      "word": "continue",
+      "html": "In un ciclo, salta il resto del giro e passa subito al giro dopo (nel <code>for</code>, prima fa il passo).",
+      "mission": "m6"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "c-strutture",
+  "title": "Matrici e strutture",
+  "storageKey": "learning-it-c-strutture-v1",
+  "desc": "Tabelle di valori (le matrici), liste di stringhe, e dati fatti di più parti (le strutture).",
+  "home": "\n <h1>Matrici e strutture</h1>\n <p class=\"lead\">Finora una variabile era un valore, o una fila di valori dello stesso tipo. Qui impari le <b>tabelle</b> (righe e colonne: le matrici), le <b>liste di stringhe</b>, e le <b>strutture</b>: dati fatti di più parti, anche di tipo diverso, come una scheda con delle caselle.</p>\n <div class=\"card\" style=\"border:2px solid var(--star)\"><p style=\"margin:0\">Questo percorso viene dopo <a href=\"?progetto=c-memoria#home\">Funzioni e memoria</a>: usa i vettori, i puntatori, le stringhe, <code>malloc</code> e <code>free</code>, e il passaggio per indirizzo. Se una parola non la conosci, cercala nel <a href=\"#glossario\">Glossario</a>.</p></div>\n",
+  "footer": "Contenuti tratti e semplificati dalla dispensa <a href=\"https://github.com/TheBitPoets/2cornot2c\">2cornot2c</a>. Gli indirizzi dei disegni sono piccoli e in ordine, per leggerli bene: sul computer vero sono numeri lunghi e cambiano a ogni avvio.",
+  "uses": [
+    "c-memoria",
+    "c-puntatori",
+    "c-flusso",
+    "c-dati",
+    "c-base",
+    "ambiente"
+  ],
+  "missions": [
+    {
+      "id": "m1",
+      "num": 1,
+      "nav": "Matrici",
+      "title": "Matrici: righe e colonne",
+      "desc": "Una matrice ha due indici, riga e colonna. In memoria è una fila sola: prima la riga 0, poi la riga 1.",
+      "stars": [
+        "h1-mat"
+      ]
+    },
+    {
+      "id": "m2",
+      "num": 2,
+      "nav": "Liste di stringhe",
+      "title": "Liste di stringhe",
+      "desc": "Una lista di parole: con un vettore di puntatori (ogni parola lunga quanto serve) o con una matrice di char (righe tutte uguali).",
+      "stars": [
+        "h2-liste"
+      ]
+    },
+    {
+      "id": "m3",
+      "num": 3,
+      "nav": "Matrici con malloc",
+      "title": "Matrici con malloc",
+      "desc": "Una matrice chiesta mentre il programma gira: un vettore di puntatori, e una riga chiesta con malloc per ognuno. Poi free, nell'ordine giusto.",
+      "stars": [
+        "h3-dyn"
+      ]
+    },
+    {
+      "id": "m4",
+      "num": 4,
+      "nav": "struct",
+      "title": "Strutture: dati fatti di più parti",
+      "desc": "Una struct raggruppa campi anche di tipo diverso. Il punto sceglie un campo; con un puntatore, la freccia ->.",
+      "stars": [
+        "h4-struct"
+      ]
+    },
+    {
+      "id": "m5",
+      "num": 5,
+      "nav": "struct e funzioni",
+      "title": "Strutture e funzioni",
+      "desc": "Una struttura passata per valore viene copiata tutta; con l'indirizzo la funzione la può cambiare, e si copiano solo 8 byte.",
+      "stars": [
+        "h5-sfun"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "Matrice",
+      "html": "Un vettore con due indici, righe e colonne: <code>int tab[2][3];</code> ha 2 righe e 3 colonne. La dispensa la chiama anche <b>array bidimensionale</b>. In memoria è una fila sola: prima tutta la riga 0, poi la riga 1.",
+      "mission": "m1"
+    },
+    {
+      "word": "Indice di riga, indice di colonna",
+      "html": "In <code>tab[i][j]</code>, i sceglie la riga e j la colonna. Tutti e due partono da 0.",
+      "mission": "m1"
+    },
+    {
+      "word": "Vettore di puntatori",
+      "html": "Un vettore i cui elementi sono puntatori, per esempio <code>const char *colori[3]</code>: tre indirizzi di stringhe, che possono essere lunghe in modo diverso.",
+      "mission": "m2"
+    },
+    {
+      "word": "Puntatore a puntatore",
+      "html": "Un puntatore che contiene l'indirizzo di un altro puntatore: <code>char **lista</code>. Serve, per esempio, per un vettore di puntatori chiesto con malloc.",
+      "mission": "m3"
+    },
+    {
+      "word": "Struttura (struct)",
+      "html": "Un tipo nuovo fatto di più parti, anche di tipo diverso: <code>struct punto { int x; int y; };</code>. Ogni parte si chiama <b>campo</b>.",
+      "mission": "m4"
+    },
+    {
+      "word": "Campo",
+      "html": "Una parte di una struttura, con il suo tipo e il suo nome: in <code>struct punto</code>, x e y sono campi.",
+      "mission": "m4"
+    },
+    {
+      "word": "Operatore . (punto)",
+      "html": "Sceglie un campo di una variabile struttura: <code>a.x</code>.",
+      "mission": "m4"
+    },
+    {
+      "word": "Operatore ->",
+      "html": "Sceglie un campo attraverso un puntatore a struttura: <code>pa-&gt;x</code>, che vuol dire <code>(*pa).x</code>.",
+      "mission": "m4"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "sistema-operativo",
+  "title": "Il sistema operativo",
+  "storageKey": "learning-it-sistema-operativo-v1",
+  "desc": "Il programma che gestisce tutti gli altri: processi, memoria, file, utenti e permessi.",
+  "home": "\n <h1>Il sistema operativo</h1>\n <p class=\"lead\">Quando accendi il computer, il primo programma vero che parte è il <b>sistema operativo</b> (<a href=\"?progetto=computer#m3\">Prima di sedersi, Missione 3</a>). Windows, Linux, macOS, Android: cambiano l'aspetto, ma fanno lo stesso lavoro. Qui scopri quale.</p>\n <div class=\"card\" style=\"border:2px solid var(--star)\"><p style=\"margin:0\">Questo percorso viene dopo <a href=\"?progetto=computer#home\">Prima di sedersi</a>, e prima del <a href=\"?progetto=ambiente#home\">Laboratorio</a>, dove userai Linux. Se una parola non la conosci, cercala nel <a href=\"#glossario\">Glossario</a>.</p></div>\n",
+  "footer": "I disegni sono semplificati: un sistema operativo vero ha molte più parti. Questo percorso non viene dalla dispensa del corso.",
+  "uses": [
+    "computer"
+  ],
+  "missions": [
+    {
+      "id": "m1",
+      "num": 1,
+      "nav": "Cos'è",
+      "title": "Cos'è il sistema operativo",
+      "desc": "Il programma in mezzo tra i programmi e l'hardware: riceve le richieste, controlla, usa i driver.",
+      "stars": [
+        "so1-ruolo"
+      ]
+    },
+    {
+      "id": "m2",
+      "num": 2,
+      "nav": "Processi",
+      "title": "Programmi e processi",
+      "desc": "Un programma aperto diventa un processo. Una sola CPU per tanti processi: lo scheduler dà i turni.",
+      "stars": [
+        "so2-proc"
+      ]
+    },
+    {
+      "id": "m3",
+      "num": 3,
+      "nav": "Memoria",
+      "title": "La memoria dei programmi",
+      "desc": "Il sistema operativo dà a ogni processo la sua zona di RAM, la protegge, e quando finisce usa il disco (swap).",
+      "stars": [
+        "so3-mem"
+      ]
+    },
+    {
+      "id": "m4",
+      "num": 4,
+      "nav": "File",
+      "title": "File e cartelle",
+      "desc": "Cosa fa il sistema operativo con i file: i blocchi del disco, il file system, l'estensione, il percorso, il Cestino.",
+      "stars": [
+        "so4-file"
+      ]
+    },
+    {
+      "id": "m5",
+      "num": 5,
+      "nav": "Utenti",
+      "title": "Utenti e permessi",
+      "desc": "Ogni utente ha i suoi file; il sistema operativo controlla chi può leggere, scrivere, eseguire. L'amministratore può tutto.",
+      "stars": [
+        "so5-user"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "Sistema operativo",
+      "html": "Il programma che gestisce il computer: fa partire gli altri programmi, divide la CPU e la memoria tra loro, tiene i file, parla con le periferiche. Windows, Linux, macOS, Android sono sistemi operativi.",
+      "mission": "m1"
+    },
+    {
+      "word": "Kernel",
+      "html": "Il cuore del sistema operativo: la parte che comanda davvero la CPU, la memoria e le periferiche.",
+      "mission": "m1"
+    },
+    {
+      "word": "Driver",
+      "html": "Un pezzo del sistema operativo che sa parlare con una periferica precisa: la stampante, la scheda audio, il disco.",
+      "mission": "m1"
+    },
+    {
+      "word": "Chiamata di sistema",
+      "html": "Una richiesta di un programma al sistema operativo: «scrivi questo file», «suona questo», «dammi memoria».",
+      "mission": "m1"
+    },
+    {
+      "word": "Processo",
+      "html": "Un programma in esecuzione, con la sua memoria. Lo stesso programma aperto due volte fa due processi.",
+      "mission": "m2"
+    },
+    {
+      "word": "Multitasking",
+      "html": "Più processi che vanno «insieme»: la CPU fa un pezzetto di ognuno, a turno, così in fretta che sembrano andare tutti nello stesso momento.",
+      "mission": "m2"
+    },
+    {
+      "word": "Scheduler",
+      "html": "La parte del sistema operativo che decide a chi tocca la CPU, e per quanto.",
+      "mission": "m2"
+    },
+    {
+      "word": "Memoria virtuale",
+      "html": "Ogni processo vede una sua memoria tutta per sé; il sistema operativo decide dove sta davvero, in RAM o, se la RAM è piena, sul disco (swap).",
+      "mission": "m3"
+    },
+    {
+      "word": "Swap",
+      "html": "Una parte del disco usata come RAM di riserva quando la RAM è piena. Funziona, ma è molto più lenta.",
+      "mission": "m3"
+    },
+    {
+      "word": "File system",
+      "html": "Il modo in cui il sistema operativo organizza i file sul disco: nomi, cartelle, e dove sta ogni pezzo di ogni file.",
+      "mission": "m4"
+    },
+    {
+      "word": "Estensione",
+      "html": "La parte del nome di un file dopo il punto: .jpg, .txt, .c. Dice al sistema operativo con quale programma aprirlo.",
+      "mission": "m4"
+    },
+    {
+      "word": "Amministratore",
+      "html": "Un utente che può cambiare tutto il computer: installare programmi, toccare i file di sistema. In Linux si chiama root.",
+      "mission": "m5"
+    },
+    {
+      "word": "Permessi",
+      "html": "Le regole su chi può leggere, scrivere o eseguire un file.",
+      "mission": "m5"
+    }
+  ]
+}

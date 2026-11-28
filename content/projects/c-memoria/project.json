@@ -1,0 +1,124 @@
+{
+  "id": "c-memoria",
+  "title": "Funzioni e memoria",
+  "storageKey": "learning-it-c-memoria-v1",
+  "desc": "Passare dati alle funzioni (copie e indirizzi), e chiedere memoria mentre il programma gira, con malloc e free.",
+  "home": "\n <h1>Funzioni e memoria</h1>\n <p class=\"lead\">Quando chiami una funzione, il computer le prepara un pezzo di memoria tutto suo. Qui vedi <b>dove</b> stanno le variabili mentre il programma gira, come una funzione può cambiare le variabili di chi la chiama, e come si chiede memoria nuova con <code>malloc</code>.</p>\n <div class=\"card\" style=\"border:2px solid var(--star)\"><p style=\"margin:0\">Questo percorso viene dopo <a href=\"?progetto=c-puntatori#home\">Puntatori, vettori e stringhe</a>. Usa anche quello che sai sulle funzioni da <a href=\"?progetto=c-base#m3\">C-Quest, Missione 3</a>: prototipo, definizione, chiamata, <code>return</code>. Se una parola non la conosci, cercala nel <a href=\"#glossario\">Glossario</a>.</p></div>\n",
+  "footer": "Contenuti tratti e semplificati dalla dispensa <a href=\"https://github.com/TheBitPoets/2cornot2c\">2cornot2c</a>. Gli indirizzi dei disegni sono piccoli e in ordine, per leggerli bene: sul computer vero sono numeri lunghi e cambiano a ogni avvio.",
+  "uses": [
+    "c-puntatori",
+    "c-flusso",
+    "c-dati",
+    "c-base",
+    "ambiente"
+  ],
+  "missions": [
+    {
+      "id": "m1",
+      "num": 1,
+      "nav": "Copie e stack",
+      "title": "Le copie e lo stack",
+      "desc": "Dove sta la copia di un parametro: una scatola nuova nella zona della funzione, che sparisce quando la funzione finisce.",
+      "stars": [
+        "g1-copia"
+      ]
+    },
+    {
+      "id": "m2",
+      "num": 2,
+      "nav": "Passare l'indirizzo",
+      "title": "Passare l'indirizzo",
+      "desc": "Il passaggio per indirizzo: con un parametro puntatore, una funzione può cambiare la variabile di chi la chiama.",
+      "stars": [
+        "g2-ind"
+      ]
+    },
+    {
+      "id": "m3",
+      "num": 3,
+      "nav": "Vettori e const",
+      "title": "Vettori alle funzioni, e const",
+      "desc": "Un vettore passato a una funzione: si passa l'indirizzo del primo elemento, non i valori. const per non cambiarlo.",
+      "stars": [
+        "g3-vet"
+      ]
+    },
+    {
+      "id": "m4",
+      "num": 4,
+      "nav": "malloc e free",
+      "title": "Memoria su richiesta: malloc e free",
+      "desc": "Chiedere memoria mentre il programma gira, con malloc, controllare NULL, e restituirla con free.",
+      "stars": [
+        "g4-heap"
+      ]
+    },
+    {
+      "id": "m5",
+      "num": 5,
+      "nav": "Le zone",
+      "title": "Le zone della memoria",
+      "desc": "Text, data, BSS, heap e stack: dove sta ogni cosa di un programma. Le variabili static, che durano per tutto il programma.",
+      "stars": [
+        "g5-zone"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "Chiamante",
+      "html": "La funzione che ne chiama un'altra. In <code>int r = somma(a, b);</code> dentro <code>main</code>, il chiamante è <code>main</code>.",
+      "mission": "m1"
+    },
+    {
+      "word": "Stack",
+      "html": "La zona della memoria dove stanno le variabili locali e i parametri. Quando chiami una funzione, il computer le prepara un pezzo di stack; quando la funzione finisce, quel pezzo sparisce.",
+      "mission": "m1"
+    },
+    {
+      "word": "Passaggio per valore",
+      "html": "Il modo normale del C: il parametro riceve una <b>copia</b> del valore. Se la funzione cambia la copia, la variabile del chiamante non cambia.",
+      "mission": "m1"
+    },
+    {
+      "word": "Passaggio per indirizzo",
+      "html": "Passare a una funzione l'<b>indirizzo</b> di una variabile (<code>f(&amp;x)</code>), in un parametro puntatore. Con <code>*</code> la funzione può cambiare la variabile del chiamante.",
+      "mission": "m2"
+    },
+    {
+      "word": "Heap",
+      "html": "La zona della memoria da cui arriva la memoria chiesta con <code>malloc</code>. Resta finché non la restituisci con <code>free</code>.",
+      "mission": "m4"
+    },
+    {
+      "word": "malloc",
+      "html": "Una funzione di <code>stdlib.h</code>: <code>malloc(n)</code> chiede n byte di memoria nell'heap e restituisce l'indirizzo del primo. Se non ci riesce, restituisce NULL.",
+      "mission": "m4"
+    },
+    {
+      "word": "free",
+      "html": "Una funzione di <code>stdlib.h</code>: <code>free(p)</code> restituisce la memoria chiesta con <code>malloc</code>. Dopo, p non va più usato con <code>*</code> o <code>[]</code>.",
+      "mission": "m4"
+    },
+    {
+      "word": "Allocazione dinamica",
+      "html": "Chiedere memoria mentre il programma gira (con <code>malloc</code>), per esempio quando la grandezza di un vettore si sa solo dopo l'avvio. Il contrario è l'allocazione <b>statica</b>, decisa quando compili.",
+      "mission": "m4"
+    },
+    {
+      "word": "Memory leak",
+      "html": "Memoria chiesta con <code>malloc</code> e mai restituita con <code>free</code>: resta occupata finché il programma non finisce. In italiano «perdita di memoria».",
+      "mission": "m4"
+    },
+    {
+      "word": "Zone della memoria",
+      "html": "Le parti in cui il sistema operativo divide la memoria di un programma: <b>text</b> (le istruzioni), <b>data</b> e <b>BSS</b> (variabili globali e <code>static</code>), <b>heap</b>, <b>stack</b>. La dispensa le chiama <i>sezioni</i> o <i>segmenti</i>.",
+      "mission": "m5"
+    },
+    {
+      "word": "static (dentro una funzione)",
+      "html": "<code>static int n;</code> in una funzione: una variabile che si vede solo lì dentro, ma non sta nello stack. Nasce all'avvio del programma, parte da 0 e tiene il suo valore da una chiamata all'altra.",
+      "mission": "m5"
+    }
+  ]
+}

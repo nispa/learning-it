@@ -1,0 +1,216 @@
+{
+  "id": "ambiente",
+  "title": "Il laboratorio · il computer del corso",
+  "storageKey": "learning-it-ambiente-v1",
+  "desc": "Il computer che il docente ha preparato per il corso, il terminale, com'è fatto un comando, vim.",
+  "home": "\n <h1>Il laboratorio</h1>\n <p class=\"lead\">Prima di programmare servono gli attrezzi: il computer del corso, il terminale e un editor per scrivere i file. Ci sono 4 missioni. Ogni missione ha la stessa struttura: <b>1.</b> cosa imparerai, <b>2.</b> spiegazione, <b>3.</b> prove, <b>4.</b> riquadro giallo «Ricorda».</p>\n <div class=\"grid2\">\n  <div class=\"card\"><h3 style=\"margin-top:0\">Questo percorso serve a tutti gli altri</h3>\n   <p style=\"margin:0\">Qui non c'è ancora il linguaggio C. Impari a usare il computer del corso. Lo userai in <b>tutti</b> i percorsi che vengono dopo. Se trovi una parola che non conosci, cercala nel <a href=\"#glossario\">Glossario</a>.</p></div>\n </div>\n",
+  "footer": "Contenuti tratti e semplificati dalla dispensa <a href=\"https://github.com/TheBitPoets/2cornot2c\">2cornot2c</a> (Introduzione e Installare l'ambiente di sviluppo). Il terminale di questa pagina è una simulazione.",
+  "uses": [
+    "computer"
+  ],
+  "importStars": {
+    "from": "cquest-v1",
+    "ids": [
+      "m0-nav",
+      "m0-make",
+      "m0-vim"
+    ]
+  },
+  "missions": [
+    {
+      "id": "m1",
+      "num": 1,
+      "nav": "Il computer",
+      "title": "Il computer del corso",
+      "desc": "Il PC e la macchina virtuale, come avviare l'ambiente, dove restano i tuoi file.",
+      "stars": [
+        "amb-strati",
+        "amb-menu",
+        "amb-file"
+      ]
+    },
+    {
+      "id": "m2",
+      "num": 2,
+      "nav": "Terminale",
+      "title": "Il terminale",
+      "desc": "Le cartelle, i percorsi, il «tu sei qui» e i comandi per muoversi e lavorare con i file.",
+      "stars": [
+        "amb-albero",
+        "amb-qui",
+        "m0-nav",
+        "m0-make",
+        "amb-vero"
+      ]
+    },
+    {
+      "id": "m3",
+      "num": 3,
+      "nav": "Comandi",
+      "title": "Com'è fatto un comando",
+      "desc": "Un comando è una frase: programma, opzioni, argomenti. E come il terminale legge le parole.",
+      "stars": [
+        "amb-parts",
+        "amb-cmd"
+      ]
+    },
+    {
+      "id": "m4",
+      "num": 4,
+      "nav": "vim",
+      "title": "vim: quanto basta",
+      "desc": "Le tre modalità di vim, e come si scrive, si salva e si esce.",
+      "stars": [
+        "amb-modi",
+        "m0-vim"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "Argomento",
+      "html": "In un comando, una parola che non è il programma e non è un'opzione. Di solito è un file o una cartella su cui lavorare.",
+      "mission": "m3"
+    },
+    {
+      "word": "cat",
+      "html": "Comando che mostra sullo schermo il contenuto di un file di testo, senza modificarlo.",
+      "mission": "m2"
+    },
+    {
+      "word": "Cartella (directory)",
+      "html": "Un contenitore di file. Nel terminale sei sempre dentro una cartella, e i comandi lavorano lì.",
+      "mission": "m2"
+    },
+    {
+      "word": "Cartella condivisa",
+      "html": "Una cartella che si vede sia dal PC sia dalla macchina virtuale. Sono gli stessi file: se ne cambi uno da una parte, cambia anche dall'altra. Nel corso sono <code>/lab</code> e <code>/lab2</code>.",
+      "mission": "m1"
+    },
+    {
+      "word": "Cartella personale (casa)",
+      "html": "La tua cartella, <code>/home/vagrant</code>. Si scrive anche <code>~</code>. <code>cd</code> da solo ti riporta lì.",
+      "mission": "m2"
+    },
+    {
+      "word": "cd",
+      "html": "Comando che cambia la cartella in cui sei (da <i>change directory</i>). <code>cd ..</code> sale di una cartella, <code>cd</code> da solo torna a casa.",
+      "mission": "m2"
+    },
+    {
+      "word": "clear",
+      "html": "Comando che pulisce lo schermo del terminale. I file non cambiano.",
+      "mission": "m2"
+    },
+    {
+      "word": "Comando",
+      "html": "Un ordine scritto nel terminale: una riga di parole separate da spazi. La prima parola è il programma da avviare.",
+      "mission": "m3"
+    },
+    {
+      "word": "cp",
+      "html": "Comando che copia un file (da <i>copy</i>).",
+      "mission": "m2"
+    },
+    {
+      "word": "Editor di testo",
+      "html": "Programma per scrivere e modificare file di testo, ad esempio vim o nano.",
+      "mission": "m4"
+    },
+    {
+      "word": "Linux",
+      "html": "Un sistema operativo, come Windows. È quello che usano i programmatori del corso.",
+      "mission": "m1"
+    },
+    {
+      "word": "ls",
+      "html": "Comando che elenca i file della cartella in cui ti trovi (da <i>list</i>). Con l'opzione <code>-l</code> mostra anche dimensione e data.",
+      "mission": "m2"
+    },
+    {
+      "word": "Macchina virtuale (VM)",
+      "html": "Un computer simulato da un programma, dentro il tuo PC. Nel corso è un computer con Ubuntu, simulato da VirtualBox.",
+      "mission": "m1"
+    },
+    {
+      "word": "Menu testuale (TUI)",
+      "html": "Un menu fatto solo di testo, che si usa con la tastiera: frecce per scegliere, Invio per aprire. Il menu «Ambiente 2cornot2c» è così.",
+      "mission": "m1"
+    },
+    {
+      "word": "mkdir",
+      "html": "Comando che crea una cartella nuova (da <i>make directory</i>).",
+      "mission": "m2"
+    },
+    {
+      "word": "Modalità (vim)",
+      "html": "vim ha la modalità normale (i tasti sono comandi), inserimento (i tasti scrivono, si entra con <code>i</code>) e la riga dei comandi (si apre con <code>:</code>).",
+      "mission": "m4"
+    },
+    {
+      "word": "mv",
+      "html": "Comando che sposta o rinomina un file (da <i>move</i>).",
+      "mission": "m2"
+    },
+    {
+      "word": "Opzione",
+      "html": "In un comando, una parola che inizia con <code>-</code>. Cambia il modo in cui il programma lavora, ad esempio <code>-l</code> in <code>ls -l</code>.",
+      "mission": "m3"
+    },
+    {
+      "word": "Percorso",
+      "html": "La strada per arrivare a un file: nomi di cartelle separati da <code>/</code>. Assoluto se inizia con <code>/</code>, relativo se parte da dove sei.",
+      "mission": "m2"
+    },
+    {
+      "word": "Prompt",
+      "html": "Il simbolo <code>$</code> nel terminale: vuol dire «pronto, scrivi un comando».",
+      "mission": "m2"
+    },
+    {
+      "word": "pwd",
+      "html": "Comando che dice in quale cartella ti trovi (da <i>print working directory</i>).",
+      "mission": "m2"
+    },
+    {
+      "word": "Radice",
+      "html": "La cartella più esterna di tutte, scritta <code>/</code>. Tutte le altre sono dentro di lei.",
+      "mission": "m2"
+    },
+    {
+      "word": "rm",
+      "html": "Comando che cancella un file (da <i>remove</i>). Nel terminale non c'è il cestino: il file sparisce per sempre.",
+      "mission": "m2"
+    },
+    {
+      "word": "Sistema operativo",
+      "html": "Il programma principale di un computer: lo fa partire e fa funzionare tutti gli altri programmi. Windows e Linux sono sistemi operativi.",
+      "mission": "m1"
+    },
+    {
+      "word": "Terminale",
+      "html": "Finestra in cui dai ordini al computer scrivendo comandi.",
+      "mission": "m2"
+    },
+    {
+      "word": "touch",
+      "html": "Comando che crea un file vuoto (o aggiorna la data di un file che esiste già).",
+      "mission": "m2"
+    },
+    {
+      "word": "Ubuntu",
+      "html": "Una versione di Linux. È il sistema operativo della macchina virtuale del corso.",
+      "mission": "m1"
+    },
+    {
+      "word": "vim",
+      "html": "Un editor di testo che funziona dentro il terminale.",
+      "mission": "m4"
+    },
+    {
+      "word": "VirtualBox",
+      "html": "Il programma, installato sul PC, che fa funzionare la macchina virtuale.",
+      "mission": "m1"
+    }
+  ]
+}

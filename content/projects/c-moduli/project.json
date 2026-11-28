@@ -1,0 +1,111 @@
+{
+  "id": "c-moduli",
+  "title": "Programmi in più file",
+  "storageKey": "learning-it-c-moduli-v1",
+  "desc": "Dividere un programma in moduli: chi vede cosa fra i file, gli errori del linker, e cercare gli errori con un debugger.",
+  "home": "\n <h1>Programmi in più file</h1>\n <p class=\"lead\">Un programma vero è fatto di tanti file <code>.c</code>. Qui impari <b>chi vede cosa</b> fra un file e l'altro (<code>extern</code> e <code>static</code>), a leggere gli <b>errori del linker</b>, e a usare un <b>debugger</b>: un programma che ferma il tuo, una riga alla volta, per guardarci dentro.</p>\n <div class=\"card\" style=\"border:2px solid var(--star)\"><p style=\"margin:0\">Questo percorso viene dopo <a href=\"?progetto=c-strutture#home\">Matrici e strutture</a>. Usa soprattutto due cose di <a href=\"?progetto=c-base#home\">C-Quest</a>: globali e <code>extern</code> (<a href=\"?progetto=c-base#m2\">Missione 2</a>), e la compilazione di più file con <code>gcc</code> (<a href=\"?progetto=c-base#m4\">Missione 4</a>). Se una parola non la conosci, cercala nel <a href=\"#glossario\">Glossario</a>.</p></div>\n",
+  "footer": "Contenuti tratti e semplificati dalla dispensa <a href=\"https://github.com/TheBitPoets/2cornot2c\">2cornot2c</a>. Il debugger delle missioni 4 e 5 è una simulazione: conosce solo i comandi che servono, e i suoi messaggi sono quelli di GDB, un po' accorciati.",
+  "uses": [
+    "c-strutture",
+    "c-memoria",
+    "c-puntatori",
+    "c-flusso",
+    "c-dati",
+    "c-base",
+    "ambiente"
+  ],
+  "missions": [
+    {
+      "id": "m1",
+      "num": 1,
+      "nav": "extern",
+      "title": "Una variabile per due file",
+      "desc": "Una globale si definisce in un file solo; gli altri file la usano con extern. È la stessa scatola, non una copia.",
+      "stars": [
+        "k1-ext"
+      ]
+    },
+    {
+      "id": "m2",
+      "num": 2,
+      "nav": "static",
+      "title": "static: solo in questo file",
+      "desc": "Con static davanti, una globale o una funzione resta nel suo file: gli altri file non la vedono, e possono usare lo stesso nome.",
+      "stars": [
+        "k2-static"
+      ]
+    },
+    {
+      "id": "m3",
+      "num": 3,
+      "nav": "Linker",
+      "title": "Gli errori del linker",
+      "desc": "Errori del compilatore, file per file, ed errori del linker: undefined reference e multiple definition. Nel .h solo annunci.",
+      "stars": [
+        "k3-link"
+      ]
+    },
+    {
+      "id": "m4",
+      "num": 4,
+      "nav": "GDB",
+      "title": "Il debugger: fermarsi e guardare",
+      "desc": "Con GDB fermi il programma dove vuoi (breakpoint), vai avanti una riga alla volta e guardi le variabili.",
+      "stars": [
+        "k4-gdb"
+      ]
+    },
+    {
+      "id": "m5",
+      "num": 5,
+      "nav": "Caccia all'errore",
+      "title": "Caccia all'errore in più file",
+      "desc": "Un programma in due file stampa un numero sbagliato. Con GDB ti fermi nella funzione dell'altro file, guardi i valori e trovi la riga sbagliata.",
+      "stars": [
+        "k5-bug"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "Modulo",
+      "html": "Un pezzo di programma su un argomento: un file <code>.c</code> con le funzioni e i dati, più un file <code>.h</code> con lo stesso nome, con i prototipi e le dichiarazioni per gli altri file.",
+      "mission": "m1"
+    },
+    {
+      "word": "Linkage",
+      "html": "Dice se un nome (di una variabile globale o di una funzione) si può usare anche dagli altri file del programma. <b>External</b>: sì. <b>Internal</b>: solo nel suo file. Le variabili locali non hanno linkage.",
+      "mission": "m1"
+    },
+    {
+      "word": "static (fuori dalle funzioni)",
+      "html": "Davanti a una variabile globale o a una funzione: quel nome resta <b>solo nel suo file</b> (internal linkage). Gli altri file non lo vedono, e possono usare lo stesso nome per altre cose.",
+      "mission": "m2"
+    },
+    {
+      "word": "Multiple definition",
+      "html": "Errore del linker: «definizione doppia». Due file oggetto definiscono la stessa variabile globale o la stessa funzione, e il linker non sa quale usare.",
+      "mission": "m3"
+    },
+    {
+      "word": "Debugger",
+      "html": "Un programma che fa partire il tuo e lo ferma dove vuoi tu, per guardare la riga a cui è arrivato e il valore delle variabili.",
+      "mission": "m4"
+    },
+    {
+      "word": "GDB",
+      "html": "GNU Debugger: il debugger che c'è nella macchina del corso. Si avvia con <code>gdb ./programma</code>; i comandi si scrivono dopo <code>(gdb)</code>.",
+      "mission": "m4"
+    },
+    {
+      "word": "Breakpoint",
+      "html": "Un punto in cui il debugger ferma il programma, <b>prima</b> di eseguire quella riga. In GDB: <code>break main</code> o <code>break 5</code>.",
+      "mission": "m4"
+    },
+    {
+      "word": "Opzione -g",
+      "html": "<code>gcc -g</code> mette nell'eseguibile le informazioni per il debugger: i numeri delle righe e i nomi delle variabili.",
+      "mission": "m4"
+    }
+  ]
+}

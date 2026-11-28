@@ -1,6 +1,6 @@
 # Piano di lavoro
 
-Stato al 27/11/2026. Si lavora un task alla volta, nell'ordine. Un task è finito quando:
+Stato al 28/11/2026. Si lavora un task alla volta, nell'ordine. Un task è finito quando:
 `npm test` è verde, la pagina è provata nel browser (sbagliando apposta, tema chiaro e scuro,
 larghezza da telefono, solo tastiera) e la console è vuota.
 
@@ -146,10 +146,10 @@ Per chi impara il C++ partendo da questo progetto. Fonte: lo standard del C++ e 
   `not declared in this scope`, `()` = nessun parametro), overloading con `area` (`cpp2-over`), copia
   e riferimento con «Avanti» e verifiche su `azzera(int &a, int b)` (`cpp2-ref`), prova sulla macchina
   vera con `scambia.cpp`. Negli Approfondimenti: la `&` con due significati, valori predefiniti, C23.
-- [ ] **TC.5 M3 · Tipi e testo**: `bool`, `std::string` rispetto al testo del C, `const`.
+- [x] **TC.5 M3 · Tipi e testo**: `bool`, `std::string` rispetto al testo del C, `const`.
   Dopo il percorso C «Dati e operatori».
-- [ ] **TC.6 M4 · Memoria**: `new`/`delete` rispetto a `malloc`/`free`. Dopo i percorsi sui puntatori.
-- [ ] **TC.7 M5 · Classi e oggetti**: una `struct` con le sue funzioni. Dopo «Matrici e strutture».
+- [x] **TC.6 M4 · Memoria**: `new`/`delete` rispetto a `malloc`/`free`. Dopo i percorsi sui puntatori.
+- [x] **TC.7 M5 · Classi e oggetti**: una `struct` con le sue funzioni. Dopo «Matrici e strutture».
 
 ## Fase 2 · Prima di sedersi (computer) più grande
 
@@ -157,7 +157,7 @@ La dispensa non ha un capitolo sull'hardware: qui si prepara il terreno per il l
 «Rappresentazione delle informazioni» (bit, byte, celle di memoria), che arriva con il percorso
 C «Dati e operatori». Una metafora per missione, dichiarata. M1 usa la cucina: le altre missioni ne usano altre.
 
-- [ ] **T2.1 M2 · Il viaggio di un programma.** Cosa succede quando apri un programma: il disco
+- [x] **T2.1 M2 · Il viaggio di un programma.** Cosa succede quando apri un programma: il disco
   manda il programma alla RAM, la CPU lo esegue, la scheda video manda l'immagine al monitor. Si segue con «Avanti» sul disegno
   `LI.pcSvg.inside()`, e le frecce mostrano il percorso dei dati. Verifiche: «clicca dove va il programma
   quando lo apri», «salvi: clicca dove va il file». Il sistema operativo compare come il programma che
@@ -188,14 +188,34 @@ catalogo, test), poi una missione per task.
   - [x] **T3.1.4 M4 · Cambiare tipo**: cast esplicito e implicito, estensione e troncamento.
   - [x] **T3.1.5 M5 · Il tipo `char`**: un carattere è un numero (ASCII), `%c`.
   - [x] **T3.1.6 M6 · Costanti e operatori**: `=`, `+ - * /`, divisione intera, `%`, `++ --`, `sizeof`.
-- [ ] **T3.2 Decisioni e cicli**: `if`/`else`, condizioni, `for`, `while`, `do-while`, `switch`,
+- [x] **T3.2 Decisioni e cicli**: `if`/`else`, condizioni, `for`, `while`, `do-while`, `switch`,
   `break`/`continue`.
-- [ ] **T3.3 Puntatori, vettori e stringhe.**
-- [ ] **T3.4 Funzioni e memoria**: passaggio per indirizzo (quello per valore è già in c-base M3), classi di memorizzazione
+- [x] **T3.3 Puntatori, vettori e stringhe.**
+- [x] **T3.4 Funzioni e memoria**: passaggio per indirizzo (quello per valore è già in c-base M3), classi di memorizzazione
   (`static`, `extern`, linkage), allocazione dinamica.
-- [ ] **T3.5 Matrici e strutture.**
-- [ ] **T3.6 Programmi in più file e debugger (gdb).**
-- [ ] **T3.7 Assembly** (ASM_PROGRAMMING.md della dispensa).
+- [x] **T3.5 Matrici e strutture.**
+- [x] **T3.6 Programmi in più file e debugger (gdb).**
+- [x] **T3.7 Assembly** (ASM_PROGRAMMING.md della dispensa).
+
+## Fase 4 · Altro prima del C (fatto)
+
+- [x] **Rappresentare l'informazione** (`informazione`, M1–M7), dalle slide UDA_1 del corso.
+- [x] **Il sistema operativo** (`sistema-operativo`, M1–M5).
+- [x] **Prima di sedersi** M3: quando accendi il computer.
+- [x] **Dal C al C++** fino a M7 (`string`, `vector`, `new`/`delete`, classi).
+
+## Fase 5 · Migrazione a React + TypeScript (ramo `react`)
+
+Il piano, le fasi e a che punto siamo stanno in `docs/migrazione-react.md`. La v1.0 è `master` (tag `v1.0`), la v2.0 è
+il ramo `react`.
+
+- [x] **Fase 0** · Vite + React + TS, v1.0 in `legacy/`, CI.
+- [~] **Fase 1** · contenuti in JSON, schema e validazione, progressi con esporta/importa, menu, progetto e glossario in
+  React. Manca la logica pura in `engine/` (si porta con i componenti che la usano).
+- [ ] **Fase 2** · le 51 missioni-dati dai JSON.
+- [ ] **Fase 3** · l'editor delle missioni.
+- [ ] **Fase 4** · le 20 missioni su misura.
+- [ ] **Fase 5** · Playwright su tutto, `react` diventa `master`.
 
 ## Domande aperte per il docente
 

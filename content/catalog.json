@@ -1,0 +1,65 @@
+{
+  "areas": [
+    {
+      "id": "sedersi",
+      "num": 1,
+      "title": "Prima di sedersi",
+      "desc": "Com'è fatto un computer e come funziona, prima ancora di usarlo.",
+      "items": [
+        "computer",
+        "informazione",
+        "sistema-operativo"
+      ]
+    },
+    {
+      "id": "laboratorio",
+      "num": 2,
+      "title": "Prima di programmare",
+      "desc": "Il computer del corso e il terminale: gli attrezzi che userai in tutti i percorsi.",
+      "items": [
+        "ambiente"
+      ]
+    },
+    {
+      "id": "c",
+      "num": 3,
+      "title": "Programmare in C",
+      "desc": "Il linguaggio C, dalla prima riga di codice alla memoria del computer.",
+      "items": [
+        "c-base",
+        "c-dati",
+        "c-flusso",
+        "c-puntatori",
+        "c-memoria",
+        "c-strutture",
+        "c-moduli",
+        "asm-base"
+      ]
+    },
+    {
+      "id": "linux",
+      "num": 4,
+      "title": "Programmare con Linux",
+      "desc": "Usare il sistema operativo dai programmi che scrivi.",
+      "items": [
+        {
+          "title": "Linux per chi programma",
+          "desc": "Dalla dispensa: i programmi in C che lavorano con il sistema operativo."
+        }
+      ]
+    },
+    {
+      "id": "altri",
+      "num": 5,
+      "title": "Altri linguaggi",
+      "desc": "Dopo il C, un altro linguaggio. Quello che hai imparato in C ti servirà anche qui.",
+      "items": [
+        "cpp-base",
+        {
+          "title": "Un nuovo linguaggio",
+          "desc": "Il linguaggio si sceglie con il docente."
+        }
+      ]
+    }
+  ]
+}

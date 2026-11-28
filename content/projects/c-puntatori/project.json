@@ -1,0 +1,178 @@
+{
+  "id": "c-puntatori",
+  "title": "Puntatori, vettori e stringhe",
+  "storageKey": "learning-it-c-puntatori-v1",
+  "desc": "Lavorare con gli indirizzi della memoria, con le liste di valori (i vettori) e con il testo (le stringhe).",
+  "home": "\n <h1>Puntatori, vettori e stringhe</h1>\n <p class=\"lead\">Ogni variabile sta in un posto della memoria, e quel posto ha un <b>indirizzo</b>. Qui impari a usare gli indirizzi: con i <b>puntatori</b>, con i <b>vettori</b> (tanti valori in fila) e con le <b>stringhe</b> (il testo).</p>\n <div class=\"card\"><h3 style=\"margin-top:0\">Come leggere la memoria</h3>\n  <p>Ogni scatola è una variabile. <b>Sopra</b> c'è il suo indirizzo, <b>dentro</b> il valore, <b>sotto</b> il nome.</p>\n  <div class=\"mrow\" role=\"group\" aria-label=\"Esempio: due scatole\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x1008</div><span class=\"mn\">pv</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">8</div><span class=\"mn\">voto</span><span class=\"mto\">↑ pv</span></div></div>\n  <p style=\"margin:0\">Le scatole di questo colore contengono un <b style=\"color:var(--addr)\">indirizzo</b>. La scritta <b style=\"color:var(--addr)\">↑ pv</b> sotto una scatola vuol dire: «<code>pv</code> contiene l'indirizzo di questa scatola».</p></div>\n <div class=\"card\" style=\"border:2px solid var(--star)\"><p style=\"margin:0\">Questo percorso viene dopo <a href=\"?progetto=c-flusso#home\">Decisioni e cicli</a>: usa il ciclo <code>for</code>, <code>char</code> e la tabella ASCII, <code>sizeof</code> e gli indirizzi in esadecimale (<a href=\"?progetto=c-dati#m1\">Dati e operatori, Missione 1</a>). Se una parola non la conosci, cercala nel <a href=\"#glossario\">Glossario</a>.</p></div>\n",
+  "footer": "Contenuti tratti e semplificati dalla dispensa <a href=\"https://github.com/TheBitPoets/2cornot2c\">2cornot2c</a>. Gli indirizzi dei disegni sono piccoli e in ordine, per leggerli bene: sul computer vero sono numeri lunghi, come <code>0x7ffd5a3c8e10</code>, e cambiano ogni volta che avvii il programma.",
+  "uses": [
+    "c-flusso",
+    "c-dati",
+    "c-base",
+    "ambiente"
+  ],
+  "missions": [
+    {
+      "id": "m1",
+      "num": 1,
+      "nav": "Indirizzi",
+      "title": "Indirizzi e puntatori",
+      "desc": "L'indirizzo di una variabile, l'operatore &, e una variabile che contiene un indirizzo: il puntatore.",
+      "stars": [
+        "p1-addr"
+      ]
+    },
+    {
+      "id": "m2",
+      "num": 2,
+      "nav": "L'asterisco",
+      "title": "Leggere e scrivere con *",
+      "desc": "L'operatore *: arrivare alla variabile dove punta un puntatore, per leggerla e per cambiarla.",
+      "stars": [
+        "p2-deref"
+      ]
+    },
+    {
+      "id": "m3",
+      "num": 3,
+      "nav": "NULL",
+      "title": "Puntatori senza meta: NULL",
+      "desc": "Un puntatore senza valore punta a caso. NULL vuol dire «non punta a niente», e si controlla prima di usare *.",
+      "stars": [
+        "p3-null"
+      ]
+    },
+    {
+      "id": "m4",
+      "num": 4,
+      "nav": "Vettori",
+      "title": "Vettori: tanti valori in fila",
+      "desc": "Un vettore (array): tanti valori dello stesso tipo, uno dopo l'altro, scelti con un indice che parte da 0.",
+      "stars": [
+        "p4-vet"
+      ]
+    },
+    {
+      "id": "m5",
+      "num": 5,
+      "nav": "p + 1",
+      "title": "Spostarsi con un puntatore",
+      "desc": "L'aritmetica dei puntatori: p + 1 è l'elemento dopo. Il nome di un vettore e l'indirizzo del primo elemento.",
+      "stars": [
+        "p5-arit"
+      ]
+    },
+    {
+      "id": "m6",
+      "num": 6,
+      "nav": "Stringhe",
+      "title": "Stringhe: testo che finisce con \\0",
+      "desc": "Una stringa è un vettore di char che finisce con \\0. Come si stampa con %s, quanto è lunga con strlen.",
+      "stars": [
+        "p6-str"
+      ]
+    },
+    {
+      "id": "m7",
+      "num": 7,
+      "nav": "Vettore o puntatore?",
+      "title": "Vettore o puntatore?",
+      "desc": "Un vettore non è un puntatore: cosa si può cambiare in un vettore, in un puntatore e in un letterale stringa.",
+      "stars": [
+        "p7-mod"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "Puntatore",
+      "html": "Una variabile che contiene un <b>indirizzo</b>: dice dove sta un'altra variabile. Si dichiara con <code>*</code>: <code>int *p;</code> è un puntatore a <code>int</code>.",
+      "mission": "m1"
+    },
+    {
+      "word": "Operatore &",
+      "html": "<code>&amp;x</code> vuol dire «l'indirizzo di x». La dispensa lo chiama <b>operatore di indirizzamento</b>.",
+      "mission": "m1"
+    },
+    {
+      "word": "%p",
+      "html": "Il segnaposto di <code>printf</code> per stampare un indirizzo, in esadecimale.",
+      "mission": "m1"
+    },
+    {
+      "word": "Dereferenziazione",
+      "html": "Usare un puntatore per arrivare alla variabile a cui punta, con l'operatore <code>*</code>: <code>*p</code> vuol dire «la variabile dove punta p». Si può leggere e anche scrivere: <code>*p = 5;</code>.",
+      "mission": "m2"
+    },
+    {
+      "word": "Valore sporco",
+      "html": "Il valore che ha una variabile locale quando la crei senza darle un valore: un numero rimasto in quella memoria, a caso. Non si può prevedere.",
+      "mission": "m3"
+    },
+    {
+      "word": "NULL",
+      "html": "Il puntatore nullo: vale 0 e vuol dire «non punta a niente». Non si può usare con <code>*</code>. Si controlla prima: <code>if (p != NULL)</code>.",
+      "mission": "m3"
+    },
+    {
+      "word": "Segmentation fault",
+      "html": "Il messaggio che compare quando il programma tocca memoria che non è sua: il sistema operativo lo ferma. Capita spesso usando con <code>*</code> un puntatore sbagliato.",
+      "mission": "m3"
+    },
+    {
+      "word": "Comportamento indefinito",
+      "html": "Una cosa che il C non permette, ma che il compilatore non sempre blocca: il programma può fare qualunque cosa (fermarsi, stampare numeri strani, sembrare giusto). Non si fa mai. In inglese <i>undefined behavior</i>.",
+      "mission": "m3"
+    },
+    {
+      "word": "Vettore (array)",
+      "html": "Tanti valori dello stesso tipo, uno dopo l'altro in memoria, con un nome solo: <code>int gol[4];</code> ha 4 <b>elementi</b>.",
+      "mission": "m4"
+    },
+    {
+      "word": "Indice",
+      "html": "Il numero tra quadre che sceglie un elemento: <code>gol[0]</code> è il primo. Con N elementi gli indici vanno da 0 a N - 1.",
+      "mission": "m4"
+    },
+    {
+      "word": "Aritmetica dei puntatori",
+      "html": "Fare <code>+</code> e <code>-</code> con un puntatore: <code>p + 1</code> è l'indirizzo dell'elemento dopo, cioè tanti byte più avanti quanti ne occupa un elemento.",
+      "mission": "m5"
+    },
+    {
+      "word": "float, double",
+      "html": "I tipi per i numeri con la virgola, come <code>2.5</code>. Un <code>float</code> occupa 4 byte, un <code>double</code> 8 ed è più preciso. Si stampano con <code>%f</code>; <code>%.1f</code> stampa una sola cifra dopo la virgola.",
+      "mission": "m5"
+    },
+    {
+      "word": "Stringa",
+      "html": "Un testo. In C è un vettore di <code>char</code> che finisce con il carattere <code>\u0000</code>. Si scrive tra virgolette doppie: <code>\"ciao\"</code>.",
+      "mission": "m6"
+    },
+    {
+      "word": "Carattere di fine stringa (\\0)",
+      "html": "Il <code>char</code> che vale 0 e chiude ogni stringa. Non si stampa. È diverso dal carattere <code>'0'</code>, che in ASCII vale 48.",
+      "mission": "m6"
+    },
+    {
+      "word": "%s",
+      "html": "Il segnaposto di <code>printf</code> per stampare una stringa: parte dall'indirizzo che gli dai e stampa i caratteri fino al <code>\\0</code>.",
+      "mission": "m6"
+    },
+    {
+      "word": "strlen",
+      "html": "Una funzione di <code>string.h</code>: conta i caratteri di una stringa prima del <code>\\0</code>. <code>strlen(\"ciao\")</code> vale 4.",
+      "mission": "m6"
+    },
+    {
+      "word": "Letterale stringa",
+      "html": "Una stringa scritta nel programma tra virgolette, come <code>\"ciao\"</code>. Il computer la mette in una memoria che non va cambiata.",
+      "mission": "m7"
+    },
+    {
+      "word": "strcpy",
+      "html": "Una funzione di <code>string.h</code>: <code>strcpy(dove, \"testo\")</code> copia una stringa in un vettore di <code>char</code>. Non controlla se c'è posto: lo devi sapere tu.",
+      "mission": "m7"
+    }
+  ]
+}

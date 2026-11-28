@@ -1,0 +1,210 @@
+{
+  "id": "cpp-base",
+  "title": "Dal C al C++",
+  "storageKey": "learning-it-cpp-base-v1",
+  "desc": "Il C++ parte dal C. Cosa resta uguale, cosa cambia, cosa c'è in più: g++, cout e cin, le funzioni, i tipi più sicuri, string e vector, new e delete, le classi.",
+  "home": "\n <h1>Dal C al C++</h1>\n <p class=\"lead\">Il C++ è nato dal C. Quasi tutto quello che sai del C vale anche qui. In ogni missione vedi prima <b>cosa resta uguale</b>, poi <b>cosa cambia</b>.</p>\n <div class=\"card\" style=\"border:2px solid var(--star)\"><p style=\"margin:0\">Le missioni 1 e 2 usano quello che spiega <a href=\"?progetto=c-base#home\">C-Quest</a>: gcc, le 4 fasi, le variabili, le funzioni. Dalla missione 3 servono anche i percorsi del C dopo: i tipi e i cast (<a href=\"?progetto=c-dati#home\">Dati e operatori</a>), puntatori, vettori e stringhe (<a href=\"?progetto=c-puntatori#home\">Puntatori</a>), malloc (<a href=\"?progetto=c-memoria#home\">Funzioni e memoria</a>) e le struct (<a href=\"?progetto=c-strutture#home\">Matrici e strutture</a>). Se una parola non la conosci, cercala nel <a href=\"#glossario\">Glossario</a>.</p></div>\n",
+  "footer": "Contenuti basati sullo standard del C++ e su <a href=\"https://en.cppreference.com/\">cppreference.com</a>. Il terminale di questa pagina è una simulazione.",
+  "uses": [
+    "c-strutture",
+    "c-memoria",
+    "c-puntatori",
+    "c-flusso",
+    "c-dati",
+    "c-base",
+    "ambiente"
+  ],
+  "missions": [
+    {
+      "id": "m1",
+      "num": 1,
+      "nav": "Primo programma",
+      "title": "Il primo programma in C++",
+      "desc": "Lo stesso programma in C e in C++. std::cout e std::cin. Compilare con g++.",
+      "stars": [
+        "cpp1-pair",
+        "cpp1-io",
+        "cpp1-gpp"
+      ]
+    },
+    {
+      "id": "m2",
+      "num": 2,
+      "nav": "Funzioni",
+      "title": "Le funzioni in C++",
+      "desc": "Prototipi obbligatori, parentesi vuote, due funzioni con lo stesso nome, il passaggio per riferimento.",
+      "stars": [
+        "cpp2-diff",
+        "cpp2-over",
+        "cpp2-ref"
+      ]
+    },
+    {
+      "id": "m3",
+      "num": 3,
+      "nav": "Tipi sicuri",
+      "title": "Tipi più sicuri",
+      "desc": "bool, const al posto di #define, static_cast, nullptr, e le graffe che non perdono pezzi.",
+      "stars": [
+        "cpp3-tipi"
+      ]
+    },
+    {
+      "id": "m4",
+      "num": 4,
+      "nav": "string",
+      "title": "Le stringhe: std::string",
+      "desc": "Una stringa che sa quanto è lunga, cresce da sola, si attacca con + e si confronta con ==.",
+      "stars": [
+        "cpp4-str"
+      ]
+    },
+    {
+      "id": "m5",
+      "num": 5,
+      "nav": "vector",
+      "title": "I vettori: std::vector",
+      "desc": "Un vettore che cresce con push_back, sa quanti elementi ha, si scorre con for (x : v) e controlla l'indice con at.",
+      "stars": [
+        "cpp5-vec"
+      ]
+    },
+    {
+      "id": "m6",
+      "num": 6,
+      "nav": "new e delete",
+      "title": "La memoria: new e delete",
+      "desc": "new e delete al posto di malloc e free; new[] con delete[]; e perché di solito si usa std::vector.",
+      "stars": [
+        "cpp6-new"
+      ]
+    },
+    {
+      "id": "m7",
+      "num": 7,
+      "nav": "Classi",
+      "title": "Dalla struct alla classe",
+      "desc": "Una classe è una struct con le funzioni dentro (metodi), una parte public e una private, e un costruttore che la prepara.",
+      "stars": [
+        "cpp7-cls"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "word": "g++",
+      "html": "Il programma che compila il C++. Fa le stesse 4 fasi di gcc e in più collega la libreria del C++.",
+      "mission": "m1"
+    },
+    {
+      "word": ".cpp",
+      "html": "L'estensione dei file sorgente in C++.",
+      "mission": "m1"
+    },
+    {
+      "word": "iostream",
+      "html": "L'header del C++ per scrivere sullo schermo e leggere dalla tastiera: <code>#include &lt;iostream&gt;</code>. Non ha estensione.",
+      "mission": "m1"
+    },
+    {
+      "word": "std::cout",
+      "html": "Lo schermo, visto dal programma. Con <code>&lt;&lt;</code> ci mandi un valore: <code>std::cout &lt;&lt; \"Ciao\";</code>",
+      "mission": "m1"
+    },
+    {
+      "word": "std::cin",
+      "html": "La tastiera, vista dal programma. Con <code>&gt;&gt;</code> porti quello che scrivi dentro una variabile: <code>std::cin &gt;&gt; eta;</code>",
+      "mission": "m1"
+    },
+    {
+      "word": "std::",
+      "html": "Vuol dire «della libreria standard del C++». <code>std::cout</code> = il <code>cout</code> della libreria standard.",
+      "mission": "m1"
+    },
+    {
+      "word": "Overloading",
+      "html": "Due o più funzioni con lo stesso nome e parametri diversi. Il compilatore sceglie quale usare guardando i valori della chiamata. In C non si può.",
+      "mission": "m2"
+    },
+    {
+      "word": "Riferimento",
+      "html": "Un parametro scritto con <code>&amp;</code>, come <code>int &amp;n</code>: non è una copia, è un altro nome per la variabile di chi chiama la funzione.",
+      "mission": "m2"
+    },
+    {
+      "word": "Valore predefinito",
+      "html": "Un valore pronto per un parametro: <code>void saluta(int volte = 1)</code>. Se nella chiamata manca, si usa quello.",
+      "mission": "m2"
+    },
+    {
+      "word": "bool",
+      "html": "Il tipo per vero e falso: vale <code>true</code> o <code>false</code>. Un confronto dà un bool.",
+      "mission": "m3"
+    },
+    {
+      "word": "static_cast",
+      "html": "Il cast del C++: <code>static_cast&lt;int&gt;(x)</code> fa quello che in C fa <code>(int) x</code>, ma si vede meglio.",
+      "mission": "m3"
+    },
+    {
+      "word": "nullptr",
+      "html": "Il puntatore che non punta a niente, al posto di NULL.",
+      "mission": "m3"
+    },
+    {
+      "word": "Inizializzazione con le graffe",
+      "html": "<code>int k{x};</code>: come <code>int k = x;</code>, ma g++ dà errore se si perde un pezzo del valore (per esempio la parte dopo la virgola).",
+      "mission": "m3"
+    },
+    {
+      "word": "std::string",
+      "html": "Il tipo del C++ per le stringhe (<code>#include &lt;string&gt;</code>): sa quanto è lunga (<code>size()</code>), cresce da sola, si attacca con <code>+</code> e si confronta con <code>==</code>.",
+      "mission": "m4"
+    },
+    {
+      "word": "std::vector",
+      "html": "Un vettore che cresce (<code>#include &lt;vector&gt;</code>): <code>push_back</code> aggiunge in fondo, <code>size()</code> dice quanti elementi ha, <code>at(i)</code> controlla l'indice.",
+      "mission": "m5"
+    },
+    {
+      "word": "for su tutti gli elementi",
+      "html": "<code>for (int x : v)</code>: x prende uno dopo l'altro tutti gli elementi di v. Niente indice.",
+      "mission": "m5"
+    },
+    {
+      "word": "new, delete",
+      "html": "Chiedono e restituiscono memoria nello heap: <code>new int(5)</code> con <code>delete</code>, <code>new int[n]</code> con <code>delete[]</code>.",
+      "mission": "m6"
+    },
+    {
+      "word": "Classe",
+      "html": "Un tipo con dati (campi) e funzioni (metodi) insieme. Si scrive <code>class Nome { … };</code>.",
+      "mission": "m7"
+    },
+    {
+      "word": "Oggetto",
+      "html": "Una variabile di una classe: in <code>Conto mio(50);</code>, mio è un oggetto.",
+      "mission": "m7"
+    },
+    {
+      "word": "Metodo",
+      "html": "Una funzione che sta dentro una classe e lavora sui campi dell'oggetto: si chiama con il punto, <code>mio.versa(20)</code>.",
+      "mission": "m7"
+    },
+    {
+      "word": "Costruttore",
+      "html": "Il metodo con lo stesso nome della classe: parte da solo quando un oggetto nasce, e gli dà i primi valori.",
+      "mission": "m7"
+    },
+    {
+      "word": "public, private",
+      "html": "Dentro una classe: quello che è <code>public</code> si usa anche da fuori; quello che è <code>private</code> solo dai metodi della classe.",
+      "mission": "m7"
+    },
+    {
+      "word": "using namespace std",
+      "html": "Una riga che permette di scrivere <code>cout</code> invece di <code>std::cout</code>. Molti libri la usano.",
+      "mission": "m1"
+    }
+  ]
+}
