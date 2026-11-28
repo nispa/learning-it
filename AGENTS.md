@@ -14,7 +14,8 @@ numeri negativi in complemento a due e somme in binario, tipi interi, cast, `cha
 vettore o puntatore), **c-memoria** (Funzioni e memoria: copie e stack, passaggio per indirizzo, vettori
 alle funzioni e `const`, `malloc` e `free`, le zone della memoria e `static`), **c-strutture** (Matrici e strutture: matrici, liste di stringhe,
 matrici con `malloc`, `struct`, strutture e funzioni), **c-moduli** (Programmi in più file: `extern`, `static` fuori
-dalle funzioni, errori del linker, il debugger GDB e la caccia all'errore) e **cpp-base** (Dal C al C++: per chi
+dalle funzioni, errori del linker, il debugger GDB e la caccia all'errore), **asm-base** (Assembly: registri, `mov` e la
+memoria, i flag, salti e cicli, il primo programma con `syscall`; assembly x86-64 con la sintassi di NASM) e **cpp-base** (Dal C al C++: per chi
 passa al C++ o lo studia insieme al C; fonte lo standard e cppreference.com). Tutto sulla dispensa
 [2cornot2c](https://github.com/TheBitPoets/2cornot2c). L'obiettivo è trasformare via via
 l'intero programma del corso in gioco, un progetto alla volta.
@@ -54,6 +55,8 @@ src/components/                    componenti riutilizzabili da ogni progetto
                                    Ricorda, sempre con la stessa struttura (LI.traceMission; vedi docs/aggiungere.md)
   mem-boxes.js                     la memoria a scatole con indirizzo, valore, nome e la freccia «↑ p» dei puntatori
                                    (LI.memBoxes; targets e of con test). Con LI.codeTrace({ mem }) o come disegno di una verifica
+  reg-boxes.js                     i registri della CPU come 8 byte, con le parti (rax, eax, ax, ah, al) e i flag (LI.regBoxes;
+                                   part, write, read, bytes e alu, con test: write e alu fanno come la CPU x86-64)
   gdb-sim.js                       un GDB finto: break, run, next, step, print, continue, quit su stati scritti dalla missione
                                    (LI.gdbSim; la logica exec con test). Con LI.traceMission({ gdb }) al posto del programma da seguire
 src/projects/<id>/                 un progetto

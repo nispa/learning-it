@@ -32,7 +32,7 @@ LI.area({
     'c-memoria',
     'c-strutture',
     'c-moduli',
-    { title: 'Assembly', desc: 'Il linguaggio più vicino alla CPU.' },
+    'asm-base',
   ],
 });
 

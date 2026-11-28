@@ -521,3 +521,16 @@ button.file{color:var(--ink);font:inherit;font-family:"JetBrains Mono",monospace
 .sym{font-family:"JetBrains Mono",monospace;font-size:14px;background:var(--panel);border-radius:6px;padding:1px 6px;margin-right:4px;display:inline-block}
 .lk{border:2px solid var(--ld);border-radius:10px;padding:6px 10px;margin:8px 0}.lk b{color:var(--ld)}.lk p{margin:2px 0;font-size:15px}
 .lk .y{color:var(--ok);font-weight:700}.lk .x{color:var(--no);font-weight:700}
+/* I registri: 8 byte, il più significativo a sinistra; la parte appena scritta colorata, con il nome sotto */
+.regs{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.rrow{display:flex;align-items:flex-start;gap:8px}.rn{width:3.2em;font-weight:700;padding-top:6px;flex:none}
+.rbs{display:grid;grid-template-columns:repeat(8,minmax(0,2.4em));gap:2px;row-gap:0}
+.rb{font-family:"JetBrains Mono",monospace;font-size:14px;text-align:center;border:2px solid var(--line);border-radius:6px;padding:4px 0;background:var(--bg)}
+.rb.hi{border-color:var(--star);background:light-dark(#fff1c2,#3a3110)}
+.rtag{grid-row:2;text-align:center;font-size:13px;font-weight:700;border-top:2px solid var(--star);margin-top:3px}
+.rflags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.rf{font-family:"JetBrains Mono",monospace;font-size:14px;border:2px solid var(--line);border-radius:6px;padding:2px 8px}
+.rbs{flex:1 1 auto}
+.rpart{grid-column:1 / span 8;margin-top:4px;min-height:44px;font:700 14px "JetBrains Mono",monospace;border:2px solid var(--line);border-top:3px solid var(--cc);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 2px}
+.rpart.seen{border-color:var(--ok)}.rpart.sel{border-color:var(--star);background:light-dark(#fff1c2,#3a3110)}
+.rf.on{background:var(--panel)}.rf.hi{border-color:var(--star);background:light-dark(#fff1c2,#3a3110)}

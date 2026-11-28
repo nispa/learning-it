@@ -179,6 +179,25 @@ Le pagine (Dati e operatori, Missione 3) usano i valori della macchina del corso
   GDB delle pagine è una simulazione: i messaggi sono quelli veri, accorciati (niente indirizzi delle librerie, niente
   domande «y or n»).
 
+## Assembly
+
+- **NASM e SASM non sono nella macchina del corso.** `packer/provision/toolchain.sh` e il `Vagrantfile` installano gcc,
+  gdb, make, git, vim; NASM e SASM no, mentre la dispensa (ASM_PROGRAMMING.md) li usa da subito. Le prove sulla macchina
+  vera del percorso Assembly usano quindi `gcc -S -masm=intel` e GDB (`info registers`, `print $al`, `display $eflags`);
+  solo la Missione 5 chiede NASM, e dice di controllare con `nasm -v` e di chiederlo al docente
+  (`sudo apt install nasm`).
+- **CPU ARM.** `toolchain.sh` prevede anche `aarch64`: su un computer con CPU ARM (per esempio un Mac recente) la VM è
+  ARM, e l'assembly x86-64 non gira. La Missione 1 fa controllare `uname -m`.
+- **`mov [RunningSum],0` e `add [RunningSum],3`** (Salti condizionati): così NASM dà l'errore «operation size not
+  specified», perché non sa quanti byte scrivere. La versione subito dopo, con `word`, è giusta. Le pagine spiegano
+  `byte`/`word`/`dword`/`qword` nella Missione 2.
+- **`nasm -f elf64 -g -F stabs`.** Con elf64 il formato di debug di default è DWARF, quello che GDB legge meglio;
+  `-F stabs` è un formato vecchio. Le pagine scrivono solo `nasm -f elf64 -g`.
+- **INC e DEC.** La dispensa elenca i flag cambiati da DEC e INC; vale la pena dire esplicitamente che non toccano CF
+  (al contrario di ADD e SUB). La Missione 3 lo mostra con `dec` sotto lo zero e `inc` da 127.
+- **Scrivere un registro a 32 bit.** In x86-64 `mov eax,…` azzera i 32 bit alti di RAX, mentre `mov ax,…` e `mov al,…`
+  no. La dispensa non lo dice nella parte sui registri; la Missione 1 lo fa vedere.
+
 ## Licenza
 
 Il repository della dispensa non ha un file di licenza. Per questo gli estratti nelle pagine sono brevi
