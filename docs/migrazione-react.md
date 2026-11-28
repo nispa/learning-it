@@ -158,11 +158,24 @@ rifacendo la conversione, per le missioni-dati, o a mano.
 - **Fase 0 (fatta):** ramo `react`; sito vecchio in `legacy/`; Vite + React + TS; Vitest; `.github/workflows/ci.yml`
   (test + build a ogni push su `master` e `react`). Il build copia `legacy/` in `dist/legacy`, quindi la versione
   pubblicata ha sempre tutte le missioni.
-- **GitHub Pages, adesso:** Settings → Pages → «Deploy from a branch», ramo `master`, cartella `/ (root)`. `master` è il sito
-  statico di oggi: va online subito, senza build, su `https://nispa.github.io/learning-it/`.
-- **Cloudflare Pages, adesso:** Workers & Pages → Create → Pages → collega il repository. Ramo di produzione **`react`**,
-  comando `npm run build`, cartella `dist`. Così Cloudflare mostra la versione nuova (con `legacy/` dentro), e fa
+- **GitHub Pages (fatto):** Settings → Pages → «Deploy from a branch», ramo `master`, cartella `/ (root)`. `master` è il sito
+  statico di oggi, la **v1.0** (tag `v1.0`), online senza build su `https://nispa.github.io/learning-it/`. Il README di
+  `master` lo linka.
+- **Cloudflare Pages (da fare):** Workers & Pages → Create → Pages → collega il repository. Ramo di produzione **`react`**,
+  comando `npm run build`, cartella `dist`. Così Cloudflare mostra la versione nuova, la **v2.0** (con `legacy/` dentro), e fa
   un'anteprima per ogni push.
+- **Correzioni alla v1.0:** si fanno su `master`, poi si fa il merge di `master` in `react`. Git segue lo spostamento dei
+  file in `legacy/`.
+
+### Prossimi passi
+
+1. Collegare Cloudflare Pages (lo fa il proprietario del repository).
+2. Fase 1, da cui si comincia:
+   - il README di `react` parla della v2.0;
+   - i tipi delle missioni e la validazione;
+   - i progressi compatibili, con «Esporta / Importa i progressi»;
+   - menu, glossario e temi in React;
+   - la logica in `engine/`, con i test.
 - **Al cambio (fase 5):** `react` diventa `master`; GitHub Pages passa a «GitHub Actions» con un passo di pubblicazione di
   `dist/` nel workflow; Cloudflare passa al ramo `master`.
 
