@@ -13,6 +13,8 @@
              compaiono i pulsanti per scegliere. code (facoltativo) sostituisce o.code per quell'avvio,
      vars    nomi delle variabili da mostrare, in ordine,
      out     false se il programma non stampa niente (niente terminale),
+     mem     (v, hi) -> HTML della memoria al posto delle scatole di vars (es. LI.memBoxes, con gli indirizzi),
+     wide    true se la memoria è larga (un vettore): va sotto il codice, non a fianco,
      onEnd   chiamata quando si arriva all'ultimo passo di un'esecuzione }. */
 (function (root) {
 const LI = root.LI;
@@ -20,7 +22,7 @@ const LI = root.LI;
 LI.codeTrace = (G, o) => {
   const runs = o.runs, many = runs.length > 1;
   G.innerHTML = `${many ? `<div class="row ctruns" role="group" aria-label="Come avviare il programma">${runs.map((r, i) => `<button class="btn ghost" data-r="${i}">${r.label}</button>`).join('')}</div>` : ''}
-    <div class="ctwrap"><div class="code fcode ctcode"></div>
+    <div class="ctwrap${o.wide ? ' wide' : ''}"><div class="code fcode ctcode"></div>
     <div><div class="zone ctvars" role="group" aria-label="Variabili in memoria"></div>${o.out === false ? '' : '<div class="ctout" aria-label="Quello che il programma ha stampato"><span class="zt">Il programma stampa:</span><pre class="out"></pre></div>'}</div></div>
     <div class="detail ctdet" aria-live="polite"></div>
     <div class="row"><button class="btn ghost ctBack">◀ Indietro</button><button class="btn ctNext">Avanti ▶</button></div>`;
@@ -30,7 +32,7 @@ LI.codeTrace = (G, o) => {
     const steps = runs[ri].steps, st = steps[si];
     q('.ctcode').innerHTML = (runs[ri].code || o.code).map((l, i) => `<div class="ln"><span class="no">${i + 1}</span><span class="tx">${l}</span></div>`).join('');
     G.querySelectorAll('.ctcode .ln').forEach((el, i) => el.classList.toggle('cur', i === st.ln));
-    q('.ctvars').innerHTML = `<span class="zt">Memoria</span><br>${o.vars.map(n => `<div class="boxv l${st.hi === n ? ' ref' : ''}"><div class="bx">${st.v[n] === undefined ? '—' : LI.esc(String(st.v[n]))}</div><div class="nm">${n}</div></div>`).join('')}`;
+    q('.ctvars').innerHTML = o.mem ? `<span class="zt">Memoria</span>${o.mem(st.v, st.hi)}` : `<span class="zt">Memoria</span><br>${o.vars.map(n => `<div class="boxv l${st.hi === n ? ' ref' : ''}"><div class="bx">${st.v[n] === undefined ? '—' : LI.esc(String(st.v[n]))}</div><div class="nm">${n}</div></div>`).join('')}`;
     if (o.out !== false) q('.ctout .out').textContent = st.out;
     q('.ctdet').innerHTML = `<p class="howto" style="margin:0 0 6px">Passo ${si + 1} di ${steps.length}</p><p style="margin:0">${st.t}</p>`;
     q('.ctBack').disabled = si === 0; q('.ctNext').disabled = si === steps.length - 1;

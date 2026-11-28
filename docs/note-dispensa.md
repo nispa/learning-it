@@ -94,6 +94,35 @@ Le pagine (Dati e operatori, Missione 3) usano i valori della macchina del corso
 - **`for(int j=0; ; j++)`.** In `break_continue.c` manca solo la condizione: le pagine lo dicono così e
   spiegano `for (;;)` a parte.
 
+## Puntatori, vettori e stringhe
+
+- **`4_pointers.c` · big endian o little endian.** La dispensa dice che l'output (`ptr_byte1 = 4` … `ptr_byte4 = 1`)
+  mostra la configurazione **big endian**. È il contrario: il byte all'indirizzo più basso vale 4, cioè il byte meno
+  significativo di `0x01020304`. È **little endian**, come tutti i PC x86. Le pagine (Puntatori, vettori e stringhe,
+  Missione 5, e Dati e operatori, Missione 1) dicono little endian.
+- **`33_pointers.c` · `ptr_a + 1` su variabili separate.** La dispensa mostra `a = 1, b = 2, a = 3` usando
+  `*(ptr_a + 1)` e `*(ptr_a + 2)` su tre variabili distinte. È un comportamento non definito: solo gli elementi
+  di un vettore sono di sicuro uno dopo l'altro (l'output del laboratorio scrive infatti `<fuori-oggetto>`).
+  Anche la terza riga stampa «a =» invece di «c =». Le pagine fanno l'aritmetica solo dentro un vettore e lo
+  dicono negli Approfondimenti di Missione 5. Vale anche per l'ultima parte di `8_pointers.c` (`&d - &b`).
+- **«Un puntatore è un intero positivo (unsigned int)».** È una semplificazione: un puntatore è un tipo a sé,
+  e sulle macchine del laboratorio occupa 8 byte (un `unsigned int` ne occupa 4). Le pagine dicono «contiene un
+  indirizzo, occupa 8 byte».
+- **`#define NULL 0`.** Nelle intestazioni di glibc `NULL` è `((void *)0)`. Le pagine dicono solo che vale 0 e
+  vuol dire «non punta a niente».
+- **`int vettore[5] = {0};` per «tutti gli elementi allo stesso valore».** Funziona solo con 0: con `{7}` il primo
+  vale 7 e gli altri 0. Missione 4 lo fa scoprire nella prova sulla macchina vera (`2_array.c` con `{7}`).
+- **Il nome del vettore come «puntatore costante».** La dispensa stessa lo chiama una «bugia didattica» e spiega
+  la conversione array-puntatore. Le pagine dicono subito che il nome, in un calcolo, diventa l'indirizzo del primo
+  elemento, e che un vettore non è un puntatore (Missione 7). Il commento di `6_pointers.c` dice ancora che
+  `p = &a;` è un errore: gcc dà solo un avviso (tipi diversi, `int (*)[300]`); Missione 7 lo dice in «Se ti blocchi».
+- **`char *ciao = "ciao";` senza `const`** (`1_strings.c`, `4_strings.c`). È permesso in C, ma la dispensa poi
+  consiglia `const char *`. Le pagine usano `const char *` e spiegano il caso senza const negli Approfondimenti
+  di Missione 7.
+- **`0_pointers.c` · etichetta.** L'ultima `printf` scrive «p =» ma stampa q. Missione 1 lo dice in «Se ti blocchi».
+- **Non usati qui.** `5_pointers.c` (`const` nei parametri), `9`-`12_pointers.c` (vettori di puntatori, matrici,
+  `malloc`) e `7_array.c` (matrici) sono per i percorsi «Funzioni e memoria» e «Matrici e strutture».
+
 ## Licenza
 
 Il repository della dispensa non ha un file di licenza. Per questo gli estratti nelle pagine sono brevi
