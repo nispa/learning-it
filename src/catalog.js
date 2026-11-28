@@ -27,7 +27,7 @@ LI.area({
   items: [
     'c-base',
     'c-dati',
-    { title: 'Decisioni e cicli', desc: 'Far scegliere al programma cosa fare, e fargli ripetere delle istruzioni.' },
+    'c-flusso',
     { title: 'Puntatori, vettori e stringhe', desc: 'Lavorare con gli indirizzi della memoria, con le liste di valori e con il testo.' },
     { title: 'Funzioni e memoria', desc: 'Passare dati alle funzioni e chiedere memoria mentre il programma gira.' },
     { title: 'Matrici e strutture', desc: 'Tabelle di valori e dati composti da più parti.' },

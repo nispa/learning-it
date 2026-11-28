@@ -10,6 +10,7 @@
  --pp:light-dark(#6d4fd0,#a993ff);--cc:light-dark(#1f56d6,#7ea6ff);--as:light-dark(#0b8a79,#4fd3bf);--ld:light-dark(#c95a1f,#ffa06b);
  --glob:light-dark(#b42a6c,#ff8ec4);--loc:light-dark(#177a4c,#6fdca3);
  --proto:light-dark(#8a6400,#ffd36b);--def:light-dark(#1f56d6,#7ea6ff);--call:light-dark(#177a4c,#6fdca3);
+ --fini:light-dark(#a1239b,#f39cec);--fcond:light-dark(#0f6e9e,#7cc8f0);--fstep:light-dark(#4d7a00,#b5e06b);
  --codebg:light-dark(#f6f7fb,#0a0d18);--fs:17px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root.big{--fs:20px}
@@ -469,3 +470,17 @@ button.file{color:var(--ink);font:inherit;font-family:"JetBrains Mono",monospace
 .acell{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:4px 8px;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:6px;background:var(--bg);font-size:14px}
 .acell .an{color:var(--soft);font-family:"JetBrains Mono",monospace;font-size:12px}
 .acell.d{border-left-color:var(--proto)}.acell.u{border-left-color:var(--cc)}.acell.l{border-left-color:var(--loc)}
+/* Seguire un programma (LI.codeTrace): il codice a sinistra; memoria e uscita a destra (sotto, sul telefono) */
+.ctwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;margin:10px 0}
+@media(max-width:760px){.ctwrap{grid-template-columns:1fr}}
+.ctout{background:#0b0f1a;color:#d9f2e3;border-radius:10px;padding:8px 12px;min-height:64px}
+.ctout .zt{color:#a9b4c8;font-size:13px}.ctout .out{margin:4px 0 0;font:15px "JetBrains Mono",monospace;white-space:pre-wrap}
+.ctruns .btn[aria-pressed=true]{outline:3px solid var(--star);outline-offset:2px}
+.tgame{margin-top:18px;padding-top:12px;border-top:2px dashed var(--line)}
+/* Le tre parti del for: inizio, condizione, passo. Colori solo loro (--fini, --fcond, --fstep), non quelli
+   delle fasi della compilazione; stessi colori nel for e nel while equivalente */
+.fp1,.fp2,.fp3{font-weight:700}.fp1{color:var(--fini)}.fp2{color:var(--fcond)}.fp3{color:var(--fstep)}
+.lnbtn.fp1b{border-color:var(--fini)}.lnbtn.fp2b{border-color:var(--fcond)}.lnbtn.fp3b{border-color:var(--fstep)}
+.nocolor .lnbtn.fp1b,.nocolor .lnbtn.fp2b,.nocolor .lnbtn.fp3b{border-color:var(--line)}
+.fortwo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.fortwo .zt{margin:0 0 4px;font-weight:700}

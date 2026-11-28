@@ -1,0 +1,60 @@
+/* Seguire un programma riga per riga con «Avanti» (regola 11 di AGENTS.md): la riga che il computer
+   sta eseguendo, le variabili in memoria, quello che il programma ha stampato, una frase per passo.
+   Non è un interprete del C: i passi li scrive la missione, con LI.codeTrace.record, una funzione
+   JavaScript che fa lo stesso lavoro del programma C e annota ogni passo. Così i passi sono sempre giusti.
+
+   LI.codeTrace.record(fn) -> passi. fn(s, v, print):
+     v       oggetto con le variabili (v.i = 0): ogni passo ne fotografa il valore;
+     print   aggiunge testo a quello che il programma ha stampato;
+     s(ln, t, hi)  annota un passo: ln = riga evidenziata (da 0; -1 nessuna), t = la frase, hi = variabile appena cambiata.
+   LI.codeTrace(G, o): G = contenitore; o = {
+     code    righe del programma, già in HTML (chi chiama fa esc dove serve),
+     runs    [{ label, steps, code }]: uno o più modi di avviare il programma (es. con valori diversi); con più di uno
+             compaiono i pulsanti per scegliere. code (facoltativo) sostituisce o.code per quell'avvio,
+     vars    nomi delle variabili da mostrare, in ordine,
+     out     false se il programma non stampa niente (niente terminale),
+     onEnd   chiamata quando si arriva all'ultimo passo di un'esecuzione }. */
+(function (root) {
+const LI = root.LI;
+
+LI.codeTrace = (G, o) => {
+  const runs = o.runs, many = runs.length > 1;
+  G.innerHTML = `${many ? `<div class="row ctruns" role="group" aria-label="Come avviare il programma">${runs.map((r, i) => `<button class="btn ghost" data-r="${i}">${r.label}</button>`).join('')}</div>` : ''}
+    <div class="ctwrap"><div class="code fcode ctcode"></div>
+    <div><div class="zone ctvars" role="group" aria-label="Variabili in memoria"></div>${o.out === false ? '' : '<div class="ctout" aria-label="Quello che il programma ha stampato"><span class="zt">Il programma stampa:</span><pre class="out"></pre></div>'}</div></div>
+    <div class="detail ctdet" aria-live="polite"></div>
+    <div class="row"><button class="btn ghost ctBack">◀ Indietro</button><button class="btn ctNext">Avanti ▶</button></div>`;
+  const q = s => G.querySelector(s);
+  let ri = 0, si = 0;
+  const draw = () => {
+    const steps = runs[ri].steps, st = steps[si];
+    q('.ctcode').innerHTML = (runs[ri].code || o.code).map((l, i) => `<div class="ln"><span class="no">${i + 1}</span><span class="tx">${l}</span></div>`).join('');
+    G.querySelectorAll('.ctcode .ln').forEach((el, i) => el.classList.toggle('cur', i === st.ln));
+    q('.ctvars').innerHTML = `<span class="zt">Memoria</span><br>${o.vars.map(n => `<div class="boxv l${st.hi === n ? ' ref' : ''}"><div class="bx">${st.v[n] === undefined ? '—' : LI.esc(String(st.v[n]))}</div><div class="nm">${n}</div></div>`).join('')}`;
+    if (o.out !== false) q('.ctout .out').textContent = st.out;
+    q('.ctdet').innerHTML = `<p class="howto" style="margin:0 0 6px">Passo ${si + 1} di ${steps.length}</p><p style="margin:0">${st.t}</p>`;
+    q('.ctBack').disabled = si === 0; q('.ctNext').disabled = si === steps.length - 1;
+    G.querySelectorAll('.ctruns .btn').forEach((b, i) => { b.classList.toggle('ghost', i !== ri); b.setAttribute('aria-pressed', i === ri); });
+    if (si === steps.length - 1 && o.onEnd) o.onEnd(ri);
+  };
+  q('.ctNext').onclick = () => { si++; draw(); };
+  q('.ctBack').onclick = () => { si--; draw(); };
+  G.querySelectorAll('.ctruns .btn').forEach(b => { b.onclick = () => { ri = +b.dataset.r; si = 0; draw(); }; });
+  draw();
+};
+
+/* Un programma con alcune righe cliccabili, per le verifiche di LI.exploreCheck.
+   lines: testo C semplice (una riga) oppure [id, testo] per una riga cliccabile. Il testo passa da esc.
+   Gli spazi all'inizio restano fuori dal pulsante, così il pulsante è grande solo quanto il codice. */
+LI.codeTrace.pic = (lines, label) => `<div class="code fcode" role="group" aria-label="${label}">${lines.map((l, i) => {
+  const [id, txt] = Array.isArray(l) ? l : [null, l], sp = txt.match(/^ */)[0];
+  const body = id ? `${sp}<button class="lnbtn part" data-p="${id}" tabindex="0">${LI.esc(txt.slice(sp.length))}</button>` : LI.esc(txt);
+  return `<div class="ln"><span class="no">${i + 1}</span><span class="tx">${body}</span></div>`;
+}).join('')}</div>`;
+
+LI.codeTrace.record = fn => {
+  const steps = [], v = {}, o = { out: '' };
+  fn((ln, t, hi) => steps.push({ ln, t, hi, v: { ...v }, out: o.out }), v, txt => { o.out += txt; });
+  return steps;
+};
+})(typeof window !== 'undefined' ? window : globalThis);

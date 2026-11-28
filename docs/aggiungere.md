@@ -64,6 +64,7 @@ LI.mission('c-base', {
 | Esploratore di cartelle | `LI.explorer(el, { mission, make, start, groups })` | tutti i compiti di un gruppo |
 | Simulatore di vim | `LI.vim(el, { mission, star, file, lines, row, target, start })` | tutti i compiti |
 | Disegno da esplorare, poi verifica | `LI.exploreCheck(el, { svg, parts, checks, star, start, show, done, onCheck })` (pezzi: `class="part" data-p tabindex="0"`) | tutte le verifiche giuste |
+| Programma da seguire con «Avanti» | `LI.codeTrace(el, { code, runs: [{ label, steps, code }], vars, onEnd })`; i passi con `LI.codeTrace.record((s, v, print) => …)`; righe cliccabili per la verifica con `LI.codeTrace.pic(righe, etichetta)` | — (spiegazione; `onEnd` apre la verifica) |
 | Prova su misura | `LI.gameBox(...)` per la cornice, poi `LI.give(idStella)` | quando decidi tu |
 
 ## …un progetto

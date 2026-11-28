@@ -79,6 +79,21 @@ Le pagine (Dati e operatori, Missione 3) usano i valori della macchina del corso
   `const int NUM_ITERATIONS = 2;`, che è una definizione. Se l'header fosse incluso da due file `.c`
   dello stesso programma, il linker darebbe errore. Da decidere per c-base, Missione 3/4.
 
+## Controllo del flusso
+
+- **`switch.c` · variabili senza valore iniziale.** `int a, b, c, other;` non sono inizializzate, e il
+  programma le stampa e le incrementa: è un comportamento non definito, e l'output della dispensa
+  scrive `<indefinito>`. Decisioni e cicli, Missione 3 lo usa come domanda nella prova sulla macchina
+  vera e suggerisce `int a = 0, b = 0, c = 0, other = 0;`.
+- **`logical_relational_operators.c` · i 30 anni.** Con `eta` uguale a 30 nessuna condizione è vera
+  (`eta < 30` e `eta > 30` sono false) e il programma stampa «Hai esperienza». Decisioni e cicli,
+  Missione 2 lo usa come domanda nella prova sulla macchina vera («Ora prova con 30 anni: perché?»).
+- **«Lo switch è assolutamente equivalente a un if-else».** Ogni switch si scrive con if-else, ma non il
+  contrario: `case` vuole valori interi costanti, quindi non può esprimere `eta < 18`. Le pagine lo dicono
+  negli Approfondimenti di Missione 3.
+- **`for(int j=0; ; j++)`.** In `break_continue.c` manca solo la condizione: le pagine lo dicono così e
+  spiegano `for (;;)` a parte.
+
 ## Licenza
 
 Il repository della dispensa non ha un file di licenza. Per questo gli estratti nelle pagine sono brevi

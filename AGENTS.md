@@ -8,7 +8,8 @@ I progetti, nell'ordine del programma: **computer** (Prima di sedersi: com'è fa
 computer, i pezzi fuori e dentro il case, cosa fa ognuno), **ambiente** (Il laboratorio: il computer del corso, cioè la
 VM Vagrant + VirtualBox con Ubuntu e i laboratori in `/lab`, il terminale, i comandi, vim; non parla
 di C), **c-base** (C-Quest: dal file `.c` al programma), **c-dati** (Dati e operatori: bit e byte,
-numeri negativi in complemento a due, tipi interi, cast, `char` e ASCII, costanti e operatori) e **cpp-base** (Dal C al C++: per chi
+numeri negativi in complemento a due e somme in binario, tipi interi, cast, `char` e ASCII, costanti e operatori), **c-flusso**
+(Decisioni e cicli: condizioni, `if`/`else`, `switch`, `while`, `do-while`, `for`, `break` e `continue`) e **cpp-base** (Dal C al C++: per chi
 passa al C++ o lo studia insieme al C; fonte lo standard e cppreference.com). Tutto sulla dispensa
 [2cornot2c](https://github.com/TheBitPoets/2cornot2c). L'obiettivo è trasformare via via
 l'intero programma del corso in gioco, un progetto alla volta.
@@ -42,6 +43,8 @@ src/components/                    componenti riutilizzabili da ogni progetto
   check-steps.js                   verifiche a blocchi: quella fatta resta verde, sotto compare la successiva (LI.checkSteps)
   explore-check.js                 disegno da esplorare pezzo per pezzo, poi verifica cliccando il disegno (LI.exploreCheck)
   bit-switches.js                  interruttori (bit) con i pesi, anche con segno; «fai il numero…» (LI.bitSwitches, bits con test)
+  code-trace.js                    seguire un programma riga per riga con «Avanti»: riga, memoria, uscita (LI.codeTrace;
+                                   record e pic con test). I passi li scrive la missione in JavaScript, non è un interprete
 src/projects/<id>/                 un progetto
   project.js                       titolo, storageKey, desc (scheda nel menu), pagina iniziale, piè di pagina, glossario,
                                    uses (progetti di cui mostra anche il glossario), importStars (stelle spostate da un altro progetto)
