@@ -23,8 +23,7 @@
             "v": {
               "pt": "???"
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">???</div><span class=\"mn\">pt</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 1,
@@ -32,14 +31,23 @@
             "v": {
               "pt": "???"
             },
-            "out": "Segmentation fault (core dumped)\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">???</div><span class=\"mn\">pt</span><span class=\"mto\"></span></div></div>"
+            "out": "Segmentation fault (core dumped)\n"
           }
         ],
         "code": [
           "int *pt;",
           "printf(\"%d\\n\", *pt);"
-        ]
+        ],
+        "view": {
+          "kind": "memBoxes",
+          "cells": [
+            {
+              "a": "0x1000",
+              "n": "pt",
+              "ptr": true
+            }
+          ]
+        }
       },
       {
         "label": "Con NULL",
@@ -51,8 +59,7 @@
             "v": {
               "pt": "NULL"
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">NULL</div><span class=\"mn\">pt</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 1,
@@ -60,8 +67,7 @@
             "v": {
               "pt": "NULL"
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">NULL</div><span class=\"mn\">pt</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 3,
@@ -69,8 +75,7 @@
             "v": {
               "pt": "NULL"
             },
-            "out": "Fine\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">NULL</div><span class=\"mn\">pt</span><span class=\"mto\"></span></div></div>"
+            "out": "Fine\n"
           }
         ],
         "code": [
@@ -78,7 +83,17 @@
           "if (pt != NULL)",
           "    printf(\"%d\\n\", *pt);",
           "printf(\"Fine\\n\");"
-        ]
+        ],
+        "view": {
+          "kind": "memBoxes",
+          "cells": [
+            {
+              "a": "0x1000",
+              "n": "pt",
+              "ptr": true
+            }
+          ]
+        }
       },
       {
         "label": "Con NULL, poi &dado",
@@ -90,8 +105,7 @@
             "v": {
               "dado": 6
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">—</div><span class=\"mn\">pt</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">6</div><span class=\"mn\">dado</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 1,
@@ -101,8 +115,7 @@
               "dado": 6,
               "pt": "NULL"
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">NULL</div><span class=\"mn\">pt</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">6</div><span class=\"mn\">dado</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 2,
@@ -112,8 +125,7 @@
               "dado": 6,
               "pt": "0x1008"
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x1008</div><span class=\"mn\">pt</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">6</div><span class=\"mn\">dado</span><span class=\"mto\">↑ pt</span></div></div>"
+            "out": ""
           },
           {
             "ln": 3,
@@ -122,8 +134,7 @@
               "dado": 6,
               "pt": "0x1008"
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x1008</div><span class=\"mn\">pt</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">6</div><span class=\"mn\">dado</span><span class=\"mto\">↑ pt</span></div></div>"
+            "out": ""
           },
           {
             "ln": 4,
@@ -132,8 +143,7 @@
               "dado": 6,
               "pt": "0x1008"
             },
-            "out": "6\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x1008</div><span class=\"mn\">pt</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">6</div><span class=\"mn\">dado</span><span class=\"mto\">↑ pt</span></div></div>"
+            "out": "6\n"
           },
           {
             "ln": 5,
@@ -142,8 +152,7 @@
               "dado": 6,
               "pt": "0x1008"
             },
-            "out": "6\nFine\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x1008</div><span class=\"mn\">pt</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">6</div><span class=\"mn\">dado</span><span class=\"mto\">↑ pt</span></div></div>"
+            "out": "6\nFine\n"
           }
         ],
         "code": [
@@ -153,13 +162,26 @@
           "if (pt != NULL)",
           "    printf(\"%d\\n\", *pt);",
           "printf(\"Fine\\n\");"
-        ]
+        ],
+        "view": {
+          "kind": "memBoxes",
+          "cells": [
+            {
+              "a": "0x1000",
+              "n": "pt",
+              "ptr": true
+            },
+            {
+              "a": "0x1008",
+              "n": "dado"
+            }
+          ]
+        }
       }
     ]
   },
   "check": {
     "intro": "<p>Un altro programma, con due puntatori. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">int temp = 21;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c1\" tabindex=\"0\">int *ps = NULL;</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c2\" tabindex=\"0\">int *pq;</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c3\" tabindex=\"0\">if (ps != NULL)</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c4\" tabindex=\"0\">printf(\"%d\\n\", *ps);</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c5\" tabindex=\"0\">ps = &amp;temp;</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c6\" tabindex=\"0\">printf(\"%d\\n\", *pq);</button></span></div></div>",
     "parts": {
       "c1": {
         "name": "riga 2"
@@ -253,7 +275,38 @@
       "c5": "Dà a ps l'indirizzo di temp.",
       "c6": "Stampa <code>*pq</code>, la scatola dove punta pq."
     },
-    "done": "<p><b>Sai quando un puntatore è sicuro.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai quando un puntatore è sicuro.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica",
+      "lines": [
+        "int temp = 21;",
+        {
+          "t": "int *ps = NULL;",
+          "id": "c1"
+        },
+        {
+          "t": "int *pq;",
+          "id": "c2"
+        },
+        {
+          "t": "if (ps != NULL)",
+          "id": "c3"
+        },
+        {
+          "t": "    printf(\"%d\\n\", *ps);",
+          "id": "c4"
+        },
+        {
+          "t": "ps = &temp;",
+          "id": "c5"
+        },
+        {
+          "t": "printf(\"%d\\n\", *pq);",
+          "id": "c6"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, in <code>/lab/6_pointers</code>, ci sono <code>2_pointers.c</code> e <code>3_pointers.c</code>.</p>",

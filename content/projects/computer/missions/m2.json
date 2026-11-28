@@ -31,7 +31,36 @@
               "on": []
             },
             "out": "",
-            "mem": "<div class=\"igroups\" role=\"group\" aria-label=\"I pezzi del computer\"><span class=\"\" style=\"min-width:96px\"><b>🖱️ Mouse</b>entrata</span><span class=\"\" style=\"min-width:96px\"><b>🧠 CPU</b>esegue</span><span class=\"\" style=\"min-width:96px\"><b>🗒️ RAM</b>vuota</span><span class=\"\" style=\"min-width:96px\"><b>💽 Disco</b>Foto, mare.jpg, …</span><span class=\"\" style=\"min-width:96px\"><b>🎨 Scheda video</b>immagini</span><span class=\"\" style=\"min-width:96px\"><b>🖥️ Monitor</b>uscita</span></div>"
+            "view": {
+              "kind": "groups",
+              "label": "I pezzi del computer",
+              "items": [
+                {
+                  "t": "<b>🖱️ Mouse</b>entrata",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🧠 CPU</b>esegue",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🗒️ RAM</b>vuota",
+                  "w": 96
+                },
+                {
+                  "t": "<b>💽 Disco</b>Foto, mare.jpg, …",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🎨 Scheda video</b>immagini",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🖥️ Monitor</b>uscita",
+                  "w": 96
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -43,7 +72,37 @@
               ]
             },
             "out": "",
-            "mem": "<div class=\"igroups\" role=\"group\" aria-label=\"I pezzi del computer\"><span class=\"hi\" style=\"min-width:96px\"><b>🖱️ Mouse</b>entrata</span><span class=\"\" style=\"min-width:96px\"><b>🧠 CPU</b>esegue</span><span class=\"\" style=\"min-width:96px\"><b>🗒️ RAM</b>vuota</span><span class=\"\" style=\"min-width:96px\"><b>💽 Disco</b>Foto, mare.jpg, …</span><span class=\"\" style=\"min-width:96px\"><b>🎨 Scheda video</b>immagini</span><span class=\"\" style=\"min-width:96px\"><b>🖥️ Monitor</b>uscita</span></div>"
+            "view": {
+              "kind": "groups",
+              "label": "I pezzi del computer",
+              "items": [
+                {
+                  "t": "<b>🖱️ Mouse</b>entrata",
+                  "hi": true,
+                  "w": 96
+                },
+                {
+                  "t": "<b>🧠 CPU</b>esegue",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🗒️ RAM</b>vuota",
+                  "w": 96
+                },
+                {
+                  "t": "<b>💽 Disco</b>Foto, mare.jpg, …",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🎨 Scheda video</b>immagini",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🖥️ Monitor</b>uscita",
+                  "w": 96
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -55,7 +114,37 @@
               ]
             },
             "out": "",
-            "mem": "<div class=\"igroups\" role=\"group\" aria-label=\"I pezzi del computer\"><span class=\"\" style=\"min-width:96px\"><b>🖱️ Mouse</b>entrata</span><span class=\"hi\" style=\"min-width:96px\"><b>🧠 CPU</b>esegue</span><span class=\"\" style=\"min-width:96px\"><b>🗒️ RAM</b>vuota</span><span class=\"\" style=\"min-width:96px\"><b>💽 Disco</b>Foto, mare.jpg, …</span><span class=\"\" style=\"min-width:96px\"><b>🎨 Scheda video</b>immagini</span><span class=\"\" style=\"min-width:96px\"><b>🖥️ Monitor</b>uscita</span></div>"
+            "view": {
+              "kind": "groups",
+              "label": "I pezzi del computer",
+              "items": [
+                {
+                  "t": "<b>🖱️ Mouse</b>entrata",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🧠 CPU</b>esegue",
+                  "hi": true,
+                  "w": 96
+                },
+                {
+                  "t": "<b>🗒️ RAM</b>vuota",
+                  "w": 96
+                },
+                {
+                  "t": "<b>💽 Disco</b>Foto, mare.jpg, …",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🎨 Scheda video</b>immagini",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🖥️ Monitor</b>uscita",
+                  "w": 96
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -70,7 +159,38 @@
               ]
             },
             "out": "",
-            "mem": "<div class=\"igroups\" role=\"group\" aria-label=\"I pezzi del computer\"><span class=\"\" style=\"min-width:96px\"><b>🖱️ Mouse</b>entrata</span><span class=\"\" style=\"min-width:96px\"><b>🧠 CPU</b>esegue</span><span class=\"hi\" style=\"min-width:96px\"><b>🗒️ RAM</b>Foto</span><span class=\"hi\" style=\"min-width:96px\"><b>💽 Disco</b>Foto, mare.jpg, …</span><span class=\"\" style=\"min-width:96px\"><b>🎨 Scheda video</b>immagini</span><span class=\"\" style=\"min-width:96px\"><b>🖥️ Monitor</b>uscita</span></div>"
+            "view": {
+              "kind": "groups",
+              "label": "I pezzi del computer",
+              "items": [
+                {
+                  "t": "<b>🖱️ Mouse</b>entrata",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🧠 CPU</b>esegue",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🗒️ RAM</b>Foto",
+                  "hi": true,
+                  "w": 96
+                },
+                {
+                  "t": "<b>💽 Disco</b>Foto, mare.jpg, …",
+                  "hi": true,
+                  "w": 96
+                },
+                {
+                  "t": "<b>🎨 Scheda video</b>immagini",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🖥️ Monitor</b>uscita",
+                  "w": 96
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -86,7 +206,38 @@
               ]
             },
             "out": "",
-            "mem": "<div class=\"igroups\" role=\"group\" aria-label=\"I pezzi del computer\"><span class=\"\" style=\"min-width:96px\"><b>🖱️ Mouse</b>entrata</span><span class=\"\" style=\"min-width:96px\"><b>🧠 CPU</b>esegue</span><span class=\"hi\" style=\"min-width:96px\"><b>🗒️ RAM</b>Foto, mare.jpg</span><span class=\"hi\" style=\"min-width:96px\"><b>💽 Disco</b>Foto, mare.jpg, …</span><span class=\"\" style=\"min-width:96px\"><b>🎨 Scheda video</b>immagini</span><span class=\"\" style=\"min-width:96px\"><b>🖥️ Monitor</b>uscita</span></div>"
+            "view": {
+              "kind": "groups",
+              "label": "I pezzi del computer",
+              "items": [
+                {
+                  "t": "<b>🖱️ Mouse</b>entrata",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🧠 CPU</b>esegue",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🗒️ RAM</b>Foto, mare.jpg",
+                  "hi": true,
+                  "w": 96
+                },
+                {
+                  "t": "<b>💽 Disco</b>Foto, mare.jpg, …",
+                  "hi": true,
+                  "w": 96
+                },
+                {
+                  "t": "<b>🎨 Scheda video</b>immagini",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🖥️ Monitor</b>uscita",
+                  "w": 96
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -102,7 +253,38 @@
               ]
             },
             "out": "",
-            "mem": "<div class=\"igroups\" role=\"group\" aria-label=\"I pezzi del computer\"><span class=\"\" style=\"min-width:96px\"><b>🖱️ Mouse</b>entrata</span><span class=\"hi\" style=\"min-width:96px\"><b>🧠 CPU</b>esegue</span><span class=\"hi\" style=\"min-width:96px\"><b>🗒️ RAM</b>Foto, mare.jpg</span><span class=\"\" style=\"min-width:96px\"><b>💽 Disco</b>Foto, mare.jpg, …</span><span class=\"\" style=\"min-width:96px\"><b>🎨 Scheda video</b>immagini</span><span class=\"\" style=\"min-width:96px\"><b>🖥️ Monitor</b>uscita</span></div>"
+            "view": {
+              "kind": "groups",
+              "label": "I pezzi del computer",
+              "items": [
+                {
+                  "t": "<b>🖱️ Mouse</b>entrata",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🧠 CPU</b>esegue",
+                  "hi": true,
+                  "w": 96
+                },
+                {
+                  "t": "<b>🗒️ RAM</b>Foto, mare.jpg",
+                  "hi": true,
+                  "w": 96
+                },
+                {
+                  "t": "<b>💽 Disco</b>Foto, mare.jpg, …",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🎨 Scheda video</b>immagini",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🖥️ Monitor</b>uscita",
+                  "w": 96
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -117,7 +299,37 @@
               ]
             },
             "out": "",
-            "mem": "<div class=\"igroups\" role=\"group\" aria-label=\"I pezzi del computer\"><span class=\"\" style=\"min-width:96px\"><b>🖱️ Mouse</b>entrata</span><span class=\"\" style=\"min-width:96px\"><b>🧠 CPU</b>esegue</span><span class=\"\" style=\"min-width:96px\"><b>🗒️ RAM</b>Foto, mare.jpg</span><span class=\"\" style=\"min-width:96px\"><b>💽 Disco</b>Foto, mare.jpg, …</span><span class=\"hi\" style=\"min-width:96px\"><b>🎨 Scheda video</b>immagini</span><span class=\"\" style=\"min-width:96px\"><b>🖥️ Monitor</b>uscita</span></div>"
+            "view": {
+              "kind": "groups",
+              "label": "I pezzi del computer",
+              "items": [
+                {
+                  "t": "<b>🖱️ Mouse</b>entrata",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🧠 CPU</b>esegue",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🗒️ RAM</b>Foto, mare.jpg",
+                  "w": 96
+                },
+                {
+                  "t": "<b>💽 Disco</b>Foto, mare.jpg, …",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🎨 Scheda video</b>immagini",
+                  "hi": true,
+                  "w": 96
+                },
+                {
+                  "t": "<b>🖥️ Monitor</b>uscita",
+                  "w": 96
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -132,7 +344,37 @@
               ]
             },
             "out": "",
-            "mem": "<div class=\"igroups\" role=\"group\" aria-label=\"I pezzi del computer\"><span class=\"\" style=\"min-width:96px\"><b>🖱️ Mouse</b>entrata</span><span class=\"\" style=\"min-width:96px\"><b>🧠 CPU</b>esegue</span><span class=\"\" style=\"min-width:96px\"><b>🗒️ RAM</b>Foto, mare.jpg</span><span class=\"\" style=\"min-width:96px\"><b>💽 Disco</b>Foto, mare.jpg, …</span><span class=\"\" style=\"min-width:96px\"><b>🎨 Scheda video</b>immagini</span><span class=\"hi\" style=\"min-width:96px\"><b>🖥️ Monitor</b>uscita</span></div>"
+            "view": {
+              "kind": "groups",
+              "label": "I pezzi del computer",
+              "items": [
+                {
+                  "t": "<b>🖱️ Mouse</b>entrata",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🧠 CPU</b>esegue",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🗒️ RAM</b>Foto, mare.jpg",
+                  "w": 96
+                },
+                {
+                  "t": "<b>💽 Disco</b>Foto, mare.jpg, …",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🎨 Scheda video</b>immagini",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🖥️ Monitor</b>uscita",
+                  "hi": true,
+                  "w": 96
+                }
+              ]
+            }
           },
           {
             "ln": 8,
@@ -144,7 +386,37 @@
               ]
             },
             "out": "",
-            "mem": "<div class=\"igroups\" role=\"group\" aria-label=\"I pezzi del computer\"><span class=\"\" style=\"min-width:96px\"><b>🖱️ Mouse</b>entrata</span><span class=\"\" style=\"min-width:96px\"><b>🧠 CPU</b>esegue</span><span class=\"hi\" style=\"min-width:96px\"><b>🗒️ RAM</b>vuota</span><span class=\"\" style=\"min-width:96px\"><b>💽 Disco</b>Foto, mare.jpg, …</span><span class=\"\" style=\"min-width:96px\"><b>🎨 Scheda video</b>immagini</span><span class=\"\" style=\"min-width:96px\"><b>🖥️ Monitor</b>uscita</span></div>"
+            "view": {
+              "kind": "groups",
+              "label": "I pezzi del computer",
+              "items": [
+                {
+                  "t": "<b>🖱️ Mouse</b>entrata",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🧠 CPU</b>esegue",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🗒️ RAM</b>vuota",
+                  "hi": true,
+                  "w": 96
+                },
+                {
+                  "t": "<b>💽 Disco</b>Foto, mare.jpg, …",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🎨 Scheda video</b>immagini",
+                  "w": 96
+                },
+                {
+                  "t": "<b>🖥️ Monitor</b>uscita",
+                  "w": 96
+                }
+              ]
+            }
           }
         ]
       }
@@ -155,7 +427,6 @@
   },
   "check": {
     "intro": "<p>Ora scrivi una lettera e la salvi. Clicca ogni pezzo e leggi cosa fa. Poi la verifica.</p>",
-    "svg": "<div class=\"fpic\" role=\"group\" aria-label=\"I pezzi del computer mentre scrivi una lettera\"><button class=\"fcard part\" data-p=\"tast\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">⌨️</span><span class=\"nm tx\">Tastiera</span></button><button class=\"fcard part\" data-p=\"cpu\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🧠</span><span class=\"nm tx\">CPU</span></button><button class=\"fcard part\" data-p=\"ram\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🗒️</span><span class=\"nm tx\">RAM</span></button><button class=\"fcard part\" data-p=\"disk\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">💽</span><span class=\"nm tx\">Disco</span></button><button class=\"fcard part\" data-p=\"mon\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🖥️</span><span class=\"nm tx\">Monitor</span></button></div>",
     "parts": {
       "tast": {
         "name": "Tastiera"
@@ -240,7 +511,38 @@
     },
     "bar": false,
     "start": "<p style=\"margin:0\">Comincia dalla tastiera.</p>",
-    "done": "<p><b>Sai come lavorano insieme i pezzi del computer.</b> Sotto trovi la prova sul computer vero.</p>"
+    "done": "<p><b>Sai come lavorano insieme i pezzi del computer.</b> Sotto trovi la prova sul computer vero.</p>",
+    "drawing": {
+      "kind": "cards",
+      "label": "I pezzi del computer mentre scrivi una lettera",
+      "items": [
+        {
+          "id": "tast",
+          "ic": "⌨️",
+          "t": "Tastiera"
+        },
+        {
+          "id": "cpu",
+          "ic": "🧠",
+          "t": "CPU"
+        },
+        {
+          "id": "ram",
+          "ic": "🗒️",
+          "t": "RAM"
+        },
+        {
+          "id": "disk",
+          "ic": "💽",
+          "t": "Disco"
+        },
+        {
+          "id": "mon",
+          "ic": "🖥️",
+          "t": "Monitor"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>Sul computer con Windows.</p>",

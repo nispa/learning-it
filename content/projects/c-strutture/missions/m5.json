@@ -36,7 +36,29 @@
               "mio.movimenti": 0
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>: la struct <code>mio</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F08",
+                      "n": "mio.saldo",
+                      "v": "50",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "mio.movimenti",
+                      "v": "0",
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -46,7 +68,27 @@
               "mio.movimenti": 0
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>: la struct <code>mio</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F08",
+                      "n": "mio.saldo",
+                      "v": "50"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "mio.movimenti",
+                      "v": "0"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -64,7 +106,50 @@
               "euro": 20
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>versa</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">50</div><span class=\"mn\">c.saldo</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">0</div><span class=\"mn\">c.movimenti</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">20</div><span class=\"mn\">euro</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>: la struct <code>mio</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F08",
+                      "n": "mio.saldo",
+                      "v": "50"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "mio.movimenti",
+                      "v": "0"
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>versa</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E00",
+                      "n": "c.saldo",
+                      "v": "50",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7E04",
+                      "n": "c.movimenti",
+                      "v": "0",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7DFC",
+                      "n": "euro",
+                      "v": "20",
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -78,7 +163,48 @@
               "euro": 20
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>versa</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">70</div><span class=\"mn\">c.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">0</div><span class=\"mn\">c.movimenti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">20</div><span class=\"mn\">euro</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>: la struct <code>mio</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F08",
+                      "n": "mio.saldo",
+                      "v": "50"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "mio.movimenti",
+                      "v": "0"
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>versa</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E00",
+                      "n": "c.saldo",
+                      "v": "70",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7E04",
+                      "n": "c.movimenti",
+                      "v": "0"
+                    },
+                    {
+                      "a": "0x7DFC",
+                      "n": "euro",
+                      "v": "20"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -92,7 +218,48 @@
               "euro": 20
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>versa</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">70</div><span class=\"mn\">c.saldo</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">1</div><span class=\"mn\">c.movimenti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">20</div><span class=\"mn\">euro</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>: la struct <code>mio</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F08",
+                      "n": "mio.saldo",
+                      "v": "50"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "mio.movimenti",
+                      "v": "0"
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>versa</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E00",
+                      "n": "c.saldo",
+                      "v": "70"
+                    },
+                    {
+                      "a": "0x7E04",
+                      "n": "c.movimenti",
+                      "v": "1",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7DFC",
+                      "n": "euro",
+                      "v": "20"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -102,7 +269,27 @@
               "mio.movimenti": 0
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>: la struct <code>mio</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F08",
+                      "n": "mio.saldo",
+                      "v": "50"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "mio.movimenti",
+                      "v": "0"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 8,
@@ -112,7 +299,27 @@
               "mio.movimenti": 0
             },
             "out": "50 0\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>: la struct <code>mio</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F08",
+                      "n": "mio.saldo",
+                      "v": "50"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "mio.movimenti",
+                      "v": "0"
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ],
         "code": [
@@ -143,7 +350,29 @@
               "mio.movimenti": 0
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>: la struct <code>mio</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F08",
+                      "n": "mio.saldo",
+                      "v": "50",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "mio.movimenti",
+                      "v": "0",
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -153,7 +382,27 @@
               "mio.movimenti": 0
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>: la struct <code>mio</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F08",
+                      "n": "mio.saldo",
+                      "v": "50"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "mio.movimenti",
+                      "v": "0"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -169,7 +418,45 @@
               "euro": 20
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\">↑ c</span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>versa</code></p><div class=\"mrow\"><div class=\"mb ptr hi\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">0x7F08</div><span class=\"mn\">c</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">20</div><span class=\"mn\">euro</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>: la struct <code>mio</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F08",
+                      "n": "mio.saldo",
+                      "v": "50"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "mio.movimenti",
+                      "v": "0"
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>versa</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E00",
+                      "n": "c",
+                      "v": "0x7F08",
+                      "ptr": true,
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7DFC",
+                      "n": "euro",
+                      "v": "20",
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -182,7 +469,44 @@
               "euro": 20
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb hi to\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">70</div><span class=\"mn\">mio.saldo</span><span class=\"mto\">↑ c</span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>versa</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">0x7F08</div><span class=\"mn\">c</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">20</div><span class=\"mn\">euro</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>: la struct <code>mio</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F08",
+                      "n": "mio.saldo",
+                      "v": "70",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "mio.movimenti",
+                      "v": "0"
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>versa</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E00",
+                      "n": "c",
+                      "v": "0x7F08",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7DFC",
+                      "n": "euro",
+                      "v": "20"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -195,7 +519,44 @@
               "euro": 20
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">70</div><span class=\"mn\">mio.saldo</span><span class=\"mto\">↑ c</span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">1</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>versa</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">0x7F08</div><span class=\"mn\">c</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">20</div><span class=\"mn\">euro</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>: la struct <code>mio</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F08",
+                      "n": "mio.saldo",
+                      "v": "70"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "mio.movimenti",
+                      "v": "1",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>versa</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E00",
+                      "n": "c",
+                      "v": "0x7F08",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7DFC",
+                      "n": "euro",
+                      "v": "20"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -205,7 +566,27 @@
               "mio.movimenti": 1
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">70</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">1</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>: la struct <code>mio</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F08",
+                      "n": "mio.saldo",
+                      "v": "70"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "mio.movimenti",
+                      "v": "1"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 8,
@@ -215,7 +596,27 @@
               "mio.movimenti": 1
             },
             "out": "70 1\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">70</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">1</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>: la struct <code>mio</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F08",
+                      "n": "mio.saldo",
+                      "v": "70"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "mio.movimenti",
+                      "v": "1"
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ],
         "code": [
@@ -236,7 +637,6 @@
   },
   "check": {
     "intro": "<p>Un altro programma: la media dei tempi di un atleta. <code>float</code> è il tipo per i numeri con la virgola. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">struct atleta { int tempi[3]; float media; };</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">void calcola(struct atleta *a) {</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c1\" tabindex=\"0\">float somma = 0;</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c2\" tabindex=\"0\">for (int k = 0; k &lt; 3; k++)</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">        <button class=\"lnbtn part\" data-p=\"c3\" tabindex=\"0\">somma = somma + a-&gt;tempi[k];</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c4\" tabindex=\"0\">a-&gt;media = somma / 3;</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">}</span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">int main(void) {</span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\">    struct atleta luca = {{12, 11, 13}, 0};</span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c5\" tabindex=\"0\">calcola(luca);</button></span></div><div class=\"ln\"><span class=\"no\">11</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c6\" tabindex=\"0\">calcola(&amp;luca);</button></span></div><div class=\"ln\"><span class=\"no\">12</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c7\" tabindex=\"0\">printf(\"%.1f\\n\", luca.media);</button></span></div><div class=\"ln\"><span class=\"no\">13</span><span class=\"tx\">}</span></div></div>",
     "parts": {
       "c1": {
         "name": "riga 3"
@@ -336,7 +736,47 @@
       "c7": "Stampa <code>luca.media</code>, con una cifra dopo la virgola (<code>%.1f</code>)."
     },
     "start": "<p style=\"margin:0\">Comincia dalla riga 3.</p>",
-    "done": "<p><b>Sai passare una struttura a una funzione.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso: il prossimo è «Programmi in più file».</p>"
+    "done": "<p><b>Sai passare una struttura a una funzione.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso: il prossimo è «Programmi in più file».</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica",
+      "lines": [
+        "struct atleta { int tempi[3]; float media; };",
+        "void calcola(struct atleta *a) {",
+        {
+          "t": "    float somma = 0;",
+          "id": "c1"
+        },
+        {
+          "t": "    for (int k = 0; k < 3; k++)",
+          "id": "c2"
+        },
+        {
+          "t": "        somma = somma + a->tempi[k];",
+          "id": "c3"
+        },
+        {
+          "t": "    a->media = somma / 3;",
+          "id": "c4"
+        },
+        "}",
+        "int main(void) {",
+        "    struct atleta luca = {{12, 11, 13}, 0};",
+        {
+          "t": "    calcola(luca);",
+          "id": "c5"
+        },
+        {
+          "t": "    calcola(&luca);",
+          "id": "c6"
+        },
+        {
+          "t": "    printf(\"%.1f\\n\", luca.media);",
+          "id": "c7"
+        },
+        "}"
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, nella cartella <code>/lab/11_structs</code>, c'è <code>1_structs.c</code>.</p>",

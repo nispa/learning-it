@@ -31,7 +31,25 @@
               "hi": -1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": []
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -48,7 +66,34 @@
               "hi": 0
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr class=\"hi\"><td>59</td><td>29</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "59",
+                        "29",
+                        "<b>1</b>"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -70,7 +115,41 @@
               "hi": 1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>59</td><td>29</td><td><b>1</b></td></tr><tr class=\"hi\"><td>29</td><td>14</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "59",
+                        "29",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "29",
+                        "14",
+                        "<b>1</b>"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -97,7 +176,48 @@
               "hi": 2
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>59</td><td>29</td><td><b>1</b></td></tr><tr><td>29</td><td>14</td><td><b>1</b></td></tr><tr class=\"hi\"><td>14</td><td>7</td><td><b>0</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "59",
+                        "29",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "29",
+                        "14",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "14",
+                        "7",
+                        "<b>0</b>"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -129,7 +249,55 @@
               "hi": 3
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>59</td><td>29</td><td><b>1</b></td></tr><tr><td>29</td><td>14</td><td><b>1</b></td></tr><tr><td>14</td><td>7</td><td><b>0</b></td></tr><tr class=\"hi\"><td>7</td><td>3</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "59",
+                        "29",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "29",
+                        "14",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "14",
+                        "7",
+                        "<b>0</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "7",
+                        "3",
+                        "<b>1</b>"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -166,7 +334,62 @@
               "hi": 4
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>59</td><td>29</td><td><b>1</b></td></tr><tr><td>29</td><td>14</td><td><b>1</b></td></tr><tr><td>14</td><td>7</td><td><b>0</b></td></tr><tr><td>7</td><td>3</td><td><b>1</b></td></tr><tr class=\"hi\"><td>3</td><td>1</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "59",
+                        "29",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "29",
+                        "14",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "14",
+                        "7",
+                        "<b>0</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "7",
+                        "3",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "3",
+                        "1",
+                        "<b>1</b>"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -208,7 +431,69 @@
               "hi": 5
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>59</td><td>29</td><td><b>1</b></td></tr><tr><td>29</td><td>14</td><td><b>1</b></td></tr><tr><td>14</td><td>7</td><td><b>0</b></td></tr><tr><td>7</td><td>3</td><td><b>1</b></td></tr><tr><td>3</td><td>1</td><td><b>1</b></td></tr><tr class=\"hi\"><td>1</td><td>0</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "59",
+                        "29",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "29",
+                        "14",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "14",
+                        "7",
+                        "<b>0</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "7",
+                        "3",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "3",
+                        "1",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "1",
+                        "0",
+                        "<b>1</b>"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -250,7 +535,68 @@
               "hi": -1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>59</td><td>29</td><td><b>1</b></td></tr><tr><td>29</td><td>14</td><td><b>1</b></td></tr><tr><td>14</td><td>7</td><td><b>0</b></td></tr><tr><td>7</td><td>3</td><td><b>1</b></td></tr><tr><td>3</td><td>1</td><td><b>1</b></td></tr><tr><td>1</td><td>0</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>111011</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "59",
+                        "29",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "29",
+                        "14",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "14",
+                        "7",
+                        "<b>0</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "7",
+                        "3",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "3",
+                        "1",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "1",
+                        "0",
+                        "<b>1</b>"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>111011</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           }
         ],
         "code": [
@@ -276,7 +622,25 @@
               "hi": -1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": []
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -293,7 +657,34 @@
               "hi": 0
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr class=\"hi\"><td>3157</td><td>394</td><td><b>5</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "3157",
+                        "394",
+                        "<b>5</b>"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -315,7 +706,41 @@
               "hi": 1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>3157</td><td>394</td><td><b>5</b></td></tr><tr class=\"hi\"><td>394</td><td>49</td><td><b>2</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "3157",
+                        "394",
+                        "<b>5</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "394",
+                        "49",
+                        "<b>2</b>"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -342,7 +767,48 @@
               "hi": 2
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>3157</td><td>394</td><td><b>5</b></td></tr><tr><td>394</td><td>49</td><td><b>2</b></td></tr><tr class=\"hi\"><td>49</td><td>6</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "3157",
+                        "394",
+                        "<b>5</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "394",
+                        "49",
+                        "<b>2</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "49",
+                        "6",
+                        "<b>1</b>"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -374,7 +840,55 @@
               "hi": 3
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>3157</td><td>394</td><td><b>5</b></td></tr><tr><td>394</td><td>49</td><td><b>2</b></td></tr><tr><td>49</td><td>6</td><td><b>1</b></td></tr><tr class=\"hi\"><td>6</td><td>0</td><td><b>6</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "3157",
+                        "394",
+                        "<b>5</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "394",
+                        "49",
+                        "<b>2</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "49",
+                        "6",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "6",
+                        "0",
+                        "<b>6</b>"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -406,7 +920,54 @@
               "hi": -1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>3157</td><td>394</td><td><b>5</b></td></tr><tr><td>394</td><td>49</td><td><b>2</b></td></tr><tr><td>49</td><td>6</td><td><b>1</b></td></tr><tr><td>6</td><td>0</td><td><b>6</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>6125</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "3157",
+                        "394",
+                        "<b>5</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "394",
+                        "49",
+                        "<b>2</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "49",
+                        "6",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "6",
+                        "0",
+                        "<b>6</b>"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>6125</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           }
         ],
         "code": [
@@ -430,7 +991,25 @@
               "hi": -1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": []
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -447,7 +1026,34 @@
               "hi": 0
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr class=\"hi\"><td>3157</td><td>197</td><td><b>5</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "3157",
+                        "197",
+                        "<b>5</b>"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -469,7 +1075,41 @@
               "hi": 1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>3157</td><td>197</td><td><b>5</b></td></tr><tr class=\"hi\"><td>197</td><td>12</td><td><b>5</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "3157",
+                        "197",
+                        "<b>5</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "197",
+                        "12",
+                        "<b>5</b>"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -496,7 +1136,48 @@
               "hi": 2
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>3157</td><td>197</td><td><b>5</b></td></tr><tr><td>197</td><td>12</td><td><b>5</b></td></tr><tr class=\"hi\"><td>12</td><td>0</td><td><b>C</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "3157",
+                        "197",
+                        "<b>5</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "197",
+                        "12",
+                        "<b>5</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "12",
+                        "0",
+                        "<b>C</b>"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -523,7 +1204,47 @@
               "hi": -1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>3157</td><td>197</td><td><b>5</b></td></tr><tr><td>197</td><td>12</td><td><b>5</b></td></tr><tr><td>12</td><td>0</td><td><b>C</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>C55</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Dividendo",
+                    "Quoziente",
+                    "Resto"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "3157",
+                        "197",
+                        "<b>5</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "197",
+                        "12",
+                        "<b>5</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "12",
+                        "0",
+                        "<b>C</b>"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>C55</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           }
         ],
         "code": [
@@ -547,7 +1268,25 @@
               "frac": 1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Numero</th><th>× 2</th><th>Cifra</th></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Numero",
+                    "× 2",
+                    "Cifra"
+                  ],
+                  "rows": []
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -564,7 +1303,34 @@
               "frac": 1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Numero</th><th>× 2</th><th>Cifra</th></tr><tr class=\"hi\"><td>0,625</td><td>1,25</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Numero",
+                    "× 2",
+                    "Cifra"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "0,625",
+                        "1,25",
+                        "<b>1</b>"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -585,7 +1351,41 @@
               "frac": 1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Numero</th><th>× 2</th><th>Cifra</th></tr><tr><td>0,625</td><td>1,25</td><td><b>1</b></td></tr><tr class=\"hi\"><td>0,25</td><td>0,5</td><td><b>0</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Numero",
+                    "× 2",
+                    "Cifra"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "0,625",
+                        "1,25",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "0,25",
+                        "0,5",
+                        "<b>0</b>"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -610,7 +1410,48 @@
               "frac": 1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Numero</th><th>× 2</th><th>Cifra</th></tr><tr><td>0,625</td><td>1,25</td><td><b>1</b></td></tr><tr><td>0,25</td><td>0,5</td><td><b>0</b></td></tr><tr class=\"hi\"><td>0,5</td><td>1</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Numero",
+                    "× 2",
+                    "Cifra"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "0,625",
+                        "1,25",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "0,25",
+                        "0,5",
+                        "<b>0</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "0,5",
+                        "1",
+                        "<b>1</b>"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -635,7 +1476,47 @@
               "frac": 1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Numero</th><th>× 2</th><th>Cifra</th></tr><tr><td>0,625</td><td>1,25</td><td><b>1</b></td></tr><tr><td>0,25</td><td>0,5</td><td><b>0</b></td></tr><tr><td>0,5</td><td>1</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>0,101</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Numero",
+                    "× 2",
+                    "Cifra"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "0,625",
+                        "1,25",
+                        "<b>1</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "0,25",
+                        "0,5",
+                        "<b>0</b>"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "0,5",
+                        "1",
+                        "<b>1</b>"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>0,101</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           }
         ],
         "code": [
@@ -652,7 +1533,6 @@
   },
   "check": {
     "intro": "<p>La tabella di 43 in base 2, e due modi di leggere i resti. Clicca i resti e i due risultati, e leggi cosa sono. Poi la verifica.</p>",
-    "svg": "<table class=\"itab\" role=\"group\" aria-label=\"La tabella di 43 in base 2\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>43</td><td>21</td><td><button class=\"lnbtn part\" data-p=\"r0\" tabindex=\"0\">1</button></td></tr><tr><td>21</td><td>10</td><td><button class=\"lnbtn part\" data-p=\"r1\" tabindex=\"0\">1</button></td></tr><tr><td>10</td><td>5</td><td><button class=\"lnbtn part\" data-p=\"r2\" tabindex=\"0\">0</button></td></tr><tr><td>5</td><td>2</td><td><button class=\"lnbtn part\" data-p=\"r3\" tabindex=\"0\">1</button></td></tr><tr><td>2</td><td>1</td><td><button class=\"lnbtn part\" data-p=\"r4\" tabindex=\"0\">0</button></td></tr><tr><td>1</td><td>0</td><td><button class=\"lnbtn part\" data-p=\"r5\" tabindex=\"0\">1</button></td></tr></table><div class=\"fpic\" role=\"group\" aria-label=\"Due modi di leggere i resti\"><button class=\"fcard part\" data-p=\"ok\" tabindex=\"0\"><span class=\"nm tx\">Risultato A: <b>101011</b></span></button><button class=\"fcard part\" data-p=\"ko\" tabindex=\"0\"><span class=\"nm tx\">Risultato B: <b>110101</b></span></button></div>",
     "parts": {
       "r0": {
         "name": "resto della riga 1"
@@ -744,7 +1624,97 @@
     },
     "wide": true,
     "start": "<p style=\"margin:0\">Comincia dal primo resto, in alto.</p>",
-    "done": "<p><b>Sai passare da base 10 a un'altra base.</b> Sotto trovi la prova sul computer vero.</p>"
+    "done": "<p><b>Sai passare da base 10 a un'altra base.</b> Sotto trovi la prova sul computer vero.</p>",
+    "drawing": {
+      "kind": "stack",
+      "views": [
+        {
+          "kind": "table",
+          "label": "La tabella di 43 in base 2",
+          "head": [
+            "Dividendo",
+            "Quoziente",
+            "Resto"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "43",
+                "21",
+                {
+                  "t": "1",
+                  "id": "r0"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "21",
+                "10",
+                {
+                  "t": "1",
+                  "id": "r1"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "10",
+                "5",
+                {
+                  "t": "0",
+                  "id": "r2"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "5",
+                "2",
+                {
+                  "t": "1",
+                  "id": "r3"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "2",
+                "1",
+                {
+                  "t": "0",
+                  "id": "r4"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "1",
+                "0",
+                {
+                  "t": "1",
+                  "id": "r5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "cards",
+          "label": "Due modi di leggere i resti",
+          "items": [
+            {
+              "id": "ok",
+              "t": "Risultato A: <b>101011</b>"
+            },
+            {
+              "id": "ko",
+              "t": "Risultato B: <b>110101</b>"
+            }
+          ]
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>Su un foglio, e poi con la calcolatrice in modalità Programmatore (<a href=\"#m3\">Missione 3</a>).</p>",

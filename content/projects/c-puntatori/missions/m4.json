@@ -39,8 +39,7 @@
               "gol[2]": 3,
               "gol[3]": 1
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">0</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 1,
@@ -52,8 +51,7 @@
               "gol[2]": 3,
               "gol[3]": 1
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 2,
@@ -66,8 +64,7 @@
               "gol[3]": 1,
               "i": 0
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 3,
@@ -79,8 +76,7 @@
               "gol[3]": 1,
               "i": 0
             },
-            "out": "2 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "2 "
           },
           {
             "ln": 2,
@@ -93,8 +89,7 @@
               "gol[3]": 1,
               "i": 1
             },
-            "out": "2 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "2 "
           },
           {
             "ln": 3,
@@ -106,8 +101,7 @@
               "gol[3]": 1,
               "i": 1
             },
-            "out": "2 5 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "2 5 "
           },
           {
             "ln": 2,
@@ -120,8 +114,7 @@
               "gol[3]": 1,
               "i": 2
             },
-            "out": "2 5 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "2 5 "
           },
           {
             "ln": 3,
@@ -133,8 +126,7 @@
               "gol[3]": 1,
               "i": 2
             },
-            "out": "2 5 3 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "2 5 3 "
           },
           {
             "ln": 2,
@@ -147,8 +139,7 @@
               "gol[3]": 1,
               "i": 3
             },
-            "out": "2 5 3 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "2 5 3 "
           },
           {
             "ln": 3,
@@ -160,8 +151,7 @@
               "gol[3]": 1,
               "i": 3
             },
-            "out": "2 5 3 1 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "2 5 3 1 "
           },
           {
             "ln": 2,
@@ -174,8 +164,7 @@
               "gol[3]": 1,
               "i": 4
             },
-            "out": "2 5 3 1 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">4</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "2 5 3 1 "
           }
         ]
       },
@@ -203,8 +192,7 @@
               "gol[2]": 0,
               "gol[3]": 0
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">0</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 1,
@@ -216,8 +204,7 @@
               "gol[2]": 0,
               "gol[3]": 0
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 2,
@@ -230,8 +217,7 @@
               "gol[3]": 0,
               "i": 0
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 3,
@@ -243,8 +229,7 @@
               "gol[3]": 0,
               "i": 0
             },
-            "out": "0 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "0 "
           },
           {
             "ln": 2,
@@ -257,8 +242,7 @@
               "gol[3]": 0,
               "i": 1
             },
-            "out": "0 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "0 "
           },
           {
             "ln": 3,
@@ -270,8 +254,7 @@
               "gol[3]": 0,
               "i": 1
             },
-            "out": "0 5 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "0 5 "
           },
           {
             "ln": 2,
@@ -284,8 +267,7 @@
               "gol[3]": 0,
               "i": 2
             },
-            "out": "0 5 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "0 5 "
           },
           {
             "ln": 3,
@@ -297,8 +279,7 @@
               "gol[3]": 0,
               "i": 2
             },
-            "out": "0 5 0 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "0 5 0 "
           },
           {
             "ln": 2,
@@ -311,8 +292,7 @@
               "gol[3]": 0,
               "i": 3
             },
-            "out": "0 5 0 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "0 5 0 "
           },
           {
             "ln": 3,
@@ -324,8 +304,7 @@
               "gol[3]": 0,
               "i": 3
             },
-            "out": "0 5 0 0 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "0 5 0 0 "
           },
           {
             "ln": 2,
@@ -338,8 +317,7 @@
               "gol[3]": 0,
               "i": 4
             },
-            "out": "0 5 0 0 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">4</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "0 5 0 0 "
           }
         ]
       },
@@ -367,8 +345,7 @@
               "gol[2]": 3,
               "gol[3]": 1
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">0</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 1,
@@ -380,8 +357,7 @@
               "gol[2]": 3,
               "gol[3]": 1
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 2,
@@ -394,8 +370,7 @@
               "gol[3]": 1,
               "i": 0
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 3,
@@ -407,8 +382,7 @@
               "gol[3]": 1,
               "i": 0
             },
-            "out": "2 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "2 "
           },
           {
             "ln": 2,
@@ -421,8 +395,7 @@
               "gol[3]": 1,
               "i": 1
             },
-            "out": "2 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "2 "
           },
           {
             "ln": 3,
@@ -434,8 +407,7 @@
               "gol[3]": 1,
               "i": 1
             },
-            "out": "2 5 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "2 5 "
           },
           {
             "ln": 2,
@@ -448,8 +420,7 @@
               "gol[3]": 1,
               "i": 2
             },
-            "out": "2 5 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "2 5 "
           },
           {
             "ln": 3,
@@ -461,8 +432,7 @@
               "gol[3]": 1,
               "i": 2
             },
-            "out": "2 5 3 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "2 5 3 "
           },
           {
             "ln": 2,
@@ -475,8 +445,7 @@
               "gol[3]": 1,
               "i": 3
             },
-            "out": "2 5 3 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "2 5 3 "
           },
           {
             "ln": 3,
@@ -488,8 +457,7 @@
               "gol[3]": 1,
               "i": 3
             },
-            "out": "2 5 3 1 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "2 5 3 1 "
           },
           {
             "ln": 2,
@@ -502,17 +470,40 @@
               "gol[3]": 1,
               "i": 4
             },
-            "out": "2 5 3 1 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">4</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "2 5 3 1 "
           }
         ]
       }
     ],
-    "wide": true
+    "wide": true,
+    "view": {
+      "kind": "memBoxes",
+      "cells": [
+        {
+          "a": "0x1000",
+          "n": "gol[0]"
+        },
+        {
+          "a": "0x1004",
+          "n": "gol[1]"
+        },
+        {
+          "a": "0x1008",
+          "n": "gol[2]"
+        },
+        {
+          "a": "0x100C",
+          "n": "gol[3]"
+        },
+        {
+          "a": "0x1010",
+          "n": "i"
+        }
+      ]
+    }
   },
   "check": {
     "intro": "<p>Un altro vettore, <code>posti</code>, nella sua memoria. Clicca ogni scatola e leggi cos'è. Poi la verifica.</p>",
-    "svg": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria del vettore posti\"><div class=\"mb\"><span class=\"ma mono\">0x3000</span><button class=\"mv part\" data-p=\"e0\" tabindex=\"0\" aria-label=\"posti, valore 7\">7</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x3004</span><button class=\"mv part\" data-p=\"e1\" tabindex=\"0\" aria-label=\"posti, valore 7\">7</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x3008</span><button class=\"mv part\" data-p=\"e2\" tabindex=\"0\" aria-label=\"posti, valore 9\">9</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x300C</span><button class=\"mv part\" data-p=\"e3\" tabindex=\"0\" aria-label=\"posti, valore 2\">2</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x3010</span><button class=\"mv part\" data-p=\"e4\" tabindex=\"0\" aria-label=\"posti, valore 4\">4</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb out\"><span class=\"ma mono\">0x3014</span><button class=\"mv part\" data-p=\"e5\" tabindex=\"0\" aria-label=\"(altro), valore ?\">?</button><span class=\"mn\">(altro)</span><span class=\"mto\"></span></div></div>",
     "parts": {
       "e0": {
         "name": "la scatola 1"
@@ -607,7 +598,50 @@
       "e5": "Questa scatola viene subito dopo posti, ma <b>non è sua</b>: è di un'altra variabile, o di nessuno."
     },
     "hide": "noaddr",
-    "done": "<p><b>Sai usare un vettore.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai usare un vettore.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "memBoxes",
+      "label": "La memoria del vettore posti",
+      "cells": [
+        {
+          "a": "0x3000",
+          "n": "posti",
+          "v": "7",
+          "id": "e0"
+        },
+        {
+          "a": "0x3004",
+          "n": "posti",
+          "v": "7",
+          "id": "e1"
+        },
+        {
+          "a": "0x3008",
+          "n": "posti",
+          "v": "9",
+          "id": "e2"
+        },
+        {
+          "a": "0x300C",
+          "n": "posti",
+          "v": "2",
+          "id": "e3"
+        },
+        {
+          "a": "0x3010",
+          "n": "posti",
+          "v": "4",
+          "id": "e4"
+        },
+        {
+          "a": "0x3014",
+          "n": "(altro)",
+          "v": "?",
+          "id": "e5",
+          "out": true
+        }
+      ]
+    }
   },
   "after": "<div class=\"card\"><h3 style=\"margin-top:0\">Quanti elementi ha un vettore?</h3>\n   <p><code>sizeof</code> (lo hai visto in <a href=\"?progetto=c-dati#m6\">Dati e operatori</a>) con il nome di un vettore dà i byte di <b>tutto</b> il vettore. Diviso i byte di un elemento, dà quanti elementi ci sono:</p>\n   <div class=\"code\"><div class=\"ln\"><span class=\"tx\">int gol[4];\nsizeof(gol)                    16 byte (4 elementi da 4 byte)\nsizeof(gol[0])                 4 byte\nsizeof(gol) / sizeof(gol[0])   4 elementi</span></div></div></div>",
   "prova": {

@@ -52,7 +52,74 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"\" style=\"min-width:58px\">2<b>·</b></span><span class=\"\" style=\"min-width:58px\">3<b>·</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"\" style=\"min-width:58px\">5<b>·</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr></table>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "Il disco, a blocchi",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "0<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "1<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "2<b>·</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "3<b>·</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "4<b>B</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "5<b>·</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "6<b>·</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "7<b>B</b>",
+                      "w": 58
+                    }
+                  ]
+                },
+                {
+                  "kind": "table",
+                  "head": [
+                    "File system: nome",
+                    "Blocchi"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "lettera.txt",
+                        "0, 1"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "canzone.mp3",
+                        "4, 7"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -82,7 +149,74 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"\" style=\"min-width:58px\">2<b>·</b></span><span class=\"\" style=\"min-width:58px\">3<b>·</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"\" style=\"min-width:58px\">5<b>·</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr></table>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "Il disco, a blocchi",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "0<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "1<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "2<b>·</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "3<b>·</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "4<b>B</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "5<b>·</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "6<b>·</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "7<b>B</b>",
+                      "w": 58
+                    }
+                  ]
+                },
+                {
+                  "kind": "table",
+                  "head": [
+                    "File system: nome",
+                    "Blocchi"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "lettera.txt",
+                        "0, 1"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "canzone.mp3",
+                        "4, 7"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -116,7 +250,77 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"hi\" style=\"min-width:58px\">2<b>·</b></span><span class=\"hi\" style=\"min-width:58px\">3<b>·</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"hi\" style=\"min-width:58px\">5<b>·</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr></table>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "Il disco, a blocchi",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "0<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "1<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "2<b>·</b>",
+                      "hi": true,
+                      "w": 58
+                    },
+                    {
+                      "t": "3<b>·</b>",
+                      "hi": true,
+                      "w": 58
+                    },
+                    {
+                      "t": "4<b>B</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "5<b>·</b>",
+                      "hi": true,
+                      "w": 58
+                    },
+                    {
+                      "t": "6<b>·</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "7<b>B</b>",
+                      "w": 58
+                    }
+                  ]
+                },
+                {
+                  "kind": "table",
+                  "head": [
+                    "File system: nome",
+                    "Blocchi"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "lettera.txt",
+                        "0, 1"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "canzone.mp3",
+                        "4, 7"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -150,7 +354,77 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"hi\" style=\"min-width:58px\">2<b>G</b></span><span class=\"hi\" style=\"min-width:58px\">3<b>G</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"hi\" style=\"min-width:58px\">5<b>G</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr></table>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "Il disco, a blocchi",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "0<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "1<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "2<b>G</b>",
+                      "hi": true,
+                      "w": 58
+                    },
+                    {
+                      "t": "3<b>G</b>",
+                      "hi": true,
+                      "w": 58
+                    },
+                    {
+                      "t": "4<b>B</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "5<b>G</b>",
+                      "hi": true,
+                      "w": 58
+                    },
+                    {
+                      "t": "6<b>·</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "7<b>B</b>",
+                      "w": 58
+                    }
+                  ]
+                },
+                {
+                  "kind": "table",
+                  "head": [
+                    "File system: nome",
+                    "Blocchi"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "lettera.txt",
+                        "0, 1"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "canzone.mp3",
+                        "4, 7"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -184,7 +458,80 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"\" style=\"min-width:58px\">2<b>G</b></span><span class=\"\" style=\"min-width:58px\">3<b>G</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"\" style=\"min-width:58px\">5<b>G</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr><tr><td>Foto\\gita.jpg</td><td>2, 3, 5</td></tr></table>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "Il disco, a blocchi",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "0<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "1<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "2<b>G</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "3<b>G</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "4<b>B</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "5<b>G</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "6<b>·</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "7<b>B</b>",
+                      "w": 58
+                    }
+                  ]
+                },
+                {
+                  "kind": "table",
+                  "head": [
+                    "File system: nome",
+                    "Blocchi"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "lettera.txt",
+                        "0, 1"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "canzone.mp3",
+                        "4, 7"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Foto\\gita.jpg",
+                        "2, 3, 5"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -218,7 +565,80 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"\" style=\"min-width:58px\">2<b>G</b></span><span class=\"\" style=\"min-width:58px\">3<b>G</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"\" style=\"min-width:58px\">5<b>G</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr><tr><td>Foto\\gita.jpg</td><td>2, 3, 5</td></tr></table>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "Il disco, a blocchi",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "0<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "1<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "2<b>G</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "3<b>G</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "4<b>B</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "5<b>G</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "6<b>·</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "7<b>B</b>",
+                      "w": 58
+                    }
+                  ]
+                },
+                {
+                  "kind": "table",
+                  "head": [
+                    "File system: nome",
+                    "Blocchi"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "lettera.txt",
+                        "0, 1"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "canzone.mp3",
+                        "4, 7"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Foto\\gita.jpg",
+                        "2, 3, 5"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -252,7 +672,80 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"\" style=\"min-width:58px\">2<b>G</b></span><span class=\"\" style=\"min-width:58px\">3<b>G</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"\" style=\"min-width:58px\">5<b>G</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr><tr><td>Foto\\gita.jpg</td><td>2, 3, 5</td></tr></table>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "Il disco, a blocchi",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "0<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "1<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "2<b>G</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "3<b>G</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "4<b>B</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "5<b>G</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "6<b>·</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "7<b>B</b>",
+                      "w": 58
+                    }
+                  ]
+                },
+                {
+                  "kind": "table",
+                  "head": [
+                    "File system: nome",
+                    "Blocchi"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "lettera.txt",
+                        "0, 1"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "canzone.mp3",
+                        "4, 7"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Foto\\gita.jpg",
+                        "2, 3, 5"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -290,7 +783,83 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"hi\" style=\"min-width:58px\">2<b>G</b></span><span class=\"hi\" style=\"min-width:58px\">3<b>G</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"hi\" style=\"min-width:58px\">5<b>G</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr><tr><td>Foto\\gita.jpg</td><td>2, 3, 5</td></tr></table>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "Il disco, a blocchi",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "0<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "1<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "2<b>G</b>",
+                      "hi": true,
+                      "w": 58
+                    },
+                    {
+                      "t": "3<b>G</b>",
+                      "hi": true,
+                      "w": 58
+                    },
+                    {
+                      "t": "4<b>B</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "5<b>G</b>",
+                      "hi": true,
+                      "w": 58
+                    },
+                    {
+                      "t": "6<b>·</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "7<b>B</b>",
+                      "w": 58
+                    }
+                  ]
+                },
+                {
+                  "kind": "table",
+                  "head": [
+                    "File system: nome",
+                    "Blocchi"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "lettera.txt",
+                        "0, 1"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "canzone.mp3",
+                        "4, 7"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Foto\\gita.jpg",
+                        "2, 3, 5"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 8,
@@ -324,7 +893,80 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"\" style=\"min-width:58px\">2<b>G</b></span><span class=\"\" style=\"min-width:58px\">3<b>G</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"\" style=\"min-width:58px\">5<b>G</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr><tr><td>Cestino\\gita.jpg</td><td>2, 3, 5</td></tr></table>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "Il disco, a blocchi",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "0<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "1<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "2<b>G</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "3<b>G</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "4<b>B</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "5<b>G</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "6<b>·</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "7<b>B</b>",
+                      "w": 58
+                    }
+                  ]
+                },
+                {
+                  "kind": "table",
+                  "head": [
+                    "File system: nome",
+                    "Blocchi"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "lettera.txt",
+                        "0, 1"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "canzone.mp3",
+                        "4, 7"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Cestino\\gita.jpg",
+                        "2, 3, 5"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 9,
@@ -358,7 +1000,77 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"hi\" style=\"min-width:58px\">2<b>·</b></span><span class=\"hi\" style=\"min-width:58px\">3<b>·</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"hi\" style=\"min-width:58px\">5<b>·</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr></table>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "Il disco, a blocchi",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "0<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "1<b>A</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "2<b>·</b>",
+                      "hi": true,
+                      "w": 58
+                    },
+                    {
+                      "t": "3<b>·</b>",
+                      "hi": true,
+                      "w": 58
+                    },
+                    {
+                      "t": "4<b>B</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "5<b>·</b>",
+                      "hi": true,
+                      "w": 58
+                    },
+                    {
+                      "t": "6<b>·</b>",
+                      "w": 58
+                    },
+                    {
+                      "t": "7<b>B</b>",
+                      "w": 58
+                    }
+                  ]
+                },
+                {
+                  "kind": "table",
+                  "head": [
+                    "File system: nome",
+                    "Blocchi"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "lettera.txt",
+                        "0, 1"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "canzone.mp3",
+                        "4, 7"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       }
@@ -369,7 +1081,6 @@
   },
   "check": {
     "intro": "<p>Le parti di un file e del file system. Clicca ogni cartellino e leggi cos'è. Poi la verifica.</p>",
-    "svg": "<div class=\"fpic\" role=\"group\" aria-label=\"Le parti di un file e del file system\"><button class=\"fcard part\" data-p=\"est\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🏷️</span><span class=\"nm tx\">L'estensione .txt</span></button><button class=\"fcard part\" data-p=\"fs\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🗂️</span><span class=\"nm tx\">Il file system</span></button><button class=\"fcard part\" data-p=\"perc\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🧭</span><span class=\"nm tx\">Il percorso</span></button><button class=\"fcard part\" data-p=\"cest\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🗑️</span><span class=\"nm tx\">Il Cestino</span></button><button class=\"fcard part\" data-p=\"cart\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">📁</span><span class=\"nm tx\">Una cartella</span></button><button class=\"fcard part\" data-p=\"blocchi\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🧱</span><span class=\"nm tx\">I blocchi del disco</span></button></div>",
     "parts": {
       "est": {
         "name": "L'estensione"
@@ -462,7 +1173,43 @@
     },
     "bar": false,
     "start": "<p style=\"margin:0\">Comincia dall'estensione.</p>",
-    "done": "<p><b>Sai cosa fa il sistema operativo con i file.</b> Sotto trovi la prova sul computer vero.</p>"
+    "done": "<p><b>Sai cosa fa il sistema operativo con i file.</b> Sotto trovi la prova sul computer vero.</p>",
+    "drawing": {
+      "kind": "cards",
+      "label": "Le parti di un file e del file system",
+      "items": [
+        {
+          "id": "est",
+          "ic": "🏷️",
+          "t": "L'estensione .txt"
+        },
+        {
+          "id": "fs",
+          "ic": "🗂️",
+          "t": "Il file system"
+        },
+        {
+          "id": "perc",
+          "ic": "🧭",
+          "t": "Il percorso"
+        },
+        {
+          "id": "cest",
+          "ic": "🗑️",
+          "t": "Il Cestino"
+        },
+        {
+          "id": "cart",
+          "ic": "📁",
+          "t": "Una cartella"
+        },
+        {
+          "id": "blocchi",
+          "ic": "🧱",
+          "t": "I blocchi del disco"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>Sul computer con Windows, in Esplora file.</p>",

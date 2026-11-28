@@ -394,7 +394,6 @@
   },
   "check": {
     "intro": "<p>Un altro programma con un errore, in due file: la media di tre temperature. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica, in due file\"><div class=\"fname\">meteo.c</div><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">#include &lt;stdio.h&gt;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">void registra(int t);</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">int media(void);</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">int main(void) {</span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"m5\" tabindex=\"0\">registra(10);</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    registra(20);</span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">    registra(30);</span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"m8\" tabindex=\"0\">printf(\"media: %d\\n\", media());</button></span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\">}</span></div><div class=\"fname\">misure.c</div><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">static int conta = 0;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">static int somma = 0;</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"s3\" tabindex=\"0\">void registra(int t) {</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"s4\" tabindex=\"0\">conta = 1;</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"s5\" tabindex=\"0\">somma = somma + t;</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">}</span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"s7\" tabindex=\"0\">int media(void) {</button></span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"s8\" tabindex=\"0\">return somma / conta;</button></span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\">}</span></div></div>",
     "parts": {
       "m5": {
         "name": "meteo.c, riga 5"
@@ -478,7 +477,58 @@
       "s8": "Restituisce somma diviso conta."
     },
     "start": "<p style=\"margin:0\">Comincia da meteo.c, riga 5.</p>",
-    "done": "<p><b>Sai cercare un errore con il debugger.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso.</p>"
+    "done": "<p><b>Sai cercare un errore con il debugger.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica, in due file",
+      "lines": [
+        {
+          "file": "meteo.c"
+        },
+        "#include <stdio.h>",
+        "void registra(int t);",
+        "int media(void);",
+        "int main(void) {",
+        {
+          "t": "    registra(10);",
+          "id": "m5"
+        },
+        "    registra(20);",
+        "    registra(30);",
+        {
+          "t": "    printf(\"media: %d\\n\", media());",
+          "id": "m8"
+        },
+        "}",
+        {
+          "file": "misure.c"
+        },
+        "static int conta = 0;",
+        "static int somma = 0;",
+        {
+          "t": "void registra(int t) {",
+          "id": "s3"
+        },
+        {
+          "t": "    conta = 1;",
+          "id": "s4"
+        },
+        {
+          "t": "    somma = somma + t;",
+          "id": "s5"
+        },
+        "}",
+        {
+          "t": "int media(void) {",
+          "id": "s7"
+        },
+        {
+          "t": "    return somma / conta;",
+          "id": "s8"
+        },
+        "}"
+      ]
+    }
   },
   "after": "<div class=\"card\"><h3 style=\"margin-top:0\">L'errore dei giri</h3>\n   <p>Era alla riga 5 di giri.c: <code>totale = secondi;</code> butta via il totale di prima. Ci va <code>totale = totale + secondi;</code>: con questa riga, il programma stampa <code>tempo totale: 117</code>.</p></div>",
   "prova": {

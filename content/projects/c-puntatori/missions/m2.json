@@ -29,8 +29,7 @@
             "v": {
               "pane": 3
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">—</div><span class=\"mn\">pc</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">pane</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">—</div><span class=\"mn\">latte</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 1,
@@ -40,8 +39,7 @@
               "pane": 3,
               "latte": 1
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">—</div><span class=\"mn\">pc</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">pane</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">latte</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 2,
@@ -52,8 +50,7 @@
               "latte": 1,
               "pc": "0x1008"
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x1008</div><span class=\"mn\">pc</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">pane</span><span class=\"mto\">↑ pc</span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">latte</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 3,
@@ -63,8 +60,7 @@
               "latte": 1,
               "pc": "0x1008"
             },
-            "out": "3\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x1008</div><span class=\"mn\">pc</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">pane</span><span class=\"mto\">↑ pc</span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">latte</span><span class=\"mto\"></span></div></div>"
+            "out": "3\n"
           },
           {
             "ln": 4,
@@ -75,8 +71,7 @@
               "latte": 1,
               "pc": "0x1008"
             },
-            "out": "3\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x1008</div><span class=\"mn\">pc</span><span class=\"mto\"></span></div><div class=\"mb hi to\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">5</div><span class=\"mn\">pane</span><span class=\"mto\">↑ pc</span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">latte</span><span class=\"mto\"></span></div></div>"
+            "out": "3\n"
           },
           {
             "ln": 5,
@@ -87,8 +82,7 @@
               "latte": 1,
               "pc": "0x100C"
             },
-            "out": "3\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x100C</div><span class=\"mn\">pc</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">5</div><span class=\"mn\">pane</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">latte</span><span class=\"mto\">↑ pc</span></div></div>"
+            "out": "3\n"
           },
           {
             "ln": 6,
@@ -99,8 +93,7 @@
               "latte": 2,
               "pc": "0x100C"
             },
-            "out": "3\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x100C</div><span class=\"mn\">pc</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">5</div><span class=\"mn\">pane</span><span class=\"mto\"></span></div><div class=\"mb hi to\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">2</div><span class=\"mn\">latte</span><span class=\"mto\">↑ pc</span></div></div>"
+            "out": "3\n"
           },
           {
             "ln": 7,
@@ -110,16 +103,32 @@
               "latte": 2,
               "pc": "0x100C"
             },
-            "out": "3\n5 2\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x100C</div><span class=\"mn\">pc</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">5</div><span class=\"mn\">pane</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">2</div><span class=\"mn\">latte</span><span class=\"mto\">↑ pc</span></div></div>"
+            "out": "3\n5 2\n"
           }
         ]
       }
-    ]
+    ],
+    "view": {
+      "kind": "memBoxes",
+      "cells": [
+        {
+          "a": "0x1000",
+          "n": "pc",
+          "ptr": true
+        },
+        {
+          "a": "0x1008",
+          "n": "pane"
+        },
+        {
+          "a": "0x100C",
+          "n": "latte"
+        }
+      ]
+    }
   },
   "check": {
     "intro": "<p>Un altro programma. Le righe da 6 a 9 sono quattro prove diverse: immagina di scriverne <b>una sola</b> dopo le prime quattro righe. Questa è la memoria prima della prova:</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria prima della prova\"><div class=\"mb ptr\"><span class=\"ma mono\">0x3000</span><div class=\"mv\">0x3010</div><span class=\"mn\">x</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x3008</span><div class=\"mv\">0x3014</div><span class=\"mn\">y</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x3010</span><div class=\"mv\">4</div><span class=\"mn\">rossi</span><span class=\"mto\">↑ x</span></div><div class=\"mb to\"><span class=\"ma mono\">0x3014</span><div class=\"mv\">9</div><span class=\"mn\">blu</span><span class=\"mto\">↑ y</span></div></div><p>Clicca le righe con il bordo e leggi cosa c'è a sinistra e a destra dell'uguale. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">int rossi = 4;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">int blu = 9;</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">int *x = &amp;rossi;</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">int *y = &amp;blu;</span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">/* una di queste righe, da sola: */</span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"r1\" tabindex=\"0\">x = y;</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"r2\" tabindex=\"0\">*x = *y;</button></span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"r3\" tabindex=\"0\">*x = y;</button></span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"r4\" tabindex=\"0\">x = *y;</button></span></div></div>",
     "parts": {
       "r1": {
         "name": "riga 6"
@@ -197,7 +206,34 @@
       "r3": "A sinistra <code>*x</code>, con l'asterisco. A destra <code>y</code>, senza.",
       "r4": "A sinistra <code>x</code>, senza asterisco. A destra <code>*y</code>, con."
     },
-    "done": "<p><b>Sai usare l'asterisco.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai usare l'asterisco.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica",
+      "lines": [
+        "int rossi = 4;",
+        "int blu = 9;",
+        "int *x = &rossi;",
+        "int *y = &blu;",
+        "/* una di queste righe, da sola: */",
+        {
+          "t": "x = y;",
+          "id": "r1"
+        },
+        {
+          "t": "*x = *y;",
+          "id": "r2"
+        },
+        {
+          "t": "*x = y;",
+          "id": "r3"
+        },
+        {
+          "t": "x = *y;",
+          "id": "r4"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, in <code>/lab/6_pointers</code>, c'è <code>1_pointers.c</code>. In fondo ha quattro righe tra commenti, numerate da (1) a (4): sono come le quattro righe della verifica.</p>",

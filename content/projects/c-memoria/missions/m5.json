@@ -43,7 +43,51 @@
               "gioca, main": "istruzioni"
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">0</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">0</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria del programma, divisa in zone",
+              "zones": [
+                {
+                  "t": "BSS · globali e static senza valore (partono da 0)",
+                  "cells": [
+                    {
+                      "a": "0x4020",
+                      "n": "giocate",
+                      "v": "0",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x4024",
+                      "n": "volte",
+                      "v": "0",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Data · globali e static con un valore",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "record",
+                      "v": "100",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Text · le istruzioni (sola lettura)",
+                  "cells": [
+                    {
+                      "a": "0x1000",
+                      "n": "gioca, main",
+                      "v": "istruzioni",
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 10,
@@ -55,7 +99,47 @@
               "gioca, main": "istruzioni"
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">0</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">0</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria del programma, divisa in zone",
+              "zones": [
+                {
+                  "t": "BSS · globali e static senza valore (partono da 0)",
+                  "cells": [
+                    {
+                      "a": "0x4020",
+                      "n": "giocate",
+                      "v": "0"
+                    },
+                    {
+                      "a": "0x4024",
+                      "n": "volte",
+                      "v": "0"
+                    }
+                  ]
+                },
+                {
+                  "t": "Data · globali e static con un valore",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "record",
+                      "v": "100"
+                    }
+                  ]
+                },
+                {
+                  "t": "Text · le istruzioni (sola lettura)",
+                  "cells": [
+                    {
+                      "a": "0x1000",
+                      "n": "gioca, main",
+                      "v": "istruzioni"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -67,7 +151,47 @@
               "gioca, main": "istruzioni"
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">0</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">0</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria del programma, divisa in zone",
+              "zones": [
+                {
+                  "t": "BSS · globali e static senza valore (partono da 0)",
+                  "cells": [
+                    {
+                      "a": "0x4020",
+                      "n": "giocate",
+                      "v": "0"
+                    },
+                    {
+                      "a": "0x4024",
+                      "n": "volte",
+                      "v": "0"
+                    }
+                  ]
+                },
+                {
+                  "t": "Data · globali e static con un valore",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "record",
+                      "v": "100"
+                    }
+                  ]
+                },
+                {
+                  "t": "Text · le istruzioni (sola lettura)",
+                  "cells": [
+                    {
+                      "a": "0x1000",
+                      "n": "gioca, main",
+                      "v": "istruzioni"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -81,7 +205,58 @@
               "punti": 5
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">Stack · zona di <code>gioca</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">0</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">0</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria del programma, divisa in zone",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>gioca</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E0C",
+                      "n": "punti",
+                      "v": "5",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "t": "BSS · globali e static senza valore (partono da 0)",
+                  "cells": [
+                    {
+                      "a": "0x4020",
+                      "n": "giocate",
+                      "v": "0"
+                    },
+                    {
+                      "a": "0x4024",
+                      "n": "volte",
+                      "v": "0"
+                    }
+                  ]
+                },
+                {
+                  "t": "Data · globali e static con un valore",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "record",
+                      "v": "100"
+                    }
+                  ]
+                },
+                {
+                  "t": "Text · le istruzioni (sola lettura)",
+                  "cells": [
+                    {
+                      "a": "0x1000",
+                      "n": "gioca, main",
+                      "v": "istruzioni"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -95,7 +270,58 @@
               "punti": 5
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">Stack · zona di <code>gioca</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">0</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">1</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria del programma, divisa in zone",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>gioca</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E0C",
+                      "n": "punti",
+                      "v": "5"
+                    }
+                  ]
+                },
+                {
+                  "t": "BSS · globali e static senza valore (partono da 0)",
+                  "cells": [
+                    {
+                      "a": "0x4020",
+                      "n": "giocate",
+                      "v": "0"
+                    },
+                    {
+                      "a": "0x4024",
+                      "n": "volte",
+                      "v": "1",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Data · globali e static con un valore",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "record",
+                      "v": "100"
+                    }
+                  ]
+                },
+                {
+                  "t": "Text · le istruzioni (sola lettura)",
+                  "cells": [
+                    {
+                      "a": "0x1000",
+                      "n": "gioca, main",
+                      "v": "istruzioni"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -109,7 +335,58 @@
               "punti": 5
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">Stack · zona di <code>gioca</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">1</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">1</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria del programma, divisa in zone",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>gioca</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E0C",
+                      "n": "punti",
+                      "v": "5"
+                    }
+                  ]
+                },
+                {
+                  "t": "BSS · globali e static senza valore (partono da 0)",
+                  "cells": [
+                    {
+                      "a": "0x4020",
+                      "n": "giocate",
+                      "v": "1",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x4024",
+                      "n": "volte",
+                      "v": "1"
+                    }
+                  ]
+                },
+                {
+                  "t": "Data · globali e static con un valore",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "record",
+                      "v": "100"
+                    }
+                  ]
+                },
+                {
+                  "t": "Text · le istruzioni (sola lettura)",
+                  "cells": [
+                    {
+                      "a": "0x1000",
+                      "n": "gioca, main",
+                      "v": "istruzioni"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -122,7 +399,57 @@
               "punti": 5
             },
             "out": "1 1 5\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">Stack · zona di <code>gioca</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">1</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">1</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria del programma, divisa in zone",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>gioca</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E0C",
+                      "n": "punti",
+                      "v": "5"
+                    }
+                  ]
+                },
+                {
+                  "t": "BSS · globali e static senza valore (partono da 0)",
+                  "cells": [
+                    {
+                      "a": "0x4020",
+                      "n": "giocate",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x4024",
+                      "n": "volte",
+                      "v": "1"
+                    }
+                  ]
+                },
+                {
+                  "t": "Data · globali e static con un valore",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "record",
+                      "v": "100"
+                    }
+                  ]
+                },
+                {
+                  "t": "Text · le istruzioni (sola lettura)",
+                  "cells": [
+                    {
+                      "a": "0x1000",
+                      "n": "gioca, main",
+                      "v": "istruzioni"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 8,
@@ -134,7 +461,47 @@
               "gioca, main": "istruzioni"
             },
             "out": "1 1 5\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">1</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">1</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria del programma, divisa in zone",
+              "zones": [
+                {
+                  "t": "BSS · globali e static senza valore (partono da 0)",
+                  "cells": [
+                    {
+                      "a": "0x4020",
+                      "n": "giocate",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x4024",
+                      "n": "volte",
+                      "v": "1"
+                    }
+                  ]
+                },
+                {
+                  "t": "Data · globali e static con un valore",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "record",
+                      "v": "100"
+                    }
+                  ]
+                },
+                {
+                  "t": "Text · le istruzioni (sola lettura)",
+                  "cells": [
+                    {
+                      "a": "0x1000",
+                      "n": "gioca, main",
+                      "v": "istruzioni"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 11,
@@ -146,7 +513,47 @@
               "gioca, main": "istruzioni"
             },
             "out": "1 1 5\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">1</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">1</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria del programma, divisa in zone",
+              "zones": [
+                {
+                  "t": "BSS · globali e static senza valore (partono da 0)",
+                  "cells": [
+                    {
+                      "a": "0x4020",
+                      "n": "giocate",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x4024",
+                      "n": "volte",
+                      "v": "1"
+                    }
+                  ]
+                },
+                {
+                  "t": "Data · globali e static con un valore",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "record",
+                      "v": "100"
+                    }
+                  ]
+                },
+                {
+                  "t": "Text · le istruzioni (sola lettura)",
+                  "cells": [
+                    {
+                      "a": "0x1000",
+                      "n": "gioca, main",
+                      "v": "istruzioni"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -158,7 +565,47 @@
               "gioca, main": "istruzioni"
             },
             "out": "1 1 5\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">1</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">1</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria del programma, divisa in zone",
+              "zones": [
+                {
+                  "t": "BSS · globali e static senza valore (partono da 0)",
+                  "cells": [
+                    {
+                      "a": "0x4020",
+                      "n": "giocate",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x4024",
+                      "n": "volte",
+                      "v": "1"
+                    }
+                  ]
+                },
+                {
+                  "t": "Data · globali e static con un valore",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "record",
+                      "v": "100"
+                    }
+                  ]
+                },
+                {
+                  "t": "Text · le istruzioni (sola lettura)",
+                  "cells": [
+                    {
+                      "a": "0x1000",
+                      "n": "gioca, main",
+                      "v": "istruzioni"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -172,7 +619,58 @@
               "punti": 5
             },
             "out": "1 1 5\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">Stack · zona di <code>gioca</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">1</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">1</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria del programma, divisa in zone",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>gioca</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E0C",
+                      "n": "punti",
+                      "v": "5",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "t": "BSS · globali e static senza valore (partono da 0)",
+                  "cells": [
+                    {
+                      "a": "0x4020",
+                      "n": "giocate",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x4024",
+                      "n": "volte",
+                      "v": "1"
+                    }
+                  ]
+                },
+                {
+                  "t": "Data · globali e static con un valore",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "record",
+                      "v": "100"
+                    }
+                  ]
+                },
+                {
+                  "t": "Text · le istruzioni (sola lettura)",
+                  "cells": [
+                    {
+                      "a": "0x1000",
+                      "n": "gioca, main",
+                      "v": "istruzioni"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -186,7 +684,58 @@
               "punti": 5
             },
             "out": "1 1 5\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">Stack · zona di <code>gioca</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">1</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">2</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria del programma, divisa in zone",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>gioca</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E0C",
+                      "n": "punti",
+                      "v": "5"
+                    }
+                  ]
+                },
+                {
+                  "t": "BSS · globali e static senza valore (partono da 0)",
+                  "cells": [
+                    {
+                      "a": "0x4020",
+                      "n": "giocate",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x4024",
+                      "n": "volte",
+                      "v": "2",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Data · globali e static con un valore",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "record",
+                      "v": "100"
+                    }
+                  ]
+                },
+                {
+                  "t": "Text · le istruzioni (sola lettura)",
+                  "cells": [
+                    {
+                      "a": "0x1000",
+                      "n": "gioca, main",
+                      "v": "istruzioni"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -200,7 +749,58 @@
               "punti": 5
             },
             "out": "1 1 5\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">Stack · zona di <code>gioca</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">2</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">2</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria del programma, divisa in zone",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>gioca</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E0C",
+                      "n": "punti",
+                      "v": "5"
+                    }
+                  ]
+                },
+                {
+                  "t": "BSS · globali e static senza valore (partono da 0)",
+                  "cells": [
+                    {
+                      "a": "0x4020",
+                      "n": "giocate",
+                      "v": "2",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x4024",
+                      "n": "volte",
+                      "v": "2"
+                    }
+                  ]
+                },
+                {
+                  "t": "Data · globali e static con un valore",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "record",
+                      "v": "100"
+                    }
+                  ]
+                },
+                {
+                  "t": "Text · le istruzioni (sola lettura)",
+                  "cells": [
+                    {
+                      "a": "0x1000",
+                      "n": "gioca, main",
+                      "v": "istruzioni"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -213,7 +813,57 @@
               "punti": 5
             },
             "out": "1 1 5\n2 2 5\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">Stack · zona di <code>gioca</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">2</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">2</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria del programma, divisa in zone",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>gioca</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E0C",
+                      "n": "punti",
+                      "v": "5"
+                    }
+                  ]
+                },
+                {
+                  "t": "BSS · globali e static senza valore (partono da 0)",
+                  "cells": [
+                    {
+                      "a": "0x4020",
+                      "n": "giocate",
+                      "v": "2"
+                    },
+                    {
+                      "a": "0x4024",
+                      "n": "volte",
+                      "v": "2"
+                    }
+                  ]
+                },
+                {
+                  "t": "Data · globali e static con un valore",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "record",
+                      "v": "100"
+                    }
+                  ]
+                },
+                {
+                  "t": "Text · le istruzioni (sola lettura)",
+                  "cells": [
+                    {
+                      "a": "0x1000",
+                      "n": "gioca, main",
+                      "v": "istruzioni"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 8,
@@ -225,7 +875,47 @@
               "gioca, main": "istruzioni"
             },
             "out": "1 1 5\n2 2 5\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">2</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">2</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria del programma, divisa in zone",
+              "zones": [
+                {
+                  "t": "BSS · globali e static senza valore (partono da 0)",
+                  "cells": [
+                    {
+                      "a": "0x4020",
+                      "n": "giocate",
+                      "v": "2"
+                    },
+                    {
+                      "a": "0x4024",
+                      "n": "volte",
+                      "v": "2"
+                    }
+                  ]
+                },
+                {
+                  "t": "Data · globali e static con un valore",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "record",
+                      "v": "100"
+                    }
+                  ]
+                },
+                {
+                  "t": "Text · le istruzioni (sola lettura)",
+                  "cells": [
+                    {
+                      "a": "0x1000",
+                      "n": "gioca, main",
+                      "v": "istruzioni"
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       }
@@ -234,7 +924,6 @@
   },
   "check": {
     "intro": "<p>Le zone della memoria di un programma, dagli indirizzi alti (in cima) a quelli bassi. Clicca ogni zona e leggi cosa contiene. Poi la verifica, su cose di altri programmi.</p>",
-    "svg": "<div class=\"zcol\" role=\"group\" aria-label=\"Le zone della memoria, dagli indirizzi alti a quelli bassi\">\n  <button class=\"lnbtn part\" data-p=\"stack\" tabindex=\"0\">Stack</button>\n  <div class=\"zgap\">↓ lo stack cresce verso il basso · spazio libero · l'heap cresce verso l'alto ↑</div>\n  <button class=\"lnbtn part\" data-p=\"heap\" tabindex=\"0\">Heap</button>\n  <button class=\"lnbtn part\" data-p=\"bss\" tabindex=\"0\">BSS</button>\n  <button class=\"lnbtn part\" data-p=\"data\" tabindex=\"0\">Data</button>\n  <button class=\"lnbtn part\" data-p=\"text\" tabindex=\"0\">Text</button></div>",
     "parts": {
       "stack": {
         "name": "Stack"
@@ -334,7 +1023,36 @@
       "data": "Le variabili globali e <code>static</code> <b>con</b> un valore scritto nella dichiarazione, come <code>int record = 100;</code>.",
       "text": "Le istruzioni del programma, già compilate. È in sola lettura, così il programma non può cambiarsi da solo."
     },
-    "done": "<p><b>Sai dove sta ogni cosa.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso: il prossimo è «Matrici e strutture».</p>"
+    "done": "<p><b>Sai dove sta ogni cosa.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso: il prossimo è «Matrici e strutture».</p>",
+    "drawing": {
+      "kind": "zcol",
+      "label": "Le zone della memoria, dagli indirizzi alti a quelli bassi",
+      "items": [
+        {
+          "id": "stack",
+          "t": "Stack"
+        },
+        {
+          "gap": "↓ lo stack cresce verso il basso · spazio libero · l'heap cresce verso l'alto ↑"
+        },
+        {
+          "id": "heap",
+          "t": "Heap"
+        },
+        {
+          "id": "bss",
+          "t": "BSS"
+        },
+        {
+          "id": "data",
+          "t": "Data"
+        },
+        {
+          "id": "text",
+          "t": "Text"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, nella cartella <code>/lab/1_variables</code>, c'è <code>1_static_local.c</code>.</p>",

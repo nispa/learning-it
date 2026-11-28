@@ -34,7 +34,18 @@
               "note": ""
             },
             "out": "",
-            "mem": "<div class=\"igrid\" style=\"grid-template-columns:repeat(7,26px)\" role=\"img\" aria-label=\"Una griglia di pixel\"><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span></div>"
+            "view": {
+              "kind": "pixels",
+              "label": "Una griglia di pixel",
+              "cols": 7,
+              "rows": [
+                ".......",
+                ".......",
+                ".......",
+                ".......",
+                "......."
+              ]
+            }
           },
           {
             "ln": 1,
@@ -44,7 +55,18 @@
               "note": ""
             },
             "out": "",
-            "mem": "<div class=\"igrid\" style=\"grid-template-columns:repeat(7,26px)\" role=\"img\" aria-label=\"Una griglia di pixel\"><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span></div>"
+            "view": {
+              "kind": "pixels",
+              "label": "Una griglia di pixel",
+              "cols": 7,
+              "rows": [
+                "0001000",
+                ".......",
+                ".......",
+                ".......",
+                "......."
+              ]
+            }
           },
           {
             "ln": 2,
@@ -54,7 +76,18 @@
               "note": ""
             },
             "out": "",
-            "mem": "<div class=\"igrid\" style=\"grid-template-columns:repeat(7,26px)\" role=\"img\" aria-label=\"Una griglia di pixel\"><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span></div>"
+            "view": {
+              "kind": "pixels",
+              "label": "Una griglia di pixel",
+              "cols": 7,
+              "rows": [
+                "0001000",
+                "0011100",
+                ".......",
+                ".......",
+                "......."
+              ]
+            }
           },
           {
             "ln": 3,
@@ -64,7 +97,18 @@
               "note": ""
             },
             "out": "",
-            "mem": "<div class=\"igrid\" style=\"grid-template-columns:repeat(7,26px)\" role=\"img\" aria-label=\"Una griglia di pixel\"><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span></div>"
+            "view": {
+              "kind": "pixels",
+              "label": "Una griglia di pixel",
+              "cols": 7,
+              "rows": [
+                "0001000",
+                "0011100",
+                "0111110",
+                ".......",
+                "......."
+              ]
+            }
           },
           {
             "ln": 4,
@@ -74,7 +118,18 @@
               "note": ""
             },
             "out": "",
-            "mem": "<div class=\"igrid\" style=\"grid-template-columns:repeat(7,26px)\" role=\"img\" aria-label=\"Una griglia di pixel\"><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span><span class=\"no\"></span></div>"
+            "view": {
+              "kind": "pixels",
+              "label": "Una griglia di pixel",
+              "cols": 7,
+              "rows": [
+                "0001000",
+                "0011100",
+                "0111110",
+                "0110110",
+                "......."
+              ]
+            }
           },
           {
             "ln": 5,
@@ -84,7 +139,18 @@
               "note": ""
             },
             "out": "",
-            "mem": "<div class=\"igrid\" style=\"grid-template-columns:repeat(7,26px)\" role=\"img\" aria-label=\"Una griglia di pixel\"><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span></div>"
+            "view": {
+              "kind": "pixels",
+              "label": "Una griglia di pixel",
+              "cols": 7,
+              "rows": [
+                "0001000",
+                "0011100",
+                "0111110",
+                "0110110",
+                "0110110"
+              ]
+            }
           },
           {
             "ln": 6,
@@ -94,7 +160,28 @@
               "note": "35 bit"
             },
             "out": "",
-            "mem": "<div class=\"igrid\" style=\"grid-template-columns:repeat(7,26px)\" role=\"img\" aria-label=\"Una griglia di pixel\"><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span></div><p style=\"margin:4px 0\">35 bit</p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "pixels",
+                  "label": "Una griglia di pixel",
+                  "cols": 7,
+                  "rows": [
+                    "0001000",
+                    "0011100",
+                    "0111110",
+                    "0110110",
+                    "0110110"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "35 bit",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -104,7 +191,28 @@
               "note": "35 pixel × 8 bit = 35 byte"
             },
             "out": "",
-            "mem": "<div class=\"igrid\" style=\"grid-template-columns:repeat(7,26px)\" role=\"img\" aria-label=\"Una griglia di pixel\"><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span></div><p style=\"margin:4px 0\">35 pixel × 8 bit = 35 byte</p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "pixels",
+                  "label": "Una griglia di pixel",
+                  "cols": 7,
+                  "rows": [
+                    "0001000",
+                    "0011100",
+                    "0111110",
+                    "0110110",
+                    "0110110"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "35 pixel × 8 bit = 35 byte",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 8,
@@ -114,7 +222,28 @@
               "note": "35 pixel × 3 byte = 105 byte"
             },
             "out": "",
-            "mem": "<div class=\"igrid\" style=\"grid-template-columns:repeat(7,26px)\" role=\"img\" aria-label=\"Una griglia di pixel\"><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span></div><p style=\"margin:4px 0\">35 pixel × 3 byte = 105 byte</p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "pixels",
+                  "label": "Una griglia di pixel",
+                  "cols": 7,
+                  "rows": [
+                    "0001000",
+                    "0011100",
+                    "0111110",
+                    "0110110",
+                    "0110110"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "35 pixel × 3 byte = 105 byte",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 9,
@@ -124,7 +253,28 @@
               "note": "1920 × 1080 × 3 = 6.220.800 byte (circa 6 MB)"
             },
             "out": "",
-            "mem": "<div class=\"igrid\" style=\"grid-template-columns:repeat(7,26px)\" role=\"img\" aria-label=\"Una griglia di pixel\"><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span></div><p style=\"margin:4px 0\">1920 × 1080 × 3 = 6.220.800 byte (circa 6 MB)</p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "pixels",
+                  "label": "Una griglia di pixel",
+                  "cols": 7,
+                  "rows": [
+                    "0001000",
+                    "0011100",
+                    "0111110",
+                    "0110110",
+                    "0110110"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "1920 × 1080 × 3 = 6.220.800 byte (circa 6 MB)",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 10,
@@ -134,7 +284,28 @@
               "note": "Riga 3 con RLE: «1 volta 0, 5 volte 1, 1 volta 0»"
             },
             "out": "",
-            "mem": "<div class=\"igrid\" style=\"grid-template-columns:repeat(7,26px)\" role=\"img\" aria-label=\"Una griglia di pixel\"><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span></div><p style=\"margin:4px 0\">Riga 3 con RLE: «1 volta 0, 5 volte 1, 1 volta 0»</p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "pixels",
+                  "label": "Una griglia di pixel",
+                  "cols": 7,
+                  "rows": [
+                    "0001000",
+                    "0011100",
+                    "0111110",
+                    "0110110",
+                    "0110110"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Riga 3 con RLE: «1 volta 0, 5 volte 1, 1 volta 0»",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 11,
@@ -144,7 +315,28 @@
               "note": "Vettoriale: «un triangolo sopra un rettangolo, con una porta»"
             },
             "out": "",
-            "mem": "<div class=\"igrid\" style=\"grid-template-columns:repeat(7,26px)\" role=\"img\" aria-label=\"Una griglia di pixel\"><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span></div><p style=\"margin:4px 0\">Vettoriale: «un triangolo sopra un rettangolo, con una porta»</p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "pixels",
+                  "label": "Una griglia di pixel",
+                  "cols": 7,
+                  "rows": [
+                    "0001000",
+                    "0011100",
+                    "0111110",
+                    "0110110",
+                    "0110110"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Vettoriale: «un triangolo sopra un rettangolo, con una porta»",
+                  "m": "4px 0"
+                }
+              ]
+            }
           }
         ]
       }
@@ -154,7 +346,6 @@
   },
   "check": {
     "intro": "<p>Una T di 5 × 5 pixel, e dei cartellini. Clicca ognuno e leggi cos'è. Poi la verifica.</p>",
-    "svg": "<div class=\"igrid\" style=\"grid-template-columns:repeat(5,26px)\" role=\"img\" aria-label=\"Una griglia di pixel\"><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"\">0</span><span class=\"on\">1</span><span class=\"\">0</span><span class=\"\">0</span></div><div class=\"fpic\" role=\"group\" aria-label=\"Una T di 5 × 5 pixel, dei pesi e dei tipi di immagine\"><button class=\"fcard part\" data-p=\"b25\" tabindex=\"0\"><span class=\"nm tx\">25 bit</span></button><button class=\"fcard part\" data-p=\"B25\" tabindex=\"0\"><span class=\"nm tx\">25 byte</span></button><button class=\"fcard part\" data-p=\"B75\" tabindex=\"0\"><span class=\"nm tx\">75 byte</span></button><button class=\"fcard part\" data-p=\"b8\" tabindex=\"0\"><span class=\"nm tx\">8 bit</span></button><button class=\"fcard part\" data-p=\"jpg\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">📷</span><span class=\"nm tx\">Una foto JPEG</span></button><button class=\"fcard part\" data-p=\"svg\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">✏️</span><span class=\"nm tx\">Un logo SVG (vettoriale)</span></button><button class=\"fcard part\" data-p=\"rle\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🗜️</span><span class=\"nm tx\">Un file compresso con RLE</span></button></div>",
     "parts": {
       "b25": {
         "name": "25 bit"
@@ -271,7 +462,61 @@
     },
     "bar": false,
     "start": "<p style=\"margin:0\">Comincia dai pesi.</p>",
-    "done": "<p><b>Sai come un'immagine diventa bit.</b> Sotto trovi la prova sul computer vero.</p>"
+    "done": "<p><b>Sai come un'immagine diventa bit.</b> Sotto trovi la prova sul computer vero.</p>",
+    "drawing": {
+      "kind": "stack",
+      "views": [
+        {
+          "kind": "pixels",
+          "label": "Una griglia di pixel",
+          "cols": 5,
+          "rows": [
+            "11111",
+            "00100",
+            "00100",
+            "00100",
+            "00100"
+          ]
+        },
+        {
+          "kind": "cards",
+          "label": "Una T di 5 × 5 pixel, dei pesi e dei tipi di immagine",
+          "items": [
+            {
+              "id": "b25",
+              "t": "25 bit"
+            },
+            {
+              "id": "B25",
+              "t": "25 byte"
+            },
+            {
+              "id": "B75",
+              "t": "75 byte"
+            },
+            {
+              "id": "b8",
+              "t": "8 bit"
+            },
+            {
+              "id": "jpg",
+              "ic": "📷",
+              "t": "Una foto JPEG"
+            },
+            {
+              "id": "svg",
+              "ic": "✏️",
+              "t": "Un logo SVG (vettoriale)"
+            },
+            {
+              "id": "rle",
+              "ic": "🗜️",
+              "t": "Un file compresso con RLE"
+            }
+          ]
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>Sul computer, con una foto qualsiasi in formato JPEG.</p>",

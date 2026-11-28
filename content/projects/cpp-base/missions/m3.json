@@ -103,7 +103,6 @@
   },
   "check": {
     "intro": "<p>Un altro programma, un po' C e un po' C++. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c1\" tabindex=\"0\">#define LATO 4</button></span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c2\" tabindex=\"0\">const int ALTEZZA = 5;</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">int main() {</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    double prezzo = 9.5;</span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c5\" tabindex=\"0\">int euro = (int) prezzo;</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c6\" tabindex=\"0\">int tondo = static_cast&lt;int&gt;(prezzo + 0.5);</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c7\" tabindex=\"0\">bool pari = euro % 2 == 0;</button></span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c8\" tabindex=\"0\">char *s = NULL;</button></span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c9\" tabindex=\"0\">int k{prezzo};</button></span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\">}</span></div></div>",
     "parts": {
       "c1": {
         "name": "riga 1"
@@ -203,7 +202,44 @@
       "c9": "Una variabile int con il valore tra graffe: <code>int k{prezzo};</code>."
     },
     "start": "<p style=\"margin:0\">Comincia dalla riga 1.</p>",
-    "done": "<p><b>Sai scrivere i tipi alla maniera del C++.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai scrivere i tipi alla maniera del C++.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica",
+      "lines": [
+        {
+          "t": "#define LATO 4",
+          "id": "c1"
+        },
+        {
+          "t": "const int ALTEZZA = 5;",
+          "id": "c2"
+        },
+        "int main() {",
+        "    double prezzo = 9.5;",
+        {
+          "t": "    int euro = (int) prezzo;",
+          "id": "c5"
+        },
+        {
+          "t": "    int tondo = static_cast<int>(prezzo + 0.5);",
+          "id": "c6"
+        },
+        {
+          "t": "    bool pari = euro % 2 == 0;",
+          "id": "c7"
+        },
+        {
+          "t": "    char *s = NULL;",
+          "id": "c8"
+        },
+        {
+          "t": "    int k{prezzo};",
+          "id": "c9"
+        },
+        "}"
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, nella tua cartella, un file <code>tipi.cpp</code>.</p>",

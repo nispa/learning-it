@@ -37,8 +37,7 @@
               "colori[1]": "0x4004",
               "colori[2]": "0x400A"
             },
-            "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: il vettore di puntatori, la matrice, i letterali\"><p class=\"mzone\"><code>colori</code>: 3 puntatori, 8 byte l'uno</p><div class=\"mrow\"><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x4000</div><span class=\"mn\">colori[0]</span><span class=\"mto\"></span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x4004</div><span class=\"mn\">colori[1]</span><span class=\"mto\"></span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0x400A</div><span class=\"mn\">colori[2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab</code>: 3 righe da 6 char, sempre 6</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">—</div><span class=\"mn\">tab[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x101E</span><div class=\"mv\">—</div><span class=\"mn\">tab[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1024</span><div class=\"mv\">—</div><span class=\"mn\">tab[2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I letterali (sola lettura), ognuno lungo quanto serve</p><div class=\"mrow\"><div class=\"mb ro to\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">b l u \\0</div><span class=\"mn\">«blu»</span><span class=\"mto\">↑ colori[0]</span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">r o s s o \\0</div><span class=\"mn\">«rosso»</span><span class=\"mto\">↑ colori[1]</span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x400A</span><div class=\"mv\">v e r d e \\0</div><span class=\"mn\">«verde»</span><span class=\"mto\">↑ colori[2]</span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">n e r o \\0</div><span class=\"mn\">«nero»</span><span class=\"mto\"></span></div></div></div>"
+            "out": ""
           },
           {
             "ln": 1,
@@ -60,8 +59,7 @@
               "tab[1]": "r o s s o \\0",
               "tab[2]": "v e r d e \\0"
             },
-            "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: il vettore di puntatori, la matrice, i letterali\"><p class=\"mzone\"><code>colori</code>: 3 puntatori, 8 byte l'uno</p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x4000</div><span class=\"mn\">colori[0]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x4004</div><span class=\"mn\">colori[1]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0x400A</div><span class=\"mn\">colori[2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab</code>: 3 righe da 6 char, sempre 6</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">b l u \\0 \\0 \\0</div><span class=\"mn\">tab[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x101E</span><div class=\"mv\">r o s s o \\0</div><span class=\"mn\">tab[1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1024</span><div class=\"mv\">v e r d e \\0</div><span class=\"mn\">tab[2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I letterali (sola lettura), ognuno lungo quanto serve</p><div class=\"mrow\"><div class=\"mb ro to\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">b l u \\0</div><span class=\"mn\">«blu»</span><span class=\"mto\">↑ colori[0]</span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">r o s s o \\0</div><span class=\"mn\">«rosso»</span><span class=\"mto\">↑ colori[1]</span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x400A</span><div class=\"mv\">v e r d e \\0</div><span class=\"mn\">«verde»</span><span class=\"mto\">↑ colori[2]</span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">n e r o \\0</div><span class=\"mn\">«nero»</span><span class=\"mto\"></span></div></div></div>"
+            "out": ""
           },
           {
             "ln": 2,
@@ -78,8 +76,7 @@
               "tab[1]": "r o s s o \\0",
               "tab[2]": "v e r d e \\0"
             },
-            "out": "rosso rosso\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: il vettore di puntatori, la matrice, i letterali\"><p class=\"mzone\"><code>colori</code>: 3 puntatori, 8 byte l'uno</p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x4000</div><span class=\"mn\">colori[0]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x4004</div><span class=\"mn\">colori[1]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0x400A</div><span class=\"mn\">colori[2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab</code>: 3 righe da 6 char, sempre 6</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">b l u \\0 \\0 \\0</div><span class=\"mn\">tab[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x101E</span><div class=\"mv\">r o s s o \\0</div><span class=\"mn\">tab[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1024</span><div class=\"mv\">v e r d e \\0</div><span class=\"mn\">tab[2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I letterali (sola lettura), ognuno lungo quanto serve</p><div class=\"mrow\"><div class=\"mb ro to\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">b l u \\0</div><span class=\"mn\">«blu»</span><span class=\"mto\">↑ colori[0]</span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">r o s s o \\0</div><span class=\"mn\">«rosso»</span><span class=\"mto\">↑ colori[1]</span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x400A</span><div class=\"mv\">v e r d e \\0</div><span class=\"mn\">«verde»</span><span class=\"mto\">↑ colori[2]</span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">n e r o \\0</div><span class=\"mn\">«nero»</span><span class=\"mto\"></span></div></div></div>"
+            "out": "rosso rosso\n"
           },
           {
             "ln": 3,
@@ -96,8 +93,7 @@
               "tab[1]": "r o s s o \\0",
               "tab[2]": "v e r d e \\0"
             },
-            "out": "rosso rosso\nv v\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: il vettore di puntatori, la matrice, i letterali\"><p class=\"mzone\"><code>colori</code>: 3 puntatori, 8 byte l'uno</p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x4000</div><span class=\"mn\">colori[0]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x4004</div><span class=\"mn\">colori[1]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0x400A</div><span class=\"mn\">colori[2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab</code>: 3 righe da 6 char, sempre 6</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">b l u \\0 \\0 \\0</div><span class=\"mn\">tab[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x101E</span><div class=\"mv\">r o s s o \\0</div><span class=\"mn\">tab[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1024</span><div class=\"mv\">v e r d e \\0</div><span class=\"mn\">tab[2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I letterali (sola lettura), ognuno lungo quanto serve</p><div class=\"mrow\"><div class=\"mb ro to\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">b l u \\0</div><span class=\"mn\">«blu»</span><span class=\"mto\">↑ colori[0]</span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">r o s s o \\0</div><span class=\"mn\">«rosso»</span><span class=\"mto\">↑ colori[1]</span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x400A</span><div class=\"mv\">v e r d e \\0</div><span class=\"mn\">«verde»</span><span class=\"mto\">↑ colori[2]</span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">n e r o \\0</div><span class=\"mn\">«nero»</span><span class=\"mto\"></span></div></div></div>"
+            "out": "rosso rosso\nv v\n"
           },
           {
             "ln": 4,
@@ -115,8 +111,7 @@
               "tab[1]": "r o s s o \\0",
               "tab[2]": "v e r d e \\0"
             },
-            "out": "rosso rosso\nv v\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: il vettore di puntatori, la matrice, i letterali\"><p class=\"mzone\"><code>colori</code>: 3 puntatori, 8 byte l'uno</p><div class=\"mrow\"><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x4010</div><span class=\"mn\">colori[0]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x4004</div><span class=\"mn\">colori[1]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0x400A</div><span class=\"mn\">colori[2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab</code>: 3 righe da 6 char, sempre 6</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">b l u \\0 \\0 \\0</div><span class=\"mn\">tab[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x101E</span><div class=\"mv\">r o s s o \\0</div><span class=\"mn\">tab[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1024</span><div class=\"mv\">v e r d e \\0</div><span class=\"mn\">tab[2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I letterali (sola lettura), ognuno lungo quanto serve</p><div class=\"mrow\"><div class=\"mb ro\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">b l u \\0</div><span class=\"mn\">«blu»</span><span class=\"mto\"></span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">r o s s o \\0</div><span class=\"mn\">«rosso»</span><span class=\"mto\">↑ colori[1]</span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x400A</span><div class=\"mv\">v e r d e \\0</div><span class=\"mn\">«verde»</span><span class=\"mto\">↑ colori[2]</span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">n e r o \\0</div><span class=\"mn\">«nero»</span><span class=\"mto\">↑ colori[0]</span></div></div></div>"
+            "out": "rosso rosso\nv v\n"
           },
           {
             "ln": 5,
@@ -133,17 +128,83 @@
               "tab[1]": "r o s s o \\0",
               "tab[2]": "v e r d e \\0"
             },
-            "out": "rosso rosso\nv v\nnero\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: il vettore di puntatori, la matrice, i letterali\"><p class=\"mzone\"><code>colori</code>: 3 puntatori, 8 byte l'uno</p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x4010</div><span class=\"mn\">colori[0]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x4004</div><span class=\"mn\">colori[1]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0x400A</div><span class=\"mn\">colori[2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab</code>: 3 righe da 6 char, sempre 6</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">b l u \\0 \\0 \\0</div><span class=\"mn\">tab[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x101E</span><div class=\"mv\">r o s s o \\0</div><span class=\"mn\">tab[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1024</span><div class=\"mv\">v e r d e \\0</div><span class=\"mn\">tab[2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I letterali (sola lettura), ognuno lungo quanto serve</p><div class=\"mrow\"><div class=\"mb ro\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">b l u \\0</div><span class=\"mn\">«blu»</span><span class=\"mto\"></span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">r o s s o \\0</div><span class=\"mn\">«rosso»</span><span class=\"mto\">↑ colori[1]</span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x400A</span><div class=\"mv\">v e r d e \\0</div><span class=\"mn\">«verde»</span><span class=\"mto\">↑ colori[2]</span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">n e r o \\0</div><span class=\"mn\">«nero»</span><span class=\"mto\">↑ colori[0]</span></div></div></div>"
+            "out": "rosso rosso\nv v\nnero\n"
           }
         ]
       }
     ],
-    "wide": true
+    "wide": true,
+    "view": {
+      "kind": "memZones",
+      "label": "La memoria: il vettore di puntatori, la matrice, i letterali",
+      "zones": [
+        {
+          "t": "<code>colori</code>: 3 puntatori, 8 byte l'uno",
+          "cells": [
+            {
+              "a": "0x1000",
+              "n": "colori[0]",
+              "ptr": true
+            },
+            {
+              "a": "0x1008",
+              "n": "colori[1]",
+              "ptr": true
+            },
+            {
+              "a": "0x1010",
+              "n": "colori[2]",
+              "ptr": true
+            }
+          ]
+        },
+        {
+          "t": "<code>tab</code>: 3 righe da 6 char, sempre 6",
+          "cells": [
+            {
+              "a": "0x1018",
+              "n": "tab[0]"
+            },
+            {
+              "a": "0x101E",
+              "n": "tab[1]"
+            },
+            {
+              "a": "0x1024",
+              "n": "tab[2]"
+            }
+          ]
+        },
+        {
+          "t": "I letterali (sola lettura), ognuno lungo quanto serve",
+          "cells": [
+            {
+              "a": "0x4000",
+              "n": "«blu»",
+              "ro": true
+            },
+            {
+              "a": "0x4004",
+              "n": "«rosso»",
+              "ro": true
+            },
+            {
+              "a": "0x400A",
+              "n": "«verde»",
+              "ro": true
+            },
+            {
+              "a": "0x4010",
+              "n": "«nero»",
+              "ro": true
+            }
+          ]
+        }
+      ]
+    }
   },
   "check": {
     "intro": "<p>Un'altra lista, scritta nei due modi: <code>const char *animali[3]</code> e <code>char righe[3][8]</code>, con «gatto», «bue» e «cavallo». Clicca ogni scatola e leggi cos'è. Poi la verifica.</p>",
-    "svg": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria delle due liste\"><p class=\"mzone\"><code>const char *animali[3]</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x3000</span><button class=\"mv part\" data-p=\"p0\" tabindex=\"0\" aria-label=\"animali[0], valore 0x6000\">0x6000</button><span class=\"mn\">animali[0]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x3008</span><button class=\"mv part\" data-p=\"p1\" tabindex=\"0\" aria-label=\"animali[1], valore 0x6006\">0x6006</button><span class=\"mn\">animali[1]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x3010</span><button class=\"mv part\" data-p=\"p2\" tabindex=\"0\" aria-label=\"animali[2], valore 0x600A\">0x600A</button><span class=\"mn\">animali[2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>char righe[3][8]</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x3018</span><button class=\"mv part\" data-p=\"m0\" tabindex=\"0\" aria-label=\"righe[0], valore g a t t o \\0 \\0 \\0\">g a t t o \\0 \\0 \\0</button><span class=\"mn\">righe[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x3020</span><button class=\"mv part\" data-p=\"m1\" tabindex=\"0\" aria-label=\"righe[1], valore b u e \\0 \\0 \\0 \\0 \\0\">b u e \\0 \\0 \\0 \\0 \\0</button><span class=\"mn\">righe[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x3028</span><button class=\"mv part\" data-p=\"m2\" tabindex=\"0\" aria-label=\"righe[2], valore c a v a l l o \\0\">c a v a l l o \\0</button><span class=\"mn\">righe[2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I letterali</p><div class=\"mrow\"><div class=\"mb ro to\"><span class=\"ma mono\">0x6000</span><button class=\"mv part\" data-p=\"l0\" tabindex=\"0\" aria-label=\"«gatto», valore g a t t o \\0\">g a t t o \\0</button><span class=\"mn\">«gatto»</span><span class=\"mto\">↑ animali[0]</span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x6006</span><button class=\"mv part\" data-p=\"l1\" tabindex=\"0\" aria-label=\"«bue», valore b u e \\0\">b u e \\0</button><span class=\"mn\">«bue»</span><span class=\"mto\">↑ animali[1]</span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x600A</span><button class=\"mv part\" data-p=\"l2\" tabindex=\"0\" aria-label=\"«cavallo», valore c a v a l l o \\0\">c a v a l l o \\0</button><span class=\"mn\">«cavallo»</span><span class=\"mto\">↑ animali[2]</span></div></div></div>",
     "parts": {
       "p0": {
         "name": "animali[0]"
@@ -260,7 +321,88 @@
     },
     "hide": "noarrow",
     "start": "<p style=\"margin:0\">Comincia da animali[0].</p>",
-    "done": "<p><b>Sai tenere una lista di parole.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai tenere una lista di parole.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "memZones",
+      "label": "La memoria delle due liste",
+      "zones": [
+        {
+          "t": "<code>const char *animali[3]</code>",
+          "cells": [
+            {
+              "a": "0x3000",
+              "n": "animali[0]",
+              "v": "0x6000",
+              "id": "p0",
+              "ptr": true
+            },
+            {
+              "a": "0x3008",
+              "n": "animali[1]",
+              "v": "0x6006",
+              "id": "p1",
+              "ptr": true
+            },
+            {
+              "a": "0x3010",
+              "n": "animali[2]",
+              "v": "0x600A",
+              "id": "p2",
+              "ptr": true
+            }
+          ]
+        },
+        {
+          "t": "<code>char righe[3][8]</code>",
+          "cells": [
+            {
+              "a": "0x3018",
+              "n": "righe[0]",
+              "v": "g a t t o \\0 \\0 \\0",
+              "id": "m0"
+            },
+            {
+              "a": "0x3020",
+              "n": "righe[1]",
+              "v": "b u e \\0 \\0 \\0 \\0 \\0",
+              "id": "m1"
+            },
+            {
+              "a": "0x3028",
+              "n": "righe[2]",
+              "v": "c a v a l l o \\0",
+              "id": "m2"
+            }
+          ]
+        },
+        {
+          "t": "I letterali",
+          "cells": [
+            {
+              "a": "0x6000",
+              "n": "«gatto»",
+              "v": "g a t t o \\0",
+              "id": "l0",
+              "ro": true
+            },
+            {
+              "a": "0x6006",
+              "n": "«bue»",
+              "v": "b u e \\0",
+              "id": "l1",
+              "ro": true
+            },
+            {
+              "a": "0x600A",
+              "n": "«cavallo»",
+              "v": "c a v a l l o \\0",
+              "id": "l2",
+              "ro": true
+            }
+          ]
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, in <code>/lab/6_pointers</code>, ci sono <code>9_pointers.c</code> e <code>10_pointers.c</code>.</p>",

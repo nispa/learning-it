@@ -50,6 +50,27 @@ test('la validazione delle missioni trova gli errori', () => {
   expect(validate(catalog, files, { 'nessuno/m1': missions[k] })).toEqual([expect.stringMatching(/progetto «nessuno» non esiste/)]);
 });
 
+test('la validazione trova gli errori nei disegni', () => {
+  const bad = (key: string, edit: (m: any) => void) => {
+    const m = structuredClone(missions[key]); edit(m);
+    return validate(catalog, files, { ...mfiles, [key]: m });
+  };
+  // Un pezzo cliccabile senza la sua spiegazione, e una spiegazione senza pezzo.
+  const cards = (m: any) => m.check.drawing.items ?? m.check.drawing.views.find((v: any) => v.kind === 'cards').items;
+  expect(bad('computer/m2', m => { cards(m)[0].id = 'inventato'; })).toEqual(expect.arrayContaining([
+    expect.stringMatching(/il pezzo «inventato» del disegno non è in check.parts/), expect.stringMatching(/«tast» è in check.parts ma non nel disegno/)]));
+  expect(bad('computer/m2', m => { cards(m)[1].id = cards(m)[0].id; })).toEqual(expect.arrayContaining([expect.stringMatching(/pezzo del disegno doppio: tast/)]));
+  // I pezzi dentro i registri, nelle zone e nelle tabelle contano come quelli dei cartellini.
+  expect(bad('asm-base/m1', m => { m.check.drawing.parts[0].id = 'rxx'; })).toEqual(expect.arrayContaining([expect.stringMatching(/«rxx» non è la parte di un registro/)]));
+  expect(bad('c-memoria/m1', m => { delete m.check.drawing.zones[0].cells[0].id; })).toEqual([expect.stringMatching(/«punti» è in check.parts ma non nel disegno/)]);
+  expect(bad('informazione/m4', m => { delete m.check.drawing.views[0].rows[0].cells[2].id; })).toEqual([expect.stringMatching(/«r0» è in check.parts ma non nel disegno/)]);
+  // Registri e pixel.
+  expect(bad('asm-base/m1', m => { m.trace.view.regs[0].n = 'rzz'; })).toEqual(expect.arrayContaining([expect.stringMatching(/«rzz» non è un registro/)]));
+  expect(bad('informazione/m6', m => { m.trace.runs[0].steps[0].view.cols = 3; m.check.drawing.views[0].rows[0] += '1x'; }).join(' ')).toMatch(/riga di pixel/);
+  // Ogni passo ha un disegno: uno suo, quello dell'avvio o della traccia, oppure le scatole di vars.
+  expect(bad('c-puntatori/m1', m => { delete m.trace.view; })).toEqual(expect.arrayContaining([expect.stringMatching(/avvio «Avvia», passo 1: nessun disegno/)]));
+  expect(bad('c-puntatori/m1', m => { m.trace.view.kind = 'forse'; })[0]).toContain('c-puntatori/m1.json, trace.view');
+});
 
 test('ci sono tutti i progetti e tutte le missioni della v1.0', () => {
   expect(order.length).toBe(13);

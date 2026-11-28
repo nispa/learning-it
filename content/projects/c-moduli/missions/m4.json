@@ -220,7 +220,6 @@
   },
   "check": {
     "intro": "<p>Un altro programma. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica: ogni domanda è una sessione di GDB.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">int main(void) {</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c2\" tabindex=\"0\">int a = 7;</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c3\" tabindex=\"0\">int b = 2;</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c4\" tabindex=\"0\">int r = a % b;</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c5\" tabindex=\"0\">b = b + r;</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c6\" tabindex=\"0\">return 0;</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">}</span></div></div>",
     "parts": {
       "c2": {
         "name": "riga 2"
@@ -304,7 +303,35 @@
       "c6": "main finisce."
     },
     "start": "<p style=\"margin:0\">Comincia dalla riga 2.</p>",
-    "done": "<p><b>Sai fermare un programma e guardarci dentro.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai fermare un programma e guardarci dentro.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica",
+      "lines": [
+        "int main(void) {",
+        {
+          "t": "    int a = 7;",
+          "id": "c2"
+        },
+        {
+          "t": "    int b = 2;",
+          "id": "c3"
+        },
+        {
+          "t": "    int r = a % b;",
+          "id": "c4"
+        },
+        {
+          "t": "    b = b + r;",
+          "id": "c5"
+        },
+        {
+          "t": "    return 0;",
+          "id": "c6"
+        },
+        "}"
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, nella cartella <code>/lab/1_variables</code>, c'è <code>3_global_internal.c</code>: main stampa <code>global_internal</code>, poi la aumentano <code>one</code> e <code>two</code>.</p>",

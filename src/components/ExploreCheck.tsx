@@ -1,14 +1,16 @@
 /* Un disegno da esplorare e poi da usare per la verifica (legacy/src/components/explore-check.js, regole 11 e 12).
-   I pezzi sono elementi .part[data-p] con tabindex dentro l'HTML del disegno: un solo ascoltatore sul contenitore
+   I pezzi sono elementi .part[data-p] con tabindex dentro il disegno (una vista, src/views/): un solo ascoltatore sul contenitore
    (clic, Invio, spazio), e le classi sel/seen si mettono sui nodi dopo ogni cambiamento, senza rifare l'HTML.
    Le transizioni stanno in engine/check.ts, con i test. */
 import { useEffect, useRef, useState } from 'react';
 import { checkProblems, goLabel, goVisible, initial, pick, start, type CheckData, type CheckState } from '../engine/check';
+import type { View as ViewData } from '../model/schema';
+import { View } from '../views/View';
 import { CheckSteps } from './CheckSteps';
 
 export interface ExploreCheckProps extends CheckData {
   star: string;
-  svg: string;
+  drawing: ViewData;
   starred: boolean;                    // la stella c'è già: si può rifare la verifica subito
   show: (id: string) => string;        // l'HTML della spiegazione di un pezzo
   start?: string; done?: string;
@@ -27,7 +29,7 @@ export function ExploreCheck(o: ExploreCheckProps) {
   // Evidenzia il pezzo scelto (sel) e segna quelli già visti (seen).
   useEffect(() => {
     pic.current?.querySelectorAll<HTMLElement>('.part').forEach(g => { g.classList.toggle('sel', g.dataset.p === s.sel); g.classList.toggle('seen', !!s.seen[g.dataset.p!]); });
-  }, [s.sel, s.seen, o.svg]);
+  }, [s.sel, s.seen, o.drawing]);
   // Sul telefono la spiegazione sta sotto il disegno: se non si vede, ci si porta lì.
   useEffect(() => {
     const r = det.current?.getBoundingClientRect();
@@ -52,7 +54,7 @@ export function ExploreCheck(o: ExploreCheckProps) {
       <div ref={pic}
         onClick={e => { const id = onPart(e); if (id) choose(id); }}
         onKeyDown={e => { if (e.key !== 'Enter' && e.key !== ' ') return; const id = onPart(e); if (id) { e.preventDefault(); choose(id); } }}>
-        <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: o.svg }} />
+        <View view={o.drawing} />
         {o.bar !== false && <div className="seenbar" role="group" aria-label="I pezzi del disegno">{ids.map(i =>
           <button key={i} data-p={i} className={s.seen[i] ? 'ok' : undefined} onClick={() => choose(i)}>
             <span className="ck" aria-hidden="true">{s.seen[i] ? '✓ ' : ''}</span>{o.parts[i].name}</button>)}</div>}

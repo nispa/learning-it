@@ -26,7 +26,7 @@ export function TraceMission({ p, meta, d }: { p: Project; meta: MissionMeta; d:
   const onEnd = (ri: number) => setEnded(e => e.has(ri) ? e : new Set(e).add(ri));
   const miss = missingRuns(runs.map(r => r.label), ended);
   const show = (id: string) => c.show?.[id] ?? H(c.parts[id].name, `<p style="margin:0">${c.what?.[id]}</p>`);
-  const { intro, svg, parts, checks, start, done, bar, wide, need, hide } = c;
+  const { intro, drawing, parts, checks, start, done, bar, wide, need, hide } = c;
 
   return <>
     <div dangerouslySetInnerHTML={html(`<h1>Missione ${meta.num} · ${meta.title}</h1>
@@ -43,7 +43,7 @@ export function TraceMission({ p, meta, d }: { p: Project; meta: MissionMeta; d:
             ? <>Avvii seguiti fino alla fine: <b>{ended.size} di {runs.length}</b>. La verifica si apre quando li hai seguiti tutti: {miss.length > 1 ? 'mancano' : 'manca'} {miss.join(', ')}.</>
             : 'La verifica si apre quando arrivi all\'ultimo passo.'}</p>
           <div className="tgame" hidden={!open}><h4>Ora tocca a te</h4><div dangerouslySetInnerHTML={html(intro)} />
-            <ExploreCheck bar={bar ?? false} wide={wide ?? true} star={star} starred={starred} svg={svg} parts={parts} checks={checks}
+            <ExploreCheck bar={bar ?? false} wide={wide ?? true} star={star} starred={starred} drawing={drawing} parts={parts} checks={checks}
               start={start} done={done} need={need} hide={hide} show={show}
               onWin={() => { give(store, p, star); changed(); }} /></div>
         </div>

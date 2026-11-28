@@ -34,8 +34,7 @@
               },
               "fhi": []
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Il registro rax e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 0,
@@ -51,8 +50,7 @@
               },
               "fhi": []
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Il registro rax e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 03\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb hi\">03</span><span class=\"rtag\" style=\"grid-column:8 / span 1\">AL</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 1,
@@ -68,8 +66,7 @@
               },
               "fhi": []
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Il registro rax e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 02\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb hi\">02</span><span class=\"rtag\" style=\"grid-column:8 / span 1\">AL</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 2,
@@ -87,8 +84,7 @@
                 "ZF"
               ]
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Il registro rax e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb hi\">00</span><span class=\"rtag\" style=\"grid-column:8 / span 1\">AL</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf hi on\"><b>ZF</b> 1</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 3,
@@ -107,8 +103,7 @@
                 "SF"
               ]
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Il registro rax e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 FF\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb hi\">FF</span><span class=\"rtag\" style=\"grid-column:8 / span 1\">AL</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf hi\"><b>ZF</b> 0</span><span class=\"rf hi on\"><b>SF</b> 1</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 4,
@@ -128,8 +123,7 @@
                 "CF"
               ]
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Il registro rax e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb hi\">00</span><span class=\"rtag\" style=\"grid-column:8 / span 1\">AL</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf hi on\"><b>ZF</b> 1</span><span class=\"rf hi\"><b>SF</b> 0</span><span class=\"rf hi on\"><b>CF</b> 1</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 5,
@@ -145,8 +139,7 @@
               },
               "fhi": []
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Il registro rax e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 7F\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb hi\">7F</span><span class=\"rtag\" style=\"grid-column:8 / span 1\">AL</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf on\"><b>ZF</b> 1</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf on\"><b>CF</b> 1</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 6,
@@ -166,18 +159,26 @@
                 "OF"
               ]
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Il registro rax e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 80\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb hi\">80</span><span class=\"rtag\" style=\"grid-column:8 / span 1\">AL</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf hi\"><b>ZF</b> 0</span><span class=\"rf hi on\"><b>SF</b> 1</span><span class=\"rf on\"><b>CF</b> 1</span><span class=\"rf hi on\"><b>OF</b> 1</span></div></div>"
+            "out": ""
           }
         ]
       }
     ],
     "out": false,
-    "memLabel": "Il registro rax e i flag"
+    "memLabel": "Il registro rax e i flag",
+    "view": {
+      "kind": "regBoxes",
+      "label": "Il registro rax e i flag",
+      "regs": [
+        {
+          "n": "rax"
+        }
+      ],
+      "flags": true
+    }
   },
   "check": {
     "intro": "<p>Un altro programma, su bl, cl e dl. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica: questa volta i flag non li vedi, li devi pensare.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"a\" tabindex=\"0\">mov bl,200</button></span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"b\" tabindex=\"0\">add bl,100</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c\" tabindex=\"0\">mov cl,5</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"d\" tabindex=\"0\">sub cl,5</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"e\" tabindex=\"0\">mov dl,0</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"f\" tabindex=\"0\">dec dl</button></span></div></div>",
     "parts": {
       "a": {
         "name": "riga 1"
@@ -269,7 +270,37 @@
       "f": "Toglie 1 da dl."
     },
     "start": "<p style=\"margin:0\">Comincia dalla riga 1.</p>",
-    "done": "<p><b>Sai quando si accendono i flag.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai quando si accendono i flag.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica",
+      "lines": [
+        {
+          "t": "mov bl,200",
+          "id": "a"
+        },
+        {
+          "t": "add bl,100",
+          "id": "b"
+        },
+        {
+          "t": "mov cl,5",
+          "id": "c"
+        },
+        {
+          "t": "sub cl,5",
+          "id": "d"
+        },
+        {
+          "t": "mov dl,0",
+          "id": "e"
+        },
+        {
+          "t": "dec dl",
+          "id": "f"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>Nella macchina del corso, con GDB e un tuo programma C.</p>",

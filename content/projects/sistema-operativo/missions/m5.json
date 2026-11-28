@@ -47,7 +47,47 @@
               "hi": -1
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">Utente: <b>nessuno</b></p><table class=\"itab\"><tr><th>Cosa</th><th>Leggere</th><th>Scrivere</th></tr><tr><td>Documenti di Luca</td><td>?</td><td>?</td></tr><tr><td>Documenti di Sara</td><td>?</td><td>?</td></tr><tr><td>File di Windows</td><td>?</td><td>?</td></tr></table>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "Utente: <b>nessuno</b>",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "table",
+                  "head": [
+                    "Cosa",
+                    "Leggere",
+                    "Scrivere"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "Documenti di Luca",
+                        "?",
+                        "?"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Documenti di Sara",
+                        "?",
+                        "?"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "File di Windows",
+                        "?",
+                        "?"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -74,7 +114,47 @@
               "hi": -1
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">Utente: <b>Luca</b></p><table class=\"itab\"><tr><th>Cosa</th><th>Leggere</th><th>Scrivere</th></tr><tr><td>Documenti di Luca</td><td>?</td><td>?</td></tr><tr><td>Documenti di Sara</td><td>?</td><td>?</td></tr><tr><td>File di Windows</td><td>?</td><td>?</td></tr></table>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "Utente: <b>Luca</b>",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "table",
+                  "head": [
+                    "Cosa",
+                    "Leggere",
+                    "Scrivere"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "Documenti di Luca",
+                        "?",
+                        "?"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Documenti di Sara",
+                        "?",
+                        "?"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "File di Windows",
+                        "?",
+                        "?"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -101,7 +181,48 @@
               "hi": 0
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">Utente: <b>Luca</b></p><table class=\"itab\"><tr><th>Cosa</th><th>Leggere</th><th>Scrivere</th></tr><tr class=\"hi\"><td>Documenti di Luca</td><td>✓ sì</td><td>✓ sì</td></tr><tr><td>Documenti di Sara</td><td>?</td><td>?</td></tr><tr><td>File di Windows</td><td>?</td><td>?</td></tr></table>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "Utente: <b>Luca</b>",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "table",
+                  "head": [
+                    "Cosa",
+                    "Leggere",
+                    "Scrivere"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "Documenti di Luca",
+                        "✓ sì",
+                        "✓ sì"
+                      ],
+                      "hi": true
+                    },
+                    {
+                      "cells": [
+                        "Documenti di Sara",
+                        "?",
+                        "?"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "File di Windows",
+                        "?",
+                        "?"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -128,7 +249,48 @@
               "hi": 1
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">Utente: <b>Luca</b></p><table class=\"itab\"><tr><th>Cosa</th><th>Leggere</th><th>Scrivere</th></tr><tr><td>Documenti di Luca</td><td>✓ sì</td><td>✓ sì</td></tr><tr class=\"hi\"><td>Documenti di Sara</td><td>✗ no</td><td>✗ no</td></tr><tr><td>File di Windows</td><td>?</td><td>?</td></tr></table>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "Utente: <b>Luca</b>",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "table",
+                  "head": [
+                    "Cosa",
+                    "Leggere",
+                    "Scrivere"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "Documenti di Luca",
+                        "✓ sì",
+                        "✓ sì"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Documenti di Sara",
+                        "✗ no",
+                        "✗ no"
+                      ],
+                      "hi": true
+                    },
+                    {
+                      "cells": [
+                        "File di Windows",
+                        "?",
+                        "?"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -155,7 +317,48 @@
               "hi": 2
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">Utente: <b>Luca</b></p><table class=\"itab\"><tr><th>Cosa</th><th>Leggere</th><th>Scrivere</th></tr><tr><td>Documenti di Luca</td><td>✓ sì</td><td>✓ sì</td></tr><tr><td>Documenti di Sara</td><td>✗ no</td><td>✗ no</td></tr><tr class=\"hi\"><td>File di Windows</td><td>✓ sì</td><td>✗ no</td></tr></table>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "Utente: <b>Luca</b>",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "table",
+                  "head": [
+                    "Cosa",
+                    "Leggere",
+                    "Scrivere"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "Documenti di Luca",
+                        "✓ sì",
+                        "✓ sì"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Documenti di Sara",
+                        "✗ no",
+                        "✗ no"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "File di Windows",
+                        "✓ sì",
+                        "✗ no"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -182,7 +385,47 @@
               "hi": -1
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">Utente: <b>Luca</b></p><table class=\"itab\"><tr><th>Cosa</th><th>Leggere</th><th>Scrivere</th></tr><tr><td>Documenti di Luca</td><td>✓ sì</td><td>✓ sì</td></tr><tr><td>Documenti di Sara</td><td>✗ no</td><td>✗ no</td></tr><tr><td>File di Windows</td><td>✓ sì</td><td>✗ no</td></tr></table>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "Utente: <b>Luca</b>",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "table",
+                  "head": [
+                    "Cosa",
+                    "Leggere",
+                    "Scrivere"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "Documenti di Luca",
+                        "✓ sì",
+                        "✓ sì"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Documenti di Sara",
+                        "✗ no",
+                        "✗ no"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "File di Windows",
+                        "✓ sì",
+                        "✗ no"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -209,7 +452,47 @@
               "hi": -1
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">Utente: <b>amministratore (per un momento)</b></p><table class=\"itab\"><tr><th>Cosa</th><th>Leggere</th><th>Scrivere</th></tr><tr><td>Documenti di Luca</td><td>✓ sì</td><td>✓ sì</td></tr><tr><td>Documenti di Sara</td><td>✓ sì</td><td>✓ sì</td></tr><tr><td>File di Windows</td><td>✓ sì</td><td>✓ sì</td></tr></table>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "Utente: <b>amministratore (per un momento)</b>",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "table",
+                  "head": [
+                    "Cosa",
+                    "Leggere",
+                    "Scrivere"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "Documenti di Luca",
+                        "✓ sì",
+                        "✓ sì"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Documenti di Sara",
+                        "✓ sì",
+                        "✓ sì"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "File di Windows",
+                        "✓ sì",
+                        "✓ sì"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -236,7 +519,47 @@
               "hi": -1
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">Utente: <b>Luca</b></p><table class=\"itab\"><tr><th>Cosa</th><th>Leggere</th><th>Scrivere</th></tr><tr><td>Documenti di Luca</td><td>✓ sì</td><td>✓ sì</td></tr><tr><td>Documenti di Sara</td><td>✗ no</td><td>✗ no</td></tr><tr><td>File di Windows</td><td>✓ sì</td><td>✗ no</td></tr></table>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "Utente: <b>Luca</b>",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "table",
+                  "head": [
+                    "Cosa",
+                    "Leggere",
+                    "Scrivere"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "Documenti di Luca",
+                        "✓ sì",
+                        "✓ sì"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Documenti di Sara",
+                        "✗ no",
+                        "✗ no"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "File di Windows",
+                        "✓ sì",
+                        "✗ no"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       }
@@ -246,7 +569,6 @@
   },
   "check": {
     "intro": "<p>Utenti e permessi. Clicca ogni cartellino e leggi cos'è. Poi la verifica.</p>",
-    "svg": "<div class=\"fpic\" role=\"group\" aria-label=\"Utenti e permessi\"><button class=\"fcard part\" data-p=\"r\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">👁️</span><span class=\"nm tx\">Leggere (r)</span></button><button class=\"fcard part\" data-p=\"w\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">✏️</span><span class=\"nm tx\">Scrivere (w)</span></button><button class=\"fcard part\" data-p=\"x\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">▶️</span><span class=\"nm tx\">Eseguire (x)</span></button><button class=\"fcard part\" data-p=\"admin\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🔑</span><span class=\"nm tx\">Amministratore (root)</span></button><button class=\"fcard part\" data-p=\"pwd\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🔒</span><span class=\"nm tx\">La password</span></button><button class=\"fcard part\" data-p=\"user\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🙂</span><span class=\"nm tx\">Un utente normale</span></button></div>",
     "parts": {
       "r": {
         "name": "Leggere"
@@ -339,7 +661,43 @@
     },
     "bar": false,
     "start": "<p style=\"margin:0\">Comincia da leggere.</p>",
-    "done": "<p><b>Sai come il sistema operativo protegge i file.</b> Sotto trovi la prova sul computer vero. Hai finito il percorso: il prossimo è il <a href=\"?progetto=ambiente#home\">Laboratorio</a>.</p>"
+    "done": "<p><b>Sai come il sistema operativo protegge i file.</b> Sotto trovi la prova sul computer vero. Hai finito il percorso: il prossimo è il <a href=\"?progetto=ambiente#home\">Laboratorio</a>.</p>",
+    "drawing": {
+      "kind": "cards",
+      "label": "Utenti e permessi",
+      "items": [
+        {
+          "id": "r",
+          "ic": "👁️",
+          "t": "Leggere (r)"
+        },
+        {
+          "id": "w",
+          "ic": "✏️",
+          "t": "Scrivere (w)"
+        },
+        {
+          "id": "x",
+          "ic": "▶️",
+          "t": "Eseguire (x)"
+        },
+        {
+          "id": "admin",
+          "ic": "🔑",
+          "t": "Amministratore (root)"
+        },
+        {
+          "id": "pwd",
+          "ic": "🔒",
+          "t": "La password"
+        },
+        {
+          "id": "user",
+          "ic": "🙂",
+          "t": "Un utente normale"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>Sul computer con Windows.</p>",

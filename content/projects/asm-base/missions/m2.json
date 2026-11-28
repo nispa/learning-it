@@ -29,7 +29,57 @@
               "txt": "lupo"
             },
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rsi, rax e rbx\"><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 4 byte di Nome\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'l' 6C</div><span class=\"mn\">Nome</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'u' 75</div><span class=\"mn\">Nome+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'p' 70</div><span class=\"mn\">Nome+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o' 6F</div><span class=\"mn\">Nome+3</span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "regBoxes",
+                  "label": "I registri rsi, rax e rbx",
+                  "regs": [
+                    {
+                      "n": "rsi"
+                    },
+                    {
+                      "n": "rax"
+                    },
+                    {
+                      "n": "rbx"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Memoria · sezione .data",
+                  "cls": "mzone"
+                },
+                {
+                  "kind": "memBoxes",
+                  "label": "La memoria: i 4 byte di Nome",
+                  "cells": [
+                    {
+                      "a": "0x402000",
+                      "n": "Nome",
+                      "v": "'l' 6C"
+                    },
+                    {
+                      "a": "0x402001",
+                      "n": "Nome+1",
+                      "v": "'u' 75"
+                    },
+                    {
+                      "a": "0x402002",
+                      "n": "Nome+2",
+                      "v": "'p' 70"
+                    },
+                    {
+                      "a": "0x402003",
+                      "n": "Nome+3",
+                      "v": "'o' 6F"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -40,7 +90,59 @@
               "rsi": "4202496"
             },
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rsi, rax e rbx\"><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: 00 00 00 00 00 40 20 00\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">40</span><span class=\"rb hi\">20</span><span class=\"rb hi\">00</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RSI</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 4 byte di Nome\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'l' 6C</div><span class=\"mn\">Nome</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'u' 75</div><span class=\"mn\">Nome+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'p' 70</div><span class=\"mn\">Nome+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o' 6F</div><span class=\"mn\">Nome+3</span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "regBoxes",
+                  "label": "I registri rsi, rax e rbx",
+                  "regs": [
+                    {
+                      "n": "rsi",
+                      "v": "4202496"
+                    },
+                    {
+                      "n": "rax"
+                    },
+                    {
+                      "n": "rbx"
+                    }
+                  ],
+                  "hi": "rsi"
+                },
+                {
+                  "kind": "note",
+                  "html": "Memoria · sezione .data",
+                  "cls": "mzone"
+                },
+                {
+                  "kind": "memBoxes",
+                  "label": "La memoria: i 4 byte di Nome",
+                  "cells": [
+                    {
+                      "a": "0x402000",
+                      "n": "Nome",
+                      "v": "'l' 6C"
+                    },
+                    {
+                      "a": "0x402001",
+                      "n": "Nome+1",
+                      "v": "'u' 75"
+                    },
+                    {
+                      "a": "0x402002",
+                      "n": "Nome+2",
+                      "v": "'p' 70"
+                    },
+                    {
+                      "a": "0x402003",
+                      "n": "Nome+3",
+                      "v": "'o' 6F"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -52,7 +154,60 @@
               "rax": "108"
             },
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rsi, rax e rbx\"><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: 00 00 00 00 00 40 20 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">40</span><span class=\"rb\">20</span><span class=\"rb\">00</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 6C\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb hi\">6C</span><span class=\"rtag\" style=\"grid-column:8 / span 1\">AL</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 4 byte di Nome\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'l' 6C</div><span class=\"mn\">Nome</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'u' 75</div><span class=\"mn\">Nome+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'p' 70</div><span class=\"mn\">Nome+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o' 6F</div><span class=\"mn\">Nome+3</span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "regBoxes",
+                  "label": "I registri rsi, rax e rbx",
+                  "regs": [
+                    {
+                      "n": "rsi",
+                      "v": "4202496"
+                    },
+                    {
+                      "n": "rax",
+                      "v": "108"
+                    },
+                    {
+                      "n": "rbx"
+                    }
+                  ],
+                  "hi": "al"
+                },
+                {
+                  "kind": "note",
+                  "html": "Memoria · sezione .data",
+                  "cls": "mzone"
+                },
+                {
+                  "kind": "memBoxes",
+                  "label": "La memoria: i 4 byte di Nome",
+                  "cells": [
+                    {
+                      "a": "0x402000",
+                      "n": "Nome",
+                      "v": "'l' 6C"
+                    },
+                    {
+                      "a": "0x402001",
+                      "n": "Nome+1",
+                      "v": "'u' 75"
+                    },
+                    {
+                      "a": "0x402002",
+                      "n": "Nome+2",
+                      "v": "'p' 70"
+                    },
+                    {
+                      "a": "0x402003",
+                      "n": "Nome+3",
+                      "v": "'o' 6F"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -65,7 +220,61 @@
               "rbx": "117"
             },
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rsi, rax e rbx\"><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: 00 00 00 00 00 40 20 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">40</span><span class=\"rb\">20</span><span class=\"rb\">00</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 6C\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">6C</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: 00 00 00 00 00 00 00 75\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb hi\">75</span><span class=\"rtag\" style=\"grid-column:8 / span 1\">BL</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 4 byte di Nome\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'l' 6C</div><span class=\"mn\">Nome</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'u' 75</div><span class=\"mn\">Nome+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'p' 70</div><span class=\"mn\">Nome+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o' 6F</div><span class=\"mn\">Nome+3</span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "regBoxes",
+                  "label": "I registri rsi, rax e rbx",
+                  "regs": [
+                    {
+                      "n": "rsi",
+                      "v": "4202496"
+                    },
+                    {
+                      "n": "rax",
+                      "v": "108"
+                    },
+                    {
+                      "n": "rbx",
+                      "v": "117"
+                    }
+                  ],
+                  "hi": "bl"
+                },
+                {
+                  "kind": "note",
+                  "html": "Memoria · sezione .data",
+                  "cls": "mzone"
+                },
+                {
+                  "kind": "memBoxes",
+                  "label": "La memoria: i 4 byte di Nome",
+                  "cells": [
+                    {
+                      "a": "0x402000",
+                      "n": "Nome",
+                      "v": "'l' 6C"
+                    },
+                    {
+                      "a": "0x402001",
+                      "n": "Nome+1",
+                      "v": "'u' 75"
+                    },
+                    {
+                      "a": "0x402002",
+                      "n": "Nome+2",
+                      "v": "'p' 70"
+                    },
+                    {
+                      "a": "0x402003",
+                      "n": "Nome+3",
+                      "v": "'o' 6F"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -78,7 +287,61 @@
               "rbx": "117"
             },
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rsi, rax e rbx\"><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: 00 00 00 00 00 40 20 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">40</span><span class=\"rb\">20</span><span class=\"rb\">00</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 6C\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">6C</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: 00 00 00 00 00 00 00 75\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">75</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 4 byte di Nome\"><div class=\"mb hi\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'L' 4C</div><span class=\"mn\">Nome</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'u' 75</div><span class=\"mn\">Nome+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'p' 70</div><span class=\"mn\">Nome+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o' 6F</div><span class=\"mn\">Nome+3</span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "regBoxes",
+                  "label": "I registri rsi, rax e rbx",
+                  "regs": [
+                    {
+                      "n": "rsi",
+                      "v": "4202496"
+                    },
+                    {
+                      "n": "rax",
+                      "v": "108"
+                    },
+                    {
+                      "n": "rbx",
+                      "v": "117"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Memoria · sezione .data",
+                  "cls": "mzone"
+                },
+                {
+                  "kind": "memBoxes",
+                  "label": "La memoria: i 4 byte di Nome",
+                  "cells": [
+                    {
+                      "a": "0x402000",
+                      "n": "Nome",
+                      "v": "'L' 4C",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x402001",
+                      "n": "Nome+1",
+                      "v": "'u' 75"
+                    },
+                    {
+                      "a": "0x402002",
+                      "n": "Nome+2",
+                      "v": "'p' 70"
+                    },
+                    {
+                      "a": "0x402003",
+                      "n": "Nome+3",
+                      "v": "'o' 6F"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -91,7 +354,61 @@
               "rbx": "117"
             },
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rsi, rax e rbx\"><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: 00 00 00 00 00 40 20 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">40</span><span class=\"rb\">20</span><span class=\"rb\">00</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 6F 70 75 4C\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb hi\">6F</span><span class=\"rb hi\">70</span><span class=\"rb hi\">75</span><span class=\"rb hi\">4C</span><span class=\"rtag\" style=\"grid-column:5 / span 4\">EAX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: 00 00 00 00 00 00 00 75\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">75</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 4 byte di Nome\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'L' 4C</div><span class=\"mn\">Nome</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'u' 75</div><span class=\"mn\">Nome+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'p' 70</div><span class=\"mn\">Nome+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o' 6F</div><span class=\"mn\">Nome+3</span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "regBoxes",
+                  "label": "I registri rsi, rax e rbx",
+                  "regs": [
+                    {
+                      "n": "rsi",
+                      "v": "4202496"
+                    },
+                    {
+                      "n": "rax",
+                      "v": "1869641036"
+                    },
+                    {
+                      "n": "rbx",
+                      "v": "117"
+                    }
+                  ],
+                  "hi": "eax"
+                },
+                {
+                  "kind": "note",
+                  "html": "Memoria · sezione .data",
+                  "cls": "mzone"
+                },
+                {
+                  "kind": "memBoxes",
+                  "label": "La memoria: i 4 byte di Nome",
+                  "cells": [
+                    {
+                      "a": "0x402000",
+                      "n": "Nome",
+                      "v": "'L' 4C"
+                    },
+                    {
+                      "a": "0x402001",
+                      "n": "Nome+1",
+                      "v": "'u' 75"
+                    },
+                    {
+                      "a": "0x402002",
+                      "n": "Nome+2",
+                      "v": "'p' 70"
+                    },
+                    {
+                      "a": "0x402003",
+                      "n": "Nome+3",
+                      "v": "'o' 6F"
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       }
@@ -102,7 +419,6 @@
   },
   "check": {
     "intro": "<p>Un altro programma, con due dati in memoria: <code>Voto</code> (1 byte) e <code>Conta</code> (8 byte, <code>dq</code>). Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">section .data</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">Voto: db 7</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">Conta: dq 0</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">section .text</span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"a\" tabindex=\"0\">mov rbx,Voto</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"b\" tabindex=\"0\">mov cl,[Voto]</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c\" tabindex=\"0\">mov rdx,[Conta]</button></span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"d\" tabindex=\"0\">mov byte [rbx],8</button></span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"e\" tabindex=\"0\">mov [Conta],rdx</button></span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"f\" tabindex=\"0\">mov rax,5</button></span></div></div>",
     "parts": {
       "a": {
         "name": "riga 5"
@@ -194,7 +510,41 @@
       "f": "Copia 5 in rax."
     },
     "start": "<p style=\"margin:0\">Comincia dalla riga 5.</p>",
-    "done": "<p><b>Sai leggere e scrivere la memoria in assembly.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai leggere e scrivere la memoria in assembly.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica",
+      "lines": [
+        "section .data",
+        "Voto: db 7",
+        "Conta: dq 0",
+        "section .text",
+        {
+          "t": "mov rbx,Voto",
+          "id": "a"
+        },
+        {
+          "t": "mov cl,[Voto]",
+          "id": "b"
+        },
+        {
+          "t": "mov rdx,[Conta]",
+          "id": "c"
+        },
+        {
+          "t": "mov byte [rbx],8",
+          "id": "d"
+        },
+        {
+          "t": "mov [Conta],rdx",
+          "id": "e"
+        },
+        {
+          "t": "mov rax,5",
+          "id": "f"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>Nella macchina del corso: guardi l'assembly che gcc fa da un tuo programma C.</p>",

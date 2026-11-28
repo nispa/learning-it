@@ -135,7 +135,6 @@
   },
   "check": {
     "intro": "<p>Un altro programma: il prezzo del cinema secondo l'età. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma del cinema\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">int eta; // il valore cambia in ogni domanda</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c1\" tabindex=\"0\">if (eta &lt; 6) {</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"p2\" tabindex=\"0\">printf(\"Gratis\\n\");</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c3\" tabindex=\"0\">} else if (eta &lt; 18) {</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"p4\" tabindex=\"0\">printf(\"Ridotto\\n\");</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"e5\" tabindex=\"0\">} else {</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"p6\" tabindex=\"0\">printf(\"Intero\\n\");</button></span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">}</span></div></div>",
     "parts": {
       "c1": {
         "name": "riga 2"
@@ -229,7 +228,39 @@
       "e5": "<code>else</code>: la strada di quando <b>tutte</b> le domande sopra erano false. Qui non c'è nessuna condizione.",
       "p6": "Stampa «Intero». Si fa se eta non è minore di 6 e non è minore di 18: da 18 anni in su."
     },
-    "done": "<p><b>Sai seguire un if-else.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai seguire un if-else.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma del cinema",
+      "lines": [
+        "int eta; // il valore cambia in ogni domanda",
+        {
+          "t": "if (eta < 6) {",
+          "id": "c1"
+        },
+        {
+          "t": "    printf(\"Gratis\\n\");",
+          "id": "p2"
+        },
+        {
+          "t": "} else if (eta < 18) {",
+          "id": "c3"
+        },
+        {
+          "t": "    printf(\"Ridotto\\n\");",
+          "id": "p4"
+        },
+        {
+          "t": "} else {",
+          "id": "e5"
+        },
+        {
+          "t": "    printf(\"Intero\\n\");",
+          "id": "p6"
+        },
+        "}"
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, nella cartella <code>/lab/5_control_statements</code>, ci sono gli esempi della dispensa. Questi due programmi ti chiedono dei valori con <code>scanf</code>: scrivi il valore e premi Invio.</p>",

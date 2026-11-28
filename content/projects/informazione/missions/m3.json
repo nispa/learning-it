@@ -46,7 +46,33 @@
               "sum": 0
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>7</b>× 1000</span><span class=\"\"><b>3</b>× 100</span><span class=\"\"><b>5</b>× 10</span><span class=\"\"><b>4</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>0</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>7</b>× 1000"
+                    },
+                    {
+                      "t": "<b>3</b>× 100"
+                    },
+                    {
+                      "t": "<b>5</b>× 10"
+                    },
+                    {
+                      "t": "<b>4</b>× 1"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>0</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -74,7 +100,34 @@
               "sum": 4
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>7</b>× 1000</span><span class=\"\"><b>3</b>× 100</span><span class=\"\"><b>5</b>× 10</span><span class=\"hi\"><b>4</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>4</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>7</b>× 1000"
+                    },
+                    {
+                      "t": "<b>3</b>× 100"
+                    },
+                    {
+                      "t": "<b>5</b>× 10"
+                    },
+                    {
+                      "t": "<b>4</b>× 1",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>4</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -102,7 +155,34 @@
               "sum": 54
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>7</b>× 1000</span><span class=\"\"><b>3</b>× 100</span><span class=\"hi\"><b>5</b>× 10</span><span class=\"\"><b>4</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>54</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>7</b>× 1000"
+                    },
+                    {
+                      "t": "<b>3</b>× 100"
+                    },
+                    {
+                      "t": "<b>5</b>× 10",
+                      "hi": true
+                    },
+                    {
+                      "t": "<b>4</b>× 1"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>54</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -130,7 +210,34 @@
               "sum": 354
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>7</b>× 1000</span><span class=\"hi\"><b>3</b>× 100</span><span class=\"\"><b>5</b>× 10</span><span class=\"\"><b>4</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>354</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>7</b>× 1000"
+                    },
+                    {
+                      "t": "<b>3</b>× 100",
+                      "hi": true
+                    },
+                    {
+                      "t": "<b>5</b>× 10"
+                    },
+                    {
+                      "t": "<b>4</b>× 1"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>354</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -158,7 +265,34 @@
               "sum": 7354
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"hi\"><b>7</b>× 1000</span><span class=\"\"><b>3</b>× 100</span><span class=\"\"><b>5</b>× 10</span><span class=\"\"><b>4</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>7354</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>7</b>× 1000",
+                      "hi": true
+                    },
+                    {
+                      "t": "<b>3</b>× 100"
+                    },
+                    {
+                      "t": "<b>5</b>× 10"
+                    },
+                    {
+                      "t": "<b>4</b>× 1"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>7354</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -186,7 +320,33 @@
               "sum": 7354
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>7</b>× 1000</span><span class=\"\"><b>3</b>× 100</span><span class=\"\"><b>5</b>× 10</span><span class=\"\"><b>4</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>7354</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>7</b>× 1000"
+                    },
+                    {
+                      "t": "<b>3</b>× 100"
+                    },
+                    {
+                      "t": "<b>5</b>× 10"
+                    },
+                    {
+                      "t": "<b>4</b>× 1"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>7354</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           }
         ],
         "code": [
@@ -235,7 +395,39 @@
               "sum": 0
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 32</span><span class=\"\"><b>0</b>× 16</span><span class=\"\"><b>1</b>× 8</span><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>0</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>1</b>× 32"
+                    },
+                    {
+                      "t": "<b>0</b>× 16"
+                    },
+                    {
+                      "t": "<b>1</b>× 8"
+                    },
+                    {
+                      "t": "<b>1</b>× 4"
+                    },
+                    {
+                      "t": "<b>0</b>× 2"
+                    },
+                    {
+                      "t": "<b>1</b>× 1"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>0</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -271,7 +463,40 @@
               "sum": 1
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 32</span><span class=\"\"><b>0</b>× 16</span><span class=\"\"><b>1</b>× 8</span><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"hi\"><b>1</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>1</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>1</b>× 32"
+                    },
+                    {
+                      "t": "<b>0</b>× 16"
+                    },
+                    {
+                      "t": "<b>1</b>× 8"
+                    },
+                    {
+                      "t": "<b>1</b>× 4"
+                    },
+                    {
+                      "t": "<b>0</b>× 2"
+                    },
+                    {
+                      "t": "<b>1</b>× 1",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>1</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -307,7 +532,40 @@
               "sum": 1
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 32</span><span class=\"\"><b>0</b>× 16</span><span class=\"\"><b>1</b>× 8</span><span class=\"\"><b>1</b>× 4</span><span class=\"hi\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>1</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>1</b>× 32"
+                    },
+                    {
+                      "t": "<b>0</b>× 16"
+                    },
+                    {
+                      "t": "<b>1</b>× 8"
+                    },
+                    {
+                      "t": "<b>1</b>× 4"
+                    },
+                    {
+                      "t": "<b>0</b>× 2",
+                      "hi": true
+                    },
+                    {
+                      "t": "<b>1</b>× 1"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>1</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -343,7 +601,40 @@
               "sum": 5
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 32</span><span class=\"\"><b>0</b>× 16</span><span class=\"\"><b>1</b>× 8</span><span class=\"hi\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>5</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>1</b>× 32"
+                    },
+                    {
+                      "t": "<b>0</b>× 16"
+                    },
+                    {
+                      "t": "<b>1</b>× 8"
+                    },
+                    {
+                      "t": "<b>1</b>× 4",
+                      "hi": true
+                    },
+                    {
+                      "t": "<b>0</b>× 2"
+                    },
+                    {
+                      "t": "<b>1</b>× 1"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>5</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -379,7 +670,40 @@
               "sum": 13
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 32</span><span class=\"\"><b>0</b>× 16</span><span class=\"hi\"><b>1</b>× 8</span><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>13</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>1</b>× 32"
+                    },
+                    {
+                      "t": "<b>0</b>× 16"
+                    },
+                    {
+                      "t": "<b>1</b>× 8",
+                      "hi": true
+                    },
+                    {
+                      "t": "<b>1</b>× 4"
+                    },
+                    {
+                      "t": "<b>0</b>× 2"
+                    },
+                    {
+                      "t": "<b>1</b>× 1"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>13</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -415,7 +739,40 @@
               "sum": 13
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 32</span><span class=\"hi\"><b>0</b>× 16</span><span class=\"\"><b>1</b>× 8</span><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>13</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>1</b>× 32"
+                    },
+                    {
+                      "t": "<b>0</b>× 16",
+                      "hi": true
+                    },
+                    {
+                      "t": "<b>1</b>× 8"
+                    },
+                    {
+                      "t": "<b>1</b>× 4"
+                    },
+                    {
+                      "t": "<b>0</b>× 2"
+                    },
+                    {
+                      "t": "<b>1</b>× 1"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>13</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -451,7 +808,40 @@
               "sum": 45
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"hi\"><b>1</b>× 32</span><span class=\"\"><b>0</b>× 16</span><span class=\"\"><b>1</b>× 8</span><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>45</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>1</b>× 32",
+                      "hi": true
+                    },
+                    {
+                      "t": "<b>0</b>× 16"
+                    },
+                    {
+                      "t": "<b>1</b>× 8"
+                    },
+                    {
+                      "t": "<b>1</b>× 4"
+                    },
+                    {
+                      "t": "<b>0</b>× 2"
+                    },
+                    {
+                      "t": "<b>1</b>× 1"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>45</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -487,7 +877,39 @@
               "sum": 45
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 32</span><span class=\"\"><b>0</b>× 16</span><span class=\"\"><b>1</b>× 8</span><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>45</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>1</b>× 32"
+                    },
+                    {
+                      "t": "<b>0</b>× 16"
+                    },
+                    {
+                      "t": "<b>1</b>× 8"
+                    },
+                    {
+                      "t": "<b>1</b>× 4"
+                    },
+                    {
+                      "t": "<b>0</b>× 2"
+                    },
+                    {
+                      "t": "<b>1</b>× 1"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>45</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           }
         ],
         "code": [
@@ -522,7 +944,27 @@
               "sum": 0
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>2</b>× 16</span><span class=\"\"><b>F</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>0</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>2</b>× 16"
+                    },
+                    {
+                      "t": "<b>F</b>× 1"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>0</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -542,7 +984,28 @@
               "sum": 15
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>2</b>× 16</span><span class=\"hi\"><b>F</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>15</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>2</b>× 16"
+                    },
+                    {
+                      "t": "<b>F</b>× 1",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>15</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -562,7 +1025,28 @@
               "sum": 47
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"hi\"><b>2</b>× 16</span><span class=\"\"><b>F</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>47</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>2</b>× 16",
+                      "hi": true
+                    },
+                    {
+                      "t": "<b>F</b>× 1"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>47</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -582,7 +1066,27 @@
               "sum": 47
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>2</b>× 16</span><span class=\"\"><b>F</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>47</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>2</b>× 16"
+                    },
+                    {
+                      "t": "<b>F</b>× 1"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>47</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           }
         ],
         "code": [
@@ -625,7 +1129,36 @@
               "sum": 0
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span><span class=\"\"><b>1</b>× 0,5</span><span class=\"\"><b>1</b>× 0,25</span></div><p style=\"margin:4px 0\">Somma: <b>0</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>1</b>× 4"
+                    },
+                    {
+                      "t": "<b>0</b>× 2"
+                    },
+                    {
+                      "t": "<b>1</b>× 1"
+                    },
+                    {
+                      "t": "<b>1</b>× 0,5"
+                    },
+                    {
+                      "t": "<b>1</b>× 0,25"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>0</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -657,7 +1190,37 @@
               "sum": 1
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"hi\"><b>1</b>× 1</span><span class=\"\"><b>1</b>× 0,5</span><span class=\"\"><b>1</b>× 0,25</span></div><p style=\"margin:4px 0\">Somma: <b>1</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>1</b>× 4"
+                    },
+                    {
+                      "t": "<b>0</b>× 2"
+                    },
+                    {
+                      "t": "<b>1</b>× 1",
+                      "hi": true
+                    },
+                    {
+                      "t": "<b>1</b>× 0,5"
+                    },
+                    {
+                      "t": "<b>1</b>× 0,25"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>1</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -689,7 +1252,37 @@
               "sum": 1
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 4</span><span class=\"hi\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span><span class=\"\"><b>1</b>× 0,5</span><span class=\"\"><b>1</b>× 0,25</span></div><p style=\"margin:4px 0\">Somma: <b>1</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>1</b>× 4"
+                    },
+                    {
+                      "t": "<b>0</b>× 2",
+                      "hi": true
+                    },
+                    {
+                      "t": "<b>1</b>× 1"
+                    },
+                    {
+                      "t": "<b>1</b>× 0,5"
+                    },
+                    {
+                      "t": "<b>1</b>× 0,25"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>1</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -721,7 +1314,37 @@
               "sum": 5
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"hi\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span><span class=\"\"><b>1</b>× 0,5</span><span class=\"\"><b>1</b>× 0,25</span></div><p style=\"margin:4px 0\">Somma: <b>5</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>1</b>× 4",
+                      "hi": true
+                    },
+                    {
+                      "t": "<b>0</b>× 2"
+                    },
+                    {
+                      "t": "<b>1</b>× 1"
+                    },
+                    {
+                      "t": "<b>1</b>× 0,5"
+                    },
+                    {
+                      "t": "<b>1</b>× 0,25"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>5</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -753,7 +1376,37 @@
               "sum": 5.5
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span><span class=\"hi\"><b>1</b>× 0,5</span><span class=\"\"><b>1</b>× 0,25</span></div><p style=\"margin:4px 0\">Somma: <b>5,5</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>1</b>× 4"
+                    },
+                    {
+                      "t": "<b>0</b>× 2"
+                    },
+                    {
+                      "t": "<b>1</b>× 1"
+                    },
+                    {
+                      "t": "<b>1</b>× 0,5",
+                      "hi": true
+                    },
+                    {
+                      "t": "<b>1</b>× 0,25"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>5,5</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -785,7 +1438,37 @@
               "sum": 5.75
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span><span class=\"\"><b>1</b>× 0,5</span><span class=\"hi\"><b>1</b>× 0,25</span></div><p style=\"margin:4px 0\">Somma: <b>5,75</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>1</b>× 4"
+                    },
+                    {
+                      "t": "<b>0</b>× 2"
+                    },
+                    {
+                      "t": "<b>1</b>× 1"
+                    },
+                    {
+                      "t": "<b>1</b>× 0,5"
+                    },
+                    {
+                      "t": "<b>1</b>× 0,25",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>5,75</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -817,7 +1500,36 @@
               "sum": 5.75
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span><span class=\"\"><b>1</b>× 0,5</span><span class=\"\"><b>1</b>× 0,25</span></div><p style=\"margin:4px 0\">Somma: <b>5,75</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<b>1</b>× 4"
+                    },
+                    {
+                      "t": "<b>0</b>× 2"
+                    },
+                    {
+                      "t": "<b>1</b>× 1"
+                    },
+                    {
+                      "t": "<b>1</b>× 0,5"
+                    },
+                    {
+                      "t": "<b>1</b>× 0,25"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Somma: <b>5,75</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           }
         ],
         "code": [
@@ -836,7 +1548,6 @@
   },
   "check": {
     "intro": "<p>Quattro numeri in basi diverse. Clicca ogni cartellino e leggi in che base è. Poi la verifica: i conti falli tu, anche su un foglio.</p>",
-    "svg": "<div class=\"fpic\" role=\"group\" aria-label=\"Quattro numeri in basi diverse\"><button class=\"fcard part\" data-p=\"a\" tabindex=\"0\"><span class=\"nm tx\">352<sub>8</sub></span></button><button class=\"fcard part\" data-p=\"b\" tabindex=\"0\"><span class=\"nm tx\">1012<sub>2</sub></span></button><button class=\"fcard part\" data-p=\"c\" tabindex=\"0\"><span class=\"nm tx\">1A<sub>16</sub></span></button><button class=\"fcard part\" data-p=\"d\" tabindex=\"0\"><span class=\"nm tx\">11011<sub>2</sub></span></button></div>",
     "parts": {
       "a": {
         "name": "352 in base 8"
@@ -913,7 +1624,29 @@
     },
     "bar": false,
     "start": "<p style=\"margin:0\">Comincia dal primo numero.</p>",
-    "done": "<p><b>Sai leggere un numero in qualsiasi base.</b> Sotto trovi la prova sul computer vero.</p>"
+    "done": "<p><b>Sai leggere un numero in qualsiasi base.</b> Sotto trovi la prova sul computer vero.</p>",
+    "drawing": {
+      "kind": "cards",
+      "label": "Quattro numeri in basi diverse",
+      "items": [
+        {
+          "id": "a",
+          "t": "352<sub>8</sub>"
+        },
+        {
+          "id": "b",
+          "t": "1012<sub>2</sub>"
+        },
+        {
+          "id": "c",
+          "t": "1A<sub>16</sub>"
+        },
+        {
+          "id": "d",
+          "t": "11011<sub>2</sub>"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>Con la calcolatrice del computer, in modalità <b>Programmatore</b>.</p>",

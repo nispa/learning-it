@@ -294,7 +294,6 @@
   },
   "check": {
     "intro": "<p>Un altro ciclo, scritto nei due modi: un conto alla rovescia di 2 in 2. Clicca ogni pezzo con il bordo. Poi la verifica.</p>",
-    "svg": "<div class=\"fortwo\"><div><p class=\"zt\">Con il for</p><div class=\"code fcode\" role=\"group\" aria-label=\"Il ciclo for\">\n  <div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">for (<button class=\"lnbtn part fp1b\" data-p=\"f1\" tabindex=\"0\">int k = 10;</button> <button class=\"lnbtn part fp2b\" data-p=\"f2\" tabindex=\"0\">k &gt; 0;</button> <button class=\"lnbtn part fp3b\" data-p=\"f3\" tabindex=\"0\">k = k - 2</button>) {</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">    <button class=\"lnbtn part \" data-p=\"fb\" tabindex=\"0\">printf(\"%d \", k);</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">}</span></div></div></div>\n  <div><p class=\"zt\">Con il while</p><div class=\"code fcode\" role=\"group\" aria-label=\"Il ciclo while\">\n  <div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\"><button class=\"lnbtn part fp1b\" data-p=\"w1\" tabindex=\"0\">int k = 10;</button></span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part fp2b\" data-p=\"w2\" tabindex=\"0\">while (k &gt; 0) {</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    <button class=\"lnbtn part \" data-p=\"wb\" tabindex=\"0\">printf(\"%d \", k);</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    <button class=\"lnbtn part fp3b\" data-p=\"w3\" tabindex=\"0\">k = k - 2;</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">}</span></div></div></div></div>",
     "parts": {
       "f1": {
         "name": "for: int k = 10;"
@@ -409,6 +408,100 @@
       "w2": "<h3 style=\"margin-top:0\">while: while (k &gt; 0)</h3><p style=\"margin:0\"><span class=\"fp2\">Condizione</span> del while.</p>",
       "wb": "<h3 style=\"margin-top:0\">while: printf</h3><p style=\"margin:0\">Il corpo: stampa k.</p>",
       "w3": "<h3 style=\"margin-top:0\">while: k = k - 2;</h3><p style=\"margin:0\"><span class=\"fp3\">Passo</span>, scritto come ultima riga del giro.</p>"
+    },
+    "drawing": {
+      "kind": "cols",
+      "cols": [
+        {
+          "t": "Con il for",
+          "view": {
+            "kind": "code",
+            "label": "Il ciclo for",
+            "lines": [
+              {
+                "segs": [
+                  {
+                    "t": "for ("
+                  },
+                  {
+                    "t": "int k = 10;",
+                    "id": "f1",
+                    "cls": "fp1b"
+                  },
+                  {
+                    "t": " "
+                  },
+                  {
+                    "t": "k > 0;",
+                    "id": "f2",
+                    "cls": "fp2b"
+                  },
+                  {
+                    "t": " "
+                  },
+                  {
+                    "t": "k = k - 2",
+                    "id": "f3",
+                    "cls": "fp3b"
+                  },
+                  {
+                    "t": ") {"
+                  }
+                ]
+              },
+              {
+                "t": "    printf(\"%d \", k);",
+                "id": "fb"
+              },
+              "}"
+            ]
+          }
+        },
+        {
+          "t": "Con il while",
+          "view": {
+            "kind": "code",
+            "label": "Il ciclo while",
+            "lines": [
+              {
+                "segs": [
+                  {
+                    "t": "int k = 10;",
+                    "id": "w1",
+                    "cls": "fp1b"
+                  }
+                ]
+              },
+              {
+                "segs": [
+                  {
+                    "t": "while (k > 0) {",
+                    "id": "w2",
+                    "cls": "fp2b"
+                  }
+                ]
+              },
+              {
+                "t": "    printf(\"%d \", k);",
+                "id": "wb"
+              },
+              {
+                "segs": [
+                  {
+                    "t": "    "
+                  },
+                  {
+                    "t": "k = k - 2;",
+                    "id": "w3",
+                    "cls": "fp3b"
+                  }
+                ]
+              },
+              "}"
+            ]
+          }
+        }
+      ]
     }
   },
   "prova": {

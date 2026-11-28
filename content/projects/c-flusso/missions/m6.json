@@ -254,7 +254,6 @@
   },
   "check": {
     "intro": "<p>Un altro ciclo: stampa i multipli di 3. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il ciclo dei multipli di 3\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">int i = 0;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"w\" tabindex=\"0\">while (1) {</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"inc\" tabindex=\"0\">i++;</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c3\" tabindex=\"0\">if (i % 3 != 0) {</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">        <button class=\"lnbtn part\" data-p=\"co\" tabindex=\"0\">continue;</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    }</span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"p\" tabindex=\"0\">printf(\"%d \", i);</button></span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c9\" tabindex=\"0\">if (i &gt;= 9) {</button></span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\">        <button class=\"lnbtn part\" data-p=\"br\" tabindex=\"0\">break;</button></span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\">    }</span></div><div class=\"ln\"><span class=\"no\">11</span><span class=\"tx\">}</span></div><div class=\"ln\"><span class=\"no\">12</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"f\" tabindex=\"0\">printf(\"Fine\\n\");</button></span></div></div>",
     "parts": {
       "w": {
         "name": "riga 2"
@@ -364,7 +363,49 @@
       "br": "<code>break</code>: esce dal ciclo, anche se la condizione del while è sempre vera.",
       "f": "Stampa «Fine», dopo il ciclo."
     },
-    "done": "<p><b>Sai usare break e continue.</b> Hai completato il percorso «Decisioni e cicli»! Sotto trovi la prova sulla macchina vera e il riassunto.</p>"
+    "done": "<p><b>Sai usare break e continue.</b> Hai completato il percorso «Decisioni e cicli»! Sotto trovi la prova sulla macchina vera e il riassunto.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il ciclo dei multipli di 3",
+      "lines": [
+        "int i = 0;",
+        {
+          "t": "while (1) {",
+          "id": "w"
+        },
+        {
+          "t": "    i++;",
+          "id": "inc"
+        },
+        {
+          "t": "    if (i % 3 != 0) {",
+          "id": "c3"
+        },
+        {
+          "t": "        continue;",
+          "id": "co"
+        },
+        "    }",
+        {
+          "t": "    printf(\"%d \", i);",
+          "id": "p"
+        },
+        {
+          "t": "    if (i >= 9) {",
+          "id": "c9"
+        },
+        {
+          "t": "        break;",
+          "id": "br"
+        },
+        "    }",
+        "}",
+        {
+          "t": "printf(\"Fine\\n\");",
+          "id": "f"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, nella cartella <code>/lab/5_control_statements</code>, c'è <code>break_continue.c</code>. Ha due cicli: un <code>while (1)</code> e un <code>for</code> senza condizione.</p>",

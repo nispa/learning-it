@@ -42,14 +42,42 @@
             "t": "Prima di tutto: <b>come si uniscono i due file?</b> Non si scrive niente dentro partita.c per «importare» tabellone.c. Si danno <b>tutti e due</b> a gcc, nello stesso comando. gcc compila ogni file da solo, poi il <b>linker</b> li unisce in un solo programma, <code>partita</code> (<a href=\"?progetto=c-base#m4\">C-Quest, Missione 4</a>).",
             "v": {},
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali e lo stack\"><p class=\"mzone\">Globali · una scatola sola, per tutti e due i file</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">—</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: le globali e lo stack",
+              "zones": [
+                {
+                  "t": "Globali · una scatola sola, per tutti e due i file",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "punti"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 2,
             "t": "Mentre compila partita.c, gcc non guarda tabellone.c. Per sapere che <code>segna</code> esiste, gli basta il <b>prototipo</b>: il nome, cosa riceve e cosa restituisce. Il codice vero lo trova il linker, nell'altro file.",
             "v": {},
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali e lo stack\"><p class=\"mzone\">Globali · una scatola sola, per tutti e due i file</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">—</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: le globali e lo stack",
+              "zones": [
+                {
+                  "t": "Globali · una scatola sola, per tutti e due i file",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "punti"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -59,7 +87,23 @@
               "punti": 0
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali e lo stack\"><p class=\"mzone\">Globali · una scatola sola, per tutti e due i file</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">0</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: le globali e lo stack",
+              "zones": [
+                {
+                  "t": "Globali · una scatola sola, per tutti e due i file",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "punti",
+                      "v": "0",
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -68,7 +112,22 @@
               "punti": 0
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali e lo stack\"><p class=\"mzone\">Globali · una scatola sola, per tutti e due i file</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">0</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: le globali e lo stack",
+              "zones": [
+                {
+                  "t": "Globali · una scatola sola, per tutti e due i file",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "punti",
+                      "v": "0"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 12,
@@ -79,7 +138,33 @@
               "quanti": 2
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali e lo stack\"><p class=\"mzone\">Globali · una scatola sola, per tutti e due i file</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">0</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>segna</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">2</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: le globali e lo stack",
+              "zones": [
+                {
+                  "t": "Globali · una scatola sola, per tutti e due i file",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "punti",
+                      "v": "0"
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>segna</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E0C",
+                      "n": "quanti",
+                      "v": "2",
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 13,
@@ -90,7 +175,33 @@
               "quanti": 2
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali e lo stack\"><p class=\"mzone\">Globali · una scatola sola, per tutti e due i file</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">2</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>segna</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">2</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: le globali e lo stack",
+              "zones": [
+                {
+                  "t": "Globali · una scatola sola, per tutti e due i file",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "punti",
+                      "v": "2",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>segna</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E0C",
+                      "n": "quanti",
+                      "v": "2"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 14,
@@ -99,7 +210,22 @@
               "punti": 2
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali e lo stack\"><p class=\"mzone\">Globali · una scatola sola, per tutti e due i file</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">2</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: le globali e lo stack",
+              "zones": [
+                {
+                  "t": "Globali · una scatola sola, per tutti e due i file",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "punti",
+                      "v": "2"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -108,7 +234,22 @@
               "punti": 2
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali e lo stack\"><p class=\"mzone\">Globali · una scatola sola, per tutti e due i file</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">2</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: le globali e lo stack",
+              "zones": [
+                {
+                  "t": "Globali · una scatola sola, per tutti e due i file",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "punti",
+                      "v": "2"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 12,
@@ -119,7 +260,33 @@
               "quanti": 3
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali e lo stack\"><p class=\"mzone\">Globali · una scatola sola, per tutti e due i file</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">2</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>segna</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">3</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: le globali e lo stack",
+              "zones": [
+                {
+                  "t": "Globali · una scatola sola, per tutti e due i file",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "punti",
+                      "v": "2"
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>segna</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E0C",
+                      "n": "quanti",
+                      "v": "3",
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 13,
@@ -130,7 +297,33 @@
               "quanti": 3
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali e lo stack\"><p class=\"mzone\">Globali · una scatola sola, per tutti e due i file</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>segna</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">3</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: le globali e lo stack",
+              "zones": [
+                {
+                  "t": "Globali · una scatola sola, per tutti e due i file",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "punti",
+                      "v": "5",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>segna</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E0C",
+                      "n": "quanti",
+                      "v": "3"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 14,
@@ -139,7 +332,22 @@
               "punti": 5
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali e lo stack\"><p class=\"mzone\">Globali · una scatola sola, per tutti e due i file</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: le globali e lo stack",
+              "zones": [
+                {
+                  "t": "Globali · una scatola sola, per tutti e due i file",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "punti",
+                      "v": "5"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -148,7 +356,22 @@
               "punti": 5
             },
             "out": "punti: 5\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali e lo stack\"><p class=\"mzone\">Globali · una scatola sola, per tutti e due i file</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: le globali e lo stack",
+              "zones": [
+                {
+                  "t": "Globali · una scatola sola, per tutti e due i file",
+                  "cells": [
+                    {
+                      "a": "0x4010",
+                      "n": "punti",
+                      "v": "5"
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       }
@@ -156,7 +379,6 @@
   },
   "check": {
     "intro": "<p>Un altro programma, in due file: conta le misure di un termometro. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica, in due file\"><div class=\"fname\">meteo.c</div><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">#include &lt;stdio.h&gt;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"m2\" tabindex=\"0\">void misura(int gradi);</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"m3\" tabindex=\"0\">int letture;</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">int main(void) {</span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"m5\" tabindex=\"0\">misura(18);</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    misura(21);</span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"m7\" tabindex=\"0\">printf(\"%d letture\\n\", letture);</button></span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">    return 0;</span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\">}</span></div><div class=\"fname\">sensore.c</div><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"s1\" tabindex=\"0\">extern int letture;</button></span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"s2\" tabindex=\"0\">void misura(int gradi) {</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"s3\" tabindex=\"0\">letture++;</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">}</span></div><div class=\"fname\">Il comando</div><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">$ gcc -o meteo meteo.c sensore.c</span></div></div>",
     "parts": {
       "m2": {
         "name": "meteo.c, riga 2"
@@ -256,7 +478,57 @@
       "s3": "Aggiunge 1 a <code>letture</code>."
     },
     "start": "<p style=\"margin:0\">Comincia da meteo.c, riga 2.</p>",
-    "done": "<p><b>Sai usare una variabile da due file.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai usare una variabile da due file.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica, in due file",
+      "lines": [
+        {
+          "file": "meteo.c"
+        },
+        "#include <stdio.h>",
+        {
+          "t": "void misura(int gradi);",
+          "id": "m2"
+        },
+        {
+          "t": "int letture;",
+          "id": "m3"
+        },
+        "int main(void) {",
+        {
+          "t": "    misura(18);",
+          "id": "m5"
+        },
+        "    misura(21);",
+        {
+          "t": "    printf(\"%d letture\\n\", letture);",
+          "id": "m7"
+        },
+        "    return 0;",
+        "}",
+        {
+          "file": "sensore.c"
+        },
+        {
+          "t": "extern int letture;",
+          "id": "s1"
+        },
+        {
+          "t": "void misura(int gradi) {",
+          "id": "s2"
+        },
+        {
+          "t": "    letture++;",
+          "id": "s3"
+        },
+        "}",
+        {
+          "file": "Il comando"
+        },
+        "$ gcc -o meteo meteo.c sensore.c"
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, nella cartella <code>/lab/1_variables</code>, ci sono <code>4_global_external_internal_a.c</code> e <code>4_global_external_internal_b.c</code>: un solo programma, in due file.</p>",

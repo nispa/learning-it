@@ -44,8 +44,7 @@
               "animale[6]": "'\\0'",
               "animale[7]": "'\\0'"
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 2,
@@ -62,8 +61,7 @@
               "animale[7]": "'\\0'",
               "i": 0
             },
-            "out": "103 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "103 "
           },
           {
             "ln": 2,
@@ -80,8 +78,7 @@
               "animale[7]": "'\\0'",
               "i": 1
             },
-            "out": "103 97 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "103 97 "
           },
           {
             "ln": 2,
@@ -98,8 +95,7 @@
               "animale[7]": "'\\0'",
               "i": 2
             },
-            "out": "103 97 116 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "103 97 116 "
           },
           {
             "ln": 2,
@@ -116,8 +112,7 @@
               "animale[7]": "'\\0'",
               "i": 3
             },
-            "out": "103 97 116 116 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "103 97 116 116 "
           },
           {
             "ln": 2,
@@ -134,8 +129,7 @@
               "animale[7]": "'\\0'",
               "i": 4
             },
-            "out": "103 97 116 116 111 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">4</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "103 97 116 116 111 "
           },
           {
             "ln": 2,
@@ -152,8 +146,7 @@
               "animale[7]": "'\\0'",
               "i": 5
             },
-            "out": "103 97 116 116 111 0 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">5</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "103 97 116 116 111 0 "
           },
           {
             "ln": 2,
@@ -170,8 +163,7 @@
               "animale[7]": "'\\0'",
               "i": 6
             },
-            "out": "103 97 116 116 111 0 0 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">6</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "103 97 116 116 111 0 0 "
           },
           {
             "ln": 2,
@@ -188,8 +180,7 @@
               "animale[7]": "'\\0'",
               "i": 7
             },
-            "out": "103 97 116 116 111 0 0 0 ",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">7</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "103 97 116 116 111 0 0 0 "
           },
           {
             "ln": 3,
@@ -205,8 +196,7 @@
               "animale[7]": "'\\0'",
               "i": 7
             },
-            "out": "103 97 116 116 111 0 0 0 \ngatto\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">7</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "103 97 116 116 111 0 0 0 \ngatto\n"
           },
           {
             "ln": 4,
@@ -223,8 +213,7 @@
               "animale[7]": "'\\0'",
               "i": 7
             },
-            "out": "103 97 116 116 111 0 0 0 \ngatto\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'p'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">7</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "103 97 116 116 111 0 0 0 \ngatto\n"
           },
           {
             "ln": 5,
@@ -240,8 +229,7 @@
               "animale[7]": "'\\0'",
               "i": 7
             },
-            "out": "103 97 116 116 111 0 0 0 \ngatto\npatto\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'p'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">7</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "103 97 116 116 111 0 0 0 \ngatto\npatto\n"
           },
           {
             "ln": 6,
@@ -257,17 +245,56 @@
               "animale[7]": "'\\0'",
               "i": 7
             },
-            "out": "103 97 116 116 111 0 0 0 \ngatto\npatto\n8 5\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'p'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">7</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+            "out": "103 97 116 116 111 0 0 0 \ngatto\npatto\n8 5\n"
           }
         ]
       }
     ],
-    "wide": true
+    "wide": true,
+    "view": {
+      "kind": "memBoxes",
+      "cells": [
+        {
+          "a": "0x1000",
+          "n": "animale[0]"
+        },
+        {
+          "a": "0x1001",
+          "n": "animale[1]"
+        },
+        {
+          "a": "0x1002",
+          "n": "animale[2]"
+        },
+        {
+          "a": "0x1003",
+          "n": "animale[3]"
+        },
+        {
+          "a": "0x1004",
+          "n": "animale[4]"
+        },
+        {
+          "a": "0x1005",
+          "n": "animale[5]"
+        },
+        {
+          "a": "0x1006",
+          "n": "animale[6]"
+        },
+        {
+          "a": "0x1007",
+          "n": "animale[7]"
+        },
+        {
+          "a": "0x1008",
+          "n": "i"
+        }
+      ]
+    }
   },
   "check": {
     "intro": "<p>Un'altra stringa, <code>char citta[7] = \"Roma\";</code>, nelle sue 7 celle. Clicca ogni cella e leggi cosa contiene. Poi la verifica.</p>",
-    "svg": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria della stringa citta\"><div class=\"mb\"><span class=\"ma mono\">0x2000</span><button class=\"mv part\" data-p=\"c0\" tabindex=\"0\" aria-label=\"citta, valore 'R'\">'R'</button><span class=\"mn\">citta</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x2001</span><button class=\"mv part\" data-p=\"c1\" tabindex=\"0\" aria-label=\"citta, valore 'o'\">'o'</button><span class=\"mn\">citta</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x2002</span><button class=\"mv part\" data-p=\"c2\" tabindex=\"0\" aria-label=\"citta, valore 'm'\">'m'</button><span class=\"mn\">citta</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x2003</span><button class=\"mv part\" data-p=\"c3\" tabindex=\"0\" aria-label=\"citta, valore 'a'\">'a'</button><span class=\"mn\">citta</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x2004</span><button class=\"mv part\" data-p=\"c4\" tabindex=\"0\" aria-label=\"citta, valore '\\0'\">'\\0'</button><span class=\"mn\">citta</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x2005</span><button class=\"mv part\" data-p=\"c5\" tabindex=\"0\" aria-label=\"citta, valore '\\0'\">'\\0'</button><span class=\"mn\">citta</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x2006</span><button class=\"mv part\" data-p=\"c6\" tabindex=\"0\" aria-label=\"citta, valore '\\0'\">'\\0'</button><span class=\"mn\">citta</span><span class=\"mto\"></span></div></div>",
     "parts": {
       "c0": {
         "name": "la cella 1"
@@ -369,7 +396,55 @@
       "c5": "Contiene <code>\\0</code>: vale 0. Indirizzo <code>0x2005</code>.",
       "c6": "Contiene <code>\\0</code>: vale 0. Indirizzo <code>0x2006</code>."
     },
-    "done": "<p><b>Sai com'è fatta una stringa.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai com'è fatta una stringa.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "memBoxes",
+      "label": "La memoria della stringa citta",
+      "cells": [
+        {
+          "a": "0x2000",
+          "n": "citta",
+          "v": "'R'",
+          "id": "c0"
+        },
+        {
+          "a": "0x2001",
+          "n": "citta",
+          "v": "'o'",
+          "id": "c1"
+        },
+        {
+          "a": "0x2002",
+          "n": "citta",
+          "v": "'m'",
+          "id": "c2"
+        },
+        {
+          "a": "0x2003",
+          "n": "citta",
+          "v": "'a'",
+          "id": "c3"
+        },
+        {
+          "a": "0x2004",
+          "n": "citta",
+          "v": "'\\0'",
+          "id": "c4"
+        },
+        {
+          "a": "0x2005",
+          "n": "citta",
+          "v": "'\\0'",
+          "id": "c5"
+        },
+        {
+          "a": "0x2006",
+          "n": "citta",
+          "v": "'\\0'",
+          "id": "c6"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, in <code>/lab/8_strings</code>, ci sono <code>0_strings.c</code> e <code>4_strings.c</code>.</p>",

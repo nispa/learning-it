@@ -33,28 +33,280 @@
             "t": "<code>Saluto: db \"Ciao!\",10</code>: 6 byte nella sezione <code>.data</code>, i dati con un valore. Il 10 è il codice ASCII dell'«a capo» (<a href=\"?progetto=c-dati#m5\">Dati e operatori, Missione 5</a>): senza, il terminale non andrebbe a capo.",
             "v": {},
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rdi, rsi, rdx\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDI</span><div class=\"rbs\" aria-label=\"RDI: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDX</span><div class=\"rbs\" aria-label=\"RDX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 6 byte di Saluto\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'C'</div><span class=\"mn\">Saluto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'i'</div><span class=\"mn\">Saluto+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'a'</div><span class=\"mn\">Saluto+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o'</div><span class=\"mn\">Saluto+3</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402004</span><div class=\"mv\">'!'</div><span class=\"mn\">Saluto+4</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402005</span><div class=\"mv\">10 (a capo)</div><span class=\"mn\">Saluto+5</span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "regBoxes",
+                  "label": "I registri rax, rdi, rsi, rdx",
+                  "regs": [
+                    {
+                      "n": "rax"
+                    },
+                    {
+                      "n": "rdi"
+                    },
+                    {
+                      "n": "rsi"
+                    },
+                    {
+                      "n": "rdx"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Memoria · sezione .data",
+                  "cls": "mzone"
+                },
+                {
+                  "kind": "memBoxes",
+                  "label": "La memoria: i 6 byte di Saluto",
+                  "cells": [
+                    {
+                      "a": "0x402000",
+                      "n": "Saluto",
+                      "v": "'C'"
+                    },
+                    {
+                      "a": "0x402001",
+                      "n": "Saluto+1",
+                      "v": "'i'"
+                    },
+                    {
+                      "a": "0x402002",
+                      "n": "Saluto+2",
+                      "v": "'a'"
+                    },
+                    {
+                      "a": "0x402003",
+                      "n": "Saluto+3",
+                      "v": "'o'"
+                    },
+                    {
+                      "a": "0x402004",
+                      "n": "Saluto+4",
+                      "v": "'!'"
+                    },
+                    {
+                      "a": "0x402005",
+                      "n": "Saluto+5",
+                      "v": "10 (a capo)"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 2,
             "t": "<code>Lungo: equ $-Saluto</code> calcola un numero quando NASM assembla, e gli dà un nome. <code>$</code> vuol dire «qui»: l'indirizzo subito dopo l'ultimo byte, 0x402006. Meno l'indirizzo di Saluto fa 6, la lunghezza. Non occupa memoria.",
             "v": {},
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rdi, rsi, rdx\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDI</span><div class=\"rbs\" aria-label=\"RDI: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDX</span><div class=\"rbs\" aria-label=\"RDX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 6 byte di Saluto\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'C'</div><span class=\"mn\">Saluto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'i'</div><span class=\"mn\">Saluto+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'a'</div><span class=\"mn\">Saluto+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o'</div><span class=\"mn\">Saluto+3</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402004</span><div class=\"mv\">'!'</div><span class=\"mn\">Saluto+4</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402005</span><div class=\"mv\">10 (a capo)</div><span class=\"mn\">Saluto+5</span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "regBoxes",
+                  "label": "I registri rax, rdi, rsi, rdx",
+                  "regs": [
+                    {
+                      "n": "rax"
+                    },
+                    {
+                      "n": "rdi"
+                    },
+                    {
+                      "n": "rsi"
+                    },
+                    {
+                      "n": "rdx"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Memoria · sezione .data",
+                  "cls": "mzone"
+                },
+                {
+                  "kind": "memBoxes",
+                  "label": "La memoria: i 6 byte di Saluto",
+                  "cells": [
+                    {
+                      "a": "0x402000",
+                      "n": "Saluto",
+                      "v": "'C'"
+                    },
+                    {
+                      "a": "0x402001",
+                      "n": "Saluto+1",
+                      "v": "'i'"
+                    },
+                    {
+                      "a": "0x402002",
+                      "n": "Saluto+2",
+                      "v": "'a'"
+                    },
+                    {
+                      "a": "0x402003",
+                      "n": "Saluto+3",
+                      "v": "'o'"
+                    },
+                    {
+                      "a": "0x402004",
+                      "n": "Saluto+4",
+                      "v": "'!'"
+                    },
+                    {
+                      "a": "0x402005",
+                      "n": "Saluto+5",
+                      "v": "10 (a capo)"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 3,
             "t": "<code>section .text</code>: da qui ci sono le istruzioni. (C'è anche <code>.bss</code>, per i dati senza un valore all'inizio: qui non serve.)",
             "v": {},
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rdi, rsi, rdx\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDI</span><div class=\"rbs\" aria-label=\"RDI: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDX</span><div class=\"rbs\" aria-label=\"RDX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 6 byte di Saluto\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'C'</div><span class=\"mn\">Saluto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'i'</div><span class=\"mn\">Saluto+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'a'</div><span class=\"mn\">Saluto+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o'</div><span class=\"mn\">Saluto+3</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402004</span><div class=\"mv\">'!'</div><span class=\"mn\">Saluto+4</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402005</span><div class=\"mv\">10 (a capo)</div><span class=\"mn\">Saluto+5</span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "regBoxes",
+                  "label": "I registri rax, rdi, rsi, rdx",
+                  "regs": [
+                    {
+                      "n": "rax"
+                    },
+                    {
+                      "n": "rdi"
+                    },
+                    {
+                      "n": "rsi"
+                    },
+                    {
+                      "n": "rdx"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Memoria · sezione .data",
+                  "cls": "mzone"
+                },
+                {
+                  "kind": "memBoxes",
+                  "label": "La memoria: i 6 byte di Saluto",
+                  "cells": [
+                    {
+                      "a": "0x402000",
+                      "n": "Saluto",
+                      "v": "'C'"
+                    },
+                    {
+                      "a": "0x402001",
+                      "n": "Saluto+1",
+                      "v": "'i'"
+                    },
+                    {
+                      "a": "0x402002",
+                      "n": "Saluto+2",
+                      "v": "'a'"
+                    },
+                    {
+                      "a": "0x402003",
+                      "n": "Saluto+3",
+                      "v": "'o'"
+                    },
+                    {
+                      "a": "0x402004",
+                      "n": "Saluto+4",
+                      "v": "'!'"
+                    },
+                    {
+                      "a": "0x402005",
+                      "n": "Saluto+5",
+                      "v": "10 (a capo)"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 5,
             "t": "<code>_start:</code> è l'etichetta da dove parte il programma. <code>global _start</code>, la riga sopra, la fa vedere al linker, come una funzione senza static (<a href=\"?progetto=c-moduli#m2\">Programmi in più file, Missione 2</a>).",
             "v": {},
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rdi, rsi, rdx\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDI</span><div class=\"rbs\" aria-label=\"RDI: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDX</span><div class=\"rbs\" aria-label=\"RDX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 6 byte di Saluto\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'C'</div><span class=\"mn\">Saluto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'i'</div><span class=\"mn\">Saluto+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'a'</div><span class=\"mn\">Saluto+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o'</div><span class=\"mn\">Saluto+3</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402004</span><div class=\"mv\">'!'</div><span class=\"mn\">Saluto+4</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402005</span><div class=\"mv\">10 (a capo)</div><span class=\"mn\">Saluto+5</span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "regBoxes",
+                  "label": "I registri rax, rdi, rsi, rdx",
+                  "regs": [
+                    {
+                      "n": "rax"
+                    },
+                    {
+                      "n": "rdi"
+                    },
+                    {
+                      "n": "rsi"
+                    },
+                    {
+                      "n": "rdx"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Memoria · sezione .data",
+                  "cls": "mzone"
+                },
+                {
+                  "kind": "memBoxes",
+                  "label": "La memoria: i 6 byte di Saluto",
+                  "cells": [
+                    {
+                      "a": "0x402000",
+                      "n": "Saluto",
+                      "v": "'C'"
+                    },
+                    {
+                      "a": "0x402001",
+                      "n": "Saluto+1",
+                      "v": "'i'"
+                    },
+                    {
+                      "a": "0x402002",
+                      "n": "Saluto+2",
+                      "v": "'a'"
+                    },
+                    {
+                      "a": "0x402003",
+                      "n": "Saluto+3",
+                      "v": "'o'"
+                    },
+                    {
+                      "a": "0x402004",
+                      "n": "Saluto+4",
+                      "v": "'!'"
+                    },
+                    {
+                      "a": "0x402005",
+                      "n": "Saluto+5",
+                      "v": "10 (a capo)"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -64,7 +316,72 @@
               "rax": "1"
             },
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rdi, rsi, rdx\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 01\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">01</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RAX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDI</span><div class=\"rbs\" aria-label=\"RDI: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDX</span><div class=\"rbs\" aria-label=\"RDX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 6 byte di Saluto\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'C'</div><span class=\"mn\">Saluto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'i'</div><span class=\"mn\">Saluto+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'a'</div><span class=\"mn\">Saluto+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o'</div><span class=\"mn\">Saluto+3</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402004</span><div class=\"mv\">'!'</div><span class=\"mn\">Saluto+4</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402005</span><div class=\"mv\">10 (a capo)</div><span class=\"mn\">Saluto+5</span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "regBoxes",
+                  "label": "I registri rax, rdi, rsi, rdx",
+                  "regs": [
+                    {
+                      "n": "rax",
+                      "v": "1"
+                    },
+                    {
+                      "n": "rdi"
+                    },
+                    {
+                      "n": "rsi"
+                    },
+                    {
+                      "n": "rdx"
+                    }
+                  ],
+                  "hi": "rax"
+                },
+                {
+                  "kind": "note",
+                  "html": "Memoria · sezione .data",
+                  "cls": "mzone"
+                },
+                {
+                  "kind": "memBoxes",
+                  "label": "La memoria: i 6 byte di Saluto",
+                  "cells": [
+                    {
+                      "a": "0x402000",
+                      "n": "Saluto",
+                      "v": "'C'"
+                    },
+                    {
+                      "a": "0x402001",
+                      "n": "Saluto+1",
+                      "v": "'i'"
+                    },
+                    {
+                      "a": "0x402002",
+                      "n": "Saluto+2",
+                      "v": "'a'"
+                    },
+                    {
+                      "a": "0x402003",
+                      "n": "Saluto+3",
+                      "v": "'o'"
+                    },
+                    {
+                      "a": "0x402004",
+                      "n": "Saluto+4",
+                      "v": "'!'"
+                    },
+                    {
+                      "a": "0x402005",
+                      "n": "Saluto+5",
+                      "v": "10 (a capo)"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -75,7 +392,73 @@
               "rdi": "1"
             },
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rdi, rsi, rdx\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 01\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">01</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDI</span><div class=\"rbs\" aria-label=\"RDI: 00 00 00 00 00 00 00 01\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">01</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RDI</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDX</span><div class=\"rbs\" aria-label=\"RDX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 6 byte di Saluto\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'C'</div><span class=\"mn\">Saluto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'i'</div><span class=\"mn\">Saluto+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'a'</div><span class=\"mn\">Saluto+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o'</div><span class=\"mn\">Saluto+3</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402004</span><div class=\"mv\">'!'</div><span class=\"mn\">Saluto+4</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402005</span><div class=\"mv\">10 (a capo)</div><span class=\"mn\">Saluto+5</span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "regBoxes",
+                  "label": "I registri rax, rdi, rsi, rdx",
+                  "regs": [
+                    {
+                      "n": "rax",
+                      "v": "1"
+                    },
+                    {
+                      "n": "rdi",
+                      "v": "1"
+                    },
+                    {
+                      "n": "rsi"
+                    },
+                    {
+                      "n": "rdx"
+                    }
+                  ],
+                  "hi": "rdi"
+                },
+                {
+                  "kind": "note",
+                  "html": "Memoria · sezione .data",
+                  "cls": "mzone"
+                },
+                {
+                  "kind": "memBoxes",
+                  "label": "La memoria: i 6 byte di Saluto",
+                  "cells": [
+                    {
+                      "a": "0x402000",
+                      "n": "Saluto",
+                      "v": "'C'"
+                    },
+                    {
+                      "a": "0x402001",
+                      "n": "Saluto+1",
+                      "v": "'i'"
+                    },
+                    {
+                      "a": "0x402002",
+                      "n": "Saluto+2",
+                      "v": "'a'"
+                    },
+                    {
+                      "a": "0x402003",
+                      "n": "Saluto+3",
+                      "v": "'o'"
+                    },
+                    {
+                      "a": "0x402004",
+                      "n": "Saluto+4",
+                      "v": "'!'"
+                    },
+                    {
+                      "a": "0x402005",
+                      "n": "Saluto+5",
+                      "v": "10 (a capo)"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 8,
@@ -87,7 +470,74 @@
               "rsi": "4202496"
             },
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rdi, rsi, rdx\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 01\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">01</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDI</span><div class=\"rbs\" aria-label=\"RDI: 00 00 00 00 00 00 00 01\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">01</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: 00 00 00 00 00 40 20 00\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">40</span><span class=\"rb hi\">20</span><span class=\"rb hi\">00</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RSI</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDX</span><div class=\"rbs\" aria-label=\"RDX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 6 byte di Saluto\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'C'</div><span class=\"mn\">Saluto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'i'</div><span class=\"mn\">Saluto+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'a'</div><span class=\"mn\">Saluto+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o'</div><span class=\"mn\">Saluto+3</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402004</span><div class=\"mv\">'!'</div><span class=\"mn\">Saluto+4</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402005</span><div class=\"mv\">10 (a capo)</div><span class=\"mn\">Saluto+5</span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "regBoxes",
+                  "label": "I registri rax, rdi, rsi, rdx",
+                  "regs": [
+                    {
+                      "n": "rax",
+                      "v": "1"
+                    },
+                    {
+                      "n": "rdi",
+                      "v": "1"
+                    },
+                    {
+                      "n": "rsi",
+                      "v": "4202496"
+                    },
+                    {
+                      "n": "rdx"
+                    }
+                  ],
+                  "hi": "rsi"
+                },
+                {
+                  "kind": "note",
+                  "html": "Memoria · sezione .data",
+                  "cls": "mzone"
+                },
+                {
+                  "kind": "memBoxes",
+                  "label": "La memoria: i 6 byte di Saluto",
+                  "cells": [
+                    {
+                      "a": "0x402000",
+                      "n": "Saluto",
+                      "v": "'C'"
+                    },
+                    {
+                      "a": "0x402001",
+                      "n": "Saluto+1",
+                      "v": "'i'"
+                    },
+                    {
+                      "a": "0x402002",
+                      "n": "Saluto+2",
+                      "v": "'a'"
+                    },
+                    {
+                      "a": "0x402003",
+                      "n": "Saluto+3",
+                      "v": "'o'"
+                    },
+                    {
+                      "a": "0x402004",
+                      "n": "Saluto+4",
+                      "v": "'!'"
+                    },
+                    {
+                      "a": "0x402005",
+                      "n": "Saluto+5",
+                      "v": "10 (a capo)"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 9,
@@ -100,7 +550,75 @@
               "rdx": "6"
             },
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rdi, rsi, rdx\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 01\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">01</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDI</span><div class=\"rbs\" aria-label=\"RDI: 00 00 00 00 00 00 00 01\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">01</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: 00 00 00 00 00 40 20 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">40</span><span class=\"rb\">20</span><span class=\"rb\">00</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDX</span><div class=\"rbs\" aria-label=\"RDX: 00 00 00 00 00 00 00 06\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">06</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RDX</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 6 byte di Saluto\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'C'</div><span class=\"mn\">Saluto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'i'</div><span class=\"mn\">Saluto+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'a'</div><span class=\"mn\">Saluto+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o'</div><span class=\"mn\">Saluto+3</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402004</span><div class=\"mv\">'!'</div><span class=\"mn\">Saluto+4</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402005</span><div class=\"mv\">10 (a capo)</div><span class=\"mn\">Saluto+5</span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "regBoxes",
+                  "label": "I registri rax, rdi, rsi, rdx",
+                  "regs": [
+                    {
+                      "n": "rax",
+                      "v": "1"
+                    },
+                    {
+                      "n": "rdi",
+                      "v": "1"
+                    },
+                    {
+                      "n": "rsi",
+                      "v": "4202496"
+                    },
+                    {
+                      "n": "rdx",
+                      "v": "6"
+                    }
+                  ],
+                  "hi": "rdx"
+                },
+                {
+                  "kind": "note",
+                  "html": "Memoria · sezione .data",
+                  "cls": "mzone"
+                },
+                {
+                  "kind": "memBoxes",
+                  "label": "La memoria: i 6 byte di Saluto",
+                  "cells": [
+                    {
+                      "a": "0x402000",
+                      "n": "Saluto",
+                      "v": "'C'"
+                    },
+                    {
+                      "a": "0x402001",
+                      "n": "Saluto+1",
+                      "v": "'i'"
+                    },
+                    {
+                      "a": "0x402002",
+                      "n": "Saluto+2",
+                      "v": "'a'"
+                    },
+                    {
+                      "a": "0x402003",
+                      "n": "Saluto+3",
+                      "v": "'o'"
+                    },
+                    {
+                      "a": "0x402004",
+                      "n": "Saluto+4",
+                      "v": "'!'"
+                    },
+                    {
+                      "a": "0x402005",
+                      "n": "Saluto+5",
+                      "v": "10 (a capo)"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 10,
@@ -113,7 +631,75 @@
               "rdx": "6"
             },
             "out": "Ciao!\n",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rdi, rsi, rdx\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 06\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">06</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RAX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDI</span><div class=\"rbs\" aria-label=\"RDI: 00 00 00 00 00 00 00 01\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">01</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: 00 00 00 00 00 40 20 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">40</span><span class=\"rb\">20</span><span class=\"rb\">00</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDX</span><div class=\"rbs\" aria-label=\"RDX: 00 00 00 00 00 00 00 06\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">06</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 6 byte di Saluto\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'C'</div><span class=\"mn\">Saluto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'i'</div><span class=\"mn\">Saluto+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'a'</div><span class=\"mn\">Saluto+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o'</div><span class=\"mn\">Saluto+3</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402004</span><div class=\"mv\">'!'</div><span class=\"mn\">Saluto+4</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402005</span><div class=\"mv\">10 (a capo)</div><span class=\"mn\">Saluto+5</span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "regBoxes",
+                  "label": "I registri rax, rdi, rsi, rdx",
+                  "regs": [
+                    {
+                      "n": "rax",
+                      "v": "6"
+                    },
+                    {
+                      "n": "rdi",
+                      "v": "1"
+                    },
+                    {
+                      "n": "rsi",
+                      "v": "4202496"
+                    },
+                    {
+                      "n": "rdx",
+                      "v": "6"
+                    }
+                  ],
+                  "hi": "rax"
+                },
+                {
+                  "kind": "note",
+                  "html": "Memoria · sezione .data",
+                  "cls": "mzone"
+                },
+                {
+                  "kind": "memBoxes",
+                  "label": "La memoria: i 6 byte di Saluto",
+                  "cells": [
+                    {
+                      "a": "0x402000",
+                      "n": "Saluto",
+                      "v": "'C'"
+                    },
+                    {
+                      "a": "0x402001",
+                      "n": "Saluto+1",
+                      "v": "'i'"
+                    },
+                    {
+                      "a": "0x402002",
+                      "n": "Saluto+2",
+                      "v": "'a'"
+                    },
+                    {
+                      "a": "0x402003",
+                      "n": "Saluto+3",
+                      "v": "'o'"
+                    },
+                    {
+                      "a": "0x402004",
+                      "n": "Saluto+4",
+                      "v": "'!'"
+                    },
+                    {
+                      "a": "0x402005",
+                      "n": "Saluto+5",
+                      "v": "10 (a capo)"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 11,
@@ -126,7 +712,75 @@
               "rdx": "6"
             },
             "out": "Ciao!\n",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rdi, rsi, rdx\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 3C\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">3C</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RAX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDI</span><div class=\"rbs\" aria-label=\"RDI: 00 00 00 00 00 00 00 01\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">01</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: 00 00 00 00 00 40 20 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">40</span><span class=\"rb\">20</span><span class=\"rb\">00</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDX</span><div class=\"rbs\" aria-label=\"RDX: 00 00 00 00 00 00 00 06\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">06</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 6 byte di Saluto\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'C'</div><span class=\"mn\">Saluto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'i'</div><span class=\"mn\">Saluto+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'a'</div><span class=\"mn\">Saluto+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o'</div><span class=\"mn\">Saluto+3</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402004</span><div class=\"mv\">'!'</div><span class=\"mn\">Saluto+4</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402005</span><div class=\"mv\">10 (a capo)</div><span class=\"mn\">Saluto+5</span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "regBoxes",
+                  "label": "I registri rax, rdi, rsi, rdx",
+                  "regs": [
+                    {
+                      "n": "rax",
+                      "v": "60"
+                    },
+                    {
+                      "n": "rdi",
+                      "v": "1"
+                    },
+                    {
+                      "n": "rsi",
+                      "v": "4202496"
+                    },
+                    {
+                      "n": "rdx",
+                      "v": "6"
+                    }
+                  ],
+                  "hi": "rax"
+                },
+                {
+                  "kind": "note",
+                  "html": "Memoria · sezione .data",
+                  "cls": "mzone"
+                },
+                {
+                  "kind": "memBoxes",
+                  "label": "La memoria: i 6 byte di Saluto",
+                  "cells": [
+                    {
+                      "a": "0x402000",
+                      "n": "Saluto",
+                      "v": "'C'"
+                    },
+                    {
+                      "a": "0x402001",
+                      "n": "Saluto+1",
+                      "v": "'i'"
+                    },
+                    {
+                      "a": "0x402002",
+                      "n": "Saluto+2",
+                      "v": "'a'"
+                    },
+                    {
+                      "a": "0x402003",
+                      "n": "Saluto+3",
+                      "v": "'o'"
+                    },
+                    {
+                      "a": "0x402004",
+                      "n": "Saluto+4",
+                      "v": "'!'"
+                    },
+                    {
+                      "a": "0x402005",
+                      "n": "Saluto+5",
+                      "v": "10 (a capo)"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 12,
@@ -139,7 +793,75 @@
               "rdx": "6"
             },
             "out": "Ciao!\n",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rdi, rsi, rdx\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 3C\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">3C</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDI</span><div class=\"rbs\" aria-label=\"RDI: 00 00 00 00 00 00 00 00\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RDI</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: 00 00 00 00 00 40 20 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">40</span><span class=\"rb\">20</span><span class=\"rb\">00</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDX</span><div class=\"rbs\" aria-label=\"RDX: 00 00 00 00 00 00 00 06\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">06</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 6 byte di Saluto\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'C'</div><span class=\"mn\">Saluto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'i'</div><span class=\"mn\">Saluto+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'a'</div><span class=\"mn\">Saluto+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o'</div><span class=\"mn\">Saluto+3</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402004</span><div class=\"mv\">'!'</div><span class=\"mn\">Saluto+4</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402005</span><div class=\"mv\">10 (a capo)</div><span class=\"mn\">Saluto+5</span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "regBoxes",
+                  "label": "I registri rax, rdi, rsi, rdx",
+                  "regs": [
+                    {
+                      "n": "rax",
+                      "v": "60"
+                    },
+                    {
+                      "n": "rdi",
+                      "v": "0"
+                    },
+                    {
+                      "n": "rsi",
+                      "v": "4202496"
+                    },
+                    {
+                      "n": "rdx",
+                      "v": "6"
+                    }
+                  ],
+                  "hi": "rdi"
+                },
+                {
+                  "kind": "note",
+                  "html": "Memoria · sezione .data",
+                  "cls": "mzone"
+                },
+                {
+                  "kind": "memBoxes",
+                  "label": "La memoria: i 6 byte di Saluto",
+                  "cells": [
+                    {
+                      "a": "0x402000",
+                      "n": "Saluto",
+                      "v": "'C'"
+                    },
+                    {
+                      "a": "0x402001",
+                      "n": "Saluto+1",
+                      "v": "'i'"
+                    },
+                    {
+                      "a": "0x402002",
+                      "n": "Saluto+2",
+                      "v": "'a'"
+                    },
+                    {
+                      "a": "0x402003",
+                      "n": "Saluto+3",
+                      "v": "'o'"
+                    },
+                    {
+                      "a": "0x402004",
+                      "n": "Saluto+4",
+                      "v": "'!'"
+                    },
+                    {
+                      "a": "0x402005",
+                      "n": "Saluto+5",
+                      "v": "10 (a capo)"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 13,
@@ -151,7 +873,74 @@
               "rdx": "6"
             },
             "out": "Ciao!\n",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rdi, rsi, rdx\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 3C\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">3C</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDI</span><div class=\"rbs\" aria-label=\"RDI: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: 00 00 00 00 00 40 20 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">40</span><span class=\"rb\">20</span><span class=\"rb\">00</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RDX</span><div class=\"rbs\" aria-label=\"RDX: 00 00 00 00 00 00 00 06\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">06</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 6 byte di Saluto\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'C'</div><span class=\"mn\">Saluto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'i'</div><span class=\"mn\">Saluto+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'a'</div><span class=\"mn\">Saluto+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o'</div><span class=\"mn\">Saluto+3</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402004</span><div class=\"mv\">'!'</div><span class=\"mn\">Saluto+4</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402005</span><div class=\"mv\">10 (a capo)</div><span class=\"mn\">Saluto+5</span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "regBoxes",
+                  "label": "I registri rax, rdi, rsi, rdx",
+                  "regs": [
+                    {
+                      "n": "rax",
+                      "v": "60"
+                    },
+                    {
+                      "n": "rdi",
+                      "v": "0"
+                    },
+                    {
+                      "n": "rsi",
+                      "v": "4202496"
+                    },
+                    {
+                      "n": "rdx",
+                      "v": "6"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Memoria · sezione .data",
+                  "cls": "mzone"
+                },
+                {
+                  "kind": "memBoxes",
+                  "label": "La memoria: i 6 byte di Saluto",
+                  "cells": [
+                    {
+                      "a": "0x402000",
+                      "n": "Saluto",
+                      "v": "'C'"
+                    },
+                    {
+                      "a": "0x402001",
+                      "n": "Saluto+1",
+                      "v": "'i'"
+                    },
+                    {
+                      "a": "0x402002",
+                      "n": "Saluto+2",
+                      "v": "'a'"
+                    },
+                    {
+                      "a": "0x402003",
+                      "n": "Saluto+3",
+                      "v": "'o'"
+                    },
+                    {
+                      "a": "0x402004",
+                      "n": "Saluto+4",
+                      "v": "'!'"
+                    },
+                    {
+                      "a": "0x402005",
+                      "n": "Saluto+5",
+                      "v": "10 (a capo)"
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       }
@@ -162,7 +951,6 @@
   },
   "check": {
     "intro": "<p>Un altro programma: scrive «Fine» ed esce con il codice 3. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">section .data</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"a\" tabindex=\"0\">Testo: db \"Fine\",10</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"b\" tabindex=\"0\">Lun:   equ $-Testo</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">section .text</span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">global _start</span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c\" tabindex=\"0\">_start:</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">    mov rax,1</span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">    mov rdi,1</span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"d\" tabindex=\"0\">mov rsi,Testo</button></span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"e\" tabindex=\"0\">mov rdx,Lun</button></span></div><div class=\"ln\"><span class=\"no\">11</span><span class=\"tx\">    syscall</span></div><div class=\"ln\"><span class=\"no\">12</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"f\" tabindex=\"0\">mov rax,60</button></span></div><div class=\"ln\"><span class=\"no\">13</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"g\" tabindex=\"0\">mov rdi,3</button></span></div><div class=\"ln\"><span class=\"no\">14</span><span class=\"tx\">    syscall</span></div></div>",
     "parts": {
       "a": {
         "name": "riga 2"
@@ -262,7 +1050,48 @@
       "g": "Copia 3 in rdi."
     },
     "start": "<p style=\"margin:0\">Comincia dalla riga 2.</p>",
-    "done": "<p><b>Sai leggere un programma assembly completo.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso, e l'area del C.</p>"
+    "done": "<p><b>Sai leggere un programma assembly completo.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso, e l'area del C.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica",
+      "lines": [
+        "section .data",
+        {
+          "t": "Testo: db \"Fine\",10",
+          "id": "a"
+        },
+        {
+          "t": "Lun:   equ $-Testo",
+          "id": "b"
+        },
+        "section .text",
+        "global _start",
+        {
+          "t": "_start:",
+          "id": "c"
+        },
+        "    mov rax,1",
+        "    mov rdi,1",
+        {
+          "t": "    mov rsi,Testo",
+          "id": "d"
+        },
+        {
+          "t": "    mov rdx,Lun",
+          "id": "e"
+        },
+        "    syscall",
+        {
+          "t": "    mov rax,60",
+          "id": "f"
+        },
+        {
+          "t": "    mov rdi,3",
+          "id": "g"
+        },
+        "    syscall"
+      ]
+    }
   },
   "prova": {
     "intro": "<p>Per assemblare serve <b>NASM</b>, l'assemblatore della dispensa. Nella macchina del corso di solito non c'è: prima controlla.</p>",

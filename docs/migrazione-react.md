@@ -202,8 +202,14 @@ rifacendo la conversione, per le missioni-dati, o a mano.
      console vuota, 375 px in chiaro e in scuro. Gli screenshot sono uguali a quelli della v1.0;
    - piccole differenze volute: la ✓ anche sull'ultimo avvio; il «Suggerimento» di GDB resta aperto fino al compito dopo.
 
-   Da fare più avanti: la memoria salvata come HTML (`mem`) va bene per mostrarla, ma l'editor non la può modificare.
-   Diventerà una delle «viste» dichiarative (sopra) quando serve all'editor, nella fase 3.
+   - **i disegni sono componenti React con dati** (`src/views/`, logica in `src/engine/views.ts`): `memBoxes`,
+     `memZones`, `regBoxes`, `regParts`, `code`, `cards`, `table`, `groups`, `layers`, `pixels`, `zcol`, `objs`,
+     `linker`, più `note` (una frase sotto il disegno), `stack` e `cols` per metterli insieme. Dove il disegno è «una
+     disposizione fissa + le variabili», la disposizione sta una volta in `trace.view` e ogni passo ha solo `v`: l'editor
+     cambia un valore e il disegno segue. Nessun disegno è rimasto in HTML. Il convertitore salva l'HTML della v1.0 in
+     `.convert-check/` (ignorata da git) e `src/views/fedelta.test.tsx` controlla che i componenti diano lo stesso HTML,
+     passo per passo, nelle 51 missioni.
+
 4. **Prossimo: fase 3**, l'editor delle missioni.
 
 Nella v1.0 il link «Menu» di una missione porta al menu della v1.0: va bene finché le 20 missioni su misura non sono in

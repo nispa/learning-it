@@ -49,7 +49,107 @@
               "gioco[4]": "'\\0'"
             },
             "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria: il vettore gioco, il puntatore msg e i letterali\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'d'</div><span class=\"mn\">gioco[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'m'</div><span class=\"mn\">gioco[2]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'\\0'</div><span class=\"mn\">gioco[4]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">msg</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">'s'</div><span class=\"mn\">«sole»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4001</span><div class=\"mv\">'o'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4002</span><div class=\"mv\">'l'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4003</span><div class=\"mv\">'e'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4005</span><div class=\"mv\">'l'</div><span class=\"mn\">«luna»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4006</span><div class=\"mv\">'u'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4007</span><div class=\"mv\">'n'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4008</span><div class=\"mv\">'a'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4009</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "memBoxes",
+              "label": "La memoria: il vettore gioco, il puntatore msg e i letterali",
+              "cells": [
+                {
+                  "a": "0x1000",
+                  "n": "gioco[0]",
+                  "v": "'d'",
+                  "hi": true
+                },
+                {
+                  "a": "0x1001",
+                  "n": "gioco[1]",
+                  "v": "'a'",
+                  "hi": true
+                },
+                {
+                  "a": "0x1002",
+                  "n": "gioco[2]",
+                  "v": "'m'",
+                  "hi": true
+                },
+                {
+                  "a": "0x1003",
+                  "n": "gioco[3]",
+                  "v": "'a'",
+                  "hi": true
+                },
+                {
+                  "a": "0x1004",
+                  "n": "gioco[4]",
+                  "v": "'\\0'",
+                  "hi": true
+                },
+                {
+                  "a": "0x1008",
+                  "n": "msg",
+                  "ptr": true
+                },
+                {
+                  "a": "0x4000",
+                  "n": "«sole»",
+                  "v": "'s'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4001",
+                  "n": "",
+                  "v": "'o'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4002",
+                  "n": "",
+                  "v": "'l'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4003",
+                  "n": "",
+                  "v": "'e'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4004",
+                  "n": "",
+                  "v": "'\\0'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4005",
+                  "n": "«luna»",
+                  "v": "'l'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4006",
+                  "n": "",
+                  "v": "'u'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4007",
+                  "n": "",
+                  "v": "'n'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4008",
+                  "n": "",
+                  "v": "'a'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4009",
+                  "n": "",
+                  "v": "'\\0'",
+                  "ro": true
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -73,7 +173,103 @@
               "gioco[4]": "'\\0'"
             },
             "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria: il vettore gioco, il puntatore msg e i letterali\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'l'</div><span class=\"mn\">gioco[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'m'</div><span class=\"mn\">gioco[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'\\0'</div><span class=\"mn\">gioco[4]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">msg</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">'s'</div><span class=\"mn\">«sole»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4001</span><div class=\"mv\">'o'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4002</span><div class=\"mv\">'l'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4003</span><div class=\"mv\">'e'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4005</span><div class=\"mv\">'l'</div><span class=\"mn\">«luna»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4006</span><div class=\"mv\">'u'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4007</span><div class=\"mv\">'n'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4008</span><div class=\"mv\">'a'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4009</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "memBoxes",
+              "label": "La memoria: il vettore gioco, il puntatore msg e i letterali",
+              "cells": [
+                {
+                  "a": "0x1000",
+                  "n": "gioco[0]",
+                  "v": "'l'",
+                  "hi": true
+                },
+                {
+                  "a": "0x1001",
+                  "n": "gioco[1]",
+                  "v": "'a'"
+                },
+                {
+                  "a": "0x1002",
+                  "n": "gioco[2]",
+                  "v": "'m'"
+                },
+                {
+                  "a": "0x1003",
+                  "n": "gioco[3]",
+                  "v": "'a'"
+                },
+                {
+                  "a": "0x1004",
+                  "n": "gioco[4]",
+                  "v": "'\\0'"
+                },
+                {
+                  "a": "0x1008",
+                  "n": "msg",
+                  "ptr": true
+                },
+                {
+                  "a": "0x4000",
+                  "n": "«sole»",
+                  "v": "'s'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4001",
+                  "n": "",
+                  "v": "'o'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4002",
+                  "n": "",
+                  "v": "'l'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4003",
+                  "n": "",
+                  "v": "'e'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4004",
+                  "n": "",
+                  "v": "'\\0'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4005",
+                  "n": "«luna»",
+                  "v": "'l'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4006",
+                  "n": "",
+                  "v": "'u'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4007",
+                  "n": "",
+                  "v": "'n'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4008",
+                  "n": "",
+                  "v": "'a'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4009",
+                  "n": "",
+                  "v": "'\\0'",
+                  "ro": true
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -96,7 +292,102 @@
               "gioco[4]": "'\\0'"
             },
             "out": "lama\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria: il vettore gioco, il puntatore msg e i letterali\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'l'</div><span class=\"mn\">gioco[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'m'</div><span class=\"mn\">gioco[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'\\0'</div><span class=\"mn\">gioco[4]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">msg</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">'s'</div><span class=\"mn\">«sole»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4001</span><div class=\"mv\">'o'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4002</span><div class=\"mv\">'l'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4003</span><div class=\"mv\">'e'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4005</span><div class=\"mv\">'l'</div><span class=\"mn\">«luna»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4006</span><div class=\"mv\">'u'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4007</span><div class=\"mv\">'n'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4008</span><div class=\"mv\">'a'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4009</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "memBoxes",
+              "label": "La memoria: il vettore gioco, il puntatore msg e i letterali",
+              "cells": [
+                {
+                  "a": "0x1000",
+                  "n": "gioco[0]",
+                  "v": "'l'"
+                },
+                {
+                  "a": "0x1001",
+                  "n": "gioco[1]",
+                  "v": "'a'"
+                },
+                {
+                  "a": "0x1002",
+                  "n": "gioco[2]",
+                  "v": "'m'"
+                },
+                {
+                  "a": "0x1003",
+                  "n": "gioco[3]",
+                  "v": "'a'"
+                },
+                {
+                  "a": "0x1004",
+                  "n": "gioco[4]",
+                  "v": "'\\0'"
+                },
+                {
+                  "a": "0x1008",
+                  "n": "msg",
+                  "ptr": true
+                },
+                {
+                  "a": "0x4000",
+                  "n": "«sole»",
+                  "v": "'s'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4001",
+                  "n": "",
+                  "v": "'o'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4002",
+                  "n": "",
+                  "v": "'l'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4003",
+                  "n": "",
+                  "v": "'e'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4004",
+                  "n": "",
+                  "v": "'\\0'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4005",
+                  "n": "«luna»",
+                  "v": "'l'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4006",
+                  "n": "",
+                  "v": "'u'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4007",
+                  "n": "",
+                  "v": "'n'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4008",
+                  "n": "",
+                  "v": "'a'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4009",
+                  "n": "",
+                  "v": "'\\0'",
+                  "ro": true
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -121,7 +412,104 @@
               "msg": "0x4000"
             },
             "out": "lama\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria: il vettore gioco, il puntatore msg e i letterali\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'l'</div><span class=\"mn\">gioco[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'m'</div><span class=\"mn\">gioco[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'\\0'</div><span class=\"mn\">gioco[4]</span><span class=\"mto\"></span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x4000</div><span class=\"mn\">msg</span><span class=\"mto\"></span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">'s'</div><span class=\"mn\">«sole»</span><span class=\"mto\">↑ msg</span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4001</span><div class=\"mv\">'o'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4002</span><div class=\"mv\">'l'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4003</span><div class=\"mv\">'e'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4005</span><div class=\"mv\">'l'</div><span class=\"mn\">«luna»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4006</span><div class=\"mv\">'u'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4007</span><div class=\"mv\">'n'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4008</span><div class=\"mv\">'a'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4009</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "memBoxes",
+              "label": "La memoria: il vettore gioco, il puntatore msg e i letterali",
+              "cells": [
+                {
+                  "a": "0x1000",
+                  "n": "gioco[0]",
+                  "v": "'l'"
+                },
+                {
+                  "a": "0x1001",
+                  "n": "gioco[1]",
+                  "v": "'a'"
+                },
+                {
+                  "a": "0x1002",
+                  "n": "gioco[2]",
+                  "v": "'m'"
+                },
+                {
+                  "a": "0x1003",
+                  "n": "gioco[3]",
+                  "v": "'a'"
+                },
+                {
+                  "a": "0x1004",
+                  "n": "gioco[4]",
+                  "v": "'\\0'"
+                },
+                {
+                  "a": "0x1008",
+                  "n": "msg",
+                  "v": "0x4000",
+                  "ptr": true,
+                  "hi": true
+                },
+                {
+                  "a": "0x4000",
+                  "n": "«sole»",
+                  "v": "'s'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4001",
+                  "n": "",
+                  "v": "'o'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4002",
+                  "n": "",
+                  "v": "'l'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4003",
+                  "n": "",
+                  "v": "'e'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4004",
+                  "n": "",
+                  "v": "'\\0'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4005",
+                  "n": "«luna»",
+                  "v": "'l'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4006",
+                  "n": "",
+                  "v": "'u'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4007",
+                  "n": "",
+                  "v": "'n'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4008",
+                  "n": "",
+                  "v": "'a'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4009",
+                  "n": "",
+                  "v": "'\\0'",
+                  "ro": true
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -145,7 +533,103 @@
               "msg": "0x4000"
             },
             "out": "lama\nsole\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria: il vettore gioco, il puntatore msg e i letterali\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'l'</div><span class=\"mn\">gioco[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'m'</div><span class=\"mn\">gioco[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'\\0'</div><span class=\"mn\">gioco[4]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x4000</div><span class=\"mn\">msg</span><span class=\"mto\"></span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">'s'</div><span class=\"mn\">«sole»</span><span class=\"mto\">↑ msg</span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4001</span><div class=\"mv\">'o'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4002</span><div class=\"mv\">'l'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4003</span><div class=\"mv\">'e'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4005</span><div class=\"mv\">'l'</div><span class=\"mn\">«luna»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4006</span><div class=\"mv\">'u'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4007</span><div class=\"mv\">'n'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4008</span><div class=\"mv\">'a'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4009</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "memBoxes",
+              "label": "La memoria: il vettore gioco, il puntatore msg e i letterali",
+              "cells": [
+                {
+                  "a": "0x1000",
+                  "n": "gioco[0]",
+                  "v": "'l'"
+                },
+                {
+                  "a": "0x1001",
+                  "n": "gioco[1]",
+                  "v": "'a'"
+                },
+                {
+                  "a": "0x1002",
+                  "n": "gioco[2]",
+                  "v": "'m'"
+                },
+                {
+                  "a": "0x1003",
+                  "n": "gioco[3]",
+                  "v": "'a'"
+                },
+                {
+                  "a": "0x1004",
+                  "n": "gioco[4]",
+                  "v": "'\\0'"
+                },
+                {
+                  "a": "0x1008",
+                  "n": "msg",
+                  "v": "0x4000",
+                  "ptr": true
+                },
+                {
+                  "a": "0x4000",
+                  "n": "«sole»",
+                  "v": "'s'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4001",
+                  "n": "",
+                  "v": "'o'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4002",
+                  "n": "",
+                  "v": "'l'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4003",
+                  "n": "",
+                  "v": "'e'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4004",
+                  "n": "",
+                  "v": "'\\0'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4005",
+                  "n": "«luna»",
+                  "v": "'l'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4006",
+                  "n": "",
+                  "v": "'u'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4007",
+                  "n": "",
+                  "v": "'n'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4008",
+                  "n": "",
+                  "v": "'a'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4009",
+                  "n": "",
+                  "v": "'\\0'",
+                  "ro": true
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -170,7 +654,104 @@
               "msg": "0x4005"
             },
             "out": "lama\nsole\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria: il vettore gioco, il puntatore msg e i letterali\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'l'</div><span class=\"mn\">gioco[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'m'</div><span class=\"mn\">gioco[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'\\0'</div><span class=\"mn\">gioco[4]</span><span class=\"mto\"></span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x4005</div><span class=\"mn\">msg</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">'s'</div><span class=\"mn\">«sole»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4001</span><div class=\"mv\">'o'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4002</span><div class=\"mv\">'l'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4003</span><div class=\"mv\">'e'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x4005</span><div class=\"mv\">'l'</div><span class=\"mn\">«luna»</span><span class=\"mto\">↑ msg</span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4006</span><div class=\"mv\">'u'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4007</span><div class=\"mv\">'n'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4008</span><div class=\"mv\">'a'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4009</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "memBoxes",
+              "label": "La memoria: il vettore gioco, il puntatore msg e i letterali",
+              "cells": [
+                {
+                  "a": "0x1000",
+                  "n": "gioco[0]",
+                  "v": "'l'"
+                },
+                {
+                  "a": "0x1001",
+                  "n": "gioco[1]",
+                  "v": "'a'"
+                },
+                {
+                  "a": "0x1002",
+                  "n": "gioco[2]",
+                  "v": "'m'"
+                },
+                {
+                  "a": "0x1003",
+                  "n": "gioco[3]",
+                  "v": "'a'"
+                },
+                {
+                  "a": "0x1004",
+                  "n": "gioco[4]",
+                  "v": "'\\0'"
+                },
+                {
+                  "a": "0x1008",
+                  "n": "msg",
+                  "v": "0x4005",
+                  "ptr": true,
+                  "hi": true
+                },
+                {
+                  "a": "0x4000",
+                  "n": "«sole»",
+                  "v": "'s'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4001",
+                  "n": "",
+                  "v": "'o'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4002",
+                  "n": "",
+                  "v": "'l'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4003",
+                  "n": "",
+                  "v": "'e'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4004",
+                  "n": "",
+                  "v": "'\\0'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4005",
+                  "n": "«luna»",
+                  "v": "'l'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4006",
+                  "n": "",
+                  "v": "'u'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4007",
+                  "n": "",
+                  "v": "'n'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4008",
+                  "n": "",
+                  "v": "'a'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4009",
+                  "n": "",
+                  "v": "'\\0'",
+                  "ro": true
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -194,7 +775,103 @@
               "msg": "0x4005"
             },
             "out": "lama\nsole\nluna\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria: il vettore gioco, il puntatore msg e i letterali\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'l'</div><span class=\"mn\">gioco[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'m'</div><span class=\"mn\">gioco[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'\\0'</div><span class=\"mn\">gioco[4]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x4005</div><span class=\"mn\">msg</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">'s'</div><span class=\"mn\">«sole»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4001</span><div class=\"mv\">'o'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4002</span><div class=\"mv\">'l'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4003</span><div class=\"mv\">'e'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x4005</span><div class=\"mv\">'l'</div><span class=\"mn\">«luna»</span><span class=\"mto\">↑ msg</span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4006</span><div class=\"mv\">'u'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4007</span><div class=\"mv\">'n'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4008</span><div class=\"mv\">'a'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4009</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div></div>"
+            "view": {
+              "kind": "memBoxes",
+              "label": "La memoria: il vettore gioco, il puntatore msg e i letterali",
+              "cells": [
+                {
+                  "a": "0x1000",
+                  "n": "gioco[0]",
+                  "v": "'l'"
+                },
+                {
+                  "a": "0x1001",
+                  "n": "gioco[1]",
+                  "v": "'a'"
+                },
+                {
+                  "a": "0x1002",
+                  "n": "gioco[2]",
+                  "v": "'m'"
+                },
+                {
+                  "a": "0x1003",
+                  "n": "gioco[3]",
+                  "v": "'a'"
+                },
+                {
+                  "a": "0x1004",
+                  "n": "gioco[4]",
+                  "v": "'\\0'"
+                },
+                {
+                  "a": "0x1008",
+                  "n": "msg",
+                  "v": "0x4005",
+                  "ptr": true
+                },
+                {
+                  "a": "0x4000",
+                  "n": "«sole»",
+                  "v": "'s'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4001",
+                  "n": "",
+                  "v": "'o'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4002",
+                  "n": "",
+                  "v": "'l'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4003",
+                  "n": "",
+                  "v": "'e'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4004",
+                  "n": "",
+                  "v": "'\\0'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4005",
+                  "n": "«luna»",
+                  "v": "'l'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4006",
+                  "n": "",
+                  "v": "'u'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4007",
+                  "n": "",
+                  "v": "'n'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4008",
+                  "n": "",
+                  "v": "'a'",
+                  "ro": true
+                },
+                {
+                  "a": "0x4009",
+                  "n": "",
+                  "v": "'\\0'",
+                  "ro": true
+                }
+              ]
+            }
           }
         ]
       }
@@ -203,7 +880,6 @@
   },
   "check": {
     "intro": "\n      <div class=\"scroll\"><table class=\"rtable\"><tr><th></th><th>Vettore <code>char gioco[] = \"dama\";</code></th><th>Puntatore <code>const char *msg = \"sole\";</code></th></tr>\n      <tr><td>Cambiare un char</td><td><code>gioco[0] = 'l';</code> sì</td><td><code>msg[0] = 'S';</code> no</td></tr>\n      <tr><td>Cambiare tutto</td><td><code>gioco = \"lago\";</code> no</td><td><code>msg = \"luna\";</code> sì</td></tr></table></div>\n      <p>Per un vettore di int vale lo stesso: gli elementi si cambiano, il vettore intero no. Ora un altro programma: le righe da 6 a 11 sono sei prove diverse, da scrivere <b>una alla volta</b> dopo le prime quattro. Clicca le righe con il bordo e leggi cosa c'è a sinistra e a destra dell'uguale. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">int voti[3] = {6, 7, 8};</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">int *pv = voti;</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">char nome[] = \"Ada\";</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">const char *saluto = \"ciao\";</span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">/* una di queste righe, da sola: */</span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"l1\" tabindex=\"0\">voti = pv;</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"l2\" tabindex=\"0\">pv = voti + 1;</button></span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"l3\" tabindex=\"0\">nome[0] = 'E';</button></span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"l4\" tabindex=\"0\">nome = \"Eva\";</button></span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"l5\" tabindex=\"0\">saluto = \"salve\";</button></span></div><div class=\"ln\"><span class=\"no\">11</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"l6\" tabindex=\"0\">saluto[0] = 'C';</button></span></div></div>",
     "parts": {
       "l1": {
         "name": "riga 6"
@@ -297,7 +973,42 @@
       "l5": "A sinistra <code>saluto</code>, un puntatore. A destra un letterale stringa.",
       "l6": "A sinistra <code>saluto[0]</code>, il primo char dove punta saluto. A destra un char."
     },
-    "done": "<p><b>Sai cosa si può cambiare.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso: il prossimo è «Funzioni e memoria».</p>"
+    "done": "<p><b>Sai cosa si può cambiare.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso: il prossimo è «Funzioni e memoria».</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica",
+      "lines": [
+        "int voti[3] = {6, 7, 8};",
+        "int *pv = voti;",
+        "char nome[] = \"Ada\";",
+        "const char *saluto = \"ciao\";",
+        "/* una di queste righe, da sola: */",
+        {
+          "t": "voti = pv;",
+          "id": "l1"
+        },
+        {
+          "t": "pv = voti + 1;",
+          "id": "l2"
+        },
+        {
+          "t": "nome[0] = 'E';",
+          "id": "l3"
+        },
+        {
+          "t": "nome = \"Eva\";",
+          "id": "l4"
+        },
+        {
+          "t": "saluto = \"salve\";",
+          "id": "l5"
+        },
+        {
+          "t": "saluto[0] = 'C';",
+          "id": "l6"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio ci sono <code>/lab/6_pointers/6_pointers.c</code> e <code>/lab/8_strings/5_strings.c</code>.</p>",

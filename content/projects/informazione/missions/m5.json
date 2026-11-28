@@ -28,7 +28,24 @@
               "res": ""
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span>…</span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -48,7 +65,27 @@
               "res": ""
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\">1010<b>A</b></span><span class=\"\">1110<b>E</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "1010<b>A</b>"
+                    },
+                    {
+                      "t": "1110<b>E</b>"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -68,7 +105,28 @@
               "res": ""
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"hi\">1010<b>A</b></span><span class=\"\">1110<b>E</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "1010<b>A</b>",
+                      "hi": true
+                    },
+                    {
+                      "t": "1110<b>E</b>"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -88,7 +146,28 @@
               "res": ""
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\">1010<b>A</b></span><span class=\"hi\">1110<b>E</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "1010<b>A</b>"
+                    },
+                    {
+                      "t": "1110<b>E</b>",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -108,7 +187,27 @@
               "res": "AE"
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\">1010<b>A</b></span><span class=\"\">1110<b>E</b></span></div><p style=\"margin:4px 0\">Risultato: <b>AE</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "1010<b>A</b>"
+                    },
+                    {
+                      "t": "1110<b>E</b>"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>AE</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           }
         ],
         "code": [
@@ -131,7 +230,24 @@
               "res": ""
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span>…</span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -151,7 +267,27 @@
               "res": ""
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\">110<b>6</b></span><span class=\"\">111<b>7</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "110<b>6</b>"
+                    },
+                    {
+                      "t": "111<b>7</b>"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -171,7 +307,28 @@
               "res": ""
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"hi\">110<b>6</b></span><span class=\"\">111<b>7</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "110<b>6</b>",
+                      "hi": true
+                    },
+                    {
+                      "t": "111<b>7</b>"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -191,7 +348,28 @@
               "res": ""
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\">110<b>6</b></span><span class=\"hi\">111<b>7</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "110<b>6</b>"
+                    },
+                    {
+                      "t": "111<b>7</b>",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -211,7 +389,27 @@
               "res": "67"
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\">110<b>6</b></span><span class=\"\">111<b>7</b></span></div><p style=\"margin:4px 0\">Risultato: <b>67</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "110<b>6</b>"
+                    },
+                    {
+                      "t": "111<b>7</b>"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>67</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           }
         ],
         "code": [
@@ -234,7 +432,24 @@
               "res": ""
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span>…</span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -254,7 +469,27 @@
               "res": ""
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\">001<b>1</b></span><span class=\"\">011<b>3</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "001<b>1</b>"
+                    },
+                    {
+                      "t": "011<b>3</b>"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -274,7 +509,28 @@
               "res": ""
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"hi\">001<b>1</b></span><span class=\"\">011<b>3</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "001<b>1</b>",
+                      "hi": true
+                    },
+                    {
+                      "t": "011<b>3</b>"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -294,7 +550,28 @@
               "res": ""
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\">001<b>1</b></span><span class=\"hi\">011<b>3</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "001<b>1</b>"
+                    },
+                    {
+                      "t": "011<b>3</b>",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -314,7 +591,27 @@
               "res": "13"
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\">001<b>1</b></span><span class=\"\">011<b>3</b></span></div><p style=\"margin:4px 0\">Risultato: <b>13</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "001<b>1</b>"
+                    },
+                    {
+                      "t": "011<b>3</b>"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>13</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           }
         ],
         "code": [
@@ -337,7 +634,24 @@
               "res": ""
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span>…</span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -353,7 +667,25 @@
               "res": ""
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"hi\">0001<b>1</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "0001<b>1</b>",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -373,7 +705,28 @@
               "res": ""
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\">0001<b>1</b></span><span class=\"hi\">1111<b>F</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "0001<b>1</b>"
+                    },
+                    {
+                      "t": "1111<b>F</b>",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -393,7 +746,27 @@
               "res": ""
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\">0001<b>1</b></span><span class=\"\">1111<b>F</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "0001<b>1</b>"
+                    },
+                    {
+                      "t": "1111<b>F</b>"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -417,7 +790,31 @@
               "res": ""
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\">0001<b>1</b></span><span class=\"\">1111<b>F</b></span><span class=\"hi\">0100<b>,4</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "0001<b>1</b>"
+                    },
+                    {
+                      "t": "1111<b>F</b>"
+                    },
+                    {
+                      "t": "0100<b>,4</b>",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>…</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -441,7 +838,30 @@
               "res": "11111,01"
             },
             "out": "",
-            "mem": "<div class=\"igroups\"><span class=\"\">0001<b>1</b></span><span class=\"\">1111<b>F</b></span><span class=\"\">0100<b>,4</b></span></div><p style=\"margin:4px 0\">Risultato: <b>11111,01</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "0001<b>1</b>"
+                    },
+                    {
+                      "t": "1111<b>F</b>"
+                    },
+                    {
+                      "t": "0100<b>,4</b>"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risultato: <b>11111,01</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           }
         ],
         "code": [
@@ -459,7 +879,6 @@
   },
   "check": {
     "intro": "<p>Il numero 1101011010<sub>2</sub>: quattro modi di dividerlo in gruppi e quattro risultati. Clicca ogni cartellino. Poi la verifica.</p>",
-    "svg": "<p style=\"margin:0 0 6px\">Il numero: <b class=\"mono\">1101011010</b><sub>2</sub></p><div class=\"fpic\" role=\"group\" aria-label=\"Modi di dividere 1101011010, e quattro risultati\"><button class=\"fcard part\" data-p=\"a\" tabindex=\"0\"><span class=\"nm tx\"><span class=\"mono\">11 0101 1010</span></span></button><button class=\"fcard part\" data-p=\"b\" tabindex=\"0\"><span class=\"nm tx\"><span class=\"mono\">1101 0110 10</span></span></button><button class=\"fcard part\" data-p=\"c\" tabindex=\"0\"><span class=\"nm tx\"><span class=\"mono\">1 101 011 010</span></span></button><button class=\"fcard part\" data-p=\"d\" tabindex=\"0\"><span class=\"nm tx\"><span class=\"mono\">110 101 101 0</span></span></button><button class=\"fcard part\" data-p=\"e\" tabindex=\"0\"><span class=\"nm tx\"><b>35A</b></span></button><button class=\"fcard part\" data-p=\"f\" tabindex=\"0\"><span class=\"nm tx\"><b>D68</b></span></button><button class=\"fcard part\" data-p=\"g\" tabindex=\"0\"><span class=\"nm tx\"><b>1532</b></span></button><button class=\"fcard part\" data-p=\"h\" tabindex=\"0\"><span class=\"nm tx\"><b>6550</b></span></button></div>",
     "parts": {
       "a": {
         "name": "11 0101 1010"
@@ -568,7 +987,55 @@
     },
     "bar": false,
     "start": "<p style=\"margin:0\">Comincia dal primo modo di dividere.</p>",
-    "done": "<p><b>Sai passare tra binario, ottale ed esadecimale.</b> Sotto trovi la prova sul computer vero.</p>"
+    "done": "<p><b>Sai passare tra binario, ottale ed esadecimale.</b> Sotto trovi la prova sul computer vero.</p>",
+    "drawing": {
+      "kind": "stack",
+      "views": [
+        {
+          "kind": "note",
+          "html": "Il numero: <b class=\"mono\">1101011010</b><sub>2</sub>",
+          "m": "0 0 6px"
+        },
+        {
+          "kind": "cards",
+          "label": "Modi di dividere 1101011010, e quattro risultati",
+          "items": [
+            {
+              "id": "a",
+              "t": "<span class=\"mono\">11 0101 1010</span>"
+            },
+            {
+              "id": "b",
+              "t": "<span class=\"mono\">1101 0110 10</span>"
+            },
+            {
+              "id": "c",
+              "t": "<span class=\"mono\">1 101 011 010</span>"
+            },
+            {
+              "id": "d",
+              "t": "<span class=\"mono\">110 101 101 0</span>"
+            },
+            {
+              "id": "e",
+              "t": "<b>35A</b>"
+            },
+            {
+              "id": "f",
+              "t": "<b>D68</b>"
+            },
+            {
+              "id": "g",
+              "t": "<b>1532</b>"
+            },
+            {
+              "id": "h",
+              "t": "<b>6550</b>"
+            }
+          ]
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>Su un foglio, e poi con la calcolatrice in modalità Programmatore.</p>",

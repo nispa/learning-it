@@ -40,7 +40,39 @@
               "dadi[2]": 6
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">4</div><span class=\"mn\">dadi[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7F04</span><div class=\"mv\">1</div><span class=\"mn\">dadi[1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">6</div><span class=\"mn\">dadi[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">—</div><span class=\"mn\">s</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "dadi[0]",
+                      "v": "4",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7F04",
+                      "n": "dadi[1]",
+                      "v": "1",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7F08",
+                      "n": "dadi[2]",
+                      "v": "6",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "s"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -51,7 +83,36 @@
               "dadi[2]": 6
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">4</div><span class=\"mn\">dadi[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F04</span><div class=\"mv\">1</div><span class=\"mn\">dadi[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">6</div><span class=\"mn\">dadi[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">—</div><span class=\"mn\">s</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "dadi[0]",
+                      "v": "4"
+                    },
+                    {
+                      "a": "0x7F04",
+                      "n": "dadi[1]",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x7F08",
+                      "n": "dadi[2]",
+                      "v": "6"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "s"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -68,7 +129,62 @@
               "n": 3
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">4</div><span class=\"mn\">dadi[0]</span><span class=\"mto\">↑ v</span></div><div class=\"mb\"><span class=\"ma mono\">0x7F04</span><div class=\"mv\">1</div><span class=\"mn\">dadi[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">6</div><span class=\"mn\">dadi[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">—</div><span class=\"mn\">s</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>somma</code></p><div class=\"mrow\"><div class=\"mb ptr hi\"><span class=\"ma mono\">0x7E08</span><div class=\"mv\">0x7F00</div><span class=\"mn\">v</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">3</div><span class=\"mn\">n</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">—</div><span class=\"mn\">tot</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "dadi[0]",
+                      "v": "4"
+                    },
+                    {
+                      "a": "0x7F04",
+                      "n": "dadi[1]",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x7F08",
+                      "n": "dadi[2]",
+                      "v": "6"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "s"
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>somma</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E08",
+                      "n": "v",
+                      "v": "0x7F00",
+                      "ptr": true,
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7E04",
+                      "n": "n",
+                      "v": "3",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7E00",
+                      "n": "tot"
+                    },
+                    {
+                      "a": "0x7DFC",
+                      "n": "i"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -83,7 +199,62 @@
               "tot": 0
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">4</div><span class=\"mn\">dadi[0]</span><span class=\"mto\">↑ v</span></div><div class=\"mb\"><span class=\"ma mono\">0x7F04</span><div class=\"mv\">1</div><span class=\"mn\">dadi[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">6</div><span class=\"mn\">dadi[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">—</div><span class=\"mn\">s</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>somma</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7E08</span><div class=\"mv\">0x7F00</div><span class=\"mn\">v</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">3</div><span class=\"mn\">n</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">0</div><span class=\"mn\">tot</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "dadi[0]",
+                      "v": "4"
+                    },
+                    {
+                      "a": "0x7F04",
+                      "n": "dadi[1]",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x7F08",
+                      "n": "dadi[2]",
+                      "v": "6"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "s"
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>somma</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E08",
+                      "n": "v",
+                      "v": "0x7F00",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7E04",
+                      "n": "n",
+                      "v": "3"
+                    },
+                    {
+                      "a": "0x7E00",
+                      "n": "tot",
+                      "v": "0",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7DFC",
+                      "n": "i"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 8,
@@ -99,7 +270,63 @@
               "i": 0
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">4</div><span class=\"mn\">dadi[0]</span><span class=\"mto\">↑ v</span></div><div class=\"mb\"><span class=\"ma mono\">0x7F04</span><div class=\"mv\">1</div><span class=\"mn\">dadi[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">6</div><span class=\"mn\">dadi[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">—</div><span class=\"mn\">s</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>somma</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7E08</span><div class=\"mv\">0x7F00</div><span class=\"mn\">v</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">3</div><span class=\"mn\">n</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">0</div><span class=\"mn\">tot</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "dadi[0]",
+                      "v": "4"
+                    },
+                    {
+                      "a": "0x7F04",
+                      "n": "dadi[1]",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x7F08",
+                      "n": "dadi[2]",
+                      "v": "6"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "s"
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>somma</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E08",
+                      "n": "v",
+                      "v": "0x7F00",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7E04",
+                      "n": "n",
+                      "v": "3"
+                    },
+                    {
+                      "a": "0x7E00",
+                      "n": "tot",
+                      "v": "0"
+                    },
+                    {
+                      "a": "0x7DFC",
+                      "n": "i",
+                      "v": "0",
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 9,
@@ -115,7 +342,63 @@
               "i": 0
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">4</div><span class=\"mn\">dadi[0]</span><span class=\"mto\">↑ v</span></div><div class=\"mb\"><span class=\"ma mono\">0x7F04</span><div class=\"mv\">1</div><span class=\"mn\">dadi[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">6</div><span class=\"mn\">dadi[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">—</div><span class=\"mn\">s</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>somma</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7E08</span><div class=\"mv\">0x7F00</div><span class=\"mn\">v</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">3</div><span class=\"mn\">n</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">4</div><span class=\"mn\">tot</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "dadi[0]",
+                      "v": "4"
+                    },
+                    {
+                      "a": "0x7F04",
+                      "n": "dadi[1]",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x7F08",
+                      "n": "dadi[2]",
+                      "v": "6"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "s"
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>somma</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E08",
+                      "n": "v",
+                      "v": "0x7F00",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7E04",
+                      "n": "n",
+                      "v": "3"
+                    },
+                    {
+                      "a": "0x7E00",
+                      "n": "tot",
+                      "v": "4",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7DFC",
+                      "n": "i",
+                      "v": "0"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 8,
@@ -131,7 +414,63 @@
               "i": 1
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">4</div><span class=\"mn\">dadi[0]</span><span class=\"mto\">↑ v</span></div><div class=\"mb\"><span class=\"ma mono\">0x7F04</span><div class=\"mv\">1</div><span class=\"mn\">dadi[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">6</div><span class=\"mn\">dadi[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">—</div><span class=\"mn\">s</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>somma</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7E08</span><div class=\"mv\">0x7F00</div><span class=\"mn\">v</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">3</div><span class=\"mn\">n</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">4</div><span class=\"mn\">tot</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "dadi[0]",
+                      "v": "4"
+                    },
+                    {
+                      "a": "0x7F04",
+                      "n": "dadi[1]",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x7F08",
+                      "n": "dadi[2]",
+                      "v": "6"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "s"
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>somma</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E08",
+                      "n": "v",
+                      "v": "0x7F00",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7E04",
+                      "n": "n",
+                      "v": "3"
+                    },
+                    {
+                      "a": "0x7E00",
+                      "n": "tot",
+                      "v": "4"
+                    },
+                    {
+                      "a": "0x7DFC",
+                      "n": "i",
+                      "v": "1",
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 9,
@@ -147,7 +486,63 @@
               "i": 1
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">4</div><span class=\"mn\">dadi[0]</span><span class=\"mto\">↑ v</span></div><div class=\"mb\"><span class=\"ma mono\">0x7F04</span><div class=\"mv\">1</div><span class=\"mn\">dadi[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">6</div><span class=\"mn\">dadi[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">—</div><span class=\"mn\">s</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>somma</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7E08</span><div class=\"mv\">0x7F00</div><span class=\"mn\">v</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">3</div><span class=\"mn\">n</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">5</div><span class=\"mn\">tot</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "dadi[0]",
+                      "v": "4"
+                    },
+                    {
+                      "a": "0x7F04",
+                      "n": "dadi[1]",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x7F08",
+                      "n": "dadi[2]",
+                      "v": "6"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "s"
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>somma</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E08",
+                      "n": "v",
+                      "v": "0x7F00",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7E04",
+                      "n": "n",
+                      "v": "3"
+                    },
+                    {
+                      "a": "0x7E00",
+                      "n": "tot",
+                      "v": "5",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7DFC",
+                      "n": "i",
+                      "v": "1"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 8,
@@ -163,7 +558,63 @@
               "i": 2
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">4</div><span class=\"mn\">dadi[0]</span><span class=\"mto\">↑ v</span></div><div class=\"mb\"><span class=\"ma mono\">0x7F04</span><div class=\"mv\">1</div><span class=\"mn\">dadi[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">6</div><span class=\"mn\">dadi[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">—</div><span class=\"mn\">s</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>somma</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7E08</span><div class=\"mv\">0x7F00</div><span class=\"mn\">v</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">3</div><span class=\"mn\">n</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">5</div><span class=\"mn\">tot</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "dadi[0]",
+                      "v": "4"
+                    },
+                    {
+                      "a": "0x7F04",
+                      "n": "dadi[1]",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x7F08",
+                      "n": "dadi[2]",
+                      "v": "6"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "s"
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>somma</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E08",
+                      "n": "v",
+                      "v": "0x7F00",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7E04",
+                      "n": "n",
+                      "v": "3"
+                    },
+                    {
+                      "a": "0x7E00",
+                      "n": "tot",
+                      "v": "5"
+                    },
+                    {
+                      "a": "0x7DFC",
+                      "n": "i",
+                      "v": "2",
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 9,
@@ -179,7 +630,63 @@
               "i": 2
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">4</div><span class=\"mn\">dadi[0]</span><span class=\"mto\">↑ v</span></div><div class=\"mb\"><span class=\"ma mono\">0x7F04</span><div class=\"mv\">1</div><span class=\"mn\">dadi[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">6</div><span class=\"mn\">dadi[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">—</div><span class=\"mn\">s</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>somma</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7E08</span><div class=\"mv\">0x7F00</div><span class=\"mn\">v</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">3</div><span class=\"mn\">n</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">11</div><span class=\"mn\">tot</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "dadi[0]",
+                      "v": "4"
+                    },
+                    {
+                      "a": "0x7F04",
+                      "n": "dadi[1]",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x7F08",
+                      "n": "dadi[2]",
+                      "v": "6"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "s"
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>somma</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E08",
+                      "n": "v",
+                      "v": "0x7F00",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7E04",
+                      "n": "n",
+                      "v": "3"
+                    },
+                    {
+                      "a": "0x7E00",
+                      "n": "tot",
+                      "v": "11",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7DFC",
+                      "n": "i",
+                      "v": "2"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 8,
@@ -195,7 +702,63 @@
               "i": 3
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">4</div><span class=\"mn\">dadi[0]</span><span class=\"mto\">↑ v</span></div><div class=\"mb\"><span class=\"ma mono\">0x7F04</span><div class=\"mv\">1</div><span class=\"mn\">dadi[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">6</div><span class=\"mn\">dadi[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">—</div><span class=\"mn\">s</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>somma</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7E08</span><div class=\"mv\">0x7F00</div><span class=\"mn\">v</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">3</div><span class=\"mn\">n</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">11</div><span class=\"mn\">tot</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "dadi[0]",
+                      "v": "4"
+                    },
+                    {
+                      "a": "0x7F04",
+                      "n": "dadi[1]",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x7F08",
+                      "n": "dadi[2]",
+                      "v": "6"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "s"
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>somma</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E08",
+                      "n": "v",
+                      "v": "0x7F00",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7E04",
+                      "n": "n",
+                      "v": "3"
+                    },
+                    {
+                      "a": "0x7E00",
+                      "n": "tot",
+                      "v": "11"
+                    },
+                    {
+                      "a": "0x7DFC",
+                      "n": "i",
+                      "v": "3",
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 10,
@@ -210,7 +773,62 @@
               "i": 3
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">4</div><span class=\"mn\">dadi[0]</span><span class=\"mto\">↑ v</span></div><div class=\"mb\"><span class=\"ma mono\">0x7F04</span><div class=\"mv\">1</div><span class=\"mn\">dadi[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">6</div><span class=\"mn\">dadi[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">—</div><span class=\"mn\">s</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>somma</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7E08</span><div class=\"mv\">0x7F00</div><span class=\"mn\">v</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">3</div><span class=\"mn\">n</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">11</div><span class=\"mn\">tot</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "dadi[0]",
+                      "v": "4"
+                    },
+                    {
+                      "a": "0x7F04",
+                      "n": "dadi[1]",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x7F08",
+                      "n": "dadi[2]",
+                      "v": "6"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "s"
+                    }
+                  ]
+                },
+                {
+                  "t": "Stack · zona di <code>somma</code>",
+                  "cells": [
+                    {
+                      "a": "0x7E08",
+                      "n": "v",
+                      "v": "0x7F00",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7E04",
+                      "n": "n",
+                      "v": "3"
+                    },
+                    {
+                      "a": "0x7E00",
+                      "n": "tot",
+                      "v": "11"
+                    },
+                    {
+                      "a": "0x7DFC",
+                      "n": "i",
+                      "v": "3"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 11,
@@ -221,7 +839,36 @@
               "dadi[2]": 6
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">4</div><span class=\"mn\">dadi[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F04</span><div class=\"mv\">1</div><span class=\"mn\">dadi[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">6</div><span class=\"mn\">dadi[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">—</div><span class=\"mn\">s</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "dadi[0]",
+                      "v": "4"
+                    },
+                    {
+                      "a": "0x7F04",
+                      "n": "dadi[1]",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x7F08",
+                      "n": "dadi[2]",
+                      "v": "6"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "s"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -234,7 +881,38 @@
               "s": 11
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">4</div><span class=\"mn\">dadi[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F04</span><div class=\"mv\">1</div><span class=\"mn\">dadi[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">6</div><span class=\"mn\">dadi[2]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">11</div><span class=\"mn\">s</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "dadi[0]",
+                      "v": "4"
+                    },
+                    {
+                      "a": "0x7F04",
+                      "n": "dadi[1]",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x7F08",
+                      "n": "dadi[2]",
+                      "v": "6"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "s",
+                      "v": "11",
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -246,7 +924,37 @@
               "s": 11
             },
             "out": "11\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">4</div><span class=\"mn\">dadi[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F04</span><div class=\"mv\">1</div><span class=\"mn\">dadi[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">6</div><span class=\"mn\">dadi[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">11</div><span class=\"mn\">s</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: lo stack",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "dadi[0]",
+                      "v": "4"
+                    },
+                    {
+                      "a": "0x7F04",
+                      "n": "dadi[1]",
+                      "v": "1"
+                    },
+                    {
+                      "a": "0x7F08",
+                      "n": "dadi[2]",
+                      "v": "6"
+                    },
+                    {
+                      "a": "0x7F0C",
+                      "n": "s",
+                      "v": "11"
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       }
@@ -255,7 +963,6 @@
   },
   "check": {
     "intro": "<p>Un'altra funzione, <code>conta</code>, che riceve un vettore. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"La funzione della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">void conta(const int *v, int n) {</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c1\" tabindex=\"0\">int tot = 0;</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c2\" tabindex=\"0\">for (int i = 0; i &lt; n; i++)</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">        <button class=\"lnbtn part\" data-p=\"c3\" tabindex=\"0\">tot = tot + v[i];</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c4\" tabindex=\"0\">v[0] = 0;</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c5\" tabindex=\"0\">printf(\"%d\\n\", tot);</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">}</span></div></div>",
     "parts": {
       "c1": {
         "name": "riga 2"
@@ -341,7 +1048,35 @@
       "c4": "Prova a scrivere 0 nel primo elemento del vettore.",
       "c5": "Stampa tot."
     },
-    "done": "<p><b>Sai passare un vettore a una funzione.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai passare un vettore a una funzione.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "La funzione della verifica",
+      "lines": [
+        "void conta(const int *v, int n) {",
+        {
+          "t": "    int tot = 0;",
+          "id": "c1"
+        },
+        {
+          "t": "    for (int i = 0; i < n; i++)",
+          "id": "c2"
+        },
+        {
+          "t": "        tot = tot + v[i];",
+          "id": "c3"
+        },
+        {
+          "t": "    v[0] = 0;",
+          "id": "c4"
+        },
+        {
+          "t": "    printf(\"%d\\n\", tot);",
+          "id": "c5"
+        },
+        "}"
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio ci sono <code>/lab/9_functions/3_functions.c</code> e <code>/lab/6_pointers/5_pointers.c</code>.</p>",

@@ -45,7 +45,68 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">RAM</p><div class=\"igroups\"><span class=\"hi\" style=\"min-width:64px\">SO</span><span class=\"hi\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span></div>\n  <p style=\"margin:6px 0\">Swap (sul disco)</p><div class=\"igroups\"><span><i>vuoto</i></span></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "RAM",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "SO",
+                      "hi": true,
+                      "w": 64
+                    },
+                    {
+                      "t": "SO",
+                      "hi": true,
+                      "w": 64
+                    },
+                    {
+                      "t": "<i>libero</i>",
+                      "w": 64
+                    },
+                    {
+                      "t": "<i>libero</i>",
+                      "w": 64
+                    },
+                    {
+                      "t": "<i>libero</i>",
+                      "w": 64
+                    },
+                    {
+                      "t": "<i>libero</i>",
+                      "w": 64
+                    },
+                    {
+                      "t": "<i>libero</i>",
+                      "w": 64
+                    },
+                    {
+                      "t": "<i>libero</i>",
+                      "w": 64
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Swap (sul disco)",
+                  "m": "6px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<i>vuoto</i>"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -69,7 +130,68 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">RAM</p><div class=\"igroups\"><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"hi\" style=\"min-width:64px\">Musica</span><span class=\"hi\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span></div>\n  <p style=\"margin:6px 0\">Swap (sul disco)</p><div class=\"igroups\"><span><i>vuoto</i></span></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "RAM",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "SO",
+                      "w": 64
+                    },
+                    {
+                      "t": "SO",
+                      "w": 64
+                    },
+                    {
+                      "t": "Musica",
+                      "hi": true,
+                      "w": 64
+                    },
+                    {
+                      "t": "Musica",
+                      "hi": true,
+                      "w": 64
+                    },
+                    {
+                      "t": "<i>libero</i>",
+                      "w": 64
+                    },
+                    {
+                      "t": "<i>libero</i>",
+                      "w": 64
+                    },
+                    {
+                      "t": "<i>libero</i>",
+                      "w": 64
+                    },
+                    {
+                      "t": "<i>libero</i>",
+                      "w": 64
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Swap (sul disco)",
+                  "m": "6px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<i>vuoto</i>"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -93,7 +215,68 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">RAM</p><div class=\"igroups\"><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"hi\" style=\"min-width:64px\">Gioco</span><span class=\"hi\" style=\"min-width:64px\">Gioco</span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span></div>\n  <p style=\"margin:6px 0\">Swap (sul disco)</p><div class=\"igroups\"><span><i>vuoto</i></span></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "RAM",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "SO",
+                      "w": 64
+                    },
+                    {
+                      "t": "SO",
+                      "w": 64
+                    },
+                    {
+                      "t": "Musica",
+                      "w": 64
+                    },
+                    {
+                      "t": "Musica",
+                      "w": 64
+                    },
+                    {
+                      "t": "Gioco",
+                      "hi": true,
+                      "w": 64
+                    },
+                    {
+                      "t": "Gioco",
+                      "hi": true,
+                      "w": 64
+                    },
+                    {
+                      "t": "<i>libero</i>",
+                      "w": 64
+                    },
+                    {
+                      "t": "<i>libero</i>",
+                      "w": 64
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Swap (sul disco)",
+                  "m": "6px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<i>vuoto</i>"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -116,7 +299,67 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">RAM</p><div class=\"igroups\"><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\">Gioco</span><span class=\"\" style=\"min-width:64px\">Gioco</span><span class=\"hi\" style=\"min-width:64px\">Browser</span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span></div>\n  <p style=\"margin:6px 0\">Swap (sul disco)</p><div class=\"igroups\"><span><i>vuoto</i></span></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "RAM",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "SO",
+                      "w": 64
+                    },
+                    {
+                      "t": "SO",
+                      "w": 64
+                    },
+                    {
+                      "t": "Musica",
+                      "w": 64
+                    },
+                    {
+                      "t": "Musica",
+                      "w": 64
+                    },
+                    {
+                      "t": "Gioco",
+                      "w": 64
+                    },
+                    {
+                      "t": "Gioco",
+                      "w": 64
+                    },
+                    {
+                      "t": "Browser",
+                      "hi": true,
+                      "w": 64
+                    },
+                    {
+                      "t": "<i>libero</i>",
+                      "w": 64
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Swap (sul disco)",
+                  "m": "6px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<i>vuoto</i>"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -139,7 +382,72 @@
               "msg": "⚠ Gioco → zona di Musica"
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">RAM</p><div class=\"igroups\"><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"hi\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\">Gioco</span><span class=\"\" style=\"min-width:64px\">Gioco</span><span class=\"\" style=\"min-width:64px\">Browser</span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span></div>\n  <p style=\"margin:6px 0\">Swap (sul disco)</p><div class=\"igroups\"><span><i>vuoto</i></span></div><p style=\"margin:6px 0\">⚠ Gioco → zona di Musica</p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "RAM",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "SO",
+                      "w": 64
+                    },
+                    {
+                      "t": "SO",
+                      "w": 64
+                    },
+                    {
+                      "t": "Musica",
+                      "hi": true,
+                      "w": 64
+                    },
+                    {
+                      "t": "Musica",
+                      "w": 64
+                    },
+                    {
+                      "t": "Gioco",
+                      "w": 64
+                    },
+                    {
+                      "t": "Gioco",
+                      "w": 64
+                    },
+                    {
+                      "t": "Browser",
+                      "w": 64
+                    },
+                    {
+                      "t": "<i>libero</i>",
+                      "w": 64
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Swap (sul disco)",
+                  "m": "6px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<i>vuoto</i>"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "⚠ Gioco → zona di Musica",
+                  "m": "6px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -163,7 +471,73 @@
               "msg": "Gioco chiuso: i suoi blocchi sono liberi"
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">RAM</p><div class=\"igroups\"><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"hi\" style=\"min-width:64px\"><i>libero</i></span><span class=\"hi\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\">Browser</span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span></div>\n  <p style=\"margin:6px 0\">Swap (sul disco)</p><div class=\"igroups\"><span><i>vuoto</i></span></div><p style=\"margin:6px 0\">Gioco chiuso: i suoi blocchi sono liberi</p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "RAM",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "SO",
+                      "w": 64
+                    },
+                    {
+                      "t": "SO",
+                      "w": 64
+                    },
+                    {
+                      "t": "Musica",
+                      "w": 64
+                    },
+                    {
+                      "t": "Musica",
+                      "w": 64
+                    },
+                    {
+                      "t": "<i>libero</i>",
+                      "hi": true,
+                      "w": 64
+                    },
+                    {
+                      "t": "<i>libero</i>",
+                      "hi": true,
+                      "w": 64
+                    },
+                    {
+                      "t": "Browser",
+                      "w": 64
+                    },
+                    {
+                      "t": "<i>libero</i>",
+                      "w": 64
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Swap (sul disco)",
+                  "m": "6px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<i>vuoto</i>"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Gioco chiuso: i suoi blocchi sono liberi",
+                  "m": "6px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -188,7 +562,74 @@
               "msg": "Ne manca uno"
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">RAM</p><div class=\"igroups\"><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"hi\" style=\"min-width:64px\">Grande</span><span class=\"hi\" style=\"min-width:64px\">Grande</span><span class=\"\" style=\"min-width:64px\">Browser</span><span class=\"hi\" style=\"min-width:64px\">Grande</span></div>\n  <p style=\"margin:6px 0\">Swap (sul disco)</p><div class=\"igroups\"><span><i>vuoto</i></span></div><p style=\"margin:6px 0\">Ne manca uno</p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "RAM",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "SO",
+                      "w": 64
+                    },
+                    {
+                      "t": "SO",
+                      "w": 64
+                    },
+                    {
+                      "t": "Musica",
+                      "w": 64
+                    },
+                    {
+                      "t": "Musica",
+                      "w": 64
+                    },
+                    {
+                      "t": "Grande",
+                      "hi": true,
+                      "w": 64
+                    },
+                    {
+                      "t": "Grande",
+                      "hi": true,
+                      "w": 64
+                    },
+                    {
+                      "t": "Browser",
+                      "w": 64
+                    },
+                    {
+                      "t": "Grande",
+                      "hi": true,
+                      "w": 64
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Swap (sul disco)",
+                  "m": "6px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "<i>vuoto</i>"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Ne manca uno",
+                  "m": "6px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -213,7 +654,67 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">RAM</p><div class=\"igroups\"><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"hi\" style=\"min-width:64px\">Grande</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\">Grande</span><span class=\"\" style=\"min-width:64px\">Grande</span><span class=\"\" style=\"min-width:64px\">Browser</span><span class=\"\" style=\"min-width:64px\">Grande</span></div>\n  <p style=\"margin:6px 0\">Swap (sul disco)</p><div class=\"igroups\"><span>Musica (un blocco)</span></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "RAM",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "SO",
+                      "w": 64
+                    },
+                    {
+                      "t": "SO",
+                      "w": 64
+                    },
+                    {
+                      "t": "Grande",
+                      "hi": true,
+                      "w": 64
+                    },
+                    {
+                      "t": "Musica",
+                      "w": 64
+                    },
+                    {
+                      "t": "Grande",
+                      "w": 64
+                    },
+                    {
+                      "t": "Grande",
+                      "w": 64
+                    },
+                    {
+                      "t": "Browser",
+                      "w": 64
+                    },
+                    {
+                      "t": "Grande",
+                      "w": 64
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Swap (sul disco)",
+                  "m": "6px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "Musica (un blocco)"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 8,
@@ -238,7 +739,67 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<p style=\"margin:4px 0\">RAM</p><div class=\"igroups\"><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">Grande</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\">Grande</span><span class=\"\" style=\"min-width:64px\">Grande</span><span class=\"hi\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\">Grande</span></div>\n  <p style=\"margin:6px 0\">Swap (sul disco)</p><div class=\"igroups\"><span>Musica (un blocco)</span></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "note",
+                  "html": "RAM",
+                  "m": "4px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "SO",
+                      "w": 64
+                    },
+                    {
+                      "t": "SO",
+                      "w": 64
+                    },
+                    {
+                      "t": "Grande",
+                      "w": 64
+                    },
+                    {
+                      "t": "Musica",
+                      "w": 64
+                    },
+                    {
+                      "t": "Grande",
+                      "w": 64
+                    },
+                    {
+                      "t": "Grande",
+                      "w": 64
+                    },
+                    {
+                      "t": "<i>libero</i>",
+                      "hi": true,
+                      "w": 64
+                    },
+                    {
+                      "t": "Grande",
+                      "w": 64
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Swap (sul disco)",
+                  "m": "6px 0"
+                },
+                {
+                  "kind": "groups",
+                  "items": [
+                    {
+                      "t": "Musica (un blocco)"
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       }
@@ -249,7 +810,6 @@
   },
   "check": {
     "intro": "<p>La memoria dei processi. Clicca ogni cartellino e leggi cos'è. Poi la verifica.</p>",
-    "svg": "<div class=\"fpic\" role=\"group\" aria-label=\"La memoria dei processi\"><button class=\"fcard part\" data-p=\"zona\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🅿️</span><span class=\"nm tx\">La zona di memoria di un processo</span></button><button class=\"fcard part\" data-p=\"seg\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">💥</span><span class=\"nm tx\">Un processo scrive nella zona di un altro</span></button><button class=\"fcard part\" data-p=\"swap\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">💽</span><span class=\"nm tx\">Lo swap</span></button><button class=\"fcard part\" data-p=\"chiudi\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">❌</span><span class=\"nm tx\">Chiudere un programma</span></button><button class=\"fcard part\" data-p=\"so\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🪟</span><span class=\"nm tx\">Il sistema operativo</span></button><button class=\"fcard part\" data-p=\"lento\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🐢</span><span class=\"nm tx\">Il computer diventa lentissimo</span></button></div>",
     "parts": {
       "zona": {
         "name": "La zona di un processo"
@@ -342,7 +902,43 @@
     },
     "bar": false,
     "start": "<p style=\"margin:0\">Comincia dalla zona di un processo.</p>",
-    "done": "<p><b>Sai come il sistema operativo gestisce la memoria.</b> Sotto trovi la prova sul computer vero.</p>"
+    "done": "<p><b>Sai come il sistema operativo gestisce la memoria.</b> Sotto trovi la prova sul computer vero.</p>",
+    "drawing": {
+      "kind": "cards",
+      "label": "La memoria dei processi",
+      "items": [
+        {
+          "id": "zona",
+          "ic": "🅿️",
+          "t": "La zona di memoria di un processo"
+        },
+        {
+          "id": "seg",
+          "ic": "💥",
+          "t": "Un processo scrive nella zona di un altro"
+        },
+        {
+          "id": "swap",
+          "ic": "💽",
+          "t": "Lo swap"
+        },
+        {
+          "id": "chiudi",
+          "ic": "❌",
+          "t": "Chiudere un programma"
+        },
+        {
+          "id": "so",
+          "ic": "🪟",
+          "t": "Il sistema operativo"
+        },
+        {
+          "id": "lento",
+          "ic": "🐢",
+          "t": "Il computer diventa lentissimo"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>Sul computer con Windows, con la Gestione attività (<a href=\"#m2\">Missione 2</a>).</p>",

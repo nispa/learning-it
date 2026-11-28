@@ -101,7 +101,6 @@
   },
   "check": {
     "intro": "<p>Un altro programma: la stessa parola, una volta come vettore del C e una volta come std::string. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">#include &lt;cstring&gt;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">#include &lt;string&gt;</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">int main() {</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c4\" tabindex=\"0\">char a[6] = \"pane\";</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c5\" tabindex=\"0\">std::string b = \"pane\";</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c6\" tabindex=\"0\">strcat(a, \"lino\");</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c7\" tabindex=\"0\">b += \"lino\";</button></span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c8\" tabindex=\"0\">bool u1 = strcmp(a, \"pane\") == 0;</button></span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c9\" tabindex=\"0\">bool u2 = b == \"panelino\";</button></span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c10\" tabindex=\"0\">int n = b.size();</button></span></div><div class=\"ln\"><span class=\"no\">11</span><span class=\"tx\">}</span></div></div>",
     "parts": {
       "c4": {
         "name": "riga 4"
@@ -201,7 +200,45 @@
       "c10": "Quanti caratteri ha b."
     },
     "start": "<p style=\"margin:0\">Comincia dalla riga 4.</p>",
-    "done": "<p><b>Sai usare std::string.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai usare std::string.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica",
+      "lines": [
+        "#include <cstring>",
+        "#include <string>",
+        "int main() {",
+        {
+          "t": "    char a[6] = \"pane\";",
+          "id": "c4"
+        },
+        {
+          "t": "    std::string b = \"pane\";",
+          "id": "c5"
+        },
+        {
+          "t": "    strcat(a, \"lino\");",
+          "id": "c6"
+        },
+        {
+          "t": "    b += \"lino\";",
+          "id": "c7"
+        },
+        {
+          "t": "    bool u1 = strcmp(a, \"pane\") == 0;",
+          "id": "c8"
+        },
+        {
+          "t": "    bool u2 = b == \"panelino\";",
+          "id": "c9"
+        },
+        {
+          "t": "    int n = b.size();",
+          "id": "c10"
+        },
+        "}"
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, nella tua cartella, un file <code>nomi.cpp</code>.</p>",

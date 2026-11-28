@@ -44,14 +44,24 @@
             "t": "Il comando dà a gcc due file <code>.c</code>. gcc fa due lavori: prima <b>compila</b> ogni file da solo, poi il <b>linker</b> unisce i pezzi (<a href=\"?progetto=c-base#m4\">C-Quest, Missione 4</a>).",
             "v": {},
             "out": "",
-            "mem": "<p class=\"howto\" style=\"margin:6px 0\">Ancora nessun file oggetto.</p>"
+            "view": {
+              "kind": "note",
+              "html": "Ancora nessun file oggetto.",
+              "cls": "howto",
+              "m": "6px 0"
+            }
           },
           {
             "ln": 1,
             "t": "gcc compila partita.c, da solo. Il preprocessore copia dentro tabellone.h: così il compilatore conosce <code>segna</code>.",
             "v": {},
             "out": "",
-            "mem": "<p class=\"howto\" style=\"margin:6px 0\">Ancora nessun file oggetto.</p>"
+            "view": {
+              "kind": "note",
+              "html": "Ancora nessun file oggetto.",
+              "cls": "howto",
+              "m": "6px 0"
+            }
           },
           {
             "ln": 4,
@@ -71,7 +81,21 @@
               ]
             },
             "out": "",
-            "mem": "<div class=\"objs\"><div class=\"obj\"><b>partita.o</b><p>Ha: <span class=\"sym\">main</span><span class=\"sym\">punti</span></p><p>Cerca: <span class=\"sym\">segna</span></p></div></div>"
+            "view": {
+              "kind": "objs",
+              "objs": [
+                {
+                  "n": "partita.o",
+                  "ha": [
+                    "main",
+                    "punti"
+                  ],
+                  "cerca": [
+                    "segna"
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 11,
@@ -91,7 +115,21 @@
               ]
             },
             "out": "",
-            "mem": "<div class=\"objs\"><div class=\"obj\"><b>partita.o</b><p>Ha: <span class=\"sym\">main</span><span class=\"sym\">punti</span></p><p>Cerca: <span class=\"sym\">segna</span></p></div></div>"
+            "view": {
+              "kind": "objs",
+              "objs": [
+                {
+                  "n": "partita.o",
+                  "ha": [
+                    "main",
+                    "punti"
+                  ],
+                  "cerca": [
+                    "segna"
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 13,
@@ -120,7 +158,30 @@
               ]
             },
             "out": "",
-            "mem": "<div class=\"objs\"><div class=\"obj\"><b>partita.o</b><p>Ha: <span class=\"sym\">main</span><span class=\"sym\">punti</span></p><p>Cerca: <span class=\"sym\">segna</span></p></div><div class=\"obj\"><b>tabellone.o</b><p>Ha: <span class=\"sym\">segna</span></p><p>Cerca: <span class=\"sym\">punti</span></p></div></div>"
+            "view": {
+              "kind": "objs",
+              "objs": [
+                {
+                  "n": "partita.o",
+                  "ha": [
+                    "main",
+                    "punti"
+                  ],
+                  "cerca": [
+                    "segna"
+                  ]
+                },
+                {
+                  "n": "tabellone.o",
+                  "ha": [
+                    "segna"
+                  ],
+                  "cerca": [
+                    "punti"
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 16,
@@ -161,7 +222,50 @@
               ]
             },
             "out": "",
-            "mem": "<div class=\"objs\"><div class=\"obj\"><b>partita.o</b><p>Ha: <span class=\"sym\">main</span><span class=\"sym\">punti</span></p><p>Cerca: <span class=\"sym\">segna</span></p></div><div class=\"obj\"><b>tabellone.o</b><p>Ha: <span class=\"sym\">segna</span></p><p>Cerca: <span class=\"sym\">punti</span></p></div></div><div class=\"lk\"><b>Il linker</b><p><span class=\"sym\">segna</span> <span class=\"y\">✓</span> in tabellone.o</p><p><span class=\"sym\">punti</span> <span class=\"y\">✓</span> in partita.o</p></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "objs",
+                  "objs": [
+                    {
+                      "n": "partita.o",
+                      "ha": [
+                        "main",
+                        "punti"
+                      ],
+                      "cerca": [
+                        "segna"
+                      ]
+                    },
+                    {
+                      "n": "tabellone.o",
+                      "ha": [
+                        "segna"
+                      ],
+                      "cerca": [
+                        "punti"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "linker",
+                  "rows": [
+                    {
+                      "n": "segna",
+                      "da": "tabellone.o",
+                      "ok": true
+                    },
+                    {
+                      "n": "punti",
+                      "da": "partita.o",
+                      "ok": true
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ],
         "code": [
@@ -200,14 +304,24 @@
             "t": "Questa volta nel comando c'è <b>un file solo</b>: partita.c.",
             "v": {},
             "out": "",
-            "mem": "<p class=\"howto\" style=\"margin:6px 0\">Ancora nessun file oggetto.</p>"
+            "view": {
+              "kind": "note",
+              "html": "Ancora nessun file oggetto.",
+              "cls": "howto",
+              "m": "6px 0"
+            }
           },
           {
             "ln": 1,
             "t": "gcc compila partita.c, da solo. Il preprocessore copia dentro tabellone.h: così il compilatore conosce <code>segna</code>.",
             "v": {},
             "out": "",
-            "mem": "<p class=\"howto\" style=\"margin:6px 0\">Ancora nessun file oggetto.</p>"
+            "view": {
+              "kind": "note",
+              "html": "Ancora nessun file oggetto.",
+              "cls": "howto",
+              "m": "6px 0"
+            }
           },
           {
             "ln": 4,
@@ -227,7 +341,21 @@
               ]
             },
             "out": "",
-            "mem": "<div class=\"objs\"><div class=\"obj\"><b>partita.o</b><p>Ha: <span class=\"sym\">main</span><span class=\"sym\">punti</span></p><p>Cerca: <span class=\"sym\">segna</span></p></div></div>"
+            "view": {
+              "kind": "objs",
+              "objs": [
+                {
+                  "n": "partita.o",
+                  "ha": [
+                    "main",
+                    "punti"
+                  ],
+                  "cerca": [
+                    "segna"
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 16,
@@ -254,7 +382,36 @@
               ]
             },
             "out": "/usr/bin/ld: /tmp/ccm1Xa2b.o: in function `main':\npartita.c:(.text+0xe): undefined reference to `segna'\ncollect2: error: ld returned 1 exit status\n",
-            "mem": "<div class=\"objs\"><div class=\"obj\"><b>partita.o</b><p>Ha: <span class=\"sym\">main</span><span class=\"sym\">punti</span></p><p>Cerca: <span class=\"sym\">segna</span></p></div></div><div class=\"lk\"><b>Il linker</b><p><span class=\"sym\">segna</span> <span class=\"x\">✗</span> nessuno ce l'ha</p></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "objs",
+                  "objs": [
+                    {
+                      "n": "partita.o",
+                      "ha": [
+                        "main",
+                        "punti"
+                      ],
+                      "cerca": [
+                        "segna"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "linker",
+                  "rows": [
+                    {
+                      "n": "segna",
+                      "da": "",
+                      "ok": false
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ],
         "code": [
@@ -293,14 +450,24 @@
             "t": "Questa volta nel file .h c'è <code>int punti;</code>, senza extern: non è un annuncio, è una <b>definizione</b>. E partita.c non definisce più punti.",
             "v": {},
             "out": "",
-            "mem": "<p class=\"howto\" style=\"margin:6px 0\">Ancora nessun file oggetto.</p>"
+            "view": {
+              "kind": "note",
+              "html": "Ancora nessun file oggetto.",
+              "cls": "howto",
+              "m": "6px 0"
+            }
           },
           {
             "ln": 1,
             "t": "gcc compila partita.c, da solo. Il preprocessore copia dentro tabellone.h: così il compilatore conosce <code>segna</code>.",
             "v": {},
             "out": "",
-            "mem": "<p class=\"howto\" style=\"margin:6px 0\">Ancora nessun file oggetto.</p>"
+            "view": {
+              "kind": "note",
+              "html": "Ancora nessun file oggetto.",
+              "cls": "howto",
+              "m": "6px 0"
+            }
           },
           {
             "ln": 1,
@@ -320,7 +487,21 @@
               ]
             },
             "out": "",
-            "mem": "<div class=\"objs\"><div class=\"obj\"><b>partita.o</b><p>Ha: <span class=\"sym\">main</span><span class=\"sym\">punti</span></p><p>Cerca: <span class=\"sym\">segna</span></p></div></div>"
+            "view": {
+              "kind": "objs",
+              "objs": [
+                {
+                  "n": "partita.o",
+                  "ha": [
+                    "main",
+                    "punti"
+                  ],
+                  "cerca": [
+                    "segna"
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 10,
@@ -340,7 +521,21 @@
               ]
             },
             "out": "",
-            "mem": "<div class=\"objs\"><div class=\"obj\"><b>partita.o</b><p>Ha: <span class=\"sym\">main</span><span class=\"sym\">punti</span></p><p>Cerca: <span class=\"sym\">segna</span></p></div></div>"
+            "view": {
+              "kind": "objs",
+              "objs": [
+                {
+                  "n": "partita.o",
+                  "ha": [
+                    "main",
+                    "punti"
+                  ],
+                  "cerca": [
+                    "segna"
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 12,
@@ -368,7 +563,29 @@
               ]
             },
             "out": "",
-            "mem": "<div class=\"objs\"><div class=\"obj\"><b>partita.o</b><p>Ha: <span class=\"sym\">main</span><span class=\"sym\">punti</span></p><p>Cerca: <span class=\"sym\">segna</span></p></div><div class=\"obj\"><b>tabellone.o</b><p>Ha: <span class=\"sym\">segna</span><span class=\"sym\">punti</span></p><p>Cerca: —</p></div></div>"
+            "view": {
+              "kind": "objs",
+              "objs": [
+                {
+                  "n": "partita.o",
+                  "ha": [
+                    "main",
+                    "punti"
+                  ],
+                  "cerca": [
+                    "segna"
+                  ]
+                },
+                {
+                  "n": "tabellone.o",
+                  "ha": [
+                    "segna",
+                    "punti"
+                  ],
+                  "cerca": []
+                }
+              ]
+            }
           },
           {
             "ln": 15,
@@ -408,7 +625,49 @@
               ]
             },
             "out": "/usr/bin/ld: /tmp/ccQ2w7Zd.o:(.bss+0x0): multiple definition of `punti'; /tmp/ccm1Xa2b.o:(.bss+0x0): first defined here\ncollect2: error: ld returned 1 exit status\n",
-            "mem": "<div class=\"objs\"><div class=\"obj\"><b>partita.o</b><p>Ha: <span class=\"sym\">main</span><span class=\"sym\">punti</span></p><p>Cerca: <span class=\"sym\">segna</span></p></div><div class=\"obj\"><b>tabellone.o</b><p>Ha: <span class=\"sym\">segna</span><span class=\"sym\">punti</span></p><p>Cerca: —</p></div></div><div class=\"lk\"><b>Il linker</b><p><span class=\"sym\">segna</span> <span class=\"y\">✓</span> in tabellone.o</p><p><span class=\"sym\">punti</span> <span class=\"x\">✗</span> in partita.o e tabellone.o: due volte</p></div>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "objs",
+                  "objs": [
+                    {
+                      "n": "partita.o",
+                      "ha": [
+                        "main",
+                        "punti"
+                      ],
+                      "cerca": [
+                        "segna"
+                      ]
+                    },
+                    {
+                      "n": "tabellone.o",
+                      "ha": [
+                        "segna",
+                        "punti"
+                      ],
+                      "cerca": []
+                    }
+                  ]
+                },
+                {
+                  "kind": "linker",
+                  "rows": [
+                    {
+                      "n": "segna",
+                      "da": "tabellone.o",
+                      "ok": true
+                    },
+                    {
+                      "n": "punti",
+                      "da": "partita.o e tabellone.o",
+                      "ok": false
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ],
         "code": [
@@ -446,14 +705,24 @@
             "t": "Questa volta nel .h c'è solo il prototipo: manca <code>extern int punti;</code>.",
             "v": {},
             "out": "",
-            "mem": "<p class=\"howto\" style=\"margin:6px 0\">Ancora nessun file oggetto.</p>"
+            "view": {
+              "kind": "note",
+              "html": "Ancora nessun file oggetto.",
+              "cls": "howto",
+              "m": "6px 0"
+            }
           },
           {
             "ln": 1,
             "t": "gcc compila partita.c, da solo. Il preprocessore copia dentro tabellone.h: così il compilatore conosce <code>segna</code>.",
             "v": {},
             "out": "",
-            "mem": "<p class=\"howto\" style=\"margin:6px 0\">Ancora nessun file oggetto.</p>"
+            "view": {
+              "kind": "note",
+              "html": "Ancora nessun file oggetto.",
+              "cls": "howto",
+              "m": "6px 0"
+            }
           },
           {
             "ln": 2,
@@ -473,7 +742,21 @@
               ]
             },
             "out": "",
-            "mem": "<div class=\"objs\"><div class=\"obj\"><b>partita.o</b><p>Ha: <span class=\"sym\">main</span><span class=\"sym\">punti</span></p><p>Cerca: <span class=\"sym\">segna</span></p></div></div>"
+            "view": {
+              "kind": "objs",
+              "objs": [
+                {
+                  "n": "partita.o",
+                  "ha": [
+                    "main",
+                    "punti"
+                  ],
+                  "cerca": [
+                    "segna"
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 12,
@@ -493,7 +776,21 @@
               ]
             },
             "out": "tabellone.c: In function 'segna':\ntabellone.c:3:5: error: 'punti' undeclared (first use in this function)\n",
-            "mem": "<div class=\"objs\"><div class=\"obj\"><b>partita.o</b><p>Ha: <span class=\"sym\">main</span><span class=\"sym\">punti</span></p><p>Cerca: <span class=\"sym\">segna</span></p></div></div>"
+            "view": {
+              "kind": "objs",
+              "objs": [
+                {
+                  "n": "partita.o",
+                  "ha": [
+                    "main",
+                    "punti"
+                  ],
+                  "cerca": [
+                    "segna"
+                  ]
+                }
+              ]
+            }
           }
         ],
         "code": [
@@ -529,7 +826,6 @@
   },
   "check": {
     "intro": "<p>Un altro programma, in tre file più il comando: la media di due voti. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica: ogni domanda è un messaggio di gcc.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica: voti.h, voti.c, pagella.c e il comando\"><div class=\"fname\">voti.h</div><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"h1\" tabindex=\"0\">int media(int a, int b);</button></span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"h2\" tabindex=\"0\">int massimo = 10;</button></span></div><div class=\"fname\">voti.c</div><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"v1\" tabindex=\"0\">#include \"voti.h\"</button></span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"v2\" tabindex=\"0\">int media(int a, int b) {</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    return (a + b) / 2;</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">}</span></div><div class=\"fname\">pagella.c</div><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">#include &lt;stdio.h&gt;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"p2\" tabindex=\"0\">#include \"voti.h\"</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">int main(void) {</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"p4\" tabindex=\"0\">printf(\"%d su %d\\n\", media(7, 9), massimo);</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">    return 0;</span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">}</span></div><div class=\"fname\">Il comando</div><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"t1\" tabindex=\"0\">$ gcc -o pagella pagella.c voti.c</button></span></div></div>",
     "parts": {
       "h1": {
         "name": "voti.h, riga 1"
@@ -629,7 +925,59 @@
       "t1": "Compila pagella.c e voti.c, poi il linker li unisce nel programma <code>pagella</code>."
     },
     "start": "<p style=\"margin:0\">Comincia da voti.h, riga 1.</p>",
-    "done": "<p><b>Sai leggere gli errori del linker.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai leggere gli errori del linker.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica: voti.h, voti.c, pagella.c e il comando",
+      "lines": [
+        {
+          "file": "voti.h"
+        },
+        {
+          "t": "int media(int a, int b);",
+          "id": "h1"
+        },
+        {
+          "t": "int massimo = 10;",
+          "id": "h2"
+        },
+        {
+          "file": "voti.c"
+        },
+        {
+          "t": "#include \"voti.h\"",
+          "id": "v1"
+        },
+        {
+          "t": "int media(int a, int b) {",
+          "id": "v2"
+        },
+        "    return (a + b) / 2;",
+        "}",
+        {
+          "file": "pagella.c"
+        },
+        "#include <stdio.h>",
+        {
+          "t": "#include \"voti.h\"",
+          "id": "p2"
+        },
+        "int main(void) {",
+        {
+          "t": "    printf(\"%d su %d\\n\", media(7, 9), massimo);",
+          "id": "p4"
+        },
+        "    return 0;",
+        "}",
+        {
+          "file": "Il comando"
+        },
+        {
+          "t": "$ gcc -o pagella pagella.c voti.c",
+          "id": "t1"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio: il programma in due file della <a href=\"#m1\">Missione 1</a>, in <code>/lab/1_variables</code>, e la calcolatrice in <code>/lab/0_intro</code>.</p>",

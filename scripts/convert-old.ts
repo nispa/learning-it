@@ -3,6 +3,9 @@
 
    Le stelle si conoscono solo quando le missioni partono, nel browser: per questo lo script apre ogni progetto della
    v1.0 in Edge (playwright-core usa il browser già installato, non ne scarica uno) e legge LI.
+   I disegni (la memoria di ogni passo, il disegno della verifica) la v1.0 li scrive come HTML: qui l'HTML si legge e si
+   salva come dati (scripts/parse-view.ts), e l'HTML originale va in .convert-check/ per il test che controlla che le
+   viste di React lo riscrivano uguale (src/views/fedelta.test.tsx).
    Fase 2: anche le missioni fatte di dati (LI.traceMission), una per file, senza funzioni: quello che una funzione
    calcolava (la memoria di un passo, la spiegazione di un pezzo) si calcola qui, nel browser, e si salva come dato.
    Si rifà ogni volta che su master cambia un progetto: node scripts/convert-old.ts */
@@ -10,12 +13,15 @@ import { chromium } from 'playwright-core';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { apply } from '../src/engine/views.ts';
+import type { View } from '../src/model/schema.ts';
 import { GDB_TASKS } from './gdb-tasks.ts';
+import { parseViews } from './parse-view.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const PAGE = pathToFileURL(resolve(ROOT, 'legacy/index.html')).href;
-const write = (file: string, data: unknown) => {
-  const f = resolve(ROOT, 'content', file);
+const write = (file: string, data: unknown, dir = 'content') => {
+  const f = resolve(ROOT, dir, file);
   mkdirSync(resolve(f, '..'), { recursive: true });
   writeFileSync(f, JSON.stringify(data, null, 2) + '\n');
 };
@@ -75,6 +81,34 @@ const toData = (project: string) => page.evaluate(`((project) => {
   return JSON.stringify({ out, fns }, (k, x) => typeof x === 'bigint' ? String(x) : x);
 })(${JSON.stringify(project)})`).then(r => JSON.parse(r as string) as { out: Record<string, any>; fns: string[] });
 
+/* Una disposizione che si può riempire con i valori di un passo: scatole (con o senza zone) e registri. Il resto non ha
+   disposizione: ogni passo ha il suo disegno. */
+const layoutOf = (v: View): View | null =>
+  v.kind === 'memBoxes' ? { ...v, cells: v.cells.map(({ v: _v, hi: _h, ...c }) => c) }
+  : v.kind === 'memZones' ? { ...v, zones: v.zones.map(z => ({ ...z, cells: z.cells.map(({ v: _v, hi: _h, ...c }) => c) })) }
+  : v.kind === 'regBoxes' ? { kind: 'regBoxes', ...(v.label ? { label: v.label } : {}), regs: v.regs.map(({ n }) => ({ n })), ...(v.flags ? { flags: true } : {}) }
+  : null;
+// Il confronto non guarda l'ordine delle chiavi né un elenco di flag cambiati vuoto.
+const canon = (x: unknown) => JSON.stringify(x, (k, v) => k === 'fhi' && Array.isArray(v) && !v.length ? undefined
+  : v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a < b ? -1 : 1)) : v);
+type Step = { v: Record<string, unknown>; hi?: string | string[] | null; mem?: string; view?: View };
+type Run = { view?: View; steps: Step[] };
+
+// I disegni dei passi: dove la disposizione è la stessa per tutti i passi sta una volta sola nella traccia (o nell'avvio)
+// e i valori si prendono da v e hi; dove cambia, il passo ha il suo disegno. Si controlla che il risultato sia uguale.
+function hoist(trace: { runs: Run[]; view?: View }, views: View[][]) {
+  const fits = (L: View | null, r: Run, ri: number) => !!L && r.steps.every((s, i) => canon(apply(L, s.v, s.hi)) === canon(views[ri][i]));
+  const top = layoutOf(views[0][0]);
+  if (top && trace.runs.every((r, ri) => fits(top, r, ri))) { trace.view = top; return; }
+  trace.runs.forEach((r, ri) => {
+    const L = layoutOf(views[ri][0]);
+    if (fits(L, r, ri)) r.view = L!;
+    else r.steps.forEach((s, i) => { s.view = views[ri][i]; });
+  });
+}
+
+const parse = (htmls: string[]) => page.evaluate(parseViews, htmls) as Promise<View[]>;
+
 let nMissions = 0;
 const ids = await page.evaluate('Object.keys(window.LI.projects)') as string[];
 for (const id of ids) {
@@ -106,6 +140,17 @@ for (const id of ids) {
       m.gdb.tasks = tasks.map(({ text, hint }, i) => ({ text, hint, when: t[i] }));
       fns.splice(0, fns.length, ...fns.filter(f => !f.startsWith(`${mid}.gdb.tasks.`)));
     }
+    // Il disegno di ogni passo e quello della verifica: da HTML a dati. L'HTML originale resta in .convert-check/.
+    const mems: string[][] | null = m.trace?.runs.some((r: Run) => r.steps.some(s => s.mem !== undefined)) ? m.trace.runs.map((r: Run) => r.steps.map(s => s.mem!)) : null;
+    if (mems) {
+      const views = await parse(mems.flat()), per: View[][] = [];
+      mems.forEach((r, ri) => { per[ri] = views.splice(0, r.length); });
+      for (const r of m.trace.runs as Run[]) for (const s of r.steps) delete s.mem;
+      hoist(m.trace, per);
+    }
+    write(`${id}/${mid}.json`, { mem: mems, svg: m.check.svg }, '.convert-check');
+    [m.check.drawing] = await parse([m.check.svg]);
+    delete m.check.svg;
     const extra = Object.keys(m).filter(k => !TOP.includes(k));
     if (extra.length) { console.error(`${key}: campi sconosciuti: ${extra.join(', ')}`); process.exit(1); }
     const { num, nav, title, desc, ...rest } = m;

@@ -111,7 +111,6 @@
   },
   "check": {
     "intro": "<p>Un'altra classe: un termometro. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c1\" tabindex=\"0\">class Termometro {</button></span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">public:</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c3\" tabindex=\"0\">Termometro() { gradi = 20; }</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c4\" tabindex=\"0\">void scalda(int quanto) { gradi = gradi + quanto; }</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c5\" tabindex=\"0\">int leggi() { return gradi; }</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c6\" tabindex=\"0\">private:</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">    int gradi;</span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">};</span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\">int main() {</span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c10\" tabindex=\"0\">Termometro t;</button></span></div><div class=\"ln\"><span class=\"no\">11</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c11\" tabindex=\"0\">t.scalda(3);</button></span></div><div class=\"ln\"><span class=\"no\">12</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c12\" tabindex=\"0\">t.gradi = 100;</button></span></div><div class=\"ln\"><span class=\"no\">13</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c13\" tabindex=\"0\">int g = t.leggi();</button></span></div><div class=\"ln\"><span class=\"no\">14</span><span class=\"tx\">}</span></div></div>",
     "parts": {
       "c1": {
         "name": "riga 1"
@@ -227,7 +226,54 @@
       "c13": "Chiama leggi di t."
     },
     "start": "<p style=\"margin:0\">Comincia dalla riga 1.</p>",
-    "done": "<p><b>Sai leggere e scrivere una classe.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso.</p>"
+    "done": "<p><b>Sai leggere e scrivere una classe.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica",
+      "lines": [
+        {
+          "t": "class Termometro {",
+          "id": "c1"
+        },
+        "public:",
+        {
+          "t": "    Termometro() { gradi = 20; }",
+          "id": "c3"
+        },
+        {
+          "t": "    void scalda(int quanto) { gradi = gradi + quanto; }",
+          "id": "c4"
+        },
+        {
+          "t": "    int leggi() { return gradi; }",
+          "id": "c5"
+        },
+        {
+          "t": "private:",
+          "id": "c6"
+        },
+        "    int gradi;",
+        "};",
+        "int main() {",
+        {
+          "t": "    Termometro t;",
+          "id": "c10"
+        },
+        {
+          "t": "    t.scalda(3);",
+          "id": "c11"
+        },
+        {
+          "t": "    t.gradi = 100;",
+          "id": "c12"
+        },
+        {
+          "t": "    int g = t.leggi();",
+          "id": "c13"
+        },
+        "}"
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, nella tua cartella, un file <code>contatore.cpp</code>.</p>",

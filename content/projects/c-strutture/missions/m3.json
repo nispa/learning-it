@@ -37,7 +37,43 @@
               "lista[1]": "???"
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · <code>main</code></p><div class=\"mrow\"><div class=\"mb ptr hi\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">lista</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · il vettore di puntatori, uno per riga</p><div class=\"mrow\"><div class=\"mb ptr hi to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">???</div><span class=\"mn\">lista[0]</span><span class=\"mto\">↑ lista</span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">???</div><span class=\"mn\">lista[1]</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "lista",
+                      "v": "0x5000",
+                      "ptr": true,
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · il vettore di puntatori, uno per riga",
+                  "cells": [
+                    {
+                      "a": "0x5000",
+                      "n": "lista[0]",
+                      "v": "???",
+                      "ptr": true,
+                      "hi": true
+                    },
+                    {
+                      "a": "0x5008",
+                      "n": "lista[1]",
+                      "v": "???",
+                      "ptr": true,
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -53,7 +89,52 @@
               "riga 0": "? ? ? ?"
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · <code>main</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">lista</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · il vettore di puntatori, uno per riga</p><div class=\"mrow\"><div class=\"mb ptr hi to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">0x5020</div><span class=\"mn\">lista[0]</span><span class=\"mto\">↑ lista</span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">???</div><span class=\"mn\">lista[1]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · le righe</p><div class=\"mrow\"><div class=\"mb hi to\"><span class=\"ma mono\">0x5020</span><div class=\"mv\">? ? ? ?</div><span class=\"mn\">riga 0</span><span class=\"mto\">↑ lista[0]</span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "lista",
+                      "v": "0x5000",
+                      "ptr": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · il vettore di puntatori, uno per riga",
+                  "cells": [
+                    {
+                      "a": "0x5000",
+                      "n": "lista[0]",
+                      "v": "0x5020",
+                      "ptr": true,
+                      "hi": true
+                    },
+                    {
+                      "a": "0x5008",
+                      "n": "lista[1]",
+                      "v": "???",
+                      "ptr": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · le righe",
+                  "cells": [
+                    {
+                      "a": "0x5020",
+                      "n": "riga 0",
+                      "v": "? ? ? ?",
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -70,7 +151,57 @@
               "riga 1": "? ? ? ?"
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · <code>main</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">lista</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · il vettore di puntatori, uno per riga</p><div class=\"mrow\"><div class=\"mb ptr to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">0x5020</div><span class=\"mn\">lista[0]</span><span class=\"mto\">↑ lista</span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">0x5030</div><span class=\"mn\">lista[1]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · le righe</p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x5020</span><div class=\"mv\">? ? ? ?</div><span class=\"mn\">riga 0</span><span class=\"mto\">↑ lista[0]</span></div><div class=\"mb hi to\"><span class=\"ma mono\">0x5030</span><div class=\"mv\">? ? ? ?</div><span class=\"mn\">riga 1</span><span class=\"mto\">↑ lista[1]</span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "lista",
+                      "v": "0x5000",
+                      "ptr": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · il vettore di puntatori, uno per riga",
+                  "cells": [
+                    {
+                      "a": "0x5000",
+                      "n": "lista[0]",
+                      "v": "0x5020",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x5008",
+                      "n": "lista[1]",
+                      "v": "0x5030",
+                      "ptr": true,
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · le righe",
+                  "cells": [
+                    {
+                      "a": "0x5020",
+                      "n": "riga 0",
+                      "v": "? ? ? ?"
+                    },
+                    {
+                      "a": "0x5030",
+                      "n": "riga 1",
+                      "v": "? ? ? ?",
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -84,7 +215,56 @@
               "riga 1": "? ? ? ?"
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · <code>main</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">lista</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · il vettore di puntatori, uno per riga</p><div class=\"mrow\"><div class=\"mb ptr to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">0x5020</div><span class=\"mn\">lista[0]</span><span class=\"mto\">↑ lista</span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">0x5030</div><span class=\"mn\">lista[1]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · le righe</p><div class=\"mrow\"><div class=\"mb hi to\"><span class=\"ma mono\">0x5020</span><div class=\"mv\">u n o \\0</div><span class=\"mn\">riga 0</span><span class=\"mto\">↑ lista[0]</span></div><div class=\"mb to\"><span class=\"ma mono\">0x5030</span><div class=\"mv\">? ? ? ?</div><span class=\"mn\">riga 1</span><span class=\"mto\">↑ lista[1]</span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "lista",
+                      "v": "0x5000",
+                      "ptr": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · il vettore di puntatori, uno per riga",
+                  "cells": [
+                    {
+                      "a": "0x5000",
+                      "n": "lista[0]",
+                      "v": "0x5020",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x5008",
+                      "n": "lista[1]",
+                      "v": "0x5030",
+                      "ptr": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · le righe",
+                  "cells": [
+                    {
+                      "a": "0x5020",
+                      "n": "riga 0",
+                      "v": "u n o \\0",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x5030",
+                      "n": "riga 1",
+                      "v": "? ? ? ?"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -98,7 +278,56 @@
               "riga 1": "d u e \\0"
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · <code>main</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">lista</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · il vettore di puntatori, uno per riga</p><div class=\"mrow\"><div class=\"mb ptr to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">0x5020</div><span class=\"mn\">lista[0]</span><span class=\"mto\">↑ lista</span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">0x5030</div><span class=\"mn\">lista[1]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · le righe</p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x5020</span><div class=\"mv\">u n o \\0</div><span class=\"mn\">riga 0</span><span class=\"mto\">↑ lista[0]</span></div><div class=\"mb hi to\"><span class=\"ma mono\">0x5030</span><div class=\"mv\">d u e \\0</div><span class=\"mn\">riga 1</span><span class=\"mto\">↑ lista[1]</span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "lista",
+                      "v": "0x5000",
+                      "ptr": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · il vettore di puntatori, uno per riga",
+                  "cells": [
+                    {
+                      "a": "0x5000",
+                      "n": "lista[0]",
+                      "v": "0x5020",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x5008",
+                      "n": "lista[1]",
+                      "v": "0x5030",
+                      "ptr": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · le righe",
+                  "cells": [
+                    {
+                      "a": "0x5020",
+                      "n": "riga 0",
+                      "v": "u n o \\0"
+                    },
+                    {
+                      "a": "0x5030",
+                      "n": "riga 1",
+                      "v": "d u e \\0",
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -111,7 +340,55 @@
               "riga 1": "d u e \\0"
             },
             "out": "uno due\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · <code>main</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">lista</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · il vettore di puntatori, uno per riga</p><div class=\"mrow\"><div class=\"mb ptr to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">0x5020</div><span class=\"mn\">lista[0]</span><span class=\"mto\">↑ lista</span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">0x5030</div><span class=\"mn\">lista[1]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · le righe</p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x5020</span><div class=\"mv\">u n o \\0</div><span class=\"mn\">riga 0</span><span class=\"mto\">↑ lista[0]</span></div><div class=\"mb to\"><span class=\"ma mono\">0x5030</span><div class=\"mv\">d u e \\0</div><span class=\"mn\">riga 1</span><span class=\"mto\">↑ lista[1]</span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "lista",
+                      "v": "0x5000",
+                      "ptr": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · il vettore di puntatori, uno per riga",
+                  "cells": [
+                    {
+                      "a": "0x5000",
+                      "n": "lista[0]",
+                      "v": "0x5020",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x5008",
+                      "n": "lista[1]",
+                      "v": "0x5030",
+                      "ptr": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · le righe",
+                  "cells": [
+                    {
+                      "a": "0x5020",
+                      "n": "riga 0",
+                      "v": "u n o \\0"
+                    },
+                    {
+                      "a": "0x5030",
+                      "n": "riga 1",
+                      "v": "d u e \\0"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -123,7 +400,50 @@
               "riga 1": "d u e \\0"
             },
             "out": "uno due\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · <code>main</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">lista</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · il vettore di puntatori, uno per riga</p><div class=\"mrow\"><div class=\"mb ptr to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">0x5020</div><span class=\"mn\">lista[0]</span><span class=\"mto\">↑ lista</span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">0x5030</div><span class=\"mn\">lista[1]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · le righe</p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x5030</span><div class=\"mv\">d u e \\0</div><span class=\"mn\">riga 1</span><span class=\"mto\">↑ lista[1]</span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "lista",
+                      "v": "0x5000",
+                      "ptr": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · il vettore di puntatori, uno per riga",
+                  "cells": [
+                    {
+                      "a": "0x5000",
+                      "n": "lista[0]",
+                      "v": "0x5020",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x5008",
+                      "n": "lista[1]",
+                      "v": "0x5030",
+                      "ptr": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · le righe",
+                  "cells": [
+                    {
+                      "a": "0x5030",
+                      "n": "riga 1",
+                      "v": "d u e \\0"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -134,7 +454,40 @@
               "lista[1]": "0x5030"
             },
             "out": "uno due\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · <code>main</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">lista</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · il vettore di puntatori, uno per riga</p><div class=\"mrow\"><div class=\"mb ptr to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">0x5020</div><span class=\"mn\">lista[0]</span><span class=\"mto\">↑ lista</span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">0x5030</div><span class=\"mn\">lista[1]</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "lista",
+                      "v": "0x5000",
+                      "ptr": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · il vettore di puntatori, uno per riga",
+                  "cells": [
+                    {
+                      "a": "0x5000",
+                      "n": "lista[0]",
+                      "v": "0x5020",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x5008",
+                      "n": "lista[1]",
+                      "v": "0x5030",
+                      "ptr": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 8,
@@ -143,7 +496,23 @@
               "lista": "0x5000"
             },
             "out": "uno due\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · <code>main</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">lista</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F00",
+                      "n": "lista",
+                      "v": "0x5000",
+                      "ptr": true
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       }
@@ -152,7 +521,6 @@
   },
   "check": {
     "intro": "<p>Un altro programma: una matrice di int, 3 righe da 5, chiesta con malloc. Ha un errore. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">int righe = 3;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"d1\" tabindex=\"0\">int **m = (int **) malloc(righe * sizeof(int *));</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"d2\" tabindex=\"0\">for (int i = 0; i &lt; righe; i++)</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"d3\" tabindex=\"0\">m[i] = (int *) malloc(5 * sizeof(int));</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"d4\" tabindex=\"0\">m[2][4] = 7;</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"d5\" tabindex=\"0\">free(m);</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"d6\" tabindex=\"0\">for (int i = 0; i &lt; righe; i++)</button></span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"d7\" tabindex=\"0\">free(m[i]);</button></span></div></div>",
     "parts": {
       "d1": {
         "name": "riga 2"
@@ -252,7 +620,42 @@
       "d7": "Dentro il ciclo: chiama <code>free(m[i])</code>."
     },
     "start": "<p style=\"margin:0\">Comincia dalla riga 2.</p>",
-    "done": "<p><b>Sai chiedere e restituire una matrice.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai chiedere e restituire una matrice.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica",
+      "lines": [
+        "int righe = 3;",
+        {
+          "t": "int **m = (int **) malloc(righe * sizeof(int *));",
+          "id": "d1"
+        },
+        {
+          "t": "for (int i = 0; i < righe; i++)",
+          "id": "d2"
+        },
+        {
+          "t": "    m[i] = (int *) malloc(5 * sizeof(int));",
+          "id": "d3"
+        },
+        {
+          "t": "m[2][4] = 7;",
+          "id": "d4"
+        },
+        {
+          "t": "free(m);",
+          "id": "d5"
+        },
+        {
+          "t": "for (int i = 0; i < righe; i++)",
+          "id": "d6"
+        },
+        {
+          "t": "    free(m[i]);",
+          "id": "d7"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, in <code>/lab/6_pointers</code>, ci sono <code>11_pointers.c</code> e <code>12_pointers.c</code>.</p>",

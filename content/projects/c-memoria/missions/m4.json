@@ -31,7 +31,32 @@
               "quanti": 3
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">3</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">—</div><span class=\"mn\">voti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7EFC</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F0C",
+                      "n": "quanti",
+                      "v": "3",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7F00",
+                      "n": "voti",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7EFC",
+                      "n": "i"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -50,7 +75,56 @@
               "[2]": "???"
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">3</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">voti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7EFC</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · la memoria chiesta con malloc (non ha un nome: ci arrivi con voti)</p><div class=\"mrow\"><div class=\"mb hi to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">???</div><span class=\"mn\">[0]</span><span class=\"mto\">↑ voti</span></div><div class=\"mb hi\"><span class=\"ma mono\">0x5004</span><div class=\"mv\">???</div><span class=\"mn\">[1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">???</div><span class=\"mn\">[2]</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F0C",
+                      "n": "quanti",
+                      "v": "3"
+                    },
+                    {
+                      "a": "0x7F00",
+                      "n": "voti",
+                      "v": "0x5000",
+                      "ptr": true,
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7EFC",
+                      "n": "i"
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · la memoria chiesta con malloc (non ha un nome: ci arrivi con voti)",
+                  "cells": [
+                    {
+                      "a": "0x5000",
+                      "n": "[0]",
+                      "v": "???",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x5004",
+                      "n": "[1]",
+                      "v": "???",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x5008",
+                      "n": "[2]",
+                      "v": "???",
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -63,7 +137,52 @@
               "[2]": "???"
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">3</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">voti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7EFC</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · la memoria chiesta con malloc (non ha un nome: ci arrivi con voti)</p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">???</div><span class=\"mn\">[0]</span><span class=\"mto\">↑ voti</span></div><div class=\"mb\"><span class=\"ma mono\">0x5004</span><div class=\"mv\">???</div><span class=\"mn\">[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">???</div><span class=\"mn\">[2]</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F0C",
+                      "n": "quanti",
+                      "v": "3"
+                    },
+                    {
+                      "a": "0x7F00",
+                      "n": "voti",
+                      "v": "0x5000",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7EFC",
+                      "n": "i"
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · la memoria chiesta con malloc (non ha un nome: ci arrivi con voti)",
+                  "cells": [
+                    {
+                      "a": "0x5000",
+                      "n": "[0]",
+                      "v": "???"
+                    },
+                    {
+                      "a": "0x5004",
+                      "n": "[1]",
+                      "v": "???"
+                    },
+                    {
+                      "a": "0x5008",
+                      "n": "[2]",
+                      "v": "???"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -81,7 +200,55 @@
               "i": 0
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">3</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">voti</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7EFC</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · la memoria chiesta con malloc (non ha un nome: ci arrivi con voti)</p><div class=\"mrow\"><div class=\"mb hi to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">6</div><span class=\"mn\">[0]</span><span class=\"mto\">↑ voti</span></div><div class=\"mb\"><span class=\"ma mono\">0x5004</span><div class=\"mv\">???</div><span class=\"mn\">[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">???</div><span class=\"mn\">[2]</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F0C",
+                      "n": "quanti",
+                      "v": "3"
+                    },
+                    {
+                      "a": "0x7F00",
+                      "n": "voti",
+                      "v": "0x5000",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7EFC",
+                      "n": "i",
+                      "v": "0",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · la memoria chiesta con malloc (non ha un nome: ci arrivi con voti)",
+                  "cells": [
+                    {
+                      "a": "0x5000",
+                      "n": "[0]",
+                      "v": "6",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x5004",
+                      "n": "[1]",
+                      "v": "???"
+                    },
+                    {
+                      "a": "0x5008",
+                      "n": "[2]",
+                      "v": "???"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -99,7 +266,55 @@
               "i": 1
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">3</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">voti</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7EFC</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · la memoria chiesta con malloc (non ha un nome: ci arrivi con voti)</p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">6</div><span class=\"mn\">[0]</span><span class=\"mto\">↑ voti</span></div><div class=\"mb hi\"><span class=\"ma mono\">0x5004</span><div class=\"mv\">7</div><span class=\"mn\">[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">???</div><span class=\"mn\">[2]</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F0C",
+                      "n": "quanti",
+                      "v": "3"
+                    },
+                    {
+                      "a": "0x7F00",
+                      "n": "voti",
+                      "v": "0x5000",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7EFC",
+                      "n": "i",
+                      "v": "1",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · la memoria chiesta con malloc (non ha un nome: ci arrivi con voti)",
+                  "cells": [
+                    {
+                      "a": "0x5000",
+                      "n": "[0]",
+                      "v": "6"
+                    },
+                    {
+                      "a": "0x5004",
+                      "n": "[1]",
+                      "v": "7",
+                      "hi": true
+                    },
+                    {
+                      "a": "0x5008",
+                      "n": "[2]",
+                      "v": "???"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -117,7 +332,55 @@
               "i": 2
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">3</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">voti</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7EFC</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · la memoria chiesta con malloc (non ha un nome: ci arrivi con voti)</p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">6</div><span class=\"mn\">[0]</span><span class=\"mto\">↑ voti</span></div><div class=\"mb\"><span class=\"ma mono\">0x5004</span><div class=\"mv\">7</div><span class=\"mn\">[1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">8</div><span class=\"mn\">[2]</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F0C",
+                      "n": "quanti",
+                      "v": "3"
+                    },
+                    {
+                      "a": "0x7F00",
+                      "n": "voti",
+                      "v": "0x5000",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7EFC",
+                      "n": "i",
+                      "v": "2",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · la memoria chiesta con malloc (non ha un nome: ci arrivi con voti)",
+                  "cells": [
+                    {
+                      "a": "0x5000",
+                      "n": "[0]",
+                      "v": "6"
+                    },
+                    {
+                      "a": "0x5004",
+                      "n": "[1]",
+                      "v": "7"
+                    },
+                    {
+                      "a": "0x5008",
+                      "n": "[2]",
+                      "v": "8",
+                      "hi": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -132,7 +395,54 @@
               "i": 3
             },
             "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">3</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">voti</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7EFC</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · la memoria chiesta con malloc (non ha un nome: ci arrivi con voti)</p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">6</div><span class=\"mn\">[0]</span><span class=\"mto\">↑ voti</span></div><div class=\"mb\"><span class=\"ma mono\">0x5004</span><div class=\"mv\">7</div><span class=\"mn\">[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">8</div><span class=\"mn\">[2]</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F0C",
+                      "n": "quanti",
+                      "v": "3"
+                    },
+                    {
+                      "a": "0x7F00",
+                      "n": "voti",
+                      "v": "0x5000",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7EFC",
+                      "n": "i",
+                      "v": "3",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · la memoria chiesta con malloc (non ha un nome: ci arrivi con voti)",
+                  "cells": [
+                    {
+                      "a": "0x5000",
+                      "n": "[0]",
+                      "v": "6"
+                    },
+                    {
+                      "a": "0x5004",
+                      "n": "[1]",
+                      "v": "7"
+                    },
+                    {
+                      "a": "0x5008",
+                      "n": "[2]",
+                      "v": "8"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -146,7 +456,53 @@
               "i": 3
             },
             "out": "6 7 8\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">3</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">voti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7EFC</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · la memoria chiesta con malloc (non ha un nome: ci arrivi con voti)</p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">6</div><span class=\"mn\">[0]</span><span class=\"mto\">↑ voti</span></div><div class=\"mb\"><span class=\"ma mono\">0x5004</span><div class=\"mv\">7</div><span class=\"mn\">[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">8</div><span class=\"mn\">[2]</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F0C",
+                      "n": "quanti",
+                      "v": "3"
+                    },
+                    {
+                      "a": "0x7F00",
+                      "n": "voti",
+                      "v": "0x5000",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7EFC",
+                      "n": "i",
+                      "v": "3"
+                    }
+                  ]
+                },
+                {
+                  "t": "Heap · la memoria chiesta con malloc (non ha un nome: ci arrivi con voti)",
+                  "cells": [
+                    {
+                      "a": "0x5000",
+                      "n": "[0]",
+                      "v": "6"
+                    },
+                    {
+                      "a": "0x5004",
+                      "n": "[1]",
+                      "v": "7"
+                    },
+                    {
+                      "a": "0x5008",
+                      "n": "[2]",
+                      "v": "8"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -157,7 +513,33 @@
               "i": 3
             },
             "out": "6 7 8\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">3</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">voti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7EFC</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F0C",
+                      "n": "quanti",
+                      "v": "3"
+                    },
+                    {
+                      "a": "0x7F00",
+                      "n": "voti",
+                      "v": "0x5000",
+                      "ptr": true
+                    },
+                    {
+                      "a": "0x7EFC",
+                      "n": "i",
+                      "v": "3"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 8,
@@ -169,7 +551,34 @@
               "i": 3
             },
             "out": "6 7 8\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">3</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">NULL</div><span class=\"mn\">voti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7EFC</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div></div>"
+            "view": {
+              "kind": "memZones",
+              "label": "La memoria: stack e heap",
+              "zones": [
+                {
+                  "t": "Stack · zona di <code>main</code>",
+                  "cells": [
+                    {
+                      "a": "0x7F0C",
+                      "n": "quanti",
+                      "v": "3"
+                    },
+                    {
+                      "a": "0x7F00",
+                      "n": "voti",
+                      "v": "NULL",
+                      "ptr": true,
+                      "hi": true
+                    },
+                    {
+                      "a": "0x7EFC",
+                      "n": "i",
+                      "v": "3"
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -183,8 +592,7 @@
             "v": {
               "quanti": 3
             },
-            "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">3</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">—</div><span class=\"mn\">voti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7EFC</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div></div>"
+            "out": ""
           },
           {
             "ln": 1,
@@ -194,8 +602,7 @@
               "quanti": 3,
               "voti": "NULL"
             },
-            "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">3</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">NULL</div><span class=\"mn\">voti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7EFC</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div></div>"
+            "out": ""
           },
           {
             "ln": 2,
@@ -204,8 +611,7 @@
               "quanti": 3,
               "voti": "NULL"
             },
-            "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">3</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">NULL</div><span class=\"mn\">voti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7EFC</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div></div>"
+            "out": ""
           },
           {
             "ln": 3,
@@ -214,17 +620,39 @@
               "quanti": 3,
               "voti": "NULL"
             },
-            "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">3</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">NULL</div><span class=\"mn\">voti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7EFC</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div></div>"
+            "out": ""
           }
-        ]
+        ],
+        "view": {
+          "kind": "memZones",
+          "label": "La memoria: stack e heap",
+          "zones": [
+            {
+              "t": "Stack · zona di <code>main</code>",
+              "cells": [
+                {
+                  "a": "0x7F0C",
+                  "n": "quanti"
+                },
+                {
+                  "a": "0x7F00",
+                  "n": "voti",
+                  "ptr": true
+                },
+                {
+                  "a": "0x7EFC",
+                  "n": "i"
+                }
+              ]
+            }
+          ]
+        }
       }
     ],
     "wide": true
   },
   "check": {
     "intro": "<p>Un altro programma, con un vettore di double chiesto con malloc. Ha due errori. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">int n = 4;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"m1\" tabindex=\"0\">double *t = (double *) malloc(n * sizeof(double));</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"m2\" tabindex=\"0\">if (t == NULL) return 1;</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"m3\" tabindex=\"0\">t[3] = 2.5;</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"m4\" tabindex=\"0\">free(t);</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"m5\" tabindex=\"0\">t[0] = 1.0;</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"m6\" tabindex=\"0\">free(t);</button></span></div></div>",
     "parts": {
       "m1": {
         "name": "riga 2"
@@ -318,7 +746,38 @@
       "m5": "Scrive 1.0 in <code>t[0]</code>.",
       "m6": "Chiama <code>free(t)</code>, di nuovo."
     },
-    "done": "<p><b>Sai chiedere e restituire memoria.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai chiedere e restituire memoria.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica",
+      "lines": [
+        "int n = 4;",
+        {
+          "t": "double *t = (double *) malloc(n * sizeof(double));",
+          "id": "m1"
+        },
+        {
+          "t": "if (t == NULL) return 1;",
+          "id": "m2"
+        },
+        {
+          "t": "t[3] = 2.5;",
+          "id": "m3"
+        },
+        {
+          "t": "free(t);",
+          "id": "m4"
+        },
+        {
+          "t": "t[0] = 1.0;",
+          "id": "m5"
+        },
+        {
+          "t": "free(t);",
+          "id": "m6"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, nella cartella <code>/lab/10_dynamic_memory</code>, c'è <code>0_malloc.c</code>.</p>",

@@ -33,7 +33,34 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Gli strati, dall'alto in basso\"><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🙂 <b style=\"display:inline\">Tu</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">📝 <b style=\"display:inline\">Programma di scrittura</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🪟 <b style=\"display:inline\">Sistema operativo</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🔌 <b style=\"display:inline\">Driver del disco</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">💽 <b style=\"display:inline\">Disco</b></span></div></div>"
+            "view": {
+              "kind": "layers",
+              "label": "Gli strati, dall'alto in basso",
+              "items": [
+                {
+                  "ic": "🙂",
+                  "t": "Tu",
+                  "hi": true
+                },
+                {
+                  "ic": "📝",
+                  "t": "Programma di scrittura",
+                  "hi": true
+                },
+                {
+                  "ic": "🪟",
+                  "t": "Sistema operativo"
+                },
+                {
+                  "ic": "🔌",
+                  "t": "Driver del disco"
+                },
+                {
+                  "ic": "💽",
+                  "t": "Disco"
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -46,7 +73,44 @@
               "msg": "Richiesta: «scrivi lettera.txt»"
             },
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Gli strati, dall'alto in basso\"><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🙂 <b style=\"display:inline\">Tu</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">📝 <b style=\"display:inline\">Programma di scrittura</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🪟 <b style=\"display:inline\">Sistema operativo</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🔌 <b style=\"display:inline\">Driver del disco</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">💽 <b style=\"display:inline\">Disco</b></span></div></div><p style=\"margin:6px 0\">Richiesta: «scrivi lettera.txt»</p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "layers",
+                  "label": "Gli strati, dall'alto in basso",
+                  "items": [
+                    {
+                      "ic": "🙂",
+                      "t": "Tu"
+                    },
+                    {
+                      "ic": "📝",
+                      "t": "Programma di scrittura",
+                      "hi": true
+                    },
+                    {
+                      "ic": "🪟",
+                      "t": "Sistema operativo",
+                      "hi": true
+                    },
+                    {
+                      "ic": "🔌",
+                      "t": "Driver del disco"
+                    },
+                    {
+                      "ic": "💽",
+                      "t": "Disco"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Richiesta: «scrivi lettera.txt»",
+                  "m": "6px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -58,7 +122,33 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Gli strati, dall'alto in basso\"><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🙂 <b style=\"display:inline\">Tu</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">📝 <b style=\"display:inline\">Programma di scrittura</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🪟 <b style=\"display:inline\">Sistema operativo</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🔌 <b style=\"display:inline\">Driver del disco</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">💽 <b style=\"display:inline\">Disco</b></span></div></div>"
+            "view": {
+              "kind": "layers",
+              "label": "Gli strati, dall'alto in basso",
+              "items": [
+                {
+                  "ic": "🙂",
+                  "t": "Tu"
+                },
+                {
+                  "ic": "📝",
+                  "t": "Programma di scrittura"
+                },
+                {
+                  "ic": "🪟",
+                  "t": "Sistema operativo",
+                  "hi": true
+                },
+                {
+                  "ic": "🔌",
+                  "t": "Driver del disco"
+                },
+                {
+                  "ic": "💽",
+                  "t": "Disco"
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -70,7 +160,33 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Gli strati, dall'alto in basso\"><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🙂 <b style=\"display:inline\">Tu</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">📝 <b style=\"display:inline\">Programma di scrittura</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🪟 <b style=\"display:inline\">Sistema operativo</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🔌 <b style=\"display:inline\">Driver del disco</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">💽 <b style=\"display:inline\">Disco</b></span></div></div>"
+            "view": {
+              "kind": "layers",
+              "label": "Gli strati, dall'alto in basso",
+              "items": [
+                {
+                  "ic": "🙂",
+                  "t": "Tu"
+                },
+                {
+                  "ic": "📝",
+                  "t": "Programma di scrittura"
+                },
+                {
+                  "ic": "🪟",
+                  "t": "Sistema operativo",
+                  "hi": true
+                },
+                {
+                  "ic": "🔌",
+                  "t": "Driver del disco"
+                },
+                {
+                  "ic": "💽",
+                  "t": "Disco"
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -83,7 +199,34 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Gli strati, dall'alto in basso\"><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🙂 <b style=\"display:inline\">Tu</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">📝 <b style=\"display:inline\">Programma di scrittura</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🪟 <b style=\"display:inline\">Sistema operativo</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🔌 <b style=\"display:inline\">Driver del disco</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">💽 <b style=\"display:inline\">Disco</b></span></div></div>"
+            "view": {
+              "kind": "layers",
+              "label": "Gli strati, dall'alto in basso",
+              "items": [
+                {
+                  "ic": "🙂",
+                  "t": "Tu"
+                },
+                {
+                  "ic": "📝",
+                  "t": "Programma di scrittura"
+                },
+                {
+                  "ic": "🪟",
+                  "t": "Sistema operativo",
+                  "hi": true
+                },
+                {
+                  "ic": "🔌",
+                  "t": "Driver del disco",
+                  "hi": true
+                },
+                {
+                  "ic": "💽",
+                  "t": "Disco"
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -96,7 +239,34 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Gli strati, dall'alto in basso\"><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🙂 <b style=\"display:inline\">Tu</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">📝 <b style=\"display:inline\">Programma di scrittura</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🪟 <b style=\"display:inline\">Sistema operativo</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🔌 <b style=\"display:inline\">Driver del disco</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">💽 <b style=\"display:inline\">Disco</b></span></div></div>"
+            "view": {
+              "kind": "layers",
+              "label": "Gli strati, dall'alto in basso",
+              "items": [
+                {
+                  "ic": "🙂",
+                  "t": "Tu"
+                },
+                {
+                  "ic": "📝",
+                  "t": "Programma di scrittura"
+                },
+                {
+                  "ic": "🪟",
+                  "t": "Sistema operativo"
+                },
+                {
+                  "ic": "🔌",
+                  "t": "Driver del disco",
+                  "hi": true
+                },
+                {
+                  "ic": "💽",
+                  "t": "Disco",
+                  "hi": true
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -110,7 +280,45 @@
               "msg": "Risposta: «fatto»"
             },
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Gli strati, dall'alto in basso\"><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🙂 <b style=\"display:inline\">Tu</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">📝 <b style=\"display:inline\">Programma di scrittura</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🪟 <b style=\"display:inline\">Sistema operativo</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🔌 <b style=\"display:inline\">Driver del disco</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">💽 <b style=\"display:inline\">Disco</b></span></div></div><p style=\"margin:6px 0\">Risposta: «fatto»</p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "layers",
+                  "label": "Gli strati, dall'alto in basso",
+                  "items": [
+                    {
+                      "ic": "🙂",
+                      "t": "Tu"
+                    },
+                    {
+                      "ic": "📝",
+                      "t": "Programma di scrittura"
+                    },
+                    {
+                      "ic": "🪟",
+                      "t": "Sistema operativo",
+                      "hi": true
+                    },
+                    {
+                      "ic": "🔌",
+                      "t": "Driver del disco",
+                      "hi": true
+                    },
+                    {
+                      "ic": "💽",
+                      "t": "Disco",
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Risposta: «fatto»",
+                  "m": "6px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -123,7 +331,34 @@
               "msg": ""
             },
             "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Gli strati, dall'alto in basso\"><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🙂 <b style=\"display:inline\">Tu</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">📝 <b style=\"display:inline\">Programma di scrittura</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🪟 <b style=\"display:inline\">Sistema operativo</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🔌 <b style=\"display:inline\">Driver del disco</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">💽 <b style=\"display:inline\">Disco</b></span></div></div>"
+            "view": {
+              "kind": "layers",
+              "label": "Gli strati, dall'alto in basso",
+              "items": [
+                {
+                  "ic": "🙂",
+                  "t": "Tu",
+                  "hi": true
+                },
+                {
+                  "ic": "📝",
+                  "t": "Programma di scrittura",
+                  "hi": true
+                },
+                {
+                  "ic": "🪟",
+                  "t": "Sistema operativo"
+                },
+                {
+                  "ic": "🔌",
+                  "t": "Driver del disco"
+                },
+                {
+                  "ic": "💽",
+                  "t": "Disco"
+                }
+              ]
+            }
           }
         ]
       }
@@ -133,7 +368,6 @@
   },
   "check": {
     "intro": "<p>In un gioco c'è un'esplosione, e dalle casse esce il suono. Clicca ogni cartellino e leggi cos'è. Poi la verifica.</p>",
-    "svg": "<div class=\"fpic\" role=\"group\" aria-label=\"Un gioco suona un'esplosione: gli strati\"><button class=\"fcard part\" data-p=\"gioco\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🎮</span><span class=\"nm tx\">Il gioco</span></button><button class=\"fcard part\" data-p=\"so\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🪟</span><span class=\"nm tx\">Il sistema operativo</span></button><button class=\"fcard part\" data-p=\"drv\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🔌</span><span class=\"nm tx\">Il driver audio</span></button><button class=\"fcard part\" data-p=\"scheda\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🎛️</span><span class=\"nm tx\">La scheda audio</span></button><button class=\"fcard part\" data-p=\"casse\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🔊</span><span class=\"nm tx\">Le casse</span></button><button class=\"fcard part\" data-p=\"tu\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🙂</span><span class=\"nm tx\">Tu</span></button></div>",
     "parts": {
       "gioco": {
         "name": "Il gioco"
@@ -226,7 +460,43 @@
     },
     "bar": false,
     "start": "<p style=\"margin:0\">Comincia dal gioco.</p>",
-    "done": "<p><b>Sai cosa fa il sistema operativo.</b> Sotto trovi la prova sul computer vero.</p>"
+    "done": "<p><b>Sai cosa fa il sistema operativo.</b> Sotto trovi la prova sul computer vero.</p>",
+    "drawing": {
+      "kind": "cards",
+      "label": "Un gioco suona un'esplosione: gli strati",
+      "items": [
+        {
+          "id": "gioco",
+          "ic": "🎮",
+          "t": "Il gioco"
+        },
+        {
+          "id": "so",
+          "ic": "🪟",
+          "t": "Il sistema operativo"
+        },
+        {
+          "id": "drv",
+          "ic": "🔌",
+          "t": "Il driver audio"
+        },
+        {
+          "id": "scheda",
+          "ic": "🎛️",
+          "t": "La scheda audio"
+        },
+        {
+          "id": "casse",
+          "ic": "🔊",
+          "t": "Le casse"
+        },
+        {
+          "id": "tu",
+          "ic": "🙂",
+          "t": "Tu"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>Sul computer con Windows.</p>",

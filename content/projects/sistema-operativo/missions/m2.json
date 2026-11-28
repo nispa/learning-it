@@ -45,7 +45,43 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Processo</th><th>Stato</th></tr><tr><td>Musica</td><td>—</td></tr><tr><td>Browser</td><td>—</td></tr><tr><td>Gioco</td><td>—</td></tr></table><p style=\"margin:4px 0\">Tempo passato: <b>0 millesimi di secondo</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Processo",
+                    "Stato"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "Musica",
+                        "—"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Browser",
+                        "—"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Gioco",
+                        "—"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Tempo passato: <b>0 millesimi di secondo</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -68,7 +104,43 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Processo</th><th>Stato</th></tr><tr><td>Musica</td><td>pronto</td></tr><tr><td>Browser</td><td>pronto</td></tr><tr><td>Gioco</td><td>pronto</td></tr></table><p style=\"margin:4px 0\">Tempo passato: <b>0 millesimi di secondo</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Processo",
+                    "Stato"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "Musica",
+                        "pronto"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Browser",
+                        "pronto"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Gioco",
+                        "pronto"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Tempo passato: <b>0 millesimi di secondo</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -91,7 +163,44 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Processo</th><th>Stato</th></tr><tr class=\"hi\"><td>Musica</td><td>in esecuzione</td></tr><tr><td>Browser</td><td>pronto</td></tr><tr><td>Gioco</td><td>pronto</td></tr></table><p style=\"margin:4px 0\">Tempo passato: <b>10 millesimi di secondo</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Processo",
+                    "Stato"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "Musica",
+                        "in esecuzione"
+                      ],
+                      "hi": true
+                    },
+                    {
+                      "cells": [
+                        "Browser",
+                        "pronto"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Gioco",
+                        "pronto"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Tempo passato: <b>10 millesimi di secondo</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -114,7 +223,44 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Processo</th><th>Stato</th></tr><tr><td>Musica</td><td>pronto</td></tr><tr class=\"hi\"><td>Browser</td><td>in esecuzione</td></tr><tr><td>Gioco</td><td>pronto</td></tr></table><p style=\"margin:4px 0\">Tempo passato: <b>20 millesimi di secondo</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Processo",
+                    "Stato"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "Musica",
+                        "pronto"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Browser",
+                        "in esecuzione"
+                      ],
+                      "hi": true
+                    },
+                    {
+                      "cells": [
+                        "Gioco",
+                        "pronto"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Tempo passato: <b>20 millesimi di secondo</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -137,7 +283,44 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Processo</th><th>Stato</th></tr><tr><td>Musica</td><td>pronto</td></tr><tr><td>Browser</td><td>pronto</td></tr><tr class=\"hi\"><td>Gioco</td><td>in esecuzione</td></tr></table><p style=\"margin:4px 0\">Tempo passato: <b>30 millesimi di secondo</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Processo",
+                    "Stato"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "Musica",
+                        "pronto"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Browser",
+                        "pronto"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Gioco",
+                        "in esecuzione"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Tempo passato: <b>30 millesimi di secondo</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -160,7 +343,44 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Processo</th><th>Stato</th></tr><tr class=\"hi\"><td>Musica</td><td>in esecuzione</td></tr><tr><td>Browser</td><td>pronto</td></tr><tr><td>Gioco</td><td>pronto</td></tr></table><p style=\"margin:4px 0\">Tempo passato: <b>40 millesimi di secondo</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Processo",
+                    "Stato"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "Musica",
+                        "in esecuzione"
+                      ],
+                      "hi": true
+                    },
+                    {
+                      "cells": [
+                        "Browser",
+                        "pronto"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Gioco",
+                        "pronto"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Tempo passato: <b>40 millesimi di secondo</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -183,7 +403,43 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Processo</th><th>Stato</th></tr><tr><td>Musica</td><td>pronto</td></tr><tr><td>Browser</td><td>in attesa</td></tr><tr><td>Gioco</td><td>pronto</td></tr></table><p style=\"margin:4px 0\">Tempo passato: <b>40 millesimi di secondo</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Processo",
+                    "Stato"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "Musica",
+                        "pronto"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Browser",
+                        "in attesa"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Gioco",
+                        "pronto"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Tempo passato: <b>40 millesimi di secondo</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -206,7 +462,44 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Processo</th><th>Stato</th></tr><tr><td>Musica</td><td>pronto</td></tr><tr><td>Browser</td><td>in attesa</td></tr><tr class=\"hi\"><td>Gioco</td><td>in esecuzione</td></tr></table><p style=\"margin:4px 0\">Tempo passato: <b>50 millesimi di secondo</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Processo",
+                    "Stato"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "Musica",
+                        "pronto"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Browser",
+                        "in attesa"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Gioco",
+                        "in esecuzione"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Tempo passato: <b>50 millesimi di secondo</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 8,
@@ -229,7 +522,44 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Processo</th><th>Stato</th></tr><tr><td>Musica</td><td>pronto</td></tr><tr><td>Browser</td><td>pronto</td></tr><tr class=\"hi\"><td>Gioco</td><td>in esecuzione</td></tr></table><p style=\"margin:4px 0\">Tempo passato: <b>50 millesimi di secondo</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Processo",
+                    "Stato"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "Musica",
+                        "pronto"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Browser",
+                        "pronto"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Gioco",
+                        "in esecuzione"
+                      ],
+                      "hi": true
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Tempo passato: <b>50 millesimi di secondo</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           },
           {
             "ln": 9,
@@ -256,7 +586,50 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Processo</th><th>Stato</th></tr><tr><td>Musica</td><td>pronto</td></tr><tr><td>Browser</td><td>pronto</td></tr><tr class=\"hi\"><td>Gioco</td><td>in esecuzione</td></tr><tr><td>Musica (seconda)</td><td>pronto</td></tr></table><p style=\"margin:4px 0\">Tempo passato: <b>50 millesimi di secondo</b></p>"
+            "view": {
+              "kind": "stack",
+              "views": [
+                {
+                  "kind": "table",
+                  "head": [
+                    "Processo",
+                    "Stato"
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        "Musica",
+                        "pronto"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Browser",
+                        "pronto"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "Gioco",
+                        "in esecuzione"
+                      ],
+                      "hi": true
+                    },
+                    {
+                      "cells": [
+                        "Musica (seconda)",
+                        "pronto"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "html": "Tempo passato: <b>50 millesimi di secondo</b>",
+                  "m": "4px 0"
+                }
+              ]
+            }
           }
         ]
       }
@@ -266,7 +639,6 @@
   },
   "check": {
     "intro": "<p>Programmi, processi e turni. Clicca ogni cartellino e leggi cos'è. Poi la verifica.</p>",
-    "svg": "<div class=\"fpic\" role=\"group\" aria-label=\"Programmi, processi e turni\"><button class=\"fcard part\" data-p=\"file\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">💾</span><span class=\"nm tx\">Il file Disegno.exe, sul disco</span></button><button class=\"fcard part\" data-p=\"due\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🖼️🖼️</span><span class=\"nm tx\">Disegno aperto due volte</span></button><button class=\"fcard part\" data-p=\"sch\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">⏱️</span><span class=\"nm tx\">Lo scheduler</span></button><button class=\"fcard part\" data-p=\"run\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">▶️</span><span class=\"nm tx\">Il processo che ha la CPU adesso</span></button><button class=\"fcard part\" data-p=\"wait\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">⏳</span><span class=\"nm tx\">Un processo che aspetta il disco</span></button><button class=\"fcard part\" data-p=\"ga\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">📋</span><span class=\"nm tx\">Gestione attività</span></button></div>",
     "parts": {
       "file": {
         "name": "Il file sul disco"
@@ -374,7 +746,43 @@
     },
     "bar": false,
     "start": "<p style=\"margin:0\">Comincia dal file sul disco.</p>",
-    "done": "<p><b>Sai cos'è un processo e come si divide la CPU.</b> Sotto trovi la prova sul computer vero.</p>"
+    "done": "<p><b>Sai cos'è un processo e come si divide la CPU.</b> Sotto trovi la prova sul computer vero.</p>",
+    "drawing": {
+      "kind": "cards",
+      "label": "Programmi, processi e turni",
+      "items": [
+        {
+          "id": "file",
+          "ic": "💾",
+          "t": "Il file Disegno.exe, sul disco"
+        },
+        {
+          "id": "due",
+          "ic": "🖼️🖼️",
+          "t": "Disegno aperto due volte"
+        },
+        {
+          "id": "sch",
+          "ic": "⏱️",
+          "t": "Lo scheduler"
+        },
+        {
+          "id": "run",
+          "ic": "▶️",
+          "t": "Il processo che ha la CPU adesso"
+        },
+        {
+          "id": "wait",
+          "ic": "⏳",
+          "t": "Un processo che aspetta il disco"
+        },
+        {
+          "id": "ga",
+          "ic": "📋",
+          "t": "Gestione attività"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>Sul computer con Windows, con la Gestione attività.</p>",

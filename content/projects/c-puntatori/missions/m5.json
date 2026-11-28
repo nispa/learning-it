@@ -35,8 +35,7 @@
               "t[1]": 20,
               "t[2]": 30
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">10</div><span class=\"mn\">t[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">20</div><span class=\"mn\">t[1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">30</div><span class=\"mn\">t[2]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">—</div><span class=\"mn\">p</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 1,
@@ -48,8 +47,7 @@
               "t[2]": 30,
               "p": "0x1000"
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb to\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">10</div><span class=\"mn\">t[0]</span><span class=\"mto\">↑ p</span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">20</div><span class=\"mn\">t[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">30</div><span class=\"mn\">t[2]</span><span class=\"mto\"></span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0x1000</div><span class=\"mn\">p</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 2,
@@ -60,8 +58,7 @@
               "t[2]": 30,
               "p": "0x1000"
             },
-            "out": "10\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb to\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">10</div><span class=\"mn\">t[0]</span><span class=\"mto\">↑ p</span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">20</div><span class=\"mn\">t[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">30</div><span class=\"mn\">t[2]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0x1000</div><span class=\"mn\">p</span><span class=\"mto\"></span></div></div>"
+            "out": "10\n"
           },
           {
             "ln": 3,
@@ -73,8 +70,7 @@
               "t[2]": 30,
               "p": "0x1004"
             },
-            "out": "10\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">10</div><span class=\"mn\">t[0]</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">20</div><span class=\"mn\">t[1]</span><span class=\"mto\">↑ p</span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">30</div><span class=\"mn\">t[2]</span><span class=\"mto\"></span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0x1004</div><span class=\"mn\">p</span><span class=\"mto\"></span></div></div>"
+            "out": "10\n"
           },
           {
             "ln": 4,
@@ -85,8 +81,7 @@
               "t[2]": 30,
               "p": "0x1004"
             },
-            "out": "10\n20\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">10</div><span class=\"mn\">t[0]</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">20</div><span class=\"mn\">t[1]</span><span class=\"mto\">↑ p</span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">30</div><span class=\"mn\">t[2]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0x1004</div><span class=\"mn\">p</span><span class=\"mto\"></span></div></div>"
+            "out": "10\n20\n"
           },
           {
             "ln": 5,
@@ -97,8 +92,7 @@
               "t[2]": 30,
               "p": "0x1004"
             },
-            "out": "10\n20\n30\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">10</div><span class=\"mn\">t[0]</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">20</div><span class=\"mn\">t[1]</span><span class=\"mto\">↑ p</span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">30</div><span class=\"mn\">t[2]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0x1004</div><span class=\"mn\">p</span><span class=\"mto\"></span></div></div>"
+            "out": "10\n20\n30\n"
           },
           {
             "ln": 6,
@@ -109,8 +103,7 @@
               "t[2]": 30,
               "p": "0x1004"
             },
-            "out": "10\n20\n30\n30\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">10</div><span class=\"mn\">t[0]</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">20</div><span class=\"mn\">t[1]</span><span class=\"mto\">↑ p</span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">30</div><span class=\"mn\">t[2]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0x1004</div><span class=\"mn\">p</span><span class=\"mto\"></span></div></div>"
+            "out": "10\n20\n30\n30\n"
           },
           {
             "ln": 7,
@@ -121,17 +114,37 @@
               "t[2]": 30,
               "p": "0x1004"
             },
-            "out": "10\n20\n30\n30\n1\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">10</div><span class=\"mn\">t[0]</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">20</div><span class=\"mn\">t[1]</span><span class=\"mto\">↑ p</span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">30</div><span class=\"mn\">t[2]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0x1004</div><span class=\"mn\">p</span><span class=\"mto\"></span></div></div>"
+            "out": "10\n20\n30\n30\n1\n"
           }
         ]
       }
     ],
-    "wide": true
+    "wide": true,
+    "view": {
+      "kind": "memBoxes",
+      "cells": [
+        {
+          "a": "0x1000",
+          "n": "t[0]"
+        },
+        {
+          "a": "0x1004",
+          "n": "t[1]"
+        },
+        {
+          "a": "0x1008",
+          "n": "t[2]"
+        },
+        {
+          "a": "0x1010",
+          "n": "p",
+          "ptr": true
+        }
+      ]
+    }
   },
   "check": {
     "intro": "<p>Un vettore di <code>double</code> (numeri con la virgola, come 1.5), <code>prezzi</code>: ogni elemento occupa 8 byte. Clicca ogni scatola e leggi dove comincia. Poi la verifica.</p>",
-    "svg": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria del vettore prezzi\"><div class=\"mb\"><span class=\"ma mono\">0x5000</span><button class=\"mv part\" data-p=\"d0\" tabindex=\"0\" aria-label=\"prezzi, valore 1.5\">1.5</button><span class=\"mn\">prezzi</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x5008</span><button class=\"mv part\" data-p=\"d1\" tabindex=\"0\" aria-label=\"prezzi, valore 2.0\">2.0</button><span class=\"mn\">prezzi</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x5010</span><button class=\"mv part\" data-p=\"d2\" tabindex=\"0\" aria-label=\"prezzi, valore 0.8\">0.8</button><span class=\"mn\">prezzi</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x5018</span><button class=\"mv part\" data-p=\"d3\" tabindex=\"0\" aria-label=\"prezzi, valore 3.2\">3.2</button><span class=\"mn\">prezzi</span><span class=\"mto\"></span></div><div class=\"mb out\"><span class=\"ma mono\">0x5020</span><button class=\"mv part\" data-p=\"d4\" tabindex=\"0\" aria-label=\"(altro), valore ?\">?</button><span class=\"mn\">(altro)</span><span class=\"mto\"></span></div></div>",
     "parts": {
       "d0": {
         "name": "la scatola 1"
@@ -217,7 +230,44 @@
       "d3": "Un elemento di <code>prezzi</code>: un double che vale 3.2. Un double occupa 8 byte: questo comincia da <code>0x5018</code>.",
       "d4": "Questa scatola viene subito dopo prezzi, ma <b>non è sua</b>."
     },
-    "done": "<p><b>Sai spostarti con un puntatore.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai spostarti con un puntatore.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "memBoxes",
+      "label": "La memoria del vettore prezzi",
+      "cells": [
+        {
+          "a": "0x5000",
+          "n": "prezzi",
+          "v": "1.5",
+          "id": "d0"
+        },
+        {
+          "a": "0x5008",
+          "n": "prezzi",
+          "v": "2.0",
+          "id": "d1"
+        },
+        {
+          "a": "0x5010",
+          "n": "prezzi",
+          "v": "0.8",
+          "id": "d2"
+        },
+        {
+          "a": "0x5018",
+          "n": "prezzi",
+          "v": "3.2",
+          "id": "d3"
+        },
+        {
+          "a": "0x5020",
+          "n": "(altro)",
+          "v": "?",
+          "id": "d4",
+          "out": true
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio ci sono <code>/lab/7_array/4_array.c</code> e, in <code>/lab/6_pointers</code>, <code>7_pointers.c</code>, <code>8_pointers.c</code> e <code>4_pointers.c</code>.</p>",

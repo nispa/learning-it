@@ -138,7 +138,6 @@
   },
   "check": {
     "intro": "<p>Un altro programma, con un vettore del C e un std::vector. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">#include &lt;vector&gt;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c2\" tabindex=\"0\">int conta(const std::vector&lt;int&gt; &amp;v) {</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    return v.size();</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">}</span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">int main() {</span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c6\" tabindex=\"0\">int a[3] = {1, 2, 3};</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c7\" tabindex=\"0\">std::vector&lt;int&gt; b = {1, 2, 3};</button></span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c8\" tabindex=\"0\">b.push_back(4);</button></span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c9\" tabindex=\"0\">int x = b.at(10);</button></span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c10\" tabindex=\"0\">int n = conta(b);</button></span></div><div class=\"ln\"><span class=\"no\">11</span><span class=\"tx\">}</span></div></div>",
     "parts": {
       "c2": {
         "name": "riga 2"
@@ -230,7 +229,42 @@
       "c10": "Chiama conta con b."
     },
     "start": "<p style=\"margin:0\">Comincia dalla riga 6.</p>",
-    "done": "<p><b>Sai usare std::vector.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai usare std::vector.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica",
+      "lines": [
+        "#include <vector>",
+        {
+          "t": "int conta(const std::vector<int> &v) {",
+          "id": "c2"
+        },
+        "    return v.size();",
+        "}",
+        "int main() {",
+        {
+          "t": "    int a[3] = {1, 2, 3};",
+          "id": "c6"
+        },
+        {
+          "t": "    std::vector<int> b = {1, 2, 3};",
+          "id": "c7"
+        },
+        {
+          "t": "    b.push_back(4);",
+          "id": "c8"
+        },
+        {
+          "t": "    int x = b.at(10);",
+          "id": "c9"
+        },
+        {
+          "t": "    int n = conta(b);",
+          "id": "c10"
+        },
+        "}"
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, nella tua cartella, un file <code>numeri.cpp</code>.</p>",

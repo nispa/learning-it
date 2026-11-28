@@ -1,9 +1,12 @@
 /* Seguire un programma riga per riga con «Avanti» (legacy/src/components/code-trace.js, regola 11 di AGENTS.md):
    la riga che il computer sta eseguendo, le variabili in memoria (o la memoria disegnata dal passo), quello che il
-   programma ha stampato, una frase per passo. Non è un interprete: i passi sono dati scritti dalla conversione. */
+   programma ha stampato, una frase per passo. Non è un interprete: i passi sono dati scritti dalla conversione, e il
+   disegno della memoria è una vista (src/views/) con i valori del passo. */
 import { useEffect, useState } from 'react';
 import { rows, runLabel, type CodeLine } from '../engine/trace';
+import { stepView } from '../engine/views';
 import type { TraceMission } from '../model/schema';
+import { View } from '../views/View';
 
 type Trace = NonNullable<TraceMission['trace']>;
 
@@ -17,7 +20,7 @@ export function CodeTrace({ trace, ended, onEnd }: {
   const run = runs[ri], steps = run.steps, st = steps[si];
   const code: CodeLine[] = run.code ?? trace.code;
   useEffect(() => { if (si === steps.length - 1) onEnd(ri); }, [ri, si, steps.length]); // eslint-disable-line react-hooks/exhaustive-deps
-  const ml = <span className="zt">{trace.memLabel || 'Memoria'}</span>;
+  const ml = <span className="zt">{trace.memLabel || 'Memoria'}</span>, view = stepView(trace, run, st);
 
   return <>
     {many && <div className="row ctruns" role="group" aria-label="Come avviare il programma">{runs.map((r, i) =>
@@ -29,7 +32,7 @@ export function CodeTrace({ trace, ended, onEnd }: {
         f => <div key={f} className="fname">{f}</div>)}</div>
       <div>
         <div className="zone ctvars" role="group" aria-label="Variabili in memoria">
-          {st.mem !== undefined ? <>{ml}<span style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: st.mem }} /></>
+          {view ? <>{ml}<View view={view} /></>
             : <>{ml}<br />{(trace.vars ?? []).map(n => <div key={n} className={`boxv l${st.hi === n ? ' ref' : ''}`}>
               <div className="bx">{st.v[n] === undefined ? '—' : String(st.v[n])}</div><div className="nm">{n}</div></div>)}</>}
         </div>

@@ -31,7 +31,14 @@
               "rows": []
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Cosa",
+                "Quanto"
+              ],
+              "rows": []
+            }
           },
           {
             "ln": 1,
@@ -45,7 +52,22 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr><tr class=\"hi\"><td>Letture al secondo</td><td>44.100</td></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Cosa",
+                "Quanto"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "Letture al secondo",
+                    "44.100"
+                  ],
+                  "hi": true
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -63,7 +85,28 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr><tr><td>Letture al secondo</td><td>44.100</td></tr><tr class=\"hi\"><td>Bit per lettura</td><td>16</td></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Cosa",
+                "Quanto"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "Letture al secondo",
+                    "44.100"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Bit per lettura",
+                    "16"
+                  ],
+                  "hi": true
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -85,7 +128,34 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr><tr><td>Letture al secondo</td><td>44.100</td></tr><tr><td>Bit per lettura</td><td>16</td></tr><tr class=\"hi\"><td>Canali</td><td>2</td></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Cosa",
+                "Quanto"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "Letture al secondo",
+                    "44.100"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Bit per lettura",
+                    "16"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Canali",
+                    "2"
+                  ],
+                  "hi": true
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -111,7 +181,40 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr><tr><td>Letture al secondo</td><td>44.100</td></tr><tr><td>Bit per lettura</td><td>16</td></tr><tr><td>Canali</td><td>2</td></tr><tr class=\"hi\"><td>1 secondo</td><td>1.411.200 bit = 176.400 byte</td></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Cosa",
+                "Quanto"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "Letture al secondo",
+                    "44.100"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Bit per lettura",
+                    "16"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Canali",
+                    "2"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 secondo",
+                    "1.411.200 bit = 176.400 byte"
+                  ],
+                  "hi": true
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -141,7 +244,46 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr><tr><td>Letture al secondo</td><td>44.100</td></tr><tr><td>Bit per lettura</td><td>16</td></tr><tr><td>Canali</td><td>2</td></tr><tr><td>1 secondo</td><td>1.411.200 bit = 176.400 byte</td></tr><tr class=\"hi\"><td>1 minuto di CD</td><td>10.584.000 byte (circa 10 MB)</td></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Cosa",
+                "Quanto"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "Letture al secondo",
+                    "44.100"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Bit per lettura",
+                    "16"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Canali",
+                    "2"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 secondo",
+                    "1.411.200 bit = 176.400 byte"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 minuto di CD",
+                    "10.584.000 byte (circa 10 MB)"
+                  ],
+                  "hi": true
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -175,7 +317,52 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr><tr><td>Letture al secondo</td><td>44.100</td></tr><tr><td>Bit per lettura</td><td>16</td></tr><tr><td>Canali</td><td>2</td></tr><tr><td>1 secondo</td><td>1.411.200 bit = 176.400 byte</td></tr><tr><td>1 minuto di CD</td><td>10.584.000 byte (circa 10 MB)</td></tr><tr class=\"hi\"><td>1 minuto di MP3</td><td>circa 1 MB</td></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Cosa",
+                "Quanto"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "Letture al secondo",
+                    "44.100"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Bit per lettura",
+                    "16"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Canali",
+                    "2"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 secondo",
+                    "1.411.200 bit = 176.400 byte"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 minuto di CD",
+                    "10.584.000 byte (circa 10 MB)"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 minuto di MP3",
+                    "circa 1 MB"
+                  ],
+                  "hi": true
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -213,7 +400,58 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr><tr><td>Letture al secondo</td><td>44.100</td></tr><tr><td>Bit per lettura</td><td>16</td></tr><tr><td>Canali</td><td>2</td></tr><tr><td>1 secondo</td><td>1.411.200 bit = 176.400 byte</td></tr><tr><td>1 minuto di CD</td><td>10.584.000 byte (circa 10 MB)</td></tr><tr><td>1 minuto di MP3</td><td>circa 1 MB</td></tr><tr class=\"hi\"><td>1 ora di MIDI</td><td>circa 500 KB</td></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Cosa",
+                "Quanto"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "Letture al secondo",
+                    "44.100"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Bit per lettura",
+                    "16"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Canali",
+                    "2"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 secondo",
+                    "1.411.200 bit = 176.400 byte"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 minuto di CD",
+                    "10.584.000 byte (circa 10 MB)"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 minuto di MP3",
+                    "circa 1 MB"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 ora di MIDI",
+                    "circa 500 KB"
+                  ],
+                  "hi": true
+                }
+              ]
+            }
           },
           {
             "ln": 8,
@@ -255,7 +493,64 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr><tr><td>Letture al secondo</td><td>44.100</td></tr><tr><td>Bit per lettura</td><td>16</td></tr><tr><td>Canali</td><td>2</td></tr><tr><td>1 secondo</td><td>1.411.200 bit = 176.400 byte</td></tr><tr><td>1 minuto di CD</td><td>10.584.000 byte (circa 10 MB)</td></tr><tr><td>1 minuto di MP3</td><td>circa 1 MB</td></tr><tr><td>1 ora di MIDI</td><td>circa 500 KB</td></tr><tr class=\"hi\"><td>Immagini al secondo</td><td>24</td></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Cosa",
+                "Quanto"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "Letture al secondo",
+                    "44.100"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Bit per lettura",
+                    "16"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Canali",
+                    "2"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 secondo",
+                    "1.411.200 bit = 176.400 byte"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 minuto di CD",
+                    "10.584.000 byte (circa 10 MB)"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 minuto di MP3",
+                    "circa 1 MB"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 ora di MIDI",
+                    "circa 500 KB"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Immagini al secondo",
+                    "24"
+                  ],
+                  "hi": true
+                }
+              ]
+            }
           },
           {
             "ln": 9,
@@ -301,7 +596,70 @@
               ]
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr><tr><td>Letture al secondo</td><td>44.100</td></tr><tr><td>Bit per lettura</td><td>16</td></tr><tr><td>Canali</td><td>2</td></tr><tr><td>1 secondo</td><td>1.411.200 bit = 176.400 byte</td></tr><tr><td>1 minuto di CD</td><td>10.584.000 byte (circa 10 MB)</td></tr><tr><td>1 minuto di MP3</td><td>circa 1 MB</td></tr><tr><td>1 ora di MIDI</td><td>circa 500 KB</td></tr><tr><td>Immagini al secondo</td><td>24</td></tr><tr class=\"hi\"><td>1 secondo di video HD</td><td>149.299.200 byte (circa 150 MB)</td></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Cosa",
+                "Quanto"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "Letture al secondo",
+                    "44.100"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Bit per lettura",
+                    "16"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Canali",
+                    "2"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 secondo",
+                    "1.411.200 bit = 176.400 byte"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 minuto di CD",
+                    "10.584.000 byte (circa 10 MB)"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 minuto di MP3",
+                    "circa 1 MB"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 ora di MIDI",
+                    "circa 500 KB"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Immagini al secondo",
+                    "24"
+                  ]
+                },
+                {
+                  "cells": [
+                    "1 secondo di video HD",
+                    "149.299.200 byte (circa 150 MB)"
+                  ],
+                  "hi": true
+                }
+              ]
+            }
           }
         ]
       }
@@ -312,7 +670,6 @@
   },
   "check": {
     "intro": "<p>Formati e misure dell'audio e del video. Clicca ogni cartellino e leggi cos'è. Poi la verifica.</p>",
-    "svg": "<div class=\"fpic\" role=\"group\" aria-label=\"Formati e parole dell'audio e del video\"><button class=\"fcard part\" data-p=\"wav\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">💿</span><span class=\"nm tx\">WAV (CD audio)</span></button><button class=\"fcard part\" data-p=\"mp3\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🎧</span><span class=\"nm tx\">MP3</span></button><button class=\"fcard part\" data-p=\"midi\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🎹</span><span class=\"nm tx\">MIDI</span></button><button class=\"fcard part\" data-p=\"fc\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">〰️</span><span class=\"nm tx\">Frequenza di campionamento</span></button><button class=\"fcard part\" data-p=\"q\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">📶</span><span class=\"nm tx\">Bit di quantizzazione</span></button><button class=\"fcard part\" data-p=\"fps\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🎞️</span><span class=\"nm tx\">Framerate</span></button></div>",
     "parts": {
       "wav": {
         "name": "WAV"
@@ -405,7 +762,43 @@
     },
     "bar": false,
     "start": "<p style=\"margin:0\">Comincia dai formati.</p>",
-    "done": "<p><b>Sai come suoni e video diventano bit.</b> Sotto trovi la prova sul computer vero. Hai finito il percorso.</p>"
+    "done": "<p><b>Sai come suoni e video diventano bit.</b> Sotto trovi la prova sul computer vero. Hai finito il percorso.</p>",
+    "drawing": {
+      "kind": "cards",
+      "label": "Formati e parole dell'audio e del video",
+      "items": [
+        {
+          "id": "wav",
+          "ic": "💿",
+          "t": "WAV (CD audio)"
+        },
+        {
+          "id": "mp3",
+          "ic": "🎧",
+          "t": "MP3"
+        },
+        {
+          "id": "midi",
+          "ic": "🎹",
+          "t": "MIDI"
+        },
+        {
+          "id": "fc",
+          "ic": "〰️",
+          "t": "Frequenza di campionamento"
+        },
+        {
+          "id": "q",
+          "ic": "📶",
+          "t": "Bit di quantizzazione"
+        },
+        {
+          "id": "fps",
+          "ic": "🎞️",
+          "t": "Framerate"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>Sul computer, con un file audio e un video.</p>",

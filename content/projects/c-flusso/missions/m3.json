@@ -230,7 +230,6 @@
   },
   "check": {
     "intro": "<p>Un altro switch, per scegliere il livello di un gioco. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Lo switch dei livelli\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">int livello; // il valore cambia in ogni domanda</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">switch (livello) {</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    case 1:</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">        <button class=\"lnbtn part\" data-p=\"p1\" tabindex=\"0\">printf(\"Facile\\n\");</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">        <button class=\"lnbtn part\" data-p=\"b1\" tabindex=\"0\">break;</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    case 2:</span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">        <button class=\"lnbtn part\" data-p=\"p2\" tabindex=\"0\">printf(\"Medio\\n\");</button></span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">    case 3:</span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\">        <button class=\"lnbtn part\" data-p=\"p3\" tabindex=\"0\">printf(\"Difficile\\n\");</button></span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\">        <button class=\"lnbtn part\" data-p=\"b3\" tabindex=\"0\">break;</button></span></div><div class=\"ln\"><span class=\"no\">11</span><span class=\"tx\">    default:</span></div><div class=\"ln\"><span class=\"no\">12</span><span class=\"tx\">        <button class=\"lnbtn part\" data-p=\"pd\" tabindex=\"0\">printf(\"Livello sconosciuto\\n\");</button></span></div><div class=\"ln\"><span class=\"no\">13</span><span class=\"tx\">}</span></div></div>",
     "parts": {
       "p1": {
         "name": "riga 4"
@@ -324,7 +323,44 @@
       "b3": "<code>break</code>: esce dallo switch dopo «Difficile».",
       "pd": "Stampa «Livello sconosciuto»: è la strada di <code>default</code>, per ogni valore che non ha un suo case."
     },
-    "done": "<p><b>Sai seguire uno switch.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai seguire uno switch.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Lo switch dei livelli",
+      "lines": [
+        "int livello; // il valore cambia in ogni domanda",
+        "switch (livello) {",
+        "    case 1:",
+        {
+          "t": "        printf(\"Facile\\n\");",
+          "id": "p1"
+        },
+        {
+          "t": "        break;",
+          "id": "b1"
+        },
+        "    case 2:",
+        {
+          "t": "        printf(\"Medio\\n\");",
+          "id": "p2"
+        },
+        "    case 3:",
+        {
+          "t": "        printf(\"Difficile\\n\");",
+          "id": "p3"
+        },
+        {
+          "t": "        break;",
+          "id": "b3"
+        },
+        "    default:",
+        {
+          "t": "        printf(\"Livello sconosciuto\\n\");",
+          "id": "pd"
+        },
+        "}"
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, nella cartella <code>/lab/5_control_statements</code>, c'è <code>switch.c</code>. Chiede una lettera: scrivila e premi Invio.</p>",

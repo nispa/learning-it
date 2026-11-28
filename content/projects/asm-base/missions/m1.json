@@ -26,8 +26,7 @@
             "ln": -1,
             "t": "All'inizio i registri hanno dentro quello che c'era prima: valori che non conosci (<code>??</code>). Ogni riga è un byte, in esadecimale (<a href=\"?progetto=c-dati#m1\">Dati e operatori, Missione 1</a>): a sinistra il più significativo.",
             "v": {},
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax e rbx, byte per byte\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div></div>"
+            "out": ""
           },
           {
             "ln": 0,
@@ -36,8 +35,7 @@
             "v": {
               "rbx": "0"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax e rbx, byte per byte\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: 00 00 00 00 00 00 00 00\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RBX</span></div></div></div>"
+            "out": ""
           },
           {
             "ln": 1,
@@ -47,8 +45,7 @@
               "rbx": "0",
               "rax": "41394"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax e rbx, byte per byte\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 A1 B2\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">A1</span><span class=\"rb hi\">B2</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RAX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span></div></div></div>"
+            "out": ""
           },
           {
             "ln": 2,
@@ -58,8 +55,7 @@
               "rbx": "41394",
               "rax": "41394"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax e rbx, byte per byte\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 A1 B2\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">A1</span><span class=\"rb\">B2</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: 00 00 00 00 00 00 A1 B2\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">A1</span><span class=\"rb hi\">B2</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RBX</span></div></div></div>"
+            "out": ""
           },
           {
             "ln": 3,
@@ -69,8 +65,7 @@
               "rbx": "41471",
               "rax": "41394"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax e rbx, byte per byte\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 A1 B2\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">A1</span><span class=\"rb\">B2</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: 00 00 00 00 00 00 A1 FF\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">A1</span><span class=\"rb hi\">FF</span><span class=\"rtag\" style=\"grid-column:8 / span 1\">BL</span></div></div></div>"
+            "out": ""
           },
           {
             "ln": 4,
@@ -80,8 +75,7 @@
               "rbx": "45823",
               "rax": "41394"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax e rbx, byte per byte\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 A1 B2\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">A1</span><span class=\"rb\">B2</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: 00 00 00 00 00 00 B2 FF\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb hi\">B2</span><span class=\"rb\">FF</span><span class=\"rtag\" style=\"grid-column:7 / span 1\">BH</span></div></div></div>"
+            "out": ""
           },
           {
             "ln": 5,
@@ -91,8 +85,7 @@
               "rbx": "45823",
               "rax": "18446744073709551615"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax e rbx, byte per byte\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: FF FF FF FF FF FF FF FF\"><span class=\"rb hi\">FF</span><span class=\"rb hi\">FF</span><span class=\"rb hi\">FF</span><span class=\"rb hi\">FF</span><span class=\"rb hi\">FF</span><span class=\"rb hi\">FF</span><span class=\"rb hi\">FF</span><span class=\"rb hi\">FF</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RAX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: 00 00 00 00 00 00 B2 FF\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">B2</span><span class=\"rb\">FF</span></div></div></div>"
+            "out": ""
           },
           {
             "ln": 6,
@@ -102,8 +95,7 @@
               "rbx": "45823",
               "rax": "18446744073709486085"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax e rbx, byte per byte\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: FF FF FF FF FF FF 00 05\"><span class=\"rb\">FF</span><span class=\"rb\">FF</span><span class=\"rb\">FF</span><span class=\"rb\">FF</span><span class=\"rb\">FF</span><span class=\"rb\">FF</span><span class=\"rb hi\">00</span><span class=\"rb hi\">05</span><span class=\"rtag\" style=\"grid-column:7 / span 2\">AX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: 00 00 00 00 00 00 B2 FF\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">B2</span><span class=\"rb\">FF</span></div></div></div>"
+            "out": ""
           },
           {
             "ln": 7,
@@ -113,18 +105,28 @@
               "rbx": "45823",
               "rax": "5"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax e rbx, byte per byte\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 05\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">05</span><span class=\"rtag\" style=\"grid-column:5 / span 4\">EAX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: 00 00 00 00 00 00 B2 FF\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">B2</span><span class=\"rb\">FF</span></div></div></div>"
+            "out": ""
           }
         ]
       }
     ],
     "out": false,
-    "memLabel": "I registri"
+    "memLabel": "I registri",
+    "view": {
+      "kind": "regBoxes",
+      "label": "I registri rax e rbx, byte per byte",
+      "regs": [
+        {
+          "n": "rax"
+        },
+        {
+          "n": "rbx"
+        }
+      ]
+    }
   },
   "check": {
     "intro": "<p>Il registro <code>rdx</code> vale 12345678 (esadecimale). Sotto i byte ci sono i nomi delle sue parti: cliccali e leggi quali byte prendono. Poi la verifica.</p>",
-    "svg": "<div class=\"regs rcheck\" role=\"group\" aria-label=\"Il registro RDX: 00 00 00 00 12 34 56 78, con i nomi delle sue parti\">\n  <div class=\"rrow\"><span class=\"rn mono\">RDX</span><div class=\"rbs\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">12</span><span class=\"rb\">34</span><span class=\"rb\">56</span><span class=\"rb\">78</span>\n  <button class=\"rpart part\" data-p=\"rdx\" tabindex=\"0\" style=\"grid-column:1 / span 8;grid-row:2\">RDX</button><button class=\"rpart part\" data-p=\"edx\" tabindex=\"0\" style=\"grid-column:5 / span 4;grid-row:3\">EDX</button><button class=\"rpart part\" data-p=\"dx\" tabindex=\"0\" style=\"grid-column:7 / span 2;grid-row:4\">DX</button><button class=\"rpart part\" data-p=\"dh\" tabindex=\"0\" style=\"grid-column:7 / span 1;grid-row:5\">DH</button><button class=\"rpart part\" data-p=\"dl\" tabindex=\"0\" style=\"grid-column:8 / span 1;grid-row:5\">DL</button></div></div></div>",
     "parts": {
       "rdx": {
         "name": "RDX"
@@ -208,7 +210,35 @@
       "dl": "L'ultimo byte: 78."
     },
     "start": "<p style=\"margin:0\">Comincia da RDX, il nome più lungo.</p>",
-    "done": "<p><b>Sai leggere i registri e le loro parti.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai leggere i registri e le loro parti.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "regParts",
+      "label": "Il registro RDX: 00 00 00 00 12 34 56 78, con i nomi delle sue parti",
+      "reg": "rdx",
+      "v": "305419896",
+      "parts": [
+        {
+          "id": "rdx",
+          "row": 2
+        },
+        {
+          "id": "edx",
+          "row": 3
+        },
+        {
+          "id": "dx",
+          "row": 4
+        },
+        {
+          "id": "dh",
+          "row": 5
+        },
+        {
+          "id": "dl",
+          "row": 5
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>Nella macchina del corso, con GDB (<a href=\"?progetto=c-moduli#m4\">Programmi in più file, Missione 4</a>) e un programma C qualsiasi, compilato con <code>-g</code>.</p>",

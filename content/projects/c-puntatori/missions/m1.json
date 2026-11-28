@@ -28,8 +28,7 @@
             "v": {
               "voto": 8
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">8</div><span class=\"mn\">voto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">—</div><span class=\"mn\">anni</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">pv</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 1,
@@ -39,8 +38,7 @@
               "voto": 8,
               "anni": 15
             },
-            "out": "",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">8</div><span class=\"mn\">voto</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">15</div><span class=\"mn\">anni</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">pv</span><span class=\"mto\"></span></div></div>"
+            "out": ""
           },
           {
             "ln": 2,
@@ -49,8 +47,7 @@
               "voto": 8,
               "anni": 15
             },
-            "out": "&voto = 0x1000\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">8</div><span class=\"mn\">voto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">15</div><span class=\"mn\">anni</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">pv</span><span class=\"mto\"></span></div></div>"
+            "out": "&voto = 0x1000\n"
           },
           {
             "ln": 3,
@@ -59,8 +56,7 @@
               "voto": 8,
               "anni": 15
             },
-            "out": "&voto = 0x1000\n&anni = 0x1004\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">8</div><span class=\"mn\">voto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">15</div><span class=\"mn\">anni</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">pv</span><span class=\"mto\"></span></div></div>"
+            "out": "&voto = 0x1000\n&anni = 0x1004\n"
           },
           {
             "ln": 4,
@@ -71,8 +67,7 @@
               "anni": 15,
               "pv": "???"
             },
-            "out": "&voto = 0x1000\n&anni = 0x1004\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">8</div><span class=\"mn\">voto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">15</div><span class=\"mn\">anni</span><span class=\"mto\"></span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">???</div><span class=\"mn\">pv</span><span class=\"mto\"></span></div></div>"
+            "out": "&voto = 0x1000\n&anni = 0x1004\n"
           },
           {
             "ln": 5,
@@ -83,8 +78,7 @@
               "anni": 15,
               "pv": "0x1000"
             },
-            "out": "&voto = 0x1000\n&anni = 0x1004\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb to\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">8</div><span class=\"mn\">voto</span><span class=\"mto\">↑ pv</span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">15</div><span class=\"mn\">anni</span><span class=\"mto\"></span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x1000</div><span class=\"mn\">pv</span><span class=\"mto\"></span></div></div>"
+            "out": "&voto = 0x1000\n&anni = 0x1004\n"
           },
           {
             "ln": 6,
@@ -94,16 +88,32 @@
               "anni": 15,
               "pv": "0x1000"
             },
-            "out": "&voto = 0x1000\n&anni = 0x1004\npv = 0x1000\n",
-            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb to\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">8</div><span class=\"mn\">voto</span><span class=\"mto\">↑ pv</span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">15</div><span class=\"mn\">anni</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x1000</div><span class=\"mn\">pv</span><span class=\"mto\"></span></div></div>"
+            "out": "&voto = 0x1000\n&anni = 0x1004\npv = 0x1000\n"
           }
         ]
       }
-    ]
+    ],
+    "view": {
+      "kind": "memBoxes",
+      "cells": [
+        {
+          "a": "0x1000",
+          "n": "voto"
+        },
+        {
+          "a": "0x1004",
+          "n": "anni"
+        },
+        {
+          "a": "0x1008",
+          "n": "pv",
+          "ptr": true
+        }
+      ]
+    }
   },
   "check": {
     "intro": "<p>Un altro programma:</p><div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">int passi = 300;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">char lettera = 'K';</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">int *pp = &amp;passi;</span></div></div><p>Qui sotto c'è la sua memoria. Clicca ogni scatola e leggi cosa contiene. Poi la verifica.</p>",
-    "svg": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria del programma della verifica\"><div class=\"mb ptr\"><span class=\"ma mono\">0x2000</span><button class=\"mv part\" data-p=\"pp\" tabindex=\"0\" aria-label=\"pp, valore 0x2008\">0x2008</button><span class=\"mn\">pp</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x2008</span><button class=\"mv part\" data-p=\"passi\" tabindex=\"0\" aria-label=\"passi, valore 300\">300</button><span class=\"mn\">passi</span><span class=\"mto\">↑ pp</span></div><div class=\"mb\"><span class=\"ma mono\">0x200C</span><button class=\"mv part\" data-p=\"lettera\" tabindex=\"0\" aria-label=\"lettera, valore 'K'\">'K'</button><span class=\"mn\">lettera</span><span class=\"mto\"></span></div></div>",
     "parts": {
       "pp": {
         "name": "pp"
@@ -174,7 +184,32 @@
       "lettera": "Un <code>char</code> che vale <code>'K'</code>. Occupa una cella sola, all'indirizzo <code>0x200C</code>."
     },
     "hide": "noarrow",
-    "done": "<p><b>Sai cos'è un puntatore.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai cos'è un puntatore.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "memBoxes",
+      "label": "La memoria del programma della verifica",
+      "cells": [
+        {
+          "a": "0x2000",
+          "n": "pp",
+          "v": "0x2008",
+          "id": "pp",
+          "ptr": true
+        },
+        {
+          "a": "0x2008",
+          "n": "passi",
+          "v": "300",
+          "id": "passi"
+        },
+        {
+          "a": "0x200C",
+          "n": "lettera",
+          "v": "'K'",
+          "id": "lettera"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, nella cartella <code>/lab/6_pointers</code>, c'è <code>0_pointers.c</code>.</p>",

@@ -41,8 +41,7 @@
               "fhi": [],
               "rax": "0"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 00\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RAX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 1,
@@ -59,8 +58,7 @@
               "rax": "0",
               "rcx": "3"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 03\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">03</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RCX</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 2,
@@ -76,8 +74,7 @@
               "rax": "0",
               "rcx": "3"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 03\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">03</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 3,
@@ -94,8 +91,7 @@
               "rax": "3",
               "rcx": "3"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 03\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">03</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RAX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 03\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">03</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 4,
@@ -112,8 +108,7 @@
               "rax": "3",
               "rcx": "2"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 03\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">03</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 02\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">02</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RCX</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 5,
@@ -129,8 +124,7 @@
               "rax": "3",
               "rcx": "2"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 03\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">03</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 02\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">02</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 3,
@@ -147,8 +141,7 @@
               "rax": "5",
               "rcx": "2"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 05\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">05</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RAX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 02\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">02</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 4,
@@ -165,8 +158,7 @@
               "rax": "5",
               "rcx": "1"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 05\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">05</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 01\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">01</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RCX</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 5,
@@ -182,8 +174,7 @@
               "rax": "5",
               "rcx": "1"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 05\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">05</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 01\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">01</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 3,
@@ -200,8 +191,7 @@
               "rax": "6",
               "rcx": "1"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 06\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">06</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RAX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 01\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">01</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 4,
@@ -220,8 +210,7 @@
               "rax": "6",
               "rcx": "0"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 06\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">06</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 00\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RCX</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf hi on\"><b>ZF</b> 1</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 5,
@@ -237,8 +226,7 @@
               "rax": "6",
               "rcx": "0"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 06\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">06</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf on\"><b>ZF</b> 1</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 6,
@@ -257,8 +245,7 @@
               "rax": "6",
               "rcx": "0"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 06\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">06</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf hi\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 7,
@@ -274,8 +261,7 @@
               "rax": "6",
               "rcx": "0"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 06\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">06</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 11,
@@ -293,8 +279,7 @@
               "rcx": "0",
               "rbx": "1"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 06\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">06</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: 00 00 00 00 00 00 00 01\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">01</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RBX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           },
           {
             "ln": 12,
@@ -311,18 +296,32 @@
               "rcx": "0",
               "rbx": "1"
             },
-            "out": "",
-            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 06\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">06</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: 00 00 00 00 00 00 00 01\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">01</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+            "out": ""
           }
         ]
       }
     ],
     "out": false,
-    "memLabel": "I registri e i flag"
+    "memLabel": "I registri e i flag",
+    "view": {
+      "kind": "regBoxes",
+      "label": "I registri rax, rbx, rcx e i flag",
+      "regs": [
+        {
+          "n": "rax"
+        },
+        {
+          "n": "rbx"
+        },
+        {
+          "n": "rcx"
+        }
+      ],
+      "flags": true
+    }
   },
   "check": {
     "intro": "<p>Un altro ciclo. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">    mov rcx,10</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"a\" tabindex=\"0\">Conta:</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"b\" tabindex=\"0\">dec rcx</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c\" tabindex=\"0\">cmp rcx,4</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"d\" tabindex=\"0\">jne Conta</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"e\" tabindex=\"0\">mov rax,rcx</button></span></div></div>",
     "parts": {
       "a": {
         "name": "riga 2"
@@ -406,7 +405,34 @@
       "e": "Copia rcx in rax."
     },
     "start": "<p style=\"margin:0\">Comincia dalla riga 2.</p>",
-    "done": "<p><b>Sai leggere i salti e i cicli in assembly.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai leggere i salti e i cicli in assembly.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica",
+      "lines": [
+        "    mov rcx,10",
+        {
+          "t": "Conta:",
+          "id": "a"
+        },
+        {
+          "t": "    dec rcx",
+          "id": "b"
+        },
+        {
+          "t": "    cmp rcx,4",
+          "id": "c"
+        },
+        {
+          "t": "    jne Conta",
+          "id": "d"
+        },
+        {
+          "t": "    mov rax,rcx",
+          "id": "e"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>Nella macchina del corso: guardi come gcc traduce un <code>for</code>.</p>",

@@ -43,8 +43,7 @@
               "conta (main.c)": 100,
               "conta (luci.c)": 0
             },
-            "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali dei due file\"><p class=\"mzone\">Globali di main.c</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">conta (main.c)</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Globali di luci.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4018</span><div class=\"mv\">0</div><span class=\"mn\">conta (luci.c)</span><span class=\"mto\"></span></div></div></div>"
+            "out": ""
           },
           {
             "ln": 12,
@@ -54,8 +53,7 @@
               "conta (main.c)": 100,
               "conta (luci.c)": 0
             },
-            "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali dei due file\"><p class=\"mzone\">Globali di main.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">conta (main.c)</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Globali di luci.c</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4018</span><div class=\"mv\">0</div><span class=\"mn\">conta (luci.c)</span><span class=\"mto\"></span></div></div></div>"
+            "out": ""
           },
           {
             "ln": 5,
@@ -64,8 +62,7 @@
               "conta (main.c)": 100,
               "conta (luci.c)": 0
             },
-            "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali dei due file\"><p class=\"mzone\">Globali di main.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">conta (main.c)</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Globali di luci.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4018</span><div class=\"mv\">0</div><span class=\"mn\">conta (luci.c)</span><span class=\"mto\"></span></div></div></div>"
+            "out": ""
           },
           {
             "ln": 14,
@@ -75,8 +72,7 @@
               "conta (main.c)": 100,
               "conta (luci.c)": 1
             },
-            "out": "",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali dei due file\"><p class=\"mzone\">Globali di main.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">conta (main.c)</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Globali di luci.c</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4018</span><div class=\"mv\">1</div><span class=\"mn\">conta (luci.c)</span><span class=\"mto\"></span></div></div></div>"
+            "out": ""
           },
           {
             "ln": 15,
@@ -85,8 +81,7 @@
               "conta (main.c)": 100,
               "conta (luci.c)": 1
             },
-            "out": "luci: 1\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali dei due file\"><p class=\"mzone\">Globali di main.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">conta (main.c)</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Globali di luci.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4018</span><div class=\"mv\">1</div><span class=\"mn\">conta (luci.c)</span><span class=\"mto\"></span></div></div></div>"
+            "out": "luci: 1\n"
           },
           {
             "ln": 6,
@@ -95,8 +90,7 @@
               "conta (main.c)": 100,
               "conta (luci.c)": 1
             },
-            "out": "luci: 1\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali dei due file\"><p class=\"mzone\">Globali di main.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">conta (main.c)</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Globali di luci.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4018</span><div class=\"mv\">1</div><span class=\"mn\">conta (luci.c)</span><span class=\"mto\"></span></div></div></div>"
+            "out": "luci: 1\n"
           },
           {
             "ln": 14,
@@ -106,8 +100,7 @@
               "conta (main.c)": 100,
               "conta (luci.c)": 2
             },
-            "out": "luci: 1\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali dei due file\"><p class=\"mzone\">Globali di main.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">conta (main.c)</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Globali di luci.c</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4018</span><div class=\"mv\">2</div><span class=\"mn\">conta (luci.c)</span><span class=\"mto\"></span></div></div></div>"
+            "out": "luci: 1\n"
           },
           {
             "ln": 15,
@@ -116,8 +109,7 @@
               "conta (main.c)": 100,
               "conta (luci.c)": 2
             },
-            "out": "luci: 1\nluci: 2\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali dei due file\"><p class=\"mzone\">Globali di main.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">conta (main.c)</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Globali di luci.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4018</span><div class=\"mv\">2</div><span class=\"mn\">conta (luci.c)</span><span class=\"mto\"></span></div></div></div>"
+            "out": "luci: 1\nluci: 2\n"
           },
           {
             "ln": 7,
@@ -127,16 +119,38 @@
               "conta (main.c)": 100,
               "conta (luci.c)": 2
             },
-            "out": "luci: 1\nluci: 2\nmain: 100\n",
-            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali dei due file\"><p class=\"mzone\">Globali di main.c</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">conta (main.c)</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Globali di luci.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4018</span><div class=\"mv\">2</div><span class=\"mn\">conta (luci.c)</span><span class=\"mto\"></span></div></div></div>"
+            "out": "luci: 1\nluci: 2\nmain: 100\n"
           }
         ]
       }
-    ]
+    ],
+    "view": {
+      "kind": "memZones",
+      "label": "La memoria: le globali dei due file",
+      "zones": [
+        {
+          "t": "Globali di main.c",
+          "cells": [
+            {
+              "a": "0x4010",
+              "n": "conta (main.c)"
+            }
+          ]
+        },
+        {
+          "t": "Globali di luci.c",
+          "cells": [
+            {
+              "a": "0x4018",
+              "n": "conta (luci.c)"
+            }
+          ]
+        }
+      ]
+    }
   },
   "check": {
     "intro": "<p>Un altro programma, in due file: la cassa di un negozio. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica, in due file\"><div class=\"fname\">cassa.c</div><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c1\" tabindex=\"0\">static int totale = 0;</button></span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c2\" tabindex=\"0\">static void azzera(void) {</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    totale = 0;</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">}</span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c5\" tabindex=\"0\">void incassa(int euro) {</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    totale = totale + euro;</span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">}</span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c8\" tabindex=\"0\">int totale_cassa(void) {</button></span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c9\" tabindex=\"0\">return totale;</button></span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\">}</span></div><div class=\"fname\">negozio.c</div><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">#include &lt;stdio.h&gt;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">void incassa(int euro);</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">int totale_cassa(void);</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">int main(void) {</span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">    incassa(12);</span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"n6\" tabindex=\"0\">printf(\"%d euro\\n\", totale_cassa());</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">}</span></div></div>",
     "parts": {
       "c1": {
         "name": "cassa.c, riga 1"
@@ -228,7 +242,54 @@
       "n6": "Chiama <code>totale_cassa</code> e stampa quello che restituisce."
     },
     "start": "<p style=\"margin:0\">Comincia da cassa.c, riga 1.</p>",
-    "done": "<p><b>Sai tenere un nome dentro il suo file.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai tenere un nome dentro il suo file.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma della verifica, in due file",
+      "lines": [
+        {
+          "file": "cassa.c"
+        },
+        {
+          "t": "static int totale = 0;",
+          "id": "c1"
+        },
+        {
+          "t": "static void azzera(void) {",
+          "id": "c2"
+        },
+        "    totale = 0;",
+        "}",
+        {
+          "t": "void incassa(int euro) {",
+          "id": "c5"
+        },
+        "    totale = totale + euro;",
+        "}",
+        {
+          "t": "int totale_cassa(void) {",
+          "id": "c8"
+        },
+        {
+          "t": "    return totale;",
+          "id": "c9"
+        },
+        "}",
+        {
+          "file": "negozio.c"
+        },
+        "#include <stdio.h>",
+        "void incassa(int euro);",
+        "int totale_cassa(void);",
+        "int main(void) {",
+        "    incassa(12);",
+        {
+          "t": "    printf(\"%d euro\\n\", totale_cassa());",
+          "id": "n6"
+        },
+        "}"
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, nella cartella <code>/lab/1_variables</code>.</p>",

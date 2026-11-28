@@ -2,7 +2,8 @@
    e catalog.test.js, più quelli di checkData in legacy/src/components/explore-check.js per le missioni di dati.
    Restituisce l'elenco degli errori, in italiano (vuoto = tutto a posto).
    missionData: le missioni di dati, con chiave '<progetto>/<missione>' (es. 'c-moduli/m1'). */
-import { Catalog, Project, TraceMission } from './schema';
+import { flat, part, partIds, stepView } from '../engine/views';
+import { Catalog, Project, TraceMission, type View } from './schema';
 
 const LINK = /href="\?progetto=([^"#]+)(?:#([^"]*))?"/g;
 
@@ -64,11 +65,23 @@ export function validate(catalogData: unknown, projectData: Record<string, unkno
       if (!q.ok) err.push(`${at}: manca la frase della risposta giusta (ok)`);
     });
     for (const id of ids) if (!c.what?.[id] && !c.show?.[id]) err.push(`${file}: il pezzo «${id}» non ha né what né show`);
+    // Il disegno e check.parts dicono gli stessi pezzi: un pezzo senza spiegazione non si può cliccare, e uno senza disegno non si trova.
+    const drawn = partIds(c.drawing);
+    dup(`${file}: pezzo del disegno`, drawn);
+    for (const id of drawn) if (!ids.includes(id)) err.push(`${file}: il pezzo «${id}» del disegno non è in check.parts`);
+    for (const id of ids) if (!drawn.includes(id)) err.push(`${file}: «${id}» è in check.parts ma non nel disegno`);
+    viewErrors(c.drawing, `${file}, disegno della verifica`);
 
     // ln è la posizione nel codice dell'avvio (intestazioni dei file comprese), oppure -1.
     m.trace?.runs.forEach(run => {
       const n = (run.code ?? m.trace!.code).length;
-      run.steps.forEach((st, i) => { if (st.ln >= n) err.push(`${file}, avvio «${run.label}», passo ${i + 1}: ln ${st.ln} è fuori dal codice (${n} righe)`); });
+      run.steps.forEach((st, i) => {
+        if (st.ln >= n) err.push(`${file}, avvio «${run.label}», passo ${i + 1}: ln ${st.ln} è fuori dal codice (${n} righe)`);
+        // Ogni passo ha un disegno: il suo, quello dell'avvio o della traccia, oppure le scatole di vars.
+        const view = stepView(m.trace!, run, st);
+        if (!view && !m.trace!.vars) err.push(`${file}, avvio «${run.label}», passo ${i + 1}: nessun disegno (né view né vars)`);
+        if (view) viewErrors(view, `${file}, avvio «${run.label}», passo ${i + 1}`);
+      });
     });
     // I file e le righe del programma di GDB devono esistere, sennò exec si rompe a metà prova.
     if (m.gdb) {
@@ -79,6 +92,18 @@ export function validate(catalogData: unknown, projectData: Record<string, unkno
     links(strings(m).join('\n'), file, p);
   }
   return err;
+
+  // Quello che lo schema non dice di una vista: registri che esistono, pixel dentro la griglia.
+  function viewErrors(view: View, at: string) {
+    for (const v of flat(view)) {
+      if (v.kind === 'regBoxes') {
+        for (const r of v.regs) if (!part(r.n)) err.push(`${at}: «${r.n}» non è un registro`);
+        if (v.hi && !part(v.hi)) err.push(`${at}: «${v.hi}» non è la parte di un registro`);
+      }
+      if (v.kind === 'regParts') for (const p of v.parts) if (!part(p.id)) err.push(`${at}: «${p.id}» non è la parte di un registro`);
+      if (v.kind === 'pixels') for (const r of v.rows) if (r.length > v.cols || /[^01.]/.test(r)) err.push(`${at}: la riga di pixel «${r}» non è giusta (${v.cols} colonne, solo 0, 1 e .)`);
+    }
+  }
 
   // ?progetto=<id>#<vista> e #<vista> in un pezzo di HTML: owner dice dove sta, p è il progetto della pagina.
   function links(html: string, owner: string, p: Project) {

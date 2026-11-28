@@ -33,7 +33,61 @@
               "hi": -1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Ora</th><th>Letto</th><th>Intero</th><th>Binario</th></tr><tr><td>8</td><td>—</td><td>—</td><td class=\"mono\">—</td></tr><tr><td>10</td><td>—</td><td>—</td><td class=\"mono\">—</td></tr><tr><td>12</td><td>—</td><td>—</td><td class=\"mono\">—</td></tr><tr><td>14</td><td>—</td><td>—</td><td class=\"mono\">—</td></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Ora",
+                "Letto",
+                "Intero",
+                "Binario"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "8",
+                    "—",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "10",
+                    "—",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "12",
+                    "—",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "14",
+                    "—",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 1,
@@ -45,7 +99,61 @@
               "hi": -1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Ora</th><th>Letto</th><th>Intero</th><th>Binario</th></tr><tr><td>8</td><td>—</td><td>—</td><td class=\"mono\">—</td></tr><tr><td>10</td><td>—</td><td>—</td><td class=\"mono\">—</td></tr><tr><td>12</td><td>—</td><td>—</td><td class=\"mono\">—</td></tr><tr><td>14</td><td>—</td><td>—</td><td class=\"mono\">—</td></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Ora",
+                "Letto",
+                "Intero",
+                "Binario"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "8",
+                    "—",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "10",
+                    "—",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "12",
+                    "—",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "14",
+                    "—",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 2,
@@ -57,7 +165,62 @@
               "hi": 0
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Ora</th><th>Letto</th><th>Intero</th><th>Binario</th></tr><tr class=\"hi\"><td>8</td><td>11,7</td><td>—</td><td class=\"mono\">—</td></tr><tr><td>10</td><td>—</td><td>—</td><td class=\"mono\">—</td></tr><tr><td>12</td><td>—</td><td>—</td><td class=\"mono\">—</td></tr><tr><td>14</td><td>—</td><td>—</td><td class=\"mono\">—</td></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Ora",
+                "Letto",
+                "Intero",
+                "Binario"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "8",
+                    "11,7",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ],
+                  "hi": true
+                },
+                {
+                  "cells": [
+                    "10",
+                    "—",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "12",
+                    "—",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "14",
+                    "—",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 3,
@@ -69,7 +232,62 @@
               "hi": 1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Ora</th><th>Letto</th><th>Intero</th><th>Binario</th></tr><tr><td>8</td><td>11,7</td><td>—</td><td class=\"mono\">—</td></tr><tr class=\"hi\"><td>10</td><td>14,2</td><td>—</td><td class=\"mono\">—</td></tr><tr><td>12</td><td>—</td><td>—</td><td class=\"mono\">—</td></tr><tr><td>14</td><td>—</td><td>—</td><td class=\"mono\">—</td></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Ora",
+                "Letto",
+                "Intero",
+                "Binario"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "8",
+                    "11,7",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "10",
+                    "14,2",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ],
+                  "hi": true
+                },
+                {
+                  "cells": [
+                    "12",
+                    "—",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "14",
+                    "—",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 4,
@@ -81,7 +299,62 @@
               "hi": 2
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Ora</th><th>Letto</th><th>Intero</th><th>Binario</th></tr><tr><td>8</td><td>11,7</td><td>—</td><td class=\"mono\">—</td></tr><tr><td>10</td><td>14,2</td><td>—</td><td class=\"mono\">—</td></tr><tr class=\"hi\"><td>12</td><td>17,8</td><td>—</td><td class=\"mono\">—</td></tr><tr><td>14</td><td>—</td><td>—</td><td class=\"mono\">—</td></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Ora",
+                "Letto",
+                "Intero",
+                "Binario"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "8",
+                    "11,7",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "10",
+                    "14,2",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "12",
+                    "17,8",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ],
+                  "hi": true
+                },
+                {
+                  "cells": [
+                    "14",
+                    "—",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 5,
@@ -93,7 +366,62 @@
               "hi": 3
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Ora</th><th>Letto</th><th>Intero</th><th>Binario</th></tr><tr><td>8</td><td>11,7</td><td>—</td><td class=\"mono\">—</td></tr><tr><td>10</td><td>14,2</td><td>—</td><td class=\"mono\">—</td></tr><tr><td>12</td><td>17,8</td><td>—</td><td class=\"mono\">—</td></tr><tr class=\"hi\"><td>14</td><td>19,4</td><td>—</td><td class=\"mono\">—</td></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Ora",
+                "Letto",
+                "Intero",
+                "Binario"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "8",
+                    "11,7",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "10",
+                    "14,2",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "12",
+                    "17,8",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "14",
+                    "19,4",
+                    "—",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ],
+                  "hi": true
+                }
+              ]
+            }
           },
           {
             "ln": 6,
@@ -105,7 +433,61 @@
               "hi": -1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Ora</th><th>Letto</th><th>Intero</th><th>Binario</th></tr><tr><td>8</td><td>11,7</td><td>12</td><td class=\"mono\">—</td></tr><tr><td>10</td><td>14,2</td><td>14</td><td class=\"mono\">—</td></tr><tr><td>12</td><td>17,8</td><td>18</td><td class=\"mono\">—</td></tr><tr><td>14</td><td>19,4</td><td>19</td><td class=\"mono\">—</td></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Ora",
+                "Letto",
+                "Intero",
+                "Binario"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "8",
+                    "11,7",
+                    "12",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "10",
+                    "14,2",
+                    "14",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "12",
+                    "17,8",
+                    "18",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "14",
+                    "19,4",
+                    "19",
+                    {
+                      "t": "—",
+                      "mono": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 7,
@@ -117,7 +499,61 @@
               "hi": -1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Ora</th><th>Letto</th><th>Intero</th><th>Binario</th></tr><tr><td>8</td><td>11,7</td><td>12</td><td class=\"mono\">01100</td></tr><tr><td>10</td><td>14,2</td><td>14</td><td class=\"mono\">01110</td></tr><tr><td>12</td><td>17,8</td><td>18</td><td class=\"mono\">10010</td></tr><tr><td>14</td><td>19,4</td><td>19</td><td class=\"mono\">10011</td></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Ora",
+                "Letto",
+                "Intero",
+                "Binario"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "8",
+                    "11,7",
+                    "12",
+                    {
+                      "t": "01100",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "10",
+                    "14,2",
+                    "14",
+                    {
+                      "t": "01110",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "12",
+                    "17,8",
+                    "18",
+                    {
+                      "t": "10010",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "14",
+                    "19,4",
+                    "19",
+                    {
+                      "t": "10011",
+                      "mono": true
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "ln": 8,
@@ -129,7 +565,61 @@
               "hi": -1
             },
             "out": "",
-            "mem": "<table class=\"itab\"><tr><th>Ora</th><th>Letto</th><th>Intero</th><th>Binario</th></tr><tr><td>8</td><td>11,7</td><td>12</td><td class=\"mono\">01100</td></tr><tr><td>10</td><td>14,2</td><td>14</td><td class=\"mono\">01110</td></tr><tr><td>12</td><td>17,8</td><td>18</td><td class=\"mono\">10010</td></tr><tr><td>14</td><td>19,4</td><td>19</td><td class=\"mono\">10011</td></tr></table>"
+            "view": {
+              "kind": "table",
+              "head": [
+                "Ora",
+                "Letto",
+                "Intero",
+                "Binario"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "8",
+                    "11,7",
+                    "12",
+                    {
+                      "t": "01100",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "10",
+                    "14,2",
+                    "14",
+                    {
+                      "t": "01110",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "12",
+                    "17,8",
+                    "18",
+                    {
+                      "t": "10010",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    "14",
+                    "19,4",
+                    "19",
+                    {
+                      "t": "10011",
+                      "mono": true
+                    }
+                  ]
+                }
+              ]
+            }
           }
         ]
       }
@@ -139,7 +629,6 @@
   },
   "check": {
     "intro": "<p>Clicca ogni cartellino: quante combinazioni dà quel numero di bit. Poi la verifica: per ogni domanda, il numero di bit più piccolo che basta.</p>",
-    "svg": "<div class=\"fpic\" role=\"group\" aria-label=\"Quanti bit: le scelte\"><button class=\"fcard part\" data-p=\"b1\" tabindex=\"0\"><span class=\"nm tx\"><b>1 bit</b><br>2 combinazioni</span></button><button class=\"fcard part\" data-p=\"b2\" tabindex=\"0\"><span class=\"nm tx\"><b>2 bit</b><br>4 combinazioni</span></button><button class=\"fcard part\" data-p=\"b3\" tabindex=\"0\"><span class=\"nm tx\"><b>3 bit</b><br>8 combinazioni</span></button><button class=\"fcard part\" data-p=\"b4\" tabindex=\"0\"><span class=\"nm tx\"><b>4 bit</b><br>16 combinazioni</span></button><button class=\"fcard part\" data-p=\"b5\" tabindex=\"0\"><span class=\"nm tx\"><b>5 bit</b><br>32 combinazioni</span></button><button class=\"fcard part\" data-p=\"b8\" tabindex=\"0\"><span class=\"nm tx\"><b>8 bit</b><br>256 combinazioni</span></button></div>",
     "parts": {
       "b1": {
         "name": "1 bit"
@@ -232,7 +721,37 @@
     },
     "bar": false,
     "start": "<p style=\"margin:0\">Comincia da 1 bit.</p>",
-    "done": "<p><b>Sai quanti bit servono.</b> Sotto trovi la prova sul computer vero.</p>"
+    "done": "<p><b>Sai quanti bit servono.</b> Sotto trovi la prova sul computer vero.</p>",
+    "drawing": {
+      "kind": "cards",
+      "label": "Quanti bit: le scelte",
+      "items": [
+        {
+          "id": "b1",
+          "t": "<b>1 bit</b><br>2 combinazioni"
+        },
+        {
+          "id": "b2",
+          "t": "<b>2 bit</b><br>4 combinazioni"
+        },
+        {
+          "id": "b3",
+          "t": "<b>3 bit</b><br>8 combinazioni"
+        },
+        {
+          "id": "b4",
+          "t": "<b>4 bit</b><br>16 combinazioni"
+        },
+        {
+          "id": "b5",
+          "t": "<b>5 bit</b><br>32 combinazioni"
+        },
+        {
+          "id": "b8",
+          "t": "<b>8 bit</b><br>256 combinazioni"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>A casa, o in classe.</p>",

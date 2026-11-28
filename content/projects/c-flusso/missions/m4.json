@@ -262,7 +262,6 @@
   },
   "check": {
     "intro": "<p>Un altro ciclo: un forno che inforna tre teglie. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
-    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma del forno\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">int teglie = 0;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c\" tabindex=\"0\">while (teglie &lt; 3) {</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"p\" tabindex=\"0\">printf(\"Inforno\\n\");</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"i\" tabindex=\"0\">teglie++;</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">}</span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"f\" tabindex=\"0\">printf(\"Pronto\\n\");</button></span></div></div>",
     "parts": {
       "c": {
         "name": "riga 2"
@@ -340,7 +339,31 @@
       "i": "<code>teglie++</code>: aggiunge 1. Dopo 3 giri teglie vale 3, e il cartello diventa falso.",
       "f": "Stampa «Pronto». È fuori dal ciclo: si fa una volta, quando il ciclo è finito."
     },
-    "done": "<p><b>Sai seguire un ciclo while.</b> Sotto trovi la prova sulla macchina vera.</p>"
+    "done": "<p><b>Sai seguire un ciclo while.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "drawing": {
+      "kind": "code",
+      "label": "Il programma del forno",
+      "lines": [
+        "int teglie = 0;",
+        {
+          "t": "while (teglie < 3) {",
+          "id": "c"
+        },
+        {
+          "t": "    printf(\"Inforno\\n\");",
+          "id": "p"
+        },
+        {
+          "t": "    teglie++;",
+          "id": "i"
+        },
+        "}",
+        {
+          "t": "printf(\"Pronto\\n\");",
+          "id": "f"
+        }
+      ]
+    }
   },
   "prova": {
     "intro": "<p>In laboratorio, nella cartella <code>/lab/5_control_statements</code>, ci sono <code>while.c</code> e <code>do_while.c</code>.</p>",
