@@ -4,7 +4,15 @@ Percorsi di informatica trasformati in gioco, direttamente nel browser.
 Pensati per un apprendimento personalizzato: struttura sempre uguale, nessun tempo limite,
 ogni parola tecnica spiegata prima di usarla, ogni errore spiegato con parole semplici.
 
-La demo si trova qua: [learning-it](https://learning-it.nisspa.workers.dev/).
+## Provalo online
+
+- **v1.0**, questa versione (ramo `master`, tag `v1.0`): [nispa.github.io/learning-it](https://nispa.github.io/learning-it/), su GitHub Pages.
+  Anche su Cloudflare: [learning-it.nisspa.workers.dev](https://learning-it.nisspa.workers.dev/).
+- **v2.0**, in costruzione sul ramo `react`: la stessa cosa riscritta con React e TypeScript, con un editor delle missioni.
+  Il piano è in [docs/migrazione-react.md](docs/migrazione-react.md).
+
+I progressi (le stelle) sono salvati nel browser, separati per ogni indirizzo: quelli del sito non si vedono aprendo
+`index.html` dal disco, e viceversa.
 
 ## Progetti
 
