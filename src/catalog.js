@@ -29,7 +29,7 @@ LI.area({
     'c-dati',
     'c-flusso',
     'c-puntatori',
-    { title: 'Funzioni e memoria', desc: 'Passare dati alle funzioni e chiedere memoria mentre il programma gira.' },
+    'c-memoria',
     { title: 'Matrici e strutture', desc: 'Tabelle di valori e dati composti da più parti.' },
     { title: 'Programmi in più file', desc: 'Dividere un programma in moduli e cercare gli errori con un debugger.' },
     { title: 'Assembly', desc: 'Il linguaggio più vicino alla CPU.' },

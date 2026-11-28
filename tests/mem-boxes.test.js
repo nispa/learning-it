@@ -23,3 +23,9 @@ test('memBoxes: le scatole con id sono pezzi cliccabili, il testo passa da esc',
   assert.match(h, /class="mb to"/);
   assert.ok(h.includes('↑ p'));
 });
+
+test('zones: la freccia va anche da una zona all\'altra (un parametro puntatore indica una scatola di main)', () => {
+  const h = LI.memBoxes.zones([{ t: 'main', cells: [{ a: '0x7F0C', n: 'x', v: '1' }] }, { t: 'f', cells: [{ a: '0x7E00', n: 'p', v: '0x7F0C', ptr: 1 }] }], 'prova');
+  assert.match(h, /<p class="mzone">main<\/p><div class="mrow"><div class="mb to">/);
+  assert.ok(h.includes('↑ p'));
+});

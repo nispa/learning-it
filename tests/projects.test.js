@@ -43,6 +43,12 @@ test('c-puntatori: storageKey e id delle missioni non sono cambiati', () => {
   assert.deepEqual(p.missions.map(m => m.id), ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7']);
 });
 
+test('c-memoria: storageKey e id delle missioni non sono cambiati', () => {
+  const p = LI.projects['c-memoria'];
+  assert.equal(p.storageKey, 'learning-it-c-memoria-v1');
+  assert.deepEqual(p.missions.map(m => m.id), ['m1', 'm2', 'm3', 'm4', 'm5']);
+});
+
 test('cpp-base: storageKey e id delle missioni non sono cambiati', () => {
   const p = LI.projects['cpp-base'];
   assert.equal(p.storageKey, 'learning-it-cpp-base-v1');

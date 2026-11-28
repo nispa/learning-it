@@ -65,7 +65,7 @@ LI.mission('c-base', {
 | Simulatore di vim | `LI.vim(el, { mission, star, file, lines, row, target, start })` | tutti i compiti |
 | Disegno da esplorare, poi verifica | `LI.exploreCheck(el, { svg, parts, checks, star, start, show, done, onCheck })` (pezzi: `class="part" data-p tabindex="0"`) | tutte le verifiche giuste |
 | Programma da seguire con «Avanti» | `LI.codeTrace(el, { code, runs: [{ label, steps, code }], vars, onEnd })`; i passi con `LI.codeTrace.record((s, v, print) => …)`; righe cliccabili per la verifica con `LI.codeTrace.pic(righe, etichetta)` | — (spiegazione; `onEnd` apre la verifica) |
-| La memoria a scatole, con gli indirizzi e i puntatori | `LI.memBoxes(celle, etichetta)` con celle `{ a, n, v, id, ptr, ro, out }`; dentro un programma da seguire: `LI.codeTrace(el, { …, mem: (v, hi) => LI.memBoxes(LI.memBoxes.of(layout, v, hi)) })` | le scatole con `id` sono pezzi di `LI.exploreCheck`; in verifica `noarrow` e `noaddr` sul contenitore tolgono frecce e indirizzi |
+| La memoria a scatole, con gli indirizzi e i puntatori | `LI.memBoxes(celle, etichetta)` con celle `{ a, n, v, id, ptr, ro, out }`; divisa in zone (main, la funzione, l'heap) con `LI.memBoxes.zones([{ t, cells }], etichetta)`; dentro un programma da seguire: `LI.codeTrace(el, { …, mem: (v, hi) => LI.memBoxes(LI.memBoxes.of(layout, v, hi)) })` | le scatole con `id` sono pezzi di `LI.exploreCheck`; in verifica `noarrow` e `noaddr` sul contenitore tolgono frecce e indirizzi |
 | Prova su misura | `LI.gameBox(...)` per la cornice, poi `LI.give(idStella)` | quando decidi tu |
 
 ## …un progetto

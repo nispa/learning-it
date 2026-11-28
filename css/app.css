@@ -505,4 +505,9 @@ button.file{color:var(--ink);font:inherit;font-family:"JetBrains Mono",monospace
 .mb .mv.part:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 .noarrow .mb .mto{visibility:hidden}.noarrow .mb.to .mv{box-shadow:none}
 .noaddr .mb:not(:first-child) .ma{visibility:hidden}
-.mzone{font-size:14px;color:var(--soft);margin:10px 0 0}
+.mzone{font-size:14px;font-weight:700;color:var(--soft);margin:10px 0 0;border-top:2px solid var(--line);padding-top:4px}
+.mzones .mzone:first-child{border-top:0;padding-top:0;margin-top:4px}
+/* Le zone della memoria di un programma (c-memoria M5): una colonna, gli indirizzi alti in cima */
+.zcol{display:flex;flex-direction:column;gap:6px;max-width:460px}
+.zcol .lnbtn{width:100%;text-align:left;white-space:normal}
+.zcol .zgap{color:var(--soft);font-size:14px;text-align:center}

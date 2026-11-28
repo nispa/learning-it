@@ -123,6 +123,21 @@ Le pagine (Dati e operatori, Missione 3) usano i valori della macchina del corso
 - **Non usati qui.** `5_pointers.c` (`const` nei parametri), `9`-`12_pointers.c` (vettori di puntatori, matrici,
   `malloc`) e `7_array.c` (matrici) sono per i percorsi «Funzioni e memoria» e «Matrici e strutture».
 
+## Funzioni e memoria
+
+- **«Ogni funzione ritorna uno e un solo valore».** Una funzione `void` non ne ritorna nessuno (la dispensa lo
+  dice poco dopo, in «Uso di void»). Le pagine dicono «al massimo un valore, con return».
+- **`0_malloc.c` · nessun controllo di NULL.** La dispensa consiglia di controllare il puntatore di `malloc`, ma il
+  laboratorio non lo fa. Funzioni e memoria, Missione 4 lo fa aggiungere nella prova sulla macchina vera.
+- **«data segment (che si divide in tre zone: data, BSS e heap)».** Di solito l'heap si descrive come una zona a
+  parte, non dentro il data segment. Le pagine elencano cinque zone: text, data, BSS, heap, stack.
+- **BSS · «le variabili non inizializzate (es: int vet[100])».** Vale solo per le variabili globali e `static`: un
+  `int vet[100];` dentro una funzione sta nello stack e ha valori sporchi. Le pagine dicono «globali e static senza
+  valore».
+- **`1_static_local.c` · «variabile automatica statica».** Il commento chiama `count` «variabile automatica
+  statica»: è una variabile locale `static`, non automatica (automatica vuol dire nello stack). Le pagine dicono
+  «static dentro una funzione».
+
 ## Licenza
 
 Il repository della dispensa non ha un file di licenza. Per questo gli estratti nelle pagine sono brevi

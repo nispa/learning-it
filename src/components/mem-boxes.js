@@ -12,6 +12,7 @@
    In verifica le frecce e gli indirizzi possono dare la risposta: si tolgono con le classi noarrow e noaddr
    sul contenitore (vedi css/app.css), senza ridisegnare, così i pezzi restano collegati.
    LI.memBoxes.targets(cells) -> { indice della scatola puntata: [nomi dei puntatori] }   (logica, con test)
+   LI.memBoxes.zones([{ t, cells }], label) -> HTML: la memoria divisa in zone, con le frecce anche tra una zona e l'altra.
    LI.memBoxes.of(layout, v, hi) -> cells: mette in ogni scatola di layout il valore v[nome] (per LI.codeTrace). */
 (function (root) {
 const LI = root.LI;
@@ -26,14 +27,23 @@ const targets = cells => {
   return t;
 };
 
+const box = (c, to) => {
+  const esc = LI.esc, v = c.v === undefined ? '—' : c.v;
+  const cls = ['mb', c.ptr && 'ptr', c.ro && 'ro', c.out && 'out', c.hi && 'hi', to && 'to'].filter(Boolean).join(' ');
+  const mv = c.id ? `<button class="mv part" data-p="${esc(c.id)}" tabindex="0" aria-label="${esc(`${c.n}, valore ${v}`)}">${esc(v)}</button>` : `<div class="mv">${esc(v)}</div>`;
+  return `<div class="${cls}"><span class="ma mono">${esc(c.a)}</span>${mv}<span class="mn">${esc(c.n)}</span><span class="mto">${to ? '↑ ' + esc(to.join(', ')) : ''}</span></div>`;
+};
+
 LI.memBoxes = (cells, label) => {
-  const t = targets(cells), esc = LI.esc;
-  return `<div class="mrow" role="group" aria-label="${esc(label || 'La memoria')}">${cells.map((c, i) => {
-    const v = c.v === undefined ? '—' : c.v, to = t[i];
-    const cls = ['mb', c.ptr && 'ptr', c.ro && 'ro', c.out && 'out', c.hi && 'hi', to && 'to'].filter(Boolean).join(' ');
-    const box = c.id ? `<button class="mv part" data-p="${esc(c.id)}" tabindex="0" aria-label="${esc(`${c.n}, valore ${v}`)}">${esc(v)}</button>` : `<div class="mv">${esc(v)}</div>`;
-    return `<div class="${cls}"><span class="ma mono">${esc(c.a)}</span>${box}<span class="mn">${esc(c.n)}</span><span class="mto">${to ? '↑ ' + esc(to.join(', ')) : ''}</span></div>`;
-  }).join('')}</div>`;
+  const t = targets(cells);
+  return `<div class="mrow" role="group" aria-label="${LI.esc(label || 'La memoria')}">${cells.map((c, i) => box(c, t[i])).join('')}</div>`;
+};
+/* La memoria divisa in zone (main, la funzione chiamata, l'heap…): zones = [{ t: titolo HTML, cells }].
+   Le frecce vanno anche da una zona all'altra: un puntatore in una funzione indica una scatola di main. */
+LI.memBoxes.zones = (zones, label) => {
+  const t = targets(zones.flatMap(z => z.cells));
+  let k = 0;
+  return `<div class="mzones" role="group" aria-label="${LI.esc(label || 'La memoria')}">${zones.map(z => `<p class="mzone">${z.t}</p><div class="mrow">${z.cells.map(c => box(c, t[k++])).join('')}</div>`).join('')}</div>`;
 };
 LI.memBoxes.targets = targets;
 LI.memBoxes.of = (layout, v, hi) => layout.map(c => ({ ...c, v: v[c.n] === undefined ? undefined : String(v[c.n]), hi: [].concat(hi).includes(c.n) }));
