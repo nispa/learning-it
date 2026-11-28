@@ -31,7 +31,7 @@ LI.area({
     'c-puntatori',
     'c-memoria',
     'c-strutture',
-    { title: 'Programmi in più file', desc: 'Dividere un programma in moduli e cercare gli errori con un debugger.' },
+    'c-moduli',
     { title: 'Assembly', desc: 'Il linguaggio più vicino alla CPU.' },
   ],
 });

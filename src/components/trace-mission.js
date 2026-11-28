@@ -1,5 +1,5 @@
 /* Una missione fatta di dati (regole 5, 7, 10, 11 e 12 di AGENTS.md): «Cosa imparerai», la spiegazione,
-   un programma da seguire con «Avanti» (LI.codeTrace), poi la verifica su un programma diverso
+   un programma da seguire con «Avanti» (LI.codeTrace) o da fermare con GDB (LI.gdbSim), poi la verifica su un programma diverso
    (LI.exploreCheck), che si apre quando hai seguito tutti gli avvii. Sotto, chiusi finché non hai la stella:
    le parti in più, la prova sulla macchina vera con «Se ti blocchi», «E in C++?», gli Approfondimenti, «Ricorda».
    La struttura è sempre la stessa: la missione scrive solo i contenuti.
@@ -9,6 +9,7 @@
      goals    gli <li> di «Cosa imparerai»,           intro   HTML tra «Cosa imparerai» e il gioco,
      game     { star, title, howto }: la cornice con la stella (LI.gameBox),
      trace    le opzioni di LI.codeTrace (code, runs, vars o mem, wide); onEnd lo mette questo componente,
+     gdb      al posto di trace: le opzioni di LI.gdbSim (prog, tasks, start); la verifica si apre a compiti fatti,
      check    le opzioni di LI.exploreCheck (svg, parts, checks, start, done…), più:
                 intro  HTML sotto «Ora tocca a te», prima del disegno della verifica,
                 what   { pezzo: HTML }: la spiegazione di ogni pezzo (se non c'è show),
@@ -46,9 +47,13 @@ LI.traceMission = (project, d) => {
       $('#' + box).innerHTML = gameBox(star, d.id, d.game.title, d.game.howto);
       const G = $(`#${box} .gb`);
       G.innerHTML = `<div class="trace"></div><div class="tgame" hidden><h4>Ora tocca a te</h4>${c.intro}<div class="tg"></div></div>`;
-      const runs = d.trace.runs, ended = new Set(), show = () => { G.querySelector('.tgame').hidden = false; };
-      // La verifica si apre quando hai seguito il programma fino alla fine, in tutti gli avvii.
-      LI.codeTrace(G.querySelector('.trace'), { code: runs[0].code, ...d.trace, onEnd: ri => { ended.add(ri); if (ended.size === runs.length) show(); } });
+      const show = () => { G.querySelector('.tgame').hidden = false; };
+      if (d.gdb) LI.gdbSim(G.querySelector('.trace'), { ...d.gdb, onEnd: show });
+      else {
+        // La verifica si apre quando hai seguito il programma fino alla fine, in tutti gli avvii.
+        const runs = d.trace.runs, ended = new Set();
+        LI.codeTrace(G.querySelector('.trace'), { code: runs[0].code, ...d.trace, onEnd: ri => { ended.add(ri); if (ended.size === runs.length) show(); } });
+      }
       if (LI.hasStar(star)) show();
       const tg = G.querySelector('.tg'), { intro, what, hide, ...opts } = c;
       LI.exploreCheck(tg, {

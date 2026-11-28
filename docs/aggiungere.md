@@ -61,7 +61,7 @@ LI.mission('c-base', {
 Quasi tutte le missioni dei percorsi C hanno la stessa forma: un programma da seguire con «Avanti», poi la verifica su
 un programma diverso, poi (chiusi finché non hai la stella) la prova sulla macchina vera, «E in C++?», gli
 Approfondimenti e «Ricorda». Per queste non scrivere l'HTML né `init()`: scrivi solo i contenuti, e
-`LI.traceMission` costruisce la pagina, sempre uguale. Esempi: `c-memoria`, `c-puntatori`, `c-flusso` M2–M6.
+`LI.traceMission` costruisce la pagina, sempre uguale. Esempi: `c-memoria`, `c-puntatori`, `c-flusso` M2–M6, `c-moduli`.
 
 ```js
 LI.traceMission('c-memoria', {
@@ -83,7 +83,11 @@ LI.traceMission('c-memoria', {
 });
 ```
 
-La verifica si apre da sola quando lo studente ha seguito tutti gli avvii (o ha già la stella). `what` dà la
+Al posto di `trace` puoi passare `gdb: { prog, tasks, start }`: un GDB finto (`LI.gdbSim`) con i compiti uno alla volta
+(esempi: `c-moduli` M4 e M5). Un programma in più file si scrive con `{ file: 'nome.c' }` tra le righe: in
+`LI.codeTrace` e in `LI.codeTrace.pic` i numeri delle righe ripartono da 1 a ogni file.
+
+La verifica si apre da sola quando lo studente ha seguito tutti gli avvii, o ha fatto i compiti di GDB (o ha già la stella). `what` dà la
 spiegazione di ogni pezzo; se ti serve un'altra forma, passa `show` come in `LI.exploreCheck`.
 
 ### Le prove disponibili
@@ -96,6 +100,7 @@ spiegazione di ogni pezzo; se ti serve un'altra forma, passa `show` come in `LI.
 | Disegno da esplorare, poi verifica | `LI.exploreCheck(el, { svg, parts, checks, star, start, show, done, onCheck })` (pezzi: `class="part" data-p tabindex="0"`) | tutte le verifiche giuste |
 | Programma da seguire con «Avanti» | `LI.codeTrace(el, { code, runs: [{ label, steps, code }], vars, onEnd })`; i passi con `LI.codeTrace.record((s, v, print) => …)`; righe cliccabili per la verifica con `LI.codeTrace.pic(righe, etichetta)` | — (spiegazione; `onEnd` apre la verifica) |
 | La memoria a scatole, con gli indirizzi e i puntatori | `LI.memBoxes(celle, etichetta)` con celle `{ a, n, v, id, ptr, ro, out }`; divisa in zone (main, la funzione, l'heap) con `LI.memBoxes.zones([{ t, cells }], etichetta)`; dentro un programma da seguire: `LI.codeTrace(el, { …, mem: (v, hi) => LI.memBoxes(LI.memBoxes.of(layout, v, hi)) })` | le scatole con `id` sono pezzi di `LI.exploreCheck`; in verifica `noarrow` e `noaddr` sul contenitore tolgono frecce e indirizzi |
+| GDB finto | `LI.gdbSim(el, { prog, tasks: [{ text, hint, check(ev, S) }], start, onEnd })`; il programma è `{ name, build, files, funcs, globals, states }`, gli stati con `LI.gdbSim.record((at, v, print) => …)`: `at(file, riga, dove, profondità)` prima di ogni riga | — (`onEnd` quando i compiti sono fatti) |
 | Prova su misura | `LI.gameBox(...)` per la cornice, poi `LI.give(idStella)` | quando decidi tu |
 
 ## …un progetto

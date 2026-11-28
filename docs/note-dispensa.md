@@ -158,6 +158,27 @@ Le pagine (Dati e operatori, Missione 3) usano i valori della macchina del corso
   puntatore». In C non ci sono riferimenti: è il passaggio per indirizzo (il riferimento è del C++, `conto &c`). Le
   pagine dicono «per indirizzo» e mettono il riferimento in «E in C++?».
 
+## Programmi in più file
+
+- **«extern int esterna = 2; // DICHIARAZIONE ERRORE».** Più preciso: con il valore, `extern` non è più una
+  dichiarazione ma una definizione (gcc scrive il warning «initialized and declared 'extern'»). L'errore vero arriva dal
+  linker, *multiple definition*, se `esterna` è definita anche in un altro file. Missione 1 lo dice negli Approfondimenti.
+- **«spostando i prototipi delle funzioni e la DEFINIZIONE delle variabili globali in un file header».** Contraddice la
+  regola che la dispensa dà poco dopo («Nei file header .h devono essere inserite solo le definizioni dei tipi e i
+  prototipi»), che è quella giusta. `4_variabili.h` e `5_variabili.h` definiscono `const int NUM_ITERATIONS = 2;`:
+  funziona solo perché l'header lo include un solo file `.c`. Se lo includessero due file, in C il linker scriverebbe
+  *multiple definition* (in C una `const` globale ha external linkage; in C++ no). Il testo dice anche che la variabile
+  è «DICHIARATA nel .h», ma lì è definita. Missione 3 usa proprio questo caso nella prova sulla macchina vera; le
+  pagine mettono nel `.h` solo prototipi ed `extern`.
+- **gcc nella macchina del corso.** Con Ubuntu 24.04 c'è gcc 13, che di default ha `-fno-common`: due `int x;` senza
+  valore in due file danno *multiple definition*. Con gcc fino al 9 il linker li univa senza errore. Le pagine (Missioni
+  2 e 3) seguono il gcc della macchina. Con gcc 13 la chiamata di una funzione senza prototipo è un warning (*implicit
+  declaration*); da gcc 14 è un errore.
+- **GDB.** La dispensa usa `break`, `run`, `next`, `print`, `continue`, `quit` e `x`. Le pagine aggiungono solo
+  `break file.c:riga` e `break nome_funzione` in un altro file (Missione 5), e citano `step` negli Approfondimenti. Il
+  GDB delle pagine è una simulazione: i messaggi sono quelli veri, accorciati (niente indirizzi delle librerie, niente
+  domande «y or n»).
+
 ## Licenza
 
 Il repository della dispensa non ha un file di licenza. Per questo gli estratti nelle pagine sono brevi

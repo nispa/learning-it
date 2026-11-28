@@ -475,7 +475,7 @@ button.file{color:var(--ink);font:inherit;font-family:"JetBrains Mono",monospace
 .ctwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;margin:10px 0}
 @media(max-width:760px){.ctwrap{grid-template-columns:1fr}}
 .ctout{background:#0b0f1a;color:#d9f2e3;border-radius:10px;padding:8px 12px;min-height:64px}
-.ctout .zt{color:#a9b4c8;font-size:13px}.ctout .out{margin:4px 0 0;font:15px "JetBrains Mono",monospace;white-space:pre-wrap}
+.ctout .zt{color:#a9b4c8;font-size:13px}.ctout .out{margin:4px 0 0;font:15px "JetBrains Mono",monospace;white-space:pre-wrap;background:none;border:0;padding:0;color:inherit}
 .ctruns .btn[aria-pressed=true]{outline:3px solid var(--star);outline-offset:2px}
 .tgame{margin-top:18px;padding-top:12px;border-top:2px dashed var(--line)}
 /* Le tre parti del for: inizio, condizione, passo. Colori solo loro (--fini, --fcond, --fstep), non quelli
@@ -511,3 +511,13 @@ button.file{color:var(--ink);font:inherit;font-family:"JetBrains Mono",monospace
 .zcol{display:flex;flex-direction:column;gap:6px;max-width:460px}
 .zcol .lnbtn{width:100%;text-align:left;white-space:normal}
 .zcol .zgap{color:var(--soft);font-size:14px;text-align:center}
+/* GDB finto: ● breakpoint (rosso, «qui si ferma»), riga gialla = dove GDB è fermo, non ancora eseguita */
+.gsrc{overflow-x:auto}.gsrc .bpm{color:var(--no);font-weight:700;margin-right:4px}.gsrc .ln.bp{border-left-color:var(--no)}
+.gterm .cmd{color:#fff}
+/* I file oggetto per il linker: cosa ha ognuno (definito lì) e cosa cerca (usato lì, definito altrove) */
+.objs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.obj{border:2px solid var(--cc);border-radius:10px;padding:6px 10px;min-width:150px}
+.obj b{color:var(--cc)}.obj p{margin:2px 0;font-size:15px}
+.sym{font-family:"JetBrains Mono",monospace;font-size:14px;background:var(--panel);border-radius:6px;padding:1px 6px;margin-right:4px;display:inline-block}
+.lk{border:2px solid var(--ld);border-radius:10px;padding:6px 10px;margin:8px 0}.lk b{color:var(--ld)}.lk p{margin:2px 0;font-size:15px}
+.lk .y{color:var(--ok);font-weight:700}.lk .x{color:var(--no);font-weight:700}
