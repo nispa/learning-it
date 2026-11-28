@@ -17,13 +17,6 @@ LI.project({
   home: String.raw`
  <h1>Rappresentare l'informazione</h1>
  <p class="lead">Il computer lavora solo con due simboli, 0 e 1. Eppure ci mettiamo dentro numeri, parole, foto, musica e film. Qui scopri come: con dei <b>codici</b>, cioè regole per trasformare una cosa in simboli.</p>
- <div class="card"><h3 style="margin-top:0">Com'è fatta una missione</h3>
-  <ol><li>Un <b>procedimento da seguire</b> con «Avanti», un passo alla volta.</li>
-   <li>La <b>verifica</b>, su un esempio diverso: rispondi cliccando.</li>
-   <li>Una <b>prova sul computer vero</b>, senza i passi scritti: con la calcolatrice, o guardando i file.</li>
-   <li>In fondo, chiusi: <b>Approfondimenti</b>, e il riquadro giallo <b>Ricorda</b>.</li></ol></div>
- <div class="card"><h3 style="margin-top:0">Come funzionano le prove</h3>
-  <ul><li>Non c'è un tempo limite. Se sbagli, leggi perché e riprova.</li><li>Al secondo errore la risposta giusta si illumina: la fai tu.</li><li>Quando una prova è completa, ottieni una <b style="color:#c99a00">★</b>.</li></ul></div>
  <div class="card" style="border:2px solid var(--star)"><p style="margin:0">Questo percorso viene dopo <a href="?progetto=computer#home">Prima di sedersi</a>. Più avanti, in <a href="?progetto=c-dati#home">Dati e operatori</a>, ritrovi bit, byte ed esadecimale dentro i programmi in C. Se una parola non la conosci, cercala nel <a href="#glossario">Glossario</a>.</p></div>
 `,
   footer: String.raw`Contenuti tratti e semplificati dalle lezioni dell'Unità di apprendimento 1 del corso (<a href="https://github.com/TheBitPoets/2cornot2c/tree/main/lab/lessons/UDA_1">2cornot2c, lab/lessons/UDA_1</a>).`,

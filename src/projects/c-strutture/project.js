@@ -14,13 +14,6 @@ LI.project({
   home: String.raw`
  <h1>Matrici e strutture</h1>
  <p class="lead">Finora una variabile era un valore, o una fila di valori dello stesso tipo. Qui impari le <b>tabelle</b> (righe e colonne: le matrici), le <b>liste di stringhe</b>, e le <b>strutture</b>: dati fatti di più parti, anche di tipo diverso, come una scheda con delle caselle.</p>
- <div class="card"><h3 style="margin-top:0">Com'è fatta una missione</h3>
-  <ol><li>Un <b>programma da seguire</b> con «Avanti»: la riga che il computer sta facendo e la memoria, a scatole.</li>
-   <li>La <b>verifica</b>, su un programma diverso: rispondi cliccando le scatole o le righe.</li>
-   <li><b>Prova sulla macchina vera</b>, senza i comandi scritti.</li>
-   <li>In fondo, chiusi: <b>Approfondimenti</b>, e il riquadro giallo <b>Ricorda</b>.</li></ol></div>
- <div class="card"><h3 style="margin-top:0">Come funzionano le prove</h3>
-  <ul><li>Non c'è un tempo limite. Se sbagli, leggi perché e riprova.</li><li>Al secondo errore la risposta giusta si illumina: la fai tu.</li><li>Quando una prova è completa, ottieni una <b style="color:#c99a00">★</b>.</li></ul></div>
  <div class="card" style="border:2px solid var(--star)"><p style="margin:0">Questo percorso viene dopo <a href="?progetto=c-memoria#home">Funzioni e memoria</a>: usa i vettori, i puntatori, le stringhe, <code>malloc</code> e <code>free</code>, e il passaggio per indirizzo. Se una parola non la conosci, cercala nel <a href="#glossario">Glossario</a>.</p></div>
 `,
   footer: String.raw`Contenuti tratti e semplificati dalla dispensa <a href="https://github.com/TheBitPoets/2cornot2c">2cornot2c</a>. Gli indirizzi dei disegni sono piccoli e in ordine, per leggerli bene: sul computer vero sono numeri lunghi e cambiano a ogni avvio.`,

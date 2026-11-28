@@ -15,17 +15,10 @@ LI.project({
   home: String.raw`
  <h1>Puntatori, vettori e stringhe</h1>
  <p class="lead">Ogni variabile sta in un posto della memoria, e quel posto ha un <b>indirizzo</b>. Qui impari a usare gli indirizzi: con i <b>puntatori</b>, con i <b>vettori</b> (tanti valori in fila) e con le <b>stringhe</b> (il testo).</p>
- <div class="card"><h3 style="margin-top:0">Com'è fatta una missione</h3>
-  <ol><li>Un <b>programma da seguire</b> con «Avanti»: vedi la riga che il computer sta facendo, e la <b>memoria</b> disegnata a scatole, con gli indirizzi.</li>
-   <li>La <b>verifica</b>, su un programma diverso: rispondi cliccando le scatole o le righe. Quando una parte è finita, sotto si apre la parte dopo.</li>
-   <li><b>Prova sulla macchina vera</b>, senza i comandi scritti.</li>
-   <li>In fondo, chiusi: <b>Approfondimenti</b>, e il riquadro giallo <b>Ricorda</b>.</li></ol></div>
  <div class="card"><h3 style="margin-top:0">Come leggere la memoria</h3>
   <p>Ogni scatola è una variabile. <b>Sopra</b> c'è il suo indirizzo, <b>dentro</b> il valore, <b>sotto</b> il nome.</p>
   ${LI.memBoxes([{ a: '0x1000', n: 'pv', v: '0x1008', ptr: 1 }, { a: '0x1008', n: 'voto', v: '8' }], 'Esempio: due scatole')}
   <p style="margin:0">Le scatole di questo colore contengono un <b style="color:var(--addr)">indirizzo</b>. La scritta <b style="color:var(--addr)">↑ pv</b> sotto una scatola vuol dire: «<code>pv</code> contiene l'indirizzo di questa scatola».</p></div>
- <div class="card"><h3 style="margin-top:0">Come funzionano le prove</h3>
-  <ul><li>Non c'è un tempo limite. Se sbagli, leggi perché e riprova.</li><li>Al secondo errore la risposta giusta si illumina: la fai tu.</li><li>Quando una prova è completa, ottieni una <b style="color:#c99a00">★</b>.</li></ul></div>
  <div class="card" style="border:2px solid var(--star)"><p style="margin:0">Questo percorso viene dopo <a href="?progetto=c-flusso#home">Decisioni e cicli</a>: usa il ciclo <code>for</code>, <code>char</code> e la tabella ASCII, <code>sizeof</code> e gli indirizzi in esadecimale (<a href="?progetto=c-dati#m1">Dati e operatori, Missione 1</a>). Se una parola non la conosci, cercala nel <a href="#glossario">Glossario</a>.</p></div>
 `,
   footer: String.raw`Contenuti tratti e semplificati dalla dispensa <a href="https://github.com/TheBitPoets/2cornot2c">2cornot2c</a>. Gli indirizzi dei disegni sono piccoli e in ordine, per leggerli bene: sul computer vero sono numeri lunghi, come <code>0x7ffd5a3c8e10</code>, e cambiano ogni volta che avvii il programma.`,

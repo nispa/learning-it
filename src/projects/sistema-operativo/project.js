@@ -15,13 +15,6 @@ LI.project({
   home: String.raw`
  <h1>Il sistema operativo</h1>
  <p class="lead">Quando accendi il computer, il primo programma vero che parte è il <b>sistema operativo</b> (<a href="?progetto=computer#m3">Prima di sedersi, Missione 3</a>). Windows, Linux, macOS, Android: cambiano l'aspetto, ma fanno lo stesso lavoro. Qui scopri quale.</p>
- <div class="card"><h3 style="margin-top:0">Com'è fatta una missione</h3>
-  <ol><li>Una situazione da seguire con «Avanti», un passo alla volta.</li>
-   <li>La <b>verifica</b>, su una situazione diversa: rispondi cliccando.</li>
-   <li>Una <b>prova sul computer vero</b>, senza i passi scritti.</li>
-   <li>In fondo, chiusi: <b>Approfondimenti</b>, e il riquadro giallo <b>Ricorda</b>.</li></ol></div>
- <div class="card"><h3 style="margin-top:0">Come funzionano le prove</h3>
-  <ul><li>Non c'è un tempo limite. Se sbagli, leggi perché e riprova.</li><li>Al secondo errore la risposta giusta si illumina: la fai tu.</li><li>Quando una prova è completa, ottieni una <b style="color:#c99a00">★</b>.</li></ul></div>
  <div class="card" style="border:2px solid var(--star)"><p style="margin:0">Questo percorso viene dopo <a href="?progetto=computer#home">Prima di sedersi</a>, e prima del <a href="?progetto=ambiente#home">Laboratorio</a>, dove userai Linux. Se una parola non la conosci, cercala nel <a href="#glossario">Glossario</a>.</p></div>
 `,
   footer: String.raw`I disegni sono semplificati: un sistema operativo vero ha molte più parti. Questo percorso non viene dalla dispensa del corso.`,

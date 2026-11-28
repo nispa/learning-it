@@ -14,13 +14,6 @@ LI.project({
   home: String.raw`
  <h1>Programmi in più file</h1>
  <p class="lead">Un programma vero è fatto di tanti file <code>.c</code>. Qui impari <b>chi vede cosa</b> fra un file e l'altro (<code>extern</code> e <code>static</code>), a leggere gli <b>errori del linker</b>, e a usare un <b>debugger</b>: un programma che ferma il tuo, una riga alla volta, per guardarci dentro.</p>
- <div class="card"><h3 style="margin-top:0">Com'è fatta una missione</h3>
-  <ol><li>Un <b>programma da seguire</b> con «Avanti», oppure, nelle missioni 4 e 5, un <b>debugger finto</b> dove scrivi tu i comandi.</li>
-   <li>La <b>verifica</b>, su un programma diverso: rispondi cliccando le righe.</li>
-   <li><b>Prova sulla macchina vera</b>, senza i comandi scritti.</li>
-   <li>In fondo, chiusi: <b>Approfondimenti</b>, e il riquadro giallo <b>Ricorda</b>.</li></ol></div>
- <div class="card"><h3 style="margin-top:0">Come funzionano le prove</h3>
-  <ul><li>Non c'è un tempo limite. Se sbagli, leggi perché e riprova.</li><li>Al secondo errore la risposta giusta si illumina: la fai tu.</li><li>Quando una prova è completa, ottieni una <b style="color:#c99a00">★</b>.</li></ul></div>
  <div class="card" style="border:2px solid var(--star)"><p style="margin:0">Questo percorso viene dopo <a href="?progetto=c-strutture#home">Matrici e strutture</a>. Usa soprattutto due cose di <a href="?progetto=c-base#home">C-Quest</a>: globali e <code>extern</code> (<a href="?progetto=c-base#m2">Missione 2</a>), e la compilazione di più file con <code>gcc</code> (<a href="?progetto=c-base#m4">Missione 4</a>). Se una parola non la conosci, cercala nel <a href="#glossario">Glossario</a>.</p></div>
 `,
   footer: String.raw`Contenuti tratti e semplificati dalla dispensa <a href="https://github.com/TheBitPoets/2cornot2c">2cornot2c</a>. Il debugger delle missioni 4 e 5 è una simulazione: conosce solo i comandi che servono, e i suoi messaggi sono quelli di GDB, un po' accorciati.`,

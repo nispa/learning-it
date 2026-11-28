@@ -13,8 +13,6 @@ LI.project({
   home: String.raw`
  <h1>Dal C al C++</h1>
  <p class="lead">Il C++ è nato dal C. Quasi tutto quello che sai del C vale anche qui. In ogni missione vedi prima <b>cosa resta uguale</b>, poi <b>cosa cambia</b>.</p>
- <div class="card"><h3 style="margin-top:0">Come funzionano le prove</h3>
-  <ul><li>Clicca sui disegni.</li><li>Non c'è un tempo limite. Se sbagli, leggi la spiegazione e riprova.</li><li>Quando una prova è completa, ottieni una <b style="color:#c99a00">★</b>.</li></ul></div>
  <div class="card" style="border:2px solid var(--star)"><p style="margin:0">Le missioni 1 e 2 usano quello che spiega <a href="?progetto=c-base#home">C-Quest</a>: gcc, le 4 fasi, le variabili, le funzioni. Dalla missione 3 servono anche i percorsi del C dopo: i tipi e i cast (<a href="?progetto=c-dati#home">Dati e operatori</a>), puntatori, vettori e stringhe (<a href="?progetto=c-puntatori#home">Puntatori</a>), malloc (<a href="?progetto=c-memoria#home">Funzioni e memoria</a>) e le struct (<a href="?progetto=c-strutture#home">Matrici e strutture</a>). Se una parola non la conosci, cercala nel <a href="#glossario">Glossario</a>.</p></div>
 `,
   footer: String.raw`Contenuti basati sullo standard del C++ e su <a href="https://en.cppreference.com/">cppreference.com</a>. Il terminale di questa pagina è una simulazione.`,

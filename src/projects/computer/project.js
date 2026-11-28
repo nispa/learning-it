@@ -10,8 +10,6 @@ LI.project({
   home: String.raw`
  <h1>Prima di sedersi</h1>
  <p class="lead">Accendere un computer è facile. Qui scopri cosa c'è dentro e cosa fa ogni pezzo. Si guarda, si clicca, si prova.</p>
- <div class="card"><h3 style="margin-top:0">Come funzionano le prove</h3>
-  <ul><li>Clicca sui disegni.</li><li>Non c'è un tempo limite. Se sbagli, leggi la spiegazione e riprova.</li><li>Quando una prova è completa, ottieni una <b style="color:#c99a00">★</b>.</li></ul></div>
 `,
   footer: String.raw`I disegni sono semplificati: un computer vero ha più pezzi e più cavi.`,
   // [parola, spiegazione HTML, id della missione dove compare]

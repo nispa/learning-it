@@ -96,7 +96,7 @@ LI.traceMission('c-flusso', {
   check: {
     intro: '<p>Un altro ciclo, scritto nei due modi: un conto alla rovescia di 2 in 2. Clicca ogni pezzo con il bordo. Poi la verifica.</p>',
     svg: PIC, parts: PARTS, checks: CHECKS, bar: false, wide: true,
-    start: '<p style="margin:0">Comincia dal for, a sinistra.</p>',
+    start: '<p style="margin:0">Comincia dal for, in alto.</p>',
     show: k => H(C(PARTS[k].name), `<p style="margin:0">${WHAT[k]}</p>`),
     hide: 'nocolor',
     done: '<p><b>Sai leggere un for.</b> Sotto trovi la prova sulla macchina vera.</p>' },

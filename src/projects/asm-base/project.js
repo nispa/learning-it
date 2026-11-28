@@ -16,13 +16,6 @@ LI.project({
   home: String.raw`
  <h1>Assembly</h1>
  <p class="lead">Il compilatore trasforma il tuo C in <b>assembly</b> (<a href="?progetto=c-base#m1">C-Quest, Missione 1</a>): istruzioni brevi, una per riga, che la CPU sa fare. Qui le leggi e le segui una alla volta: dove la CPU tiene i numeri (i <b>registri</b>), come legge e scrive la memoria, come decide e come ripete.</p>
- <div class="card"><h3 style="margin-top:0">Com'è fatta una missione</h3>
-  <ol><li>Un <b>programma assembly da seguire</b> con «Avanti»: la riga che la CPU sta eseguendo, i registri byte per byte, e i flag.</li>
-   <li>La <b>verifica</b>, su un programma diverso: rispondi cliccando.</li>
-   <li><b>Prova sulla macchina vera</b>, senza i comandi scritti: con <code>gcc</code> e GDB guardi l'assembly dei tuoi programmi C.</li>
-   <li>In fondo, chiusi: <b>Approfondimenti</b>, e il riquadro giallo <b>Ricorda</b>.</li></ol></div>
- <div class="card"><h3 style="margin-top:0">Come funzionano le prove</h3>
-  <ul><li>Non c'è un tempo limite. Se sbagli, leggi perché e riprova.</li><li>Al secondo errore la risposta giusta si illumina: la fai tu.</li><li>Quando una prova è completa, ottieni una <b style="color:#c99a00">★</b>.</li></ul></div>
  <div class="card" style="border:2px solid var(--star)"><p style="margin:0">Questo percorso viene dopo <a href="?progetto=c-moduli#home">Programmi in più file</a>. Usa l'esadecimale e il complemento a due (<a href="?progetto=c-dati#home">Dati e operatori</a>), gli indirizzi (<a href="?progetto=c-puntatori#home">Puntatori</a>) e GDB (<a href="?progetto=c-moduli#m4">Programmi in più file, Missione 4</a>). Se una parola non la conosci, cercala nel <a href="#glossario">Glossario</a>.</p></div>
 `,
   footer: String.raw`Contenuti tratti e semplificati dalla dispensa <a href="https://github.com/TheBitPoets/2cornot2c">2cornot2c</a> (Programmazione Assembly). Gli indirizzi dei disegni sono piccoli e inventati, per leggerli bene.`,

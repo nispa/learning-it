@@ -492,7 +492,7 @@ button.file{color:var(--ink);font:inherit;font-family:"JetBrains Mono",monospace
 .fp1,.fp2,.fp3{font-weight:700}.fp1{color:var(--fini)}.fp2{color:var(--fcond)}.fp3{color:var(--fstep)}
 .lnbtn.fp1b{border-color:var(--fini)}.lnbtn.fp2b{border-color:var(--fcond)}.lnbtn.fp3b{border-color:var(--fstep)}
 .nocolor .lnbtn.fp1b,.nocolor .lnbtn.fp2b,.nocolor .lnbtn.fp3b{border-color:var(--line)}
-.fortwo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.fortwo{display:grid;grid-template-columns:1fr;gap:18px} /* uno sotto l'altro: affiancati confondono */
 .fortwo .zt{margin:0 0 4px;font-weight:700}
 /* La memoria a scatole (LI.memBoxes): indirizzo sopra, nome sotto. Il colore --addr vuol dire sempre
    «indirizzo»: le scatole dei puntatori e la freccia «↑ nome» sotto la scatola puntata */
@@ -543,3 +543,4 @@ button.file{color:var(--ink);font:inherit;font-family:"JetBrains Mono",monospace
 .rpart{grid-column:1 / span 8;margin-top:4px;min-height:44px;font:700 14px "JetBrains Mono",monospace;border:2px solid var(--line);border-top:3px solid var(--cc);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 2px}
 .rpart.seen{border-color:var(--ok)}.rpart.sel{border-color:var(--star);background:light-dark(#fff1c2,#3a3110)}
 .rf.on{background:var(--panel)}.rf.hi{border-color:var(--star);background:light-dark(#fff1c2,#3a3110)}
+.howit{margin:14px 0;padding:8px 12px;border-left:4px solid var(--star);background:var(--panel);border-radius:8px;font-size:15px;max-width:none}

@@ -15,8 +15,6 @@ LI.project({
  <h1>Il laboratorio</h1>
  <p class="lead">Prima di programmare servono gli attrezzi: il computer del corso, il terminale e un editor per scrivere i file. Ci sono 4 missioni. Ogni missione ha la stessa struttura: <b>1.</b> cosa imparerai, <b>2.</b> spiegazione, <b>3.</b> prove, <b>4.</b> riquadro giallo «Ricorda».</p>
  <div class="grid2">
-  <div class="card"><h3 style="margin-top:0">Come funzionano le prove</h3>
-   <ul><li>Non c'è un tempo limite.</li><li>Se sbagli, leggi la spiegazione e riprova. Non perdi niente.</li><li>Quando una prova è completa, ottieni una <b style="color:#c99a00">★</b>.</li><li>Le stelle restano salvate in questo browser.</li></ul></div>
   <div class="card"><h3 style="margin-top:0">Questo percorso serve a tutti gli altri</h3>
    <p style="margin:0">Qui non c'è ancora il linguaggio C. Impari a usare il computer del corso. Lo userai in <b>tutti</b> i percorsi che vengono dopo. Se trovi una parola che non conosci, cercala nel <a href="#glossario">Glossario</a>.</p></div>
  </div>

@@ -71,8 +71,10 @@ function bootProject(P) {
    <div class="row" style="margin:0"><button class="tool" id="bigBtn">Testo più grande</button><button class="tool" id="resetBtn">Azzera stelle</button></div></div>
   <nav class="tabs" aria-label="Missioni"><a href="${MENU}"><span aria-hidden="true">←</span> Menu</a><a href="#home" data-v="home">Inizio</a>${P.missions.map(m => `<a href="#${m.id}" data-v="${m.id}"><span class="n">${m.num}</span>${m.nav}</a>`).join('')}${P.glossary.length ? '<a href="#glossario" data-v="glossario">Glossario</a>' : ''}</nav>`;
 
+  // Come funziona una missione: una riga sola, uguale in tutti i percorsi (regola 5), al posto dei riquadri ripetuti.
+  const HOWIT = '<p class="howit"><b>Come funziona.</b> In ogni missione: segui con «Avanti» o usa il disegno → verifica, cliccando → prova sul computer vero → «Ricorda». Nessun tempo limite: se sbagli, leggi perché; al secondo errore la risposta si illumina. Ogni prova completa vale una stella <span aria-hidden="true" style="color:#c99a00">★</span>.</p>';
   $('#main').innerHTML =
-    `<section class="view" id="v-home">${P.home || ''}<div class="missions" id="mlist"></div></section>` +
+    `<section class="view" id="v-home">${P.home || ''}${HOWIT}<div class="missions" id="mlist"></div></section>` +
     P.missions.map(m => `<section class="view" id="v-${m.id}">${m.html}<nav class="nextnav" data-m="${m.id}" aria-label="Avanti"></nav></section>`).join('') +
     (P.glossary.length ? `<section class="view" id="v-glossario"><h1>Glossario</h1>
       <p class="lead">Tutte le parole tecniche usate nelle missioni, spiegate in modo semplice. Scrivi una parola per cercarla.</p>

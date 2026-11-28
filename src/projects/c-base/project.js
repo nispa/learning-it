@@ -11,15 +11,7 @@ LI.project({
   home: String.raw`
  <h1>Dal file <code>.c</code> al programma che gira</h1>
  <p class="lead">Ci sono 6 missioni, da 0 a 5. Si guarda, si clicca, si prova. Ogni missione è fatta sempre allo stesso modo.</p>
- <div class="card"><h3 style="margin-top:0">Com'è fatta una missione</h3>
-  <ol><li><b>Cosa imparerai</b>: due o tre righe in alto.</li>
-   <li>Un <b>disegno</b>: clicca ogni pezzo e leggi cosa fa.</li>
-   <li>La <b>verifica</b>: si risponde cliccando il disegno. Quando una parte è finita, sotto si apre la parte dopo.</li>
-   <li><b>Prova sulla macchina vera</b>: le stesse cose nella macchina virtuale del corso, senza i comandi scritti.</li>
-   <li>In fondo, chiusi: <b>E in C++?</b> (cosa cambia nel C++), <b>Approfondimenti</b> (estratti della dispensa e curiosità), e il riquadro giallo <b>Ricorda</b>.</li></ol></div>
  <div class="grid2">
-  <div class="card"><h3 style="margin-top:0">Come funzionano le prove</h3>
-   <ul><li>Non c'è un tempo limite.</li><li>Se sbagli, leggi perché e riprova. Al secondo errore la risposta giusta si illumina: la clicchi tu.</li><li>Quando una prova è completa, ottieni una <b style="color:#c99a00">★</b>.</li><li>Le stelle restano salvate in questo browser.</li></ul></div>
   <div class="card"><h3 style="margin-top:0">I colori hanno sempre lo stesso significato</h3>
    <p style="margin:0"><span class="tag t-pp">Preprocessore</span> <span class="tag t-cc">Compilatore</span> <span class="tag t-as">Assemblatore</span> <span class="tag t-ld">Linker</span></p>
    <p style="margin:.6em 0 0"><span class="tag t-g">variabile globale</span> <span class="tag t-l">variabile locale</span></p>
