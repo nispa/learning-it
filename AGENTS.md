@@ -16,7 +16,8 @@ alle funzioni e `const`, `malloc` e `free`, le zone della memoria e `static`), *
 matrici con `malloc`, `struct`, strutture e funzioni), **c-moduli** (Programmi in più file: `extern`, `static` fuori
 dalle funzioni, errori del linker, il debugger GDB e la caccia all'errore), **asm-base** (Assembly: registri, `mov` e la
 memoria, i flag, salti e cicli, il primo programma con `syscall`; assembly x86-64 con la sintassi di NASM) e **cpp-base** (Dal C al C++: per chi
-passa al C++ o lo studia insieme al C; fonte lo standard e cppreference.com). Tutto sulla dispensa
+passa al C++ o lo studia insieme al C; g++, cout e cin, funzioni e riferimenti, `bool`/`const`/`static_cast`/`nullptr`,
+`std::string`, `std::vector`, `new` e `delete`, dalla struct alla classe; fonte lo standard e cppreference.com). Tutto sulla dispensa
 [2cornot2c](https://github.com/TheBitPoets/2cornot2c). L'obiettivo è trasformare via via
 l'intero programma del corso in gioco, un progetto alla volta.
 
