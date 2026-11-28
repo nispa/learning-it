@@ -43,10 +43,11 @@ fase per fase: vedi `docs/migrazione-react.md`.
 - Su questo ramo le dipendenze npm sono permesse, ogni dipendenza nuova va motivata: Vite, React, TypeScript, Vitest;
   `zod` per controllare i JSON di `content/`; `playwright-core` (solo sviluppo) per la conversione e le prove nel browser,
   con il browser già installato.
-- Fatto finora (fase 1): `content/` (catalogo e progetti in JSON, con le stelle di ogni missione), `src/model/` (schema e
-  validazione, gli stessi controlli dei test di `legacy/`), `src/engine/progress.ts` (stelle, `importStars`,
-  esporta/importa), `src/app/` (menu, progetto, glossario, testo grande, azzera stelle, «I tuoi progressi»). Le missioni
-  si aprono ancora nella v1.0, in `legacy/`: stesso indirizzo, quindi stesse stelle.
+- Fatto finora (fasi 1 e 2): `content/` (catalogo, progetti e le 51 missioni-dati in JSON), `src/model/` (schema e
+  validazione), `src/engine/` (progressi, GDB finto, esplora e verifica, con i test), `src/components/` e
+  `src/missions/TraceMission.tsx` (le missioni-dati), `src/app/` (menu, progetto, glossario, «I tuoi progressi»).
+  Le 20 missioni su misura si aprono ancora nella v1.0, in `legacy/`: stesso indirizzo, quindi stesse stelle.
+- `npm run test:browser`: prova nel browser tutte le missioni-dati (stelle, errori spiegati, console, 375 px).
 
 ## Struttura
 

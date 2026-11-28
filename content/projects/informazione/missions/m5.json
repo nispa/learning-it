@@ -1,0 +1,580 @@
+{
+  "id": "m5",
+  "goals": "\n  <li>Passare da base 2 a base 16 con gruppi di <b>4</b> bit, e a base 8 con gruppi di <b>3</b>.</li>\n  <li>Dove aggiungere gli zeri, anche con la virgola.</li>\n  <li>Passare da base 16 o 8 a base 2, e tra 8 e 16 passando dal binario.</li>",
+  "intro": "<p>8 e 16 sono potenze di 2: 8 = 2 × 2 × 2, 16 = 2 × 2 × 2 × 2. Per questo tra base 2, 8 e 16 non servono le divisioni della <a href=\"#m4\">Missione 4</a>: basta raggruppare i bit. Un gruppo di 4 bit si chiama <b>nibble</b>, mezzo byte: una cifra esadecimale.</p>\n  <p><b>È come contare le uova a confezioni</b>: da 4 per l'esadecimale, da 3 per l'ottale, cominciando sempre da destra. Segui il procedimento con «Avanti», nei quattro avvii.</p>",
+  "game": {
+    "star": "n5-grp",
+    "title": "Le confezioni di uova",
+    "howto": "Premi «Avanti» fino alla fine, nei quattro avvii. Poi la verifica."
+  },
+  "trace": {
+    "code": [
+      "10101110 in esadecimale",
+      "Gruppi di 4 bit da destra",
+      "1010 → A",
+      "1110 → E",
+      "Risultato: AE"
+    ],
+    "runs": [
+      {
+        "label": "10101110 in esadecimale",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "16 = 2 × 2 × 2 × 2: ogni cifra esadecimale corrisponde esattamente a <b>4 bit</b>. Niente divisioni: basta fare gruppi.",
+            "v": {
+              "g": [],
+              "hi": -1,
+              "res": ""
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span>…</span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 1,
+            "t": "Divido i bit in gruppi di 4, <b>partendo da destra</b>: 1010 1110.",
+            "v": {
+              "g": [
+                [
+                  "1010",
+                  "A"
+                ],
+                [
+                  "1110",
+                  "E"
+                ]
+              ],
+              "hi": -1,
+              "res": ""
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\">1010<b>A</b></span><span class=\"\">1110<b>E</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 2,
+            "t": "1010 vale 10, che in esadecimale si scrive A: la cifra è <b>A</b>.",
+            "v": {
+              "g": [
+                [
+                  "1010",
+                  "A"
+                ],
+                [
+                  "1110",
+                  "E"
+                ]
+              ],
+              "hi": 0,
+              "res": ""
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"hi\">1010<b>A</b></span><span class=\"\">1110<b>E</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 3,
+            "t": "1110 vale 14, che in esadecimale si scrive E: la cifra è <b>E</b>.",
+            "v": {
+              "g": [
+                [
+                  "1010",
+                  "A"
+                ],
+                [
+                  "1110",
+                  "E"
+                ]
+              ],
+              "hi": 1,
+              "res": ""
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\">1010<b>A</b></span><span class=\"hi\">1110<b>E</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 4,
+            "t": "10101110<sub>2</sub> = <b>AE</b><sub>16</sub>.",
+            "v": {
+              "g": [
+                [
+                  "1010",
+                  "A"
+                ],
+                [
+                  "1110",
+                  "E"
+                ]
+              ],
+              "hi": -1,
+              "res": "AE"
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\">1010<b>A</b></span><span class=\"\">1110<b>E</b></span></div><p style=\"margin:4px 0\">Risultato: <b>AE</b></p>"
+          }
+        ],
+        "code": [
+          "10101110 in esadecimale",
+          "Gruppi di 4 bit da destra",
+          "1010 → A",
+          "1110 → E",
+          "Risultato: AE"
+        ]
+      },
+      {
+        "label": "110111 in ottale",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "8 = 2 × 2 × 2: ogni cifra ottale corrisponde esattamente a <b>3 bit</b>. Niente divisioni: basta fare gruppi.",
+            "v": {
+              "g": [],
+              "hi": -1,
+              "res": ""
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span>…</span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 1,
+            "t": "Divido i bit in gruppi di 3, <b>partendo da destra</b>: 110 111.",
+            "v": {
+              "g": [
+                [
+                  "110",
+                  "6"
+                ],
+                [
+                  "111",
+                  "7"
+                ]
+              ],
+              "hi": -1,
+              "res": ""
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\">110<b>6</b></span><span class=\"\">111<b>7</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 2,
+            "t": "110 vale 6: la cifra è <b>6</b>.",
+            "v": {
+              "g": [
+                [
+                  "110",
+                  "6"
+                ],
+                [
+                  "111",
+                  "7"
+                ]
+              ],
+              "hi": 0,
+              "res": ""
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"hi\">110<b>6</b></span><span class=\"\">111<b>7</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 3,
+            "t": "111 vale 7: la cifra è <b>7</b>.",
+            "v": {
+              "g": [
+                [
+                  "110",
+                  "6"
+                ],
+                [
+                  "111",
+                  "7"
+                ]
+              ],
+              "hi": 1,
+              "res": ""
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\">110<b>6</b></span><span class=\"hi\">111<b>7</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 4,
+            "t": "110111<sub>2</sub> = <b>67</b><sub>8</sub>.",
+            "v": {
+              "g": [
+                [
+                  "110",
+                  "6"
+                ],
+                [
+                  "111",
+                  "7"
+                ]
+              ],
+              "hi": -1,
+              "res": "67"
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\">110<b>6</b></span><span class=\"\">111<b>7</b></span></div><p style=\"margin:4px 0\">Risultato: <b>67</b></p>"
+          }
+        ],
+        "code": [
+          "110111 in ottale",
+          "Gruppi di 3 bit da destra",
+          "110 → 6",
+          "111 → 7",
+          "Risultato: 67"
+        ]
+      },
+      {
+        "label": "1011 in ottale",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "8 = 2 × 2 × 2: ogni cifra ottale corrisponde esattamente a <b>3 bit</b>. Niente divisioni: basta fare gruppi.",
+            "v": {
+              "g": [],
+              "hi": -1,
+              "res": ""
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span>…</span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 1,
+            "t": "I bit sono 4: non bastano per l'ultimo gruppo a sinistra. Aggiungo degli <b>0 a sinistra</b>, che non cambiano il valore: 001 011.",
+            "v": {
+              "g": [
+                [
+                  "001",
+                  "1"
+                ],
+                [
+                  "011",
+                  "3"
+                ]
+              ],
+              "hi": -1,
+              "res": ""
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\">001<b>1</b></span><span class=\"\">011<b>3</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 2,
+            "t": "001 vale 1: la cifra è <b>1</b>.",
+            "v": {
+              "g": [
+                [
+                  "001",
+                  "1"
+                ],
+                [
+                  "011",
+                  "3"
+                ]
+              ],
+              "hi": 0,
+              "res": ""
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"hi\">001<b>1</b></span><span class=\"\">011<b>3</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 3,
+            "t": "011 vale 3: la cifra è <b>3</b>.",
+            "v": {
+              "g": [
+                [
+                  "001",
+                  "1"
+                ],
+                [
+                  "011",
+                  "3"
+                ]
+              ],
+              "hi": 1,
+              "res": ""
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\">001<b>1</b></span><span class=\"hi\">011<b>3</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 4,
+            "t": "1011<sub>2</sub> = <b>13</b><sub>8</sub>.",
+            "v": {
+              "g": [
+                [
+                  "001",
+                  "1"
+                ],
+                [
+                  "011",
+                  "3"
+                ]
+              ],
+              "hi": -1,
+              "res": "13"
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\">001<b>1</b></span><span class=\"\">011<b>3</b></span></div><p style=\"margin:4px 0\">Risultato: <b>13</b></p>"
+          }
+        ],
+        "code": [
+          "1011 in ottale",
+          "Gruppi di 3 bit da destra",
+          "001 → 1",
+          "011 → 3",
+          "Risultato: 13"
+        ]
+      },
+      {
+        "label": "1F,4 in binario",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Al contrario: ogni cifra esadecimale diventa 4 bit. Anche con la virgola.",
+            "v": {
+              "g": [],
+              "hi": -1,
+              "res": ""
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span>…</span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 1,
+            "t": "1 diventa 0001: sempre 4 bit, anche con gli 0 davanti.",
+            "v": {
+              "g": [
+                [
+                  "0001",
+                  "1"
+                ]
+              ],
+              "hi": 0,
+              "res": ""
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"hi\">0001<b>1</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 2,
+            "t": "F (15) diventa 1111.",
+            "v": {
+              "g": [
+                [
+                  "0001",
+                  "1"
+                ],
+                [
+                  "1111",
+                  "F"
+                ]
+              ],
+              "hi": 1,
+              "res": ""
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\">0001<b>1</b></span><span class=\"hi\">1111<b>F</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 3,
+            "t": "La virgola resta tra la parte intera e la parte dopo la virgola.",
+            "v": {
+              "g": [
+                [
+                  "0001",
+                  "1"
+                ],
+                [
+                  "1111",
+                  "F"
+                ]
+              ],
+              "hi": -1,
+              "res": ""
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\">0001<b>1</b></span><span class=\"\">1111<b>F</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 4,
+            "t": "Dopo la virgola, 4 diventa 0100: i gruppi dopo la virgola si contano <b>da sinistra</b>, a partire dalla virgola.",
+            "v": {
+              "g": [
+                [
+                  "0001",
+                  "1"
+                ],
+                [
+                  "1111",
+                  "F"
+                ],
+                [
+                  "0100",
+                  ",4"
+                ]
+              ],
+              "hi": 2,
+              "res": ""
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\">0001<b>1</b></span><span class=\"\">1111<b>F</b></span><span class=\"hi\">0100<b>,4</b></span></div><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 5,
+            "t": "Gli 0 all'inizio e quelli alla fine dopo la virgola non cambiano il valore: 1F,4<sub>16</sub> = <b>11111,01</b><sub>2</sub>.",
+            "v": {
+              "g": [
+                [
+                  "0001",
+                  "1"
+                ],
+                [
+                  "1111",
+                  "F"
+                ],
+                [
+                  "0100",
+                  ",4"
+                ]
+              ],
+              "hi": -1,
+              "res": "11111,01"
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\">0001<b>1</b></span><span class=\"\">1111<b>F</b></span><span class=\"\">0100<b>,4</b></span></div><p style=\"margin:4px 0\">Risultato: <b>11111,01</b></p>"
+          }
+        ],
+        "code": [
+          "1F,4 in binario",
+          "1 → 0001",
+          "F → 1111",
+          ", (la virgola resta dov'è)",
+          "4 → 0100",
+          "Tolgo gli zeri inutili: 11111,01"
+        ]
+      }
+    ],
+    "out": false,
+    "memLabel": "I gruppi"
+  },
+  "check": {
+    "intro": "<p>Il numero 1101011010<sub>2</sub>: quattro modi di dividerlo in gruppi e quattro risultati. Clicca ogni cartellino. Poi la verifica.</p>",
+    "svg": "<p style=\"margin:0 0 6px\">Il numero: <b class=\"mono\">1101011010</b><sub>2</sub></p><div class=\"fpic\" role=\"group\" aria-label=\"Modi di dividere 1101011010, e quattro risultati\"><button class=\"fcard part\" data-p=\"a\" tabindex=\"0\"><span class=\"nm tx\"><span class=\"mono\">11 0101 1010</span></span></button><button class=\"fcard part\" data-p=\"b\" tabindex=\"0\"><span class=\"nm tx\"><span class=\"mono\">1101 0110 10</span></span></button><button class=\"fcard part\" data-p=\"c\" tabindex=\"0\"><span class=\"nm tx\"><span class=\"mono\">1 101 011 010</span></span></button><button class=\"fcard part\" data-p=\"d\" tabindex=\"0\"><span class=\"nm tx\"><span class=\"mono\">110 101 101 0</span></span></button><button class=\"fcard part\" data-p=\"e\" tabindex=\"0\"><span class=\"nm tx\"><b>35A</b></span></button><button class=\"fcard part\" data-p=\"f\" tabindex=\"0\"><span class=\"nm tx\"><b>D68</b></span></button><button class=\"fcard part\" data-p=\"g\" tabindex=\"0\"><span class=\"nm tx\"><b>1532</b></span></button><button class=\"fcard part\" data-p=\"h\" tabindex=\"0\"><span class=\"nm tx\"><b>6550</b></span></button></div>",
+    "parts": {
+      "a": {
+        "name": "11 0101 1010"
+      },
+      "b": {
+        "name": "1101 0110 10"
+      },
+      "c": {
+        "name": "1 101 011 010"
+      },
+      "d": {
+        "name": "110 101 101 0"
+      },
+      "e": {
+        "name": "35A"
+      },
+      "f": {
+        "name": "D68"
+      },
+      "g": {
+        "name": "1532"
+      },
+      "h": {
+        "name": "6550"
+      }
+    },
+    "checks": [
+      {
+        "q": "<b>Clicca il modo giusto di dividere i bit per passare all'esadecimale.</b>",
+        "a": [
+          "a"
+        ],
+        "why": {
+          "b": "Gruppi da 4, ma partiti da sinistra: l'ultimo gruppo a destra ha solo 2 bit, e i pesi si spostano.",
+          "c": "Gruppi da 3: servono per l'ottale.",
+          "d": "Gruppi da 3, e partiti da sinistra.",
+          "e": "Questo è un risultato, non un modo di dividere i bit.",
+          "f": "Questo è un risultato, non un modo di dividere i bit.",
+          "g": "Questo è un risultato, non un modo di dividere i bit.",
+          "h": "Questo è un risultato, non un modo di dividere i bit."
+        },
+        "ex": "Un altro esempio: le cifre di un numero lungo si dividono a gruppi di tre partendo da destra: 1.234.567, non 123.456.7.",
+        "ok": "Giusto: da destra, 1010, 0101 e poi 11, che con gli zeri diventa 0011."
+      },
+      {
+        "q": "<b>Clicca il modo giusto di dividere i bit per passare all'ottale.</b>",
+        "a": [
+          "c"
+        ],
+        "why": {
+          "a": "Gruppi da 4: servono per l'esadecimale.",
+          "b": "Gruppi da 4, partiti da sinistra.",
+          "d": "Gruppi da 3, ma partiti da sinistra: l'ultimo a destra ha un bit solo.",
+          "e": "Questo è un risultato, non un modo di dividere i bit.",
+          "f": "Questo è un risultato, non un modo di dividere i bit.",
+          "g": "Questo è un risultato, non un modo di dividere i bit.",
+          "h": "Questo è un risultato, non un modo di dividere i bit."
+        },
+        "ex": "Un altro esempio: le uova si mettono nelle confezioni partendo da una parte: l'ultima confezione può restare incompleta, ma solo quella.",
+        "ok": "Giusto: da destra, 010, 011, 101 e poi 1, che diventa 001."
+      },
+      {
+        "q": "<b>Clicca il numero in esadecimale.</b>",
+        "a": [
+          "e"
+        ],
+        "why": {
+          "f": "D68 viene dai gruppi fatti da sinistra: è sbagliato.",
+          "g": "Questo è il numero in ottale.",
+          "h": "Questo viene dai gruppi da 3 fatti da sinistra.",
+          "a": "Questo è un modo di dividere i bit, non un risultato.",
+          "b": "Questo è un modo di dividere i bit, non un risultato.",
+          "c": "Questo è un modo di dividere i bit, non un risultato.",
+          "d": "Questo è un modo di dividere i bit, non un risultato."
+        },
+        "ex": "Un altro esempio: se leggi l'ora 12:05 partendo dai minuti sbagliati, ottieni un'altra ora.",
+        "ok": "Giusto: 0011 = 3, 0101 = 5, 1010 = 10 = A. 1101011010<sub>2</sub> = 35A<sub>16</sub>."
+      },
+      {
+        "q": "<b>Clicca il numero in ottale.</b>",
+        "a": [
+          "g"
+        ],
+        "why": {
+          "h": "6550 viene dai gruppi fatti da sinistra.",
+          "e": "Questo è il numero in esadecimale: ha una A.",
+          "f": "D68 ha una lettera: non è ottale.",
+          "a": "Questo è un modo di dividere i bit, non un risultato.",
+          "b": "Questo è un modo di dividere i bit, non un risultato.",
+          "c": "Questo è un modo di dividere i bit, non un risultato.",
+          "d": "Questo è un modo di dividere i bit, non un risultato."
+        },
+        "ex": "Un altro esempio: 858 lire, 858 euro, 858 centesimi: lo stesso numero si scrive diverso in sistemi diversi.",
+        "ok": "Giusto: 001 = 1, 101 = 5, 011 = 3, 010 = 2. 1101011010<sub>2</sub> = 1532<sub>8</sub>. E tutti e due valgono 858."
+      }
+    ],
+    "what": {
+      "a": "Gruppi di 4, partendo da destra.",
+      "b": "Gruppi di 4, partendo da sinistra.",
+      "c": "Gruppi di 3, partendo da destra.",
+      "d": "Gruppi di 3, partendo da sinistra.",
+      "e": "Un risultato.",
+      "f": "Un risultato.",
+      "g": "Un risultato.",
+      "h": "Un risultato."
+    },
+    "bar": false,
+    "start": "<p style=\"margin:0\">Comincia dal primo modo di dividere.</p>",
+    "done": "<p><b>Sai passare tra binario, ottale ed esadecimale.</b> Sotto trovi la prova sul computer vero.</p>"
+  },
+  "prova": {
+    "intro": "<p>Su un foglio, e poi con la calcolatrice in modalità Programmatore.</p>",
+    "steps": "<li>Scrivi 11111111<sub>2</sub> in esadecimale e in ottale, a gruppi.</li>\n    <li>Scrivi C3<sub>16</sub> in binario.</li>\n    <li>Controlla con la calcolatrice. Guarda come la calcolatrice divide i bit nella riga BIN.</li>",
+    "help": "11111111 = 1111 1111 = FF; in ottale 011 111 111 = 377. C3: C = 1100, 3 = 0011, quindi 11000011. La calcolatrice mostra i bit a gruppi di 4: proprio i nibble."
+  },
+  "deep": "<h4>Dalle lezioni del corso</h4>\n   <blockquote>«ogni cifra in base 16 può essere rappresentata in base 2 con quattro cifre»\n    <cite>Unità di apprendimento 1, <a href=\"https://github.com/TheBitPoets/2cornot2c/blob/main/lab/lessons/UDA_1/UA1_LEZ05_CONVERSIONI_TRA_LE_BASI_BINARIE.pptx\">Conversione tra le basi binarie</a></cite></blockquote>\n   <h4>Tra ottale ed esadecimale</h4>\n   <p>Il modo più veloce è passare dal binario: 743<sub>8</sub> = 111 100 011 = 1 1110 0011 = 1E3<sub>16</sub>. Prima ogni cifra in bit, poi i bit raggruppati di nuovo.</p>\n   <h4>Perché l'esadecimale è ovunque</h4>\n   <p>Un byte sono 8 bit, cioè due cifre esadecimali: FF = 255. Per questo i colori delle pagine web si scrivono #FF8800, e gli indirizzi di memoria 0x7FFE… (<a href=\"?progetto=c-dati#m1\">Dati e operatori, Missione 1</a>).</p>\n   <h4>Per chi conosce le potenze</h4>\n   <p>Funziona perché 16 = 2<sup>4</sup>: ogni cifra in base 16 è un numero tra 0 e 2<sup>4</sup> − 1, cioè esattamente un blocco di 4 cifre binarie. Tra base 10 e base 2 non c'è un trucco così, perché 10 non è una potenza di 2.</p>",
+  "remember": "\n   <li>Esadecimale: gruppi di <b>4</b> bit. Ottale: gruppi di <b>3</b>. Sempre <b>da destra</b> (dopo la virgola, dalla virgola verso destra).</li>\n   <li>Se l'ultimo gruppo è incompleto, aggiungi 0: a sinistra nella parte intera, a destra dopo la virgola.</li>\n   <li>Al contrario: ogni cifra diventa 4 (o 3) bit. Tra 8 e 16 si passa dal binario.</li>"
+}

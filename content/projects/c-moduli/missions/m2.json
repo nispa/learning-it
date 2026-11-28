@@ -1,0 +1,241 @@
+{
+  "id": "m2",
+  "goals": "\n  <li>Cosa fa <code>static</code> davanti a una globale o a una funzione.</li>\n  <li>Perché due file possono avere due globali con lo stesso nome.</li>\n  <li>Come un file fa leggere un suo dato agli altri, senza farlo cambiare.</li>",
+  "intro": "<p>Con <code>static</code> davanti, una globale (o una funzione) si usa <b>solo nel suo file</b>: il suo linkage è <b>internal</b>. Esiste sempre per tutto il programma, come ogni globale; cambia solo chi la può usare. Non confonderla con <code>static</code> dentro una funzione (<a href=\"?progetto=c-memoria#m5\">Funzioni e memoria, Missione 5</a>): stessa parola, effetto diverso.</p>\n  <p><b>È come il quaderno personale: due compagni hanno ognuno un quaderno «Matematica».</b> Stesso nome, ma ognuno scrive nel suo. Segui il programma con «Avanti».</p>",
+  "game": {
+    "star": "k2-static",
+    "title": "Due scatole con lo stesso nome",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica su un altro programma."
+  },
+  "trace": {
+    "code": [
+      {
+        "file": "main.c"
+      },
+      "#include &lt;stdio.h&gt;",
+      "static int conta = 100;",
+      "void accendi(void);",
+      "int main(void) {",
+      "    accendi();",
+      "    accendi();",
+      "    printf(\"main: %d\\n\", conta);",
+      "    return 0;",
+      "}",
+      {
+        "file": "luci.c"
+      },
+      "#include &lt;stdio.h&gt;",
+      "static int conta;",
+      "void accendi(void) {",
+      "    conta++;",
+      "    printf(\"luci: %d\\n\", conta);",
+      "}"
+    ],
+    "runs": [
+      {
+        "label": "Avvio",
+        "steps": [
+          {
+            "ln": 2,
+            "t": "Quando il programma parte ci sono <b>due</b> scatole che si chiamano <code>conta</code>. Questa è di main.c e vale 100. Con <code>static</code> davanti, il suo nome si usa <b>solo in main.c</b>.",
+            "hi": "conta (main.c)",
+            "v": {
+              "conta (main.c)": 100,
+              "conta (luci.c)": 0
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali dei due file\"><p class=\"mzone\">Globali di main.c</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">conta (main.c)</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Globali di luci.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4018</span><div class=\"mv\">0</div><span class=\"mn\">conta (luci.c)</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 12,
+            "t": "Anche luci.c ha la sua <code>static int conta;</code>: un'altra scatola, che parte da 0. Si usa solo in luci.c. Il linker non si confonde: i due nomi non escono dal loro file.",
+            "hi": "conta (luci.c)",
+            "v": {
+              "conta (main.c)": 100,
+              "conta (luci.c)": 0
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali dei due file\"><p class=\"mzone\">Globali di main.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">conta (main.c)</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Globali di luci.c</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4018</span><div class=\"mv\">0</div><span class=\"mn\">conta (luci.c)</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "<code>accendi();</code> chiama la funzione di luci.c.",
+            "v": {
+              "conta (main.c)": 100,
+              "conta (luci.c)": 0
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali dei due file\"><p class=\"mzone\">Globali di main.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">conta (main.c)</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Globali di luci.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4018</span><div class=\"mv\">0</div><span class=\"mn\">conta (luci.c)</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 14,
+            "t": "<code>conta++</code> in luci.c: cambia la conta di <b>luci.c</b>, che diventa 1. Quella di main.c resta 100.",
+            "hi": "conta (luci.c)",
+            "v": {
+              "conta (main.c)": 100,
+              "conta (luci.c)": 1
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali dei due file\"><p class=\"mzone\">Globali di main.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">conta (main.c)</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Globali di luci.c</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4018</span><div class=\"mv\">1</div><span class=\"mn\">conta (luci.c)</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 15,
+            "t": "Stampa <code>luci: 1</code>.",
+            "v": {
+              "conta (main.c)": 100,
+              "conta (luci.c)": 1
+            },
+            "out": "luci: 1\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali dei due file\"><p class=\"mzone\">Globali di main.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">conta (main.c)</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Globali di luci.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4018</span><div class=\"mv\">1</div><span class=\"mn\">conta (luci.c)</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 6,
+            "t": "Di nuovo accendi.",
+            "v": {
+              "conta (main.c)": 100,
+              "conta (luci.c)": 1
+            },
+            "out": "luci: 1\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali dei due file\"><p class=\"mzone\">Globali di main.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">conta (main.c)</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Globali di luci.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4018</span><div class=\"mv\">1</div><span class=\"mn\">conta (luci.c)</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 14,
+            "t": "<code>conta++</code> in luci.c: cambia la conta di <b>luci.c</b>, che diventa 2. Quella di main.c resta 100.",
+            "hi": "conta (luci.c)",
+            "v": {
+              "conta (main.c)": 100,
+              "conta (luci.c)": 2
+            },
+            "out": "luci: 1\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali dei due file\"><p class=\"mzone\">Globali di main.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">conta (main.c)</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Globali di luci.c</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4018</span><div class=\"mv\">2</div><span class=\"mn\">conta (luci.c)</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 15,
+            "t": "Stampa <code>luci: 2</code>.",
+            "v": {
+              "conta (main.c)": 100,
+              "conta (luci.c)": 2
+            },
+            "out": "luci: 1\nluci: 2\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali dei due file\"><p class=\"mzone\">Globali di main.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">conta (main.c)</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Globali di luci.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4018</span><div class=\"mv\">2</div><span class=\"mn\">conta (luci.c)</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 7,
+            "t": "main stampa la <b>sua</b> conta: <code>main: 100</code>. Stesso nome, due scatole diverse.",
+            "hi": "conta (main.c)",
+            "v": {
+              "conta (main.c)": 100,
+              "conta (luci.c)": 2
+            },
+            "out": "luci: 1\nluci: 2\nmain: 100\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: le globali dei due file\"><p class=\"mzone\">Globali di main.c</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">conta (main.c)</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Globali di luci.c</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4018</span><div class=\"mv\">2</div><span class=\"mn\">conta (luci.c)</span><span class=\"mto\"></span></div></div></div>"
+          }
+        ]
+      }
+    ]
+  },
+  "check": {
+    "intro": "<p>Un altro programma, in due file: la cassa di un negozio. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
+    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica, in due file\"><div class=\"fname\">cassa.c</div><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c1\" tabindex=\"0\">static int totale = 0;</button></span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c2\" tabindex=\"0\">static void azzera(void) {</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    totale = 0;</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">}</span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c5\" tabindex=\"0\">void incassa(int euro) {</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    totale = totale + euro;</span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">}</span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c8\" tabindex=\"0\">int totale_cassa(void) {</button></span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c9\" tabindex=\"0\">return totale;</button></span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\">}</span></div><div class=\"fname\">negozio.c</div><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">#include &lt;stdio.h&gt;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">void incassa(int euro);</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">int totale_cassa(void);</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">int main(void) {</span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">    incassa(12);</span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"n6\" tabindex=\"0\">printf(\"%d euro\\n\", totale_cassa());</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">}</span></div></div>",
+    "parts": {
+      "c1": {
+        "name": "cassa.c, riga 1"
+      },
+      "c2": {
+        "name": "cassa.c, riga 2"
+      },
+      "c5": {
+        "name": "cassa.c, riga 5"
+      },
+      "c8": {
+        "name": "cassa.c, riga 8"
+      },
+      "c9": {
+        "name": "cassa.c, riga 9"
+      },
+      "n6": {
+        "name": "negozio.c, riga 6"
+      }
+    },
+    "checks": [
+      {
+        "q": "In negozio.c qualcuno scrive <code>extern int totale;</code> e poi <code>totale = 0;</code>. Il linker scrive: <code>undefined reference to `totale'</code>, cioè «totale non c'è». <b>Clicca la riga che lo impedisce.</b>",
+        "a": [
+          "c1"
+        ],
+        "why": {
+          "c2": "Questa riguarda la funzione azzera, non la variabile.",
+          "c5": "Questa è una funzione senza static: non impedisce niente.",
+          "c8": "Questa è una funzione che gli altri file possono chiamare.",
+          "c9": "Questa legge totale dentro cassa.c: è permesso.",
+          "n6": "Questa chiama una funzione permessa."
+        },
+        "ex": "Un altro esempio: un tuo compagno cerca il tuo quaderno nel suo zaino. Non lo trova: è nel tuo.",
+        "ok": "Giusto: <code>static int totale</code> tiene il nome dentro cassa.c. Per il linker, fuori da cassa.c, totale non esiste."
+      },
+      {
+        "q": "<b>Clicca la funzione che si può chiamare solo dentro cassa.c.</b>",
+        "a": [
+          "c2"
+        ],
+        "why": {
+          "c1": "Questa è una variabile, non una funzione.",
+          "c5": "incassa non ha static: negozio.c la chiama alla riga 5.",
+          "c8": "totale_cassa non ha static: negozio.c la chiama alla riga 6.",
+          "c9": "Questa è una riga dentro totale_cassa.",
+          "n6": "Questa è in negozio.c."
+        },
+        "ex": "Un altro esempio: in una squadra c'è lo schema «solo per noi». Gli altri ne vedono il risultato, ma non lo possono usare.",
+        "ok": "Giusto: <code>static void azzera</code>. Anche una funzione con static resta nel suo file."
+      },
+      {
+        "q": "negozio.c vuole sapere quanto c'è in cassa, senza poter cambiare <code>totale</code>. <b>Clicca la riga che glielo permette.</b>",
+        "a": [
+          "c8"
+        ],
+        "why": {
+          "c1": "Questa nasconde totale: è il motivo per cui serve un'altra strada.",
+          "c2": "Questa funzione ha static: da negozio.c non si chiama. E poi azzera, non legge.",
+          "c5": "incassa cambia totale: è il contrario di solo sapere.",
+          "c9": "Questa è una riga dentro la funzione: la strada è la funzione intera, che comincia sopra.",
+          "n6": "Questa usa la strada: la strada è la funzione che chiama."
+        },
+        "ex": "Un altro esempio: il tuo compagno non apre il tuo quaderno; ti chiede «quanto ti è venuto?» e tu glielo dici.",
+        "ok": "Giusto: <code>totale_cassa</code>, senza static, restituisce il valore. Gli altri file leggono il totale, ma non lo toccano."
+      },
+      {
+        "q": "Ultima: nello stesso programma c'è anche magazzino.c, con <code>static int totale = 50;</code>. Il linker non si lamenta. <b>Clicca la riga che legge il totale di cassa.c, e non quello di magazzino.c.</b>",
+        "a": [
+          "c9"
+        ],
+        "why": {
+          "c1": "Questa crea il totale di cassa.c, non lo legge.",
+          "c2": "Questa comincia azzera.",
+          "c5": "Questa comincia incassa.",
+          "c8": "Questa comincia la funzione: la riga che legge è dentro.",
+          "n6": "negozio.c non usa il nome totale: chiama una funzione."
+        },
+        "ex": "Un altro esempio: due classi hanno ognuna il suo registro. Il professore della 3B scrive nel registro della 3B, non in quello della 3A.",
+        "ok": "Giusto: <code>return totale;</code> è in cassa.c, quindi legge la scatola di cassa.c. Il totale di magazzino.c è un'altra scatola. Il programma stampa <code>12 euro</code>."
+      }
+    ],
+    "what": {
+      "c1": "Crea la globale <code>totale</code>. Con <code>static</code>: il nome si usa solo in cassa.c.",
+      "c2": "Comincia la funzione <code>azzera</code>, con <code>static</code> davanti: si chiama solo da cassa.c.",
+      "c5": "Comincia la funzione <code>incassa</code>, senza static: la chiamano anche gli altri file.",
+      "c8": "Comincia la funzione <code>totale_cassa</code>, senza static.",
+      "c9": "Restituisce il valore di <code>totale</code>.",
+      "n6": "Chiama <code>totale_cassa</code> e stampa quello che restituisce."
+    },
+    "start": "<p style=\"margin:0\">Comincia da cassa.c, riga 1.</p>",
+    "done": "<p><b>Sai tenere un nome dentro il suo file.</b> Sotto trovi la prova sulla macchina vera.</p>"
+  },
+  "prova": {
+    "intro": "<p>In laboratorio, nella cartella <code>/lab/1_variables</code>.</p>",
+    "steps": "<li>Leggi <code>3_global_internal.c</code>: quale variabile ha <code>static</code>? Prevedi i tre numeri che stampa, poi compila e prova.</li>\n    <li>Torna al programma in due file della <a href=\"#m1\">Missione 1</a>. In <code>_a.c</code> metti <code>static</code> davanti a <code>int count;</code> e compila i due file insieme. Chi si lamenta, il compilatore o il linker? Perché?</li>\n    <li>Togli <code>static</code> e ricompila: torna tutto a posto?</li>",
+    "help": "<code>3_global_internal.c</code> stampa 0, 1, 2: <code>global_internal</code> parte da 0 e la aumentano one e two. Con <code>static int count;</code> si lamenta il <b>linker</b>: <code>undefined reference to &#96;count'</code>, perché <code>_b.c</code> la annuncia con extern, ma nessun file la fa vedere fuori. Il compilatore invece è contento: compila ogni file da solo, e a <code>_b.c</code> basta l'annuncio."
+  },
+  "cpp": "<p>In C++ <code>static</code> fuori dalle funzioni fa la stessa cosa. Due differenze: una globale <code>const</code> è già solo del suo file, anche senza static; e al posto di static si usa spesso un <code>namespace</code> senza nome: <code>namespace { int conta; }</code>. Vedi <a href=\"?progetto=cpp-base#home\">Dal C al C++</a>.</p>",
+  "deep": "<h4>Dalla dispensa</h4>\n   <blockquote>«è buona norma, soprattutto se il tuo programma è di grandi dimensioni in termini di file, dichiarare static le variabili globali che servono solo all'interno del file corrente.»\n    <cite>2cornot2c, <a href=\"https://github.com/TheBitPoets/2cornot2c#linkage\">Linkage</a></cite></blockquote>\n   <h4>Due static, due significati</h4>\n   <p>Dentro una funzione, <code>static</code> cambia il <b>tempo di vita</b>: la variabile resta tra una chiamata e l'altra. Fuori dalle funzioni il tempo di vita è già tutto il programma: <code>static</code> cambia <b>chi la vede</b>. Nella tabella della dispensa sono due colonne diverse: <i>storage duration</i> e <i>linkage</i>.</p>\n   <h4>Senza static, con lo stesso nome</h4>\n   <p>Se main.c e luci.c avessero tutti e due <code>int conta;</code>, senza static, il linker troverebbe due definizioni dello stesso nome: errore <i>multiple definition</i> (<a href=\"#m3\">Missione 3</a>).</p>\n   <h4>Per chi conosce la programmazione a oggetti</h4>\n   <p>Un file con i suoi dati static e le sue funzioni pubbliche è come una classe con i campi privati e i metodi pubblici: da fuori si passa solo dalle funzioni, come <code>totale_cassa</code>. La dispensa lo chiama <i>information hiding</i>, nascondere le informazioni.</p>",
+  "remember": "\n   <li><code>static</code> davanti a una globale o a una funzione: il nome resta <b>nel suo file</b> (internal linkage).</li>\n   <li>Due file possono avere due <code>static</code> con lo stesso nome: sono due scatole diverse.</li>\n   <li>Per far leggere un dato static agli altri file: una funzione senza static che lo restituisce.</li>\n   <li>Una globale che serve solo al suo file: mettila <code>static</code>.</li>"
+}

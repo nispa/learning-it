@@ -1,0 +1,206 @@
+{
+  "id": "m2",
+  "goals": "\n  <li>I tre tipi di operando: un numero (immediato), un registro, la memoria.</li>\n  <li>La differenza tra <code>Nome</code> (l'indirizzo) e <code>[Nome]</code> (quello che c'è in memoria).</li>\n  <li>Quanti byte legge o scrive <code>mov</code>, e perché in un registro i byte sembrano al contrario.</li>",
+  "intro": "<p>In assembly un nome con i due punti, come <code>Nome:</code>, è un'<b>etichetta</b>: il nome di un indirizzo. <code>db</code> mette dei byte in memoria a quell'indirizzo.</p>\n  <p><b>È come il numero civico</b>: <code>mov rsi,Nome</code> copia il numero civico; <code>mov al,[Nome]</code> vuol dire «entra e prendi quello che c'è». Le parentesi quadre fanno quello che fa <code>*</code> in C. Segui il programma con «Avanti».</p>",
+  "game": {
+    "star": "a2-mem",
+    "title": "Il numero civico",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica su un altro programma."
+  },
+  "trace": {
+    "code": [
+      "section .data",
+      "Nome: db \"lupo\"",
+      "section .text",
+      "mov rsi,Nome",
+      "mov al,[Nome]",
+      "mov bl,[rsi+1]",
+      "mov byte [rsi],'L'",
+      "mov eax,[Nome]"
+    ],
+    "runs": [
+      {
+        "label": "Avvio",
+        "steps": [
+          {
+            "ln": 1,
+            "t": "<code>Nome: db \"lupo\"</code> mette 4 byte in memoria, nella sezione dei dati: i codici ASCII di l, u, p, o (<a href=\"?progetto=c-dati#m5\">Dati e operatori, Missione 5</a>). <code>Nome</code> è un'<b>etichetta</b>: il nome dell'indirizzo del primo byte, 0x402000. Questa riga non si esegue: la prepara l'assemblatore.",
+            "v": {
+              "txt": "lupo"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rsi, rax e rbx\"><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 4 byte di Nome\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'l' 6C</div><span class=\"mn\">Nome</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'u' 75</div><span class=\"mn\">Nome+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'p' 70</div><span class=\"mn\">Nome+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o' 6F</div><span class=\"mn\">Nome+3</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>mov rsi,Nome</code> copia in rsi l'<b>indirizzo</b>, 0x402000: non le lettere. Come <code>p = &amp;x</code> in C (<a href=\"?progetto=c-puntatori#m1\">Puntatori, Missione 1</a>).",
+            "hi": "rsi",
+            "v": {
+              "txt": "lupo",
+              "rsi": "4202496"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rsi, rax e rbx\"><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: 00 00 00 00 00 40 20 00\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">40</span><span class=\"rb hi\">20</span><span class=\"rb hi\">00</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RSI</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 4 byte di Nome\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'l' 6C</div><span class=\"mn\">Nome</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'u' 75</div><span class=\"mn\">Nome+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'p' 70</div><span class=\"mn\">Nome+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o' 6F</div><span class=\"mn\">Nome+3</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "<code>mov al,[Nome]</code>: le <b>parentesi quadre</b> vogliono dire «quello che c'è in memoria a questo indirizzo». Va a 0x402000 e legge 1 byte, perché al è di 1 byte: 6C, la l.",
+            "hi": "al",
+            "v": {
+              "txt": "lupo",
+              "rsi": "4202496",
+              "rax": "108"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rsi, rax e rbx\"><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: 00 00 00 00 00 40 20 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">40</span><span class=\"rb\">20</span><span class=\"rb\">00</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 6C\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb hi\">6C</span><span class=\"rtag\" style=\"grid-column:8 / span 1\">AL</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 4 byte di Nome\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'l' 6C</div><span class=\"mn\">Nome</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'u' 75</div><span class=\"mn\">Nome+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'p' 70</div><span class=\"mn\">Nome+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o' 6F</div><span class=\"mn\">Nome+3</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "<code>mov bl,[rsi+1]</code>: l'indirizzo può essere un calcolo. rsi + 1 = 0x402001: legge la u, 75.",
+            "hi": "bl",
+            "v": {
+              "txt": "lupo",
+              "rsi": "4202496",
+              "rax": "108",
+              "rbx": "117"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rsi, rax e rbx\"><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: 00 00 00 00 00 40 20 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">40</span><span class=\"rb\">20</span><span class=\"rb\">00</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 6C\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">6C</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: 00 00 00 00 00 00 00 75\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb hi\">75</span><span class=\"rtag\" style=\"grid-column:8 / span 1\">BL</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 4 byte di Nome\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'l' 6C</div><span class=\"mn\">Nome</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'u' 75</div><span class=\"mn\">Nome+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'p' 70</div><span class=\"mn\">Nome+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o' 6F</div><span class=\"mn\">Nome+3</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 6,
+            "t": "<code>mov byte [rsi],'L'</code> <b>scrive</b> in memoria, all'indirizzo in rsi: la l diventa L (4C). Qui NASM non sa quanti byte scrivere, perché un numero o una lettera possono stare in 1, 2, 4 o 8 byte: <code>byte</code> lo dice.",
+            "hi": "m0",
+            "v": {
+              "txt": "Lupo",
+              "rsi": "4202496",
+              "rax": "108",
+              "rbx": "117"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rsi, rax e rbx\"><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: 00 00 00 00 00 40 20 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">40</span><span class=\"rb\">20</span><span class=\"rb\">00</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 6C\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">6C</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: 00 00 00 00 00 00 00 75\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">75</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 4 byte di Nome\"><div class=\"mb hi\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'L' 4C</div><span class=\"mn\">Nome</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'u' 75</div><span class=\"mn\">Nome+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'p' 70</div><span class=\"mn\">Nome+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o' 6F</div><span class=\"mn\">Nome+3</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 7,
+            "t": "<code>mov eax,[Nome]</code> legge 4 byte, perché eax è di 4 byte. Ma guarda l'ordine: in eax c'è 6F 70 75 4C, cioè «opuL». La CPU x86 è <b>little endian</b>: il primo byte della memoria va nella parte bassa del registro, a destra, in al.",
+            "hi": "eax",
+            "v": {
+              "txt": "Lupo",
+              "rsi": "4202496",
+              "rax": "1869641036",
+              "rbx": "117"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rsi, rax e rbx\"><div class=\"rrow\"><span class=\"rn mono\">RSI</span><div class=\"rbs\" aria-label=\"RSI: 00 00 00 00 00 40 20 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">40</span><span class=\"rb\">20</span><span class=\"rb\">00</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 6F 70 75 4C\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb hi\">6F</span><span class=\"rb hi\">70</span><span class=\"rb hi\">75</span><span class=\"rb hi\">4C</span><span class=\"rtag\" style=\"grid-column:5 / span 4\">EAX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: 00 00 00 00 00 00 00 75\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">75</span></div></div></div><p class=\"mzone\">Memoria · sezione .data</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria: i 4 byte di Nome\"><div class=\"mb\"><span class=\"ma mono\">0x402000</span><div class=\"mv\">'L' 4C</div><span class=\"mn\">Nome</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402001</span><div class=\"mv\">'u' 75</div><span class=\"mn\">Nome+1</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402002</span><div class=\"mv\">'p' 70</div><span class=\"mn\">Nome+2</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x402003</span><div class=\"mv\">'o' 6F</div><span class=\"mn\">Nome+3</span><span class=\"mto\"></span></div></div>"
+          }
+        ]
+      }
+    ],
+    "out": false,
+    "wide": true,
+    "memLabel": "Registri e memoria"
+  },
+  "check": {
+    "intro": "<p>Un altro programma, con due dati in memoria: <code>Voto</code> (1 byte) e <code>Conta</code> (8 byte, <code>dq</code>). Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
+    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">section .data</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">Voto: db 7</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">Conta: dq 0</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">section .text</span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"a\" tabindex=\"0\">mov rbx,Voto</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"b\" tabindex=\"0\">mov cl,[Voto]</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c\" tabindex=\"0\">mov rdx,[Conta]</button></span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"d\" tabindex=\"0\">mov byte [rbx],8</button></span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"e\" tabindex=\"0\">mov [Conta],rdx</button></span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"f\" tabindex=\"0\">mov rax,5</button></span></div></div>",
+    "parts": {
+      "a": {
+        "name": "riga 5"
+      },
+      "b": {
+        "name": "riga 6"
+      },
+      "c": {
+        "name": "riga 7"
+      },
+      "d": {
+        "name": "riga 8"
+      },
+      "e": {
+        "name": "riga 9"
+      },
+      "f": {
+        "name": "riga 10"
+      }
+    },
+    "checks": [
+      {
+        "q": "<b>Clicca la riga che mette in un registro un indirizzo, non un valore della memoria.</b>",
+        "a": [
+          "a"
+        ],
+        "why": {
+          "b": "Con le quadre, <code>[Voto]</code> è quello che c'è in memoria: 7.",
+          "c": "Con le quadre: legge gli 8 byte di Conta.",
+          "d": "Questa scrive in memoria.",
+          "e": "Questa scrive in memoria.",
+          "f": "5 è un numero scritto nell'istruzione, non un indirizzo di una variabile."
+        },
+        "ex": "Un altro esempio: «la biblioteca è in via Roma 3» è un indirizzo; il libro che prendi là dentro è il valore.",
+        "ok": "Giusto: <code>mov rbx,Voto</code>, senza quadre, copia l'indirizzo di Voto. Ora rbx è come un puntatore."
+      },
+      {
+        "q": "<b>Clicca la riga che legge dalla memoria un byte solo.</b>",
+        "a": [
+          "b"
+        ],
+        "why": {
+          "a": "Questa non legge la memoria: copia l'indirizzo.",
+          "c": "rdx è di 8 byte: legge 8 byte.",
+          "d": "Questa scrive, non legge.",
+          "e": "Questa scrive, non legge.",
+          "f": "Questa non tocca la memoria."
+        },
+        "ex": "Un altro esempio: da una scatola di uova ne prendi una sola, perché hai una mano sola libera.",
+        "ok": "Giusto: cl è di 1 byte, quindi <code>mov cl,[Voto]</code> legge 1 byte: 7."
+      },
+      {
+        "q": "<b>Clicca la riga che cambia Voto, in memoria.</b>",
+        "a": [
+          "d"
+        ],
+        "why": {
+          "a": "Questa cambia rbx, non la memoria.",
+          "b": "Questa legge Voto e cambia cl.",
+          "c": "Questa legge Conta.",
+          "e": "Questa scrive in memoria, ma in Conta.",
+          "f": "Questa cambia rax."
+        },
+        "ex": "Un altro esempio: per cambiare il voto sul registro, vai alla pagina giusta e scrivi lì; copiarlo sul quaderno non cambia il registro.",
+        "ok": "Giusto: rbx contiene l'indirizzo di Voto, quindi <code>mov byte [rbx],8</code> scrive 8 in Voto."
+      },
+      {
+        "q": "Ultima: <b>clicca la riga che mette in un registro un numero scritto dentro l'istruzione</b>: niente indirizzi, niente memoria.",
+        "a": [
+          "f"
+        ],
+        "why": {
+          "a": "Questa copia un indirizzo, quello di Voto.",
+          "b": "Questa legge la memoria.",
+          "c": "Questa legge la memoria.",
+          "d": "Qui c'è un numero, 8, ma va in memoria, non in un registro.",
+          "e": "Questa scrive in memoria."
+        },
+        "ex": "Un altro esempio: scrivere 5 sul tuo foglio non ti fa andare allo scaffale.",
+        "ok": "Giusto: in <code>mov rax,5</code> il 5 è un <b>dato immediato</b>, scritto dentro l'istruzione: niente memoria."
+      }
+    ],
+    "what": {
+      "a": "Copia <code>Voto</code> in rbx.",
+      "b": "Copia <code>[Voto]</code> in cl, un registro di 1 byte.",
+      "c": "Copia <code>[Conta]</code> in rdx, un registro di 8 byte.",
+      "d": "Scrive 8 con <code>byte</code>, all'indirizzo che c'è in rbx.",
+      "e": "Copia rdx all'indirizzo <code>Conta</code>.",
+      "f": "Copia 5 in rax."
+    },
+    "start": "<p style=\"margin:0\">Comincia dalla riga 5.</p>",
+    "done": "<p><b>Sai leggere e scrivere la memoria in assembly.</b> Sotto trovi la prova sulla macchina vera.</p>"
+  },
+  "prova": {
+    "intro": "<p>Nella macchina del corso: guardi l'assembly che gcc fa da un tuo programma C.</p>",
+    "steps": "<li>Scrivi un programma C piccolo: in main una variabile <code>int x</code> che vale 5, poi <code>x = x + 2;</code>.</li>\n    <li>Fai fare a gcc il file assembly, con la sintassi di questo percorso, e aprilo.</li>\n    <li>Trova la riga che scrive 5 in memoria. Cosa c'è tra le quadre? Perché non c'è un nome come <code>x</code>?</li>",
+    "help": "Il comando è <code>gcc -S -masm=intel prova.c</code>: crea <code>prova.s</code> (<code>-S</code> si ferma dopo il compilatore, <a href=\"?progetto=c-base#m1\">C-Quest, Missione 1</a>; <code>-masm=intel</code> sceglie la sintassi di NASM, a destinazione a sinistra). Cerca <code>mov DWORD PTR [rbp-4], 5</code>: <code>DWORD PTR</code> è il <code>dword</code> di NASM, 4 byte, perché un int è di 4 byte. <code>[rbp-4]</code> è un indirizzo sullo stack: x è una variabile locale, e nel programma finito le variabili non hanno più un nome, solo un indirizzo."
+  },
+  "deep": "<h4>Dalla dispensa</h4>\n   <blockquote>«Quella istruzione MOV copia effettivamente l'indirizzo di EatMsg, non ciò che è memorizzato in EatMsg.»\n    <cite>2cornot2c, Programmazione Assembly, <a href=\"https://github.com/TheBitPoets/2cornot2c/blob/main/ASM_PROGRAMMING.md#il-dato-e-il-suo-indirizzo\">Il dato e il suo indirizzo</a></cite></blockquote>\n   <h4>Cosa può stare tra le quadre</h4>\n   <p>Un registro, un'etichetta, e dei calcoli semplici: <code>[rbx+16]</code>, <code>[rbx+rcx]</code>, <code>[rbx+rcx+11]</code>. Non tre registri insieme: <code>[rbx+rcx+rdx]</code> NASM lo rifiuta. E mai memoria con memoria: <code>mov [a],[b]</code> non esiste, si passa da un registro.</p>\n   <h4>NASM non ricorda i tipi</h4>\n   <p>In C <code>int x</code> dice per sempre che x è di 4 byte. In NASM un'etichetta è solo un indirizzo: la grandezza la decide il registro (<code>al</code> 1 byte, <code>eax</code> 4) o la parola <code>byte</code>, <code>word</code>, <code>dword</code>, <code>qword</code>.</p>\n   <h4>Per chi conosce i vettori in matematica</h4>\n   <p>La memoria è un vettore enorme di byte, M[0], M[1], …; un'etichetta è un indice. <code>[Nome+1]</code> è M[Nome + 1]. Little endian vuol dire che un numero di 4 byte si legge da M[i] (le unità) a M[i+3] (la parte più alta), come scrivere le cifre a partire dalle unità.</p>",
+  "remember": "\n   <li>Un'etichetta (<code>Nome:</code>) è un <b>indirizzo</b>. <code>mov rsi,Nome</code> copia l'indirizzo.</li>\n   <li>Le quadre leggono o scrivono la memoria: <code>mov al,[Nome]</code>, <code>mov byte [rsi],'L'</code>.</li>\n   <li>Quanti byte: li decide il registro, o <code>byte</code>, <code>word</code>, <code>dword</code>, <code>qword</code>.</li>\n   <li>Little endian: il primo byte della memoria va nella parte bassa del registro.</li>"
+}

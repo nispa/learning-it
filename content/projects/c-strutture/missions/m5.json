@@ -1,0 +1,349 @@
+{
+  "id": "m5",
+  "goals": "\n  <li>Cosa succede quando passi una struttura a una funzione: arriva una <b>copia</b> di tutti i campi.</li>\n  <li>Come la funzione può cambiare la struttura del chiamante: con un puntatore e la freccia <code>-&gt;</code>.</li>\n  <li>Perché di solito una struttura si passa per indirizzo.</li>",
+  "intro": "<p>Una struttura si passa a una funzione come ogni altra variabile: arriva una copia. <b>È come dare a qualcuno la fotocopia di tutto il modulo</b>: può scriverci sopra, ma il modulo vero non cambia. Se invece gli dai l'indirizzo, gli dici dov'è il modulo vero. Segui il programma con «Avanti», nei due avvii.</p>",
+  "game": {
+    "star": "h5-sfun",
+    "title": "La fotocopia del modulo",
+    "howto": "Premi «Avanti» fino alla fine, nei due avvii. Poi la verifica su un altro programma."
+  },
+  "trace": {
+    "code": [
+      "struct conto { int saldo; int movimenti; };",
+      "void versa(struct conto c, int euro) {",
+      "    c.saldo = c.saldo + euro;",
+      "    c.movimenti++;",
+      "}",
+      "int main(void) {",
+      "    struct conto mio = {50, 0};",
+      "    versa(mio, 20);",
+      "    printf(\"%d %d\\n\", mio.saldo, mio.movimenti);",
+      "}"
+    ],
+    "runs": [
+      {
+        "label": "Per valore",
+        "steps": [
+          {
+            "ln": 6,
+            "t": "<code>struct conto mio = {50, 0};</code> le graffe danno i valori ai campi, in ordine: saldo 50, movimenti 0.",
+            "hi": [
+              "mio.saldo",
+              "mio.movimenti"
+            ],
+            "v": {
+              "mio.saldo": 50,
+              "mio.movimenti": 0
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 7,
+            "t": "<code>versa(mio, 20);</code> passa la struttura <b>per valore</b>: come ogni parametro, arriva una copia.",
+            "v": {
+              "mio.saldo": 50,
+              "mio.movimenti": 0
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 1,
+            "t": "Nella zona di versa il parametro <code>c</code> è una struttura nuova: il computer copia <b>tutti</b> i campi di mio. Con una struttura grande, è tanto da copiare.",
+            "hi": [
+              "c.saldo",
+              "c.movimenti",
+              "euro"
+            ],
+            "v": {
+              "mio.saldo": 50,
+              "mio.movimenti": 0,
+              "c.saldo": 50,
+              "c.movimenti": 0,
+              "euro": 20
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>versa</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">50</div><span class=\"mn\">c.saldo</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">0</div><span class=\"mn\">c.movimenti</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">20</div><span class=\"mn\">euro</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "<code>c.saldo</code> diventa 70: cambia la copia.",
+            "hi": "c.saldo",
+            "v": {
+              "mio.saldo": 50,
+              "mio.movimenti": 0,
+              "c.saldo": 70,
+              "c.movimenti": 0,
+              "euro": 20
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>versa</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">70</div><span class=\"mn\">c.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">0</div><span class=\"mn\">c.movimenti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">20</div><span class=\"mn\">euro</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "Anche movimenti, nella copia.",
+            "hi": "c.movimenti",
+            "v": {
+              "mio.saldo": 50,
+              "mio.movimenti": 0,
+              "c.saldo": 70,
+              "c.movimenti": 1,
+              "euro": 20
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>versa</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">70</div><span class=\"mn\">c.saldo</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">1</div><span class=\"mn\">c.movimenti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">20</div><span class=\"mn\">euro</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "La funzione finisce e la copia sparisce. mio non è cambiata.",
+            "v": {
+              "mio.saldo": 50,
+              "mio.movimenti": 0
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 8,
+            "t": "Stampa 50 0: il versamento è andato perso.",
+            "v": {
+              "mio.saldo": 50,
+              "mio.movimenti": 0
+            },
+            "out": "50 0\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div></div>"
+          }
+        ],
+        "code": [
+          "struct conto { int saldo; int movimenti; };",
+          "void versa(struct conto c, int euro) {",
+          "    c.saldo = c.saldo + euro;",
+          "    c.movimenti++;",
+          "}",
+          "int main(void) {",
+          "    struct conto mio = {50, 0};",
+          "    versa(mio, 20);",
+          "    printf(\"%d %d\\n\", mio.saldo, mio.movimenti);",
+          "}"
+        ]
+      },
+      {
+        "label": "Con l'indirizzo",
+        "steps": [
+          {
+            "ln": 6,
+            "t": "<code>struct conto mio = {50, 0};</code> le graffe danno i valori ai campi, in ordine: saldo 50, movimenti 0.",
+            "hi": [
+              "mio.saldo",
+              "mio.movimenti"
+            ],
+            "v": {
+              "mio.saldo": 50,
+              "mio.movimenti": 0
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 7,
+            "t": "<code>versa(&amp;mio, 20);</code> passa l'<b>indirizzo</b> della struttura (<a href=\"?progetto=c-memoria#m2\">Funzioni e memoria, Missione 2</a>).",
+            "v": {
+              "mio.saldo": 50,
+              "mio.movimenti": 0
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 1,
+            "t": "Il parametro <code>c</code> è un puntatore: 8 byte, qualunque sia la grandezza della struttura. La freccia va su mio.",
+            "hi": [
+              "c",
+              "euro"
+            ],
+            "v": {
+              "mio.saldo": 50,
+              "mio.movimenti": 0,
+              "c": "0x7F08",
+              "euro": 20
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">50</div><span class=\"mn\">mio.saldo</span><span class=\"mto\">↑ c</span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>versa</code></p><div class=\"mrow\"><div class=\"mb ptr hi\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">0x7F08</div><span class=\"mn\">c</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">20</div><span class=\"mn\">euro</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "<code>c-&gt;saldo</code>: il campo saldo della struttura dove punta c, cioè mio. Diventa 70.",
+            "hi": "mio.saldo",
+            "v": {
+              "mio.saldo": 70,
+              "mio.movimenti": 0,
+              "c": "0x7F08",
+              "euro": 20
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb hi to\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">70</div><span class=\"mn\">mio.saldo</span><span class=\"mto\">↑ c</span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">0</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>versa</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">0x7F08</div><span class=\"mn\">c</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">20</div><span class=\"mn\">euro</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>c-&gt;movimenti++</code>: anche movimenti, in mio.",
+            "hi": "mio.movimenti",
+            "v": {
+              "mio.saldo": 70,
+              "mio.movimenti": 1,
+              "c": "0x7F08",
+              "euro": 20
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">70</div><span class=\"mn\">mio.saldo</span><span class=\"mto\">↑ c</span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">1</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>versa</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">0x7F08</div><span class=\"mn\">c</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">20</div><span class=\"mn\">euro</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "La funzione finisce: spariscono c ed euro. mio resta cambiata.",
+            "v": {
+              "mio.saldo": 70,
+              "mio.movimenti": 1
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">70</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">1</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 8,
+            "t": "Stampa 70 1.",
+            "v": {
+              "mio.saldo": 70,
+              "mio.movimenti": 1
+            },
+            "out": "70 1\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code>: la struct <code>mio</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">70</div><span class=\"mn\">mio.saldo</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">1</div><span class=\"mn\">mio.movimenti</span><span class=\"mto\"></span></div></div></div>"
+          }
+        ],
+        "code": [
+          "struct conto { int saldo; int movimenti; };",
+          "void versa(struct conto *c, int euro) {",
+          "    c-&gt;saldo = c-&gt;saldo + euro;",
+          "    c-&gt;movimenti++;",
+          "}",
+          "int main(void) {",
+          "    struct conto mio = {50, 0};",
+          "    versa(&amp;mio, 20);",
+          "    printf(\"%d %d\\n\", mio.saldo, mio.movimenti);",
+          "}"
+        ]
+      }
+    ],
+    "wide": true
+  },
+  "check": {
+    "intro": "<p>Un altro programma: la media dei tempi di un atleta. <code>float</code> è il tipo per i numeri con la virgola. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
+    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">struct atleta { int tempi[3]; float media; };</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">void calcola(struct atleta *a) {</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c1\" tabindex=\"0\">float somma = 0;</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c2\" tabindex=\"0\">for (int k = 0; k &lt; 3; k++)</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">        <button class=\"lnbtn part\" data-p=\"c3\" tabindex=\"0\">somma = somma + a-&gt;tempi[k];</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c4\" tabindex=\"0\">a-&gt;media = somma / 3;</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">}</span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">int main(void) {</span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\">    struct atleta luca = {{12, 11, 13}, 0};</span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c5\" tabindex=\"0\">calcola(luca);</button></span></div><div class=\"ln\"><span class=\"no\">11</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c6\" tabindex=\"0\">calcola(&amp;luca);</button></span></div><div class=\"ln\"><span class=\"no\">12</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c7\" tabindex=\"0\">printf(\"%.1f\\n\", luca.media);</button></span></div><div class=\"ln\"><span class=\"no\">13</span><span class=\"tx\">}</span></div></div>",
+    "parts": {
+      "c1": {
+        "name": "riga 3"
+      },
+      "c2": {
+        "name": "riga 4"
+      },
+      "c3": {
+        "name": "riga 5"
+      },
+      "c4": {
+        "name": "riga 6"
+      },
+      "c5": {
+        "name": "riga 10"
+      },
+      "c6": {
+        "name": "riga 11"
+      },
+      "c7": {
+        "name": "riga 12"
+      }
+    },
+    "checks": [
+      {
+        "q": "Una delle due chiamate è sbagliata: il compilatore la rifiuta. <b>Clicca quella riga.</b>",
+        "a": [
+          "c5"
+        ],
+        "why": {
+          "c6": "<code>&amp;luca</code> è l'indirizzo di luca: proprio quello che vuole il parametro <code>struct atleta *a</code>.",
+          "c1": "Questa non è una chiamata.",
+          "c2": "Questa non è una chiamata.",
+          "c3": "Questa non è una chiamata.",
+          "c4": "Questa non è una chiamata.",
+          "c7": "Questa chiama printf, e va bene."
+        },
+        "ex": "Un altro esempio: se un modulo chiede l'indirizzo di casa, non puoi rispondere con una foto della casa.",
+        "ok": "Giusto: <code>calcola(luca)</code> passa una struttura, ma il parametro è un puntatore. Ci vuole <code>&amp;luca</code>."
+      },
+      {
+        "q": "<b>Clicca la riga che scrive nella struttura di main.</b>",
+        "a": [
+          "c4"
+        ],
+        "why": {
+          "c1": "somma è una variabile di calcola, non un campo di luca.",
+          "c2": "Il ciclo cambia k, una variabile di calcola.",
+          "c3": "Questa <b>legge</b> i tempi di luca con la freccia, e scrive in somma, che è di calcola.",
+          "c5": "Questa chiama, non scrive.",
+          "c6": "Questa chiama, non scrive.",
+          "c7": "Questa legge e stampa."
+        },
+        "ex": "Un altro esempio: fai i conti su un foglio tuo, e poi scrivi solo il risultato sul modulo vero.",
+        "ok": "Giusto: <code>a-&gt;media = somma / 3;</code> scrive nel campo media di luca, perché a punta a luca."
+      },
+      {
+        "q": "<b>Clicca la riga che legge i campi della struttura attraverso il puntatore, senza cambiarli.</b>",
+        "a": [
+          "c3"
+        ],
+        "why": {
+          "c4": "Questa usa il puntatore per <b>scrivere</b>.",
+          "c1": "Questa non usa il puntatore.",
+          "c2": "Questa non usa il puntatore.",
+          "c5": "Questa è in main.",
+          "c6": "Questa è in main.",
+          "c7": "Questa è in main, e usa il punto con luca."
+        },
+        "ex": "Un altro esempio: leggi i voti sul registro e li sommi sulla calcolatrice: il registro non cambia.",
+        "ok": "Giusto: <code>a-&gt;tempi[k]</code> legge il tempo k di luca. Con k = 0, 1, 2: 12 + 11 + 13 = 36, e la media è 12.0."
+      },
+      {
+        "q": "Ultima: se il parametro fosse <code>struct atleta a</code>, senza asterisco (e con il punto al posto della freccia), una riga non cambierebbe più luca. <b>Clicca quella riga.</b>",
+        "a": [
+          "c4"
+        ],
+        "why": {
+          "c3": "Questa legge soltanto: anche da una copia si leggono i tempi giusti.",
+          "c1": "Questa non riguarda luca.",
+          "c2": "Questa non riguarda luca.",
+          "c5": "Questa riga è in main: diventerebbe proprio la chiamata giusta.",
+          "c6": "Questa riga è in main.",
+          "c7": "Questa stampa: stamperebbe 0.0."
+        },
+        "ex": "Un altro esempio: compili la fotocopia del modulo e la butti. Sul modulo vero la casella resta vuota.",
+        "ok": "Giusto: senza puntatore la media verrebbe scritta nella copia, e luca.media resterebbe 0."
+      }
+    ],
+    "what": {
+      "c1": "Crea <code>somma</code>, una variabile di calcola.",
+      "c2": "Un ciclo con k da 0 a 2.",
+      "c3": "Aggiunge a somma il tempo numero k, letto con <code>a-&gt;tempi[k]</code>.",
+      "c4": "Scrive la media nel campo media, con <code>a-&gt;media</code>.",
+      "c5": "Chiama calcola passando <code>luca</code>.",
+      "c6": "Chiama calcola passando <code>&amp;luca</code>.",
+      "c7": "Stampa <code>luca.media</code>, con una cifra dopo la virgola (<code>%.1f</code>)."
+    },
+    "start": "<p style=\"margin:0\">Comincia dalla riga 3.</p>",
+    "done": "<p><b>Sai passare una struttura a una funzione.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso: il prossimo è «Programmi in più file».</p>"
+  },
+  "prova": {
+    "intro": "<p>In laboratorio, nella cartella <code>/lab/11_structs</code>, c'è <code>1_structs.c</code>.</p>",
+    "steps": "<li>Leggilo: una struttura per uno studente, tre studenti, e <code>calcola_media</code>. Perché la funzione riceve un puntatore?</li>\n    <li>Prima di avviarlo, calcola a mano la media di Mario Rossi. Poi compila e prova: il numero stampato è proprio quello?</li>\n    <li>In main metti tra commenti la riga <code>ottimo.media = 0;</code>. Cosa cambia nella media di Mario Rossi? Perché?</li>",
+    "help": "Il puntatore serve perché la funzione deve scrivere nel campo <code>media</code> dello studente di main; e così non copia tutta la struttura. La media di Mario Rossi è 292 / 10 = 29.2, ma il programma stampa <code>29.200001</code>: un <code>float</code> non tiene tutti i numeri con la virgola in modo esatto, e %f ne mostra l'ultima cifra. Senza <code>ottimo.media = 0;</code> la media parte da un valore sporco, perché la funzione fa <code>i-&gt;media += …</code> sul valore che c'è già: il risultato è un numero sbagliato."
+  },
+  "cpp": "<p>In C++ la stessa funzione si scrive spesso con un riferimento: <code>void versa(conto &amp;c, int euro)</code>, con il punto dentro la funzione. E se la funzione deve solo leggere, <code>const conto &amp;c</code>: niente copia e niente modifiche. Vedi <a href=\"?progetto=cpp-base#m2\">Dal C al C++, Missione 2</a>.</p>",
+  "deep": "<h4>Dalla dispensa</h4>\n   <blockquote>«il passaggio dei parametri in C avviene sempre per valore e questo può essere un problema in termini di prestazioni e spreco di risorse se la struct ha numerosi campi.»\n    <cite>2cornot2c, <a href=\"https://github.com/TheBitPoets/2cornot2c#passaggio-di-strutture-a-funzioni\">Passaggio di strutture a funzioni</a></cite></blockquote>\n   <h4>Solo da leggere: const</h4>\n   <p>Se la funzione deve solo leggere la struttura, si passa l'indirizzo con <code>const</code>: <code>void stampa(const struct conto *c)</code>. Niente copia, e il compilatore rifiuta <code>c-&gt;saldo = 0;</code> (<a href=\"?progetto=c-memoria#m3\">Funzioni e memoria, Missione 3</a>).</p>\n   <h4>Restituire una struttura</h4>\n   <p>Una funzione può anche restituire una struttura con <code>return</code>: <code>struct punto medio(struct punto a, struct punto b)</code>. Il risultato viene copiato nella variabile del chiamante. Per strutture piccole, come un punto, va benissimo.</p>\n   <h4>Per chi conosce il calcolo numerico</h4>\n   <p>29.2 in binario ha infinite cifre, come 1/3 in decimale: un <code>float</code> ne tiene circa 7 significative, e l'ultima si arrotonda. Con <code>double</code> l'errore è molto più piccolo, ma c'è ancora. Per questo i numeri con la virgola non si confrontano mai con <code>==</code>.</p>",
+  "remember": "\n   <li>Una struttura passata per valore viene <b>copiata tutta</b>: la funzione lavora sulla copia.</li>\n   <li>Per cambiarla: parametro <code>struct nome *p</code>, chiamata <code>f(&amp;v)</code>, nella funzione <code>p-&gt;campo</code>.</li>\n   <li>Con l'indirizzo si copiano 8 byte, qualunque sia la grandezza della struttura.</li>\n   <li>Solo da leggere: <code>const struct nome *p</code>.</li>"
+}

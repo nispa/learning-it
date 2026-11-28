@@ -1,0 +1,213 @@
+{
+  "id": "m4",
+  "goals": "\n  <li>Cos'è una <b>struttura</b> (<code>struct</code>): un tipo nuovo fatto di più <b>campi</b>, anche di tipo diverso.</li>\n  <li>Come si sceglie un campo: con il <b>punto</b>, <code>a.x</code>.</li>\n  <li>Come si sceglie un campo attraverso un puntatore: con la <b>freccia</b>, <code>pa-&gt;x</code>.</li>",
+  "intro": "<p>Un vettore tiene tanti valori dello stesso tipo. A volte servono valori di tipo diverso che stanno insieme: per un libro il titolo, le pagine, il prezzo. Per questo c'è la <b>struttura</b>. <b>È come un modulo con delle caselle</b>: prima descrivi il modulo vuoto (il tipo), poi compili tanti moduli (le variabili). Ogni casella è un <b>campo</b>. Segui il programma con «Avanti».</p>",
+  "game": {
+    "star": "h4-struct",
+    "title": "Il modulo",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica su un'altra struttura."
+  },
+  "trace": {
+    "code": [
+      "struct punto {",
+      "    int x;",
+      "    int y;",
+      "};",
+      "struct punto a;",
+      "a.x = 3;",
+      "a.y = 4;",
+      "struct punto *pa = &amp;a;",
+      "pa-&gt;x = 10;",
+      "printf(\"(%d, %d)\\n\", a.x, pa-&gt;y);"
+    ],
+    "runs": [
+      {
+        "label": "Avvia",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Queste quattro righe <b>non creano variabili</b>: descrivono un tipo nuovo, <code>struct punto</code>, fatto di due <b>campi</b>, x e y, tutti e due int. È il modulo vuoto. Il punto e virgola dopo la graffa è obbligatorio.",
+            "v": {},
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: la struttura a e il puntatore pa\"><p class=\"mzone\">Il puntatore</p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">pa</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "<code>struct punto a;</code> crea una variabile di quel tipo: un modulo da compilare. Occupa 8 byte, i due campi uno dopo l'altro. Il nome del tipo è <code>struct punto</code>, tutte e due le parole.",
+            "hi": [
+              "a.x",
+              "a.y"
+            ],
+            "v": {
+              "a.x": "???",
+              "a.y": "???"
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: la struttura a e il puntatore pa\"><p class=\"mzone\"><code>a</code>: una <code>struct punto</code>, 8 byte</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">???</div><span class=\"mn\">a.x</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">???</div><span class=\"mn\">a.y</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Il puntatore</p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">pa</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "<code>a.x</code>: il <b>punto</b> sceglie un campo della variabile. Scrive 3 nella casella x.",
+            "hi": "a.x",
+            "v": {
+              "a.x": 3,
+              "a.y": "???"
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: la struttura a e il puntatore pa\"><p class=\"mzone\"><code>a</code>: una <code>struct punto</code>, 8 byte</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">3</div><span class=\"mn\">a.x</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">???</div><span class=\"mn\">a.y</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Il puntatore</p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">pa</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 6,
+            "t": "E 4 nella casella y.",
+            "hi": "a.y",
+            "v": {
+              "a.x": 3,
+              "a.y": 4
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: la struttura a e il puntatore pa\"><p class=\"mzone\"><code>a</code>: una <code>struct punto</code>, 8 byte</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">3</div><span class=\"mn\">a.x</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">4</div><span class=\"mn\">a.y</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Il puntatore</p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">pa</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 7,
+            "t": "<code>struct punto *pa = &amp;a;</code> un puntatore a struttura, con l'indirizzo di a. L'indirizzo di una struttura è quello del suo primo campo: la freccia va su a.x.",
+            "hi": "pa",
+            "v": {
+              "a.x": 3,
+              "a.y": 4,
+              "pa": "0x1000"
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: la struttura a e il puntatore pa\"><p class=\"mzone\"><code>a</code>: una <code>struct punto</code>, 8 byte</p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">3</div><span class=\"mn\">a.x</span><span class=\"mto\">↑ pa</span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">4</div><span class=\"mn\">a.y</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Il puntatore</p><div class=\"mrow\"><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x1000</div><span class=\"mn\">pa</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 8,
+            "t": "Con un puntatore il campo si sceglie con la <b>freccia</b> <code>-&gt;</code>: <code>pa-&gt;x</code> vuol dire «il campo x della struttura dove punta pa», cioè <code>(*pa).x</code>. Cambia a.x.",
+            "hi": "a.x",
+            "v": {
+              "a.x": 10,
+              "a.y": 4,
+              "pa": "0x1000"
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: la struttura a e il puntatore pa\"><p class=\"mzone\"><code>a</code>: una <code>struct punto</code>, 8 byte</p><div class=\"mrow\"><div class=\"mb hi to\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">10</div><span class=\"mn\">a.x</span><span class=\"mto\">↑ pa</span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">4</div><span class=\"mn\">a.y</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Il puntatore</p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x1000</div><span class=\"mn\">pa</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 9,
+            "t": "Stampa (10, 4): <code>a.x</code> e <code>pa-&gt;y</code> leggono la stessa struttura, una con il punto, una con la freccia.",
+            "v": {
+              "a.x": 10,
+              "a.y": 4,
+              "pa": "0x1000"
+            },
+            "out": "(10, 4)\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: la struttura a e il puntatore pa\"><p class=\"mzone\"><code>a</code>: una <code>struct punto</code>, 8 byte</p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">10</div><span class=\"mn\">a.x</span><span class=\"mto\">↑ pa</span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">4</div><span class=\"mn\">a.y</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Il puntatore</p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x1000</div><span class=\"mn\">pa</span><span class=\"mto\"></span></div></div></div>"
+          }
+        ]
+      }
+    ]
+  },
+  "check": {
+    "intro": "<p>Un'altra struttura, <code>struct libro</code>, con una variabile <code>b</code> e un puntatore <code>pb</code>. Le righe da 9 a 14 sono sei prove diverse, da scrivere una alla volta. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
+    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">struct libro {</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">    char titolo[20];</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    int pagine;</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    float prezzo;</span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">};</span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">struct libro b;</span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">struct libro *pb = &amp;b;</span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">/* una di queste righe, da sola: */</span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"s1\" tabindex=\"0\">b.pagine = 120;</button></span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"s2\" tabindex=\"0\">pb.prezzo = 9.5;</button></span></div><div class=\"ln\"><span class=\"no\">11</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"s3\" tabindex=\"0\">pb-&gt;pagine = 200;</button></span></div><div class=\"ln\"><span class=\"no\">12</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"s4\" tabindex=\"0\">b-&gt;prezzo = 12.0;</button></span></div><div class=\"ln\"><span class=\"no\">13</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"s5\" tabindex=\"0\">strcpy(b.titolo, \"Dune\");</button></span></div><div class=\"ln\"><span class=\"no\">14</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"s6\" tabindex=\"0\">b.titolo = \"Dune\";</button></span></div></div>",
+    "parts": {
+      "s1": {
+        "name": "riga 9"
+      },
+      "s2": {
+        "name": "riga 10"
+      },
+      "s3": {
+        "name": "riga 11"
+      },
+      "s4": {
+        "name": "riga 12"
+      },
+      "s5": {
+        "name": "riga 13"
+      },
+      "s6": {
+        "name": "riga 14"
+      }
+    },
+    "checks": [
+      {
+        "q": "Una riga usa il <b>punto</b> con un <b>puntatore</b>: il compilatore la rifiuta. <b>Clicca quella riga.</b>",
+        "a": [
+          "s2"
+        ],
+        "why": {
+          "s1": "Qui il punto è con b, una variabile struttura: va bene.",
+          "s3": "Qui c'è la freccia con un puntatore: va bene.",
+          "s4": "Anche questa è sbagliata, ma al contrario: freccia con una variabile.",
+          "s5": "Questa riga è giusta.",
+          "s6": "Anche questa è sbagliata, ma per un altro motivo: il titolo è un vettore."
+        },
+        "ex": "Un altro esempio: per aprire una porta usi la maniglia; per aprirla da lontano usi il telecomando. Non premi la maniglia come un telecomando.",
+        "ok": "Giusto: <code>pb</code> è un puntatore, si scrive <code>pb-&gt;prezzo = 9.5;</code>."
+      },
+      {
+        "q": "<b>Clicca l'altra riga sbagliata con il punto e la freccia.</b>",
+        "a": [
+          "s4"
+        ],
+        "why": {
+          "s1": "Punto con una variabile struttura: va bene.",
+          "s2": "Questa l'hai già trovata: punto con un puntatore. Cerca il contrario.",
+          "s3": "Freccia con un puntatore: va bene.",
+          "s5": "Questa riga è giusta.",
+          "s6": "Questa è sbagliata, ma non per il punto o la freccia."
+        },
+        "ex": "Un altro esempio: il telecomando serve quando non hai la porta in mano. Se ce l'hai in mano, usi la maniglia.",
+        "ok": "Giusto: <code>b</code> è una struttura, non un puntatore: si scrive <code>b.prezzo = 12.0;</code>."
+      },
+      {
+        "q": "Il campo titolo è un vettore di char. <b>Clicca la riga che il compilatore rifiuta per questo.</b>",
+        "a": [
+          "s6"
+        ],
+        "why": {
+          "s5": "<code>strcpy</code> copia i char uno per uno nel vettore: si può (c'è posto, 20 char).",
+          "s1": "Questa riga è giusta.",
+          "s2": "Questa è sbagliata per il punto con un puntatore.",
+          "s3": "Questa riga è giusta.",
+          "s4": "Questa è sbagliata per la freccia con una variabile."
+        },
+        "ex": "Un altro esempio: per cambiare il testo di una lavagna lo riscrivi lettera per lettera; non puoi dire «ora questa lavagna è quella dell'altra aula».",
+        "ok": "Giusto: un vettore non si riassegna, nemmeno dentro una struttura (<a href=\"?progetto=c-puntatori#m7\">Puntatori, Missione 7</a>). Si copia con <code>strcpy</code>."
+      },
+      {
+        "q": "Ultima: il programma fa la riga 9 e poi la riga 11. <b>Clicca la riga che decide il valore finale di <code>b.pagine</code>.</b>",
+        "a": [
+          "s3"
+        ],
+        "why": {
+          "s1": "Questa mette 120, ma dopo la riga 11 cambia lo stesso campo: pb punta a b.",
+          "s2": "Questa parla di prezzo.",
+          "s4": "Questa parla di prezzo.",
+          "s5": "Questa parla di titolo.",
+          "s6": "Questa parla di titolo."
+        },
+        "ex": "Un altro esempio: scrivi un numero su un modulo, poi qualcuno lo corregge con la sua penna. Vale l'ultimo scritto.",
+        "ok": "Giusto: <code>pb-&gt;pagine = 200;</code> scrive nella struttura b, perché pb punta a b. Alla fine b.pagine vale 200."
+      }
+    ],
+    "what": {
+      "s1": "A sinistra <code>b</code>, la variabile struttura, con il <b>punto</b>.",
+      "s2": "A sinistra <code>pb</code>, il puntatore, con il <b>punto</b>.",
+      "s3": "A sinistra <code>pb</code>, il puntatore, con la <b>freccia</b>.",
+      "s4": "A sinistra <code>b</code>, la variabile struttura, con la <b>freccia</b>.",
+      "s5": "<code>strcpy</code> copia «Dune» nel campo titolo di b.",
+      "s6": "Prova a mettere «Dune» nel campo titolo con l'uguale."
+    },
+    "start": "<p style=\"margin:0\">Comincia dalla riga 9.</p>",
+    "done": "<p><b>Sai usare una struttura.</b> Sotto trovi la prova sulla macchina vera.</p>"
+  },
+  "prova": {
+    "intro": "<p>In laboratorio, nella cartella <code>/lab/11_structs</code>, c'è <code>0_structs.c</code>.</p>",
+    "steps": "<li>Leggilo con vim: trova il tipo, la variabile e il puntatore. Prevedi le due righe che stampa, poi compila e prova.</li>\n    <li>Aggiungi alla struttura un campo <code>int z;</code>, dagli un valore con il punto e stampalo con la freccia.</li>\n    <li>Metti tra commenti la riga <code>ptr = &amp;i;</code>. Cosa succede quando avvii il programma? Perché?</li>",
+    "help": "Il tipo è <code>struct punto_2d</code>, la variabile <code>i</code>, il puntatore <code>ptr</code>. Stampa <code>(0, 0)</code> e <code>(1, 1)</code>. Per il campo nuovo: <code>i.z = 5;</code> e <code>printf(\"%d\\n\", ptr-&gt;z);</code>. Senza <code>ptr = &amp;i;</code>, ptr resta NULL: <code>ptr-&gt;x</code> usa un puntatore nullo, e il programma si ferma con <i>Segmentation fault</i> (<a href=\"?progetto=c-puntatori#m3\">Puntatori, Missione 3</a>)."
+  },
+  "cpp": "<p>In C++ dopo <code>struct punto { … };</code> il tipo si può chiamare solo <code>punto</code>, senza scrivere <code>struct</code>. E una struttura può avere anche delle funzioni dentro: è il primo passo verso le <b>classi</b>. Vedi il percorso <a href=\"?progetto=cpp-base#home\">Dal C al C++</a>.</p>",
+  "deep": "<h4>Dalla dispensa</h4>\n   <blockquote>«fai attenzione che il nuovo tipo è \"struct punto_2d\" e non solamente \"punto_2d\"»\n    <cite>2cornot2c, <a href=\"https://github.com/TheBitPoets/2cornot2c#le-strutture\">Le strutture</a></cite></blockquote>\n   <h4>Dare i valori subito</h4>\n   <p>Come per i vettori: <code>struct punto a = {3, 4};</code> dà 3 a x e 4 a y, nell'ordine dei campi. Si può anche scrivere il nome del campo: <code>{.y = 4, .x = 3}</code>.</p>\n   <h4>Copiare una struttura</h4>\n   <p>A differenza dei vettori, una struttura si può copiare con l'uguale: <code>struct punto b = a;</code> copia tutti i campi, anche un vettore che c'è dentro. Lo usi nella <a href=\"#m5\">Missione 5</a>.</p>\n   <h4>Per chi conosce i vettori della fisica</h4>\n   <p>Un punto del piano ha due coordinate: invece di due variabili separate, <code>struct punto</code> le tiene insieme, come la coppia (x, y). Una particella potrebbe essere <code>struct particella { double pos[3]; double vel[3]; double massa; };</code>.</p>",
+  "remember": "\n   <li><code>struct nome { campi };</code> descrive un tipo nuovo. Il punto e virgola alla fine ci vuole.</li>\n   <li><code>struct nome v;</code> crea una variabile. Il tipo è <code>struct nome</code>, tutte e due le parole.</li>\n   <li>Con una variabile: <code>v.campo</code>. Con un puntatore: <code>p-&gt;campo</code>, che vuol dire <code>(*p).campo</code>.</li>\n   <li>Un campo vettore di char si riempie con <code>strcpy</code>, non con l'uguale.</li>"
+}

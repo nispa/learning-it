@@ -1,0 +1,242 @@
+{
+  "id": "m5",
+  "goals": "\n  <li>Creare un <code>std::vector</code> e farlo crescere con <code>push_back</code>.</li>\n  <li>Scorrere tutti gli elementi con <code>for (int x : v)</code>, sapere quanti sono con <code>.size()</code>.</li>\n  <li>Controllare l'indice con <code>.at()</code>, e passare un vettore a una funzione senza copiarlo.</li>",
+  "intro": "<div class=\"card\" style=\"border:2px solid var(--star)\"><p style=\"margin:0\"><b>Uguale al C:</b> i vettori del C (<a href=\"?progetto=c-puntatori#m4\">Puntatori, Missione 4</a>) funzionano anche in C++: <code>v[i]</code>, indici da 0.</p></div>\n  <p>In C++ si usa di solito <code>std::vector</code>. <b>È come un raccoglitore ad anelli</b>: aggiungi fogli quando servono, e sulla copertina c'è scritto quanti sono. Chiede e restituisce la memoria da solo: niente malloc e niente free. Segui il programma con «Avanti».</p>",
+  "game": {
+    "star": "cpp5-vec",
+    "title": "Il raccoglitore ad anelli",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica su un altro programma."
+  },
+  "trace": {
+    "code": [
+      "#include &lt;iostream&gt;",
+      "#include &lt;vector&gt;",
+      "int main() {",
+      "    std::vector&lt;int&gt; voti = {7, 8};",
+      "    voti.push_back(6);",
+      "    int somma = 0;",
+      "    for (int v : voti)",
+      "        somma = somma + v;",
+      "    std::cout &lt;&lt; voti.size() &lt;&lt; \" \" &lt;&lt; somma &lt;&lt; \"\\n\";",
+      "}"
+    ],
+    "runs": [
+      {
+        "label": "Avvio",
+        "steps": [
+          {
+            "ln": 3,
+            "t": "<code>std::vector&lt;int&gt; voti = {7, 8};</code> un vettore di int, con 2 elementi. Tra <code>&lt; &gt;</code> c'è il tipo degli elementi.",
+            "hi": "voti",
+            "v": {
+              "voti": "{7, 8}"
+            },
+            "out": ""
+          },
+          {
+            "ln": 4,
+            "t": "<code>voti.push_back(6);</code> aggiunge 6 in fondo: ora gli elementi sono 3. In C un vettore non cresce: con malloc dovresti chiedere memoria nuova e copiare (<a href=\"?progetto=c-memoria#m4\">Funzioni e memoria, Missione 4</a>).",
+            "hi": "voti",
+            "v": {
+              "voti": "{7, 8, 6}"
+            },
+            "out": ""
+          },
+          {
+            "ln": 5,
+            "t": "somma parte da 0.",
+            "hi": "somma",
+            "v": {
+              "voti": "{7, 8, 6}",
+              "somma": 0
+            },
+            "out": ""
+          },
+          {
+            "ln": 6,
+            "t": "<code>for (int v : voti)</code> si legge «per ogni v in voti»: v prende uno dopo l'altro tutti gli elementi. Niente indice, niente rischio di uscire dal vettore. Primo giro: v = 7.",
+            "hi": "v",
+            "v": {
+              "voti": "{7, 8, 6}",
+              "somma": 0,
+              "v": 7
+            },
+            "out": ""
+          },
+          {
+            "ln": 7,
+            "t": "somma diventa 7.",
+            "hi": "somma",
+            "v": {
+              "voti": "{7, 8, 6}",
+              "somma": 7,
+              "v": 7
+            },
+            "out": ""
+          },
+          {
+            "ln": 6,
+            "t": "Il giro dopo: v è l'elemento seguente, 8.",
+            "hi": "v",
+            "v": {
+              "voti": "{7, 8, 6}",
+              "somma": 7,
+              "v": 8
+            },
+            "out": ""
+          },
+          {
+            "ln": 7,
+            "t": "somma diventa 15.",
+            "hi": "somma",
+            "v": {
+              "voti": "{7, 8, 6}",
+              "somma": 15,
+              "v": 8
+            },
+            "out": ""
+          },
+          {
+            "ln": 6,
+            "t": "Il giro dopo: v è l'elemento seguente, 6.",
+            "hi": "v",
+            "v": {
+              "voti": "{7, 8, 6}",
+              "somma": 15,
+              "v": 6
+            },
+            "out": ""
+          },
+          {
+            "ln": 7,
+            "t": "somma diventa 21.",
+            "hi": "somma",
+            "v": {
+              "voti": "{7, 8, 6}",
+              "somma": 21,
+              "v": 6
+            },
+            "out": ""
+          },
+          {
+            "ln": 8,
+            "t": "<code>voti.size()</code> dice quanti elementi ci sono: 3. Il vettore lo sa da solo. Stampa <code>3 21</code>.",
+            "v": {
+              "voti": "{7, 8, 6}",
+              "somma": 21
+            },
+            "out": "3 21\n"
+          }
+        ]
+      }
+    ],
+    "vars": [
+      "voti",
+      "somma",
+      "v"
+    ]
+  },
+  "check": {
+    "intro": "<p>Un altro programma, con un vettore del C e un std::vector. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
+    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">#include &lt;vector&gt;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"c2\" tabindex=\"0\">int conta(const std::vector&lt;int&gt; &amp;v) {</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    return v.size();</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">}</span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">int main() {</span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c6\" tabindex=\"0\">int a[3] = {1, 2, 3};</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c7\" tabindex=\"0\">std::vector&lt;int&gt; b = {1, 2, 3};</button></span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c8\" tabindex=\"0\">b.push_back(4);</button></span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c9\" tabindex=\"0\">int x = b.at(10);</button></span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c10\" tabindex=\"0\">int n = conta(b);</button></span></div><div class=\"ln\"><span class=\"no\">11</span><span class=\"tx\">}</span></div></div>",
+    "parts": {
+      "c2": {
+        "name": "riga 2"
+      },
+      "c6": {
+        "name": "riga 6"
+      },
+      "c7": {
+        "name": "riga 7"
+      },
+      "c8": {
+        "name": "riga 8"
+      },
+      "c9": {
+        "name": "riga 9"
+      },
+      "c10": {
+        "name": "riga 10"
+      }
+    },
+    "checks": [
+      {
+        "q": "<b>Clicca la riga che fa crescere un vettore.</b>",
+        "a": [
+          "c8"
+        ],
+        "why": {
+          "c6": "Un vettore del C ha la grandezza fissa: 3 resta 3.",
+          "c7": "Questa crea il vettore con 3 elementi.",
+          "c9": "Questa legge.",
+          "c10": "Questa chiama una funzione che conta.",
+          "c2": "Questa è l'inizio di una funzione."
+        },
+        "ex": "Un altro esempio: nel raccoglitore ad anelli aggiungi un foglio; in un quaderno rilegato no.",
+        "ok": "Giusto: <code>b.push_back(4);</code>. Ora b ha 4 elementi."
+      },
+      {
+        "q": "b ha 4 elementi. <b>Clicca la riga che chiede un elemento che non c'è.</b>",
+        "a": [
+          "c9"
+        ],
+        "why": {
+          "c6": "Questa crea un vettore.",
+          "c7": "Questa crea un vettore.",
+          "c8": "Questa aggiunge, non legge.",
+          "c10": "conta usa size: non esce mai dal vettore.",
+          "c2": "Questa è l'inizio di una funzione."
+        },
+        "ex": "Un altro esempio: chiedi la pagina 10 di un libretto di 4 pagine.",
+        "ok": "Giusto: gli indici vanno da 0 a 3. <code>at</code> controlla, e ferma il programma con un errore (<i>out_of_range</i>) invece di leggere memoria a caso. Con <code>b[10]</code> non ci sarebbe nessun controllo, come in C."
+      },
+      {
+        "q": "<b>Clicca la riga dove il vettore arriva a una funzione senza essere copiato, e senza poter essere cambiato.</b>",
+        "a": [
+          "c2"
+        ],
+        "why": {
+          "c10": "Questa è la chiamata: il modo in cui arriva lo decide il parametro.",
+          "c6": "Questa crea un vettore.",
+          "c7": "Questa crea un vettore.",
+          "c8": "Questa cambia il vettore.",
+          "c9": "Questa legge un elemento."
+        },
+        "ex": "Un altro esempio: al compagno fai leggere il tuo quaderno sul banco, senza dargli la penna e senza fotocopiarlo.",
+        "ok": "Giusto: <code>const std::vector&lt;int&gt; &amp;v</code>. Con <code>&amp;</code> è un riferimento (<a href=\"#m2\">Missione 2</a>), niente copia; con <code>const</code> la funzione può solo leggere."
+      },
+      {
+        "q": "<b>Clicca il vettore che non può crescere e non sa quanti elementi ha.</b>",
+        "a": [
+          "c6"
+        ],
+        "why": {
+          "c7": "Un std::vector sa quanti elementi ha (size) e cresce con push_back.",
+          "c8": "Questa fa crescere b.",
+          "c9": "Questa legge da b.",
+          "c10": "Questa usa b.",
+          "c2": "Questo è un parametro std::vector."
+        },
+        "ex": "Un altro esempio: una cassetta delle uova da 6: ha sempre 6 posti, e non c'è scritto quante uova ci sono dentro.",
+        "ok": "Giusto: <code>int a[3]</code>, il vettore del C. In C++ ci sono anche <code>std::array&lt;int, 3&gt;</code> (grandezza fissa, ma con size e at) e std::vector."
+      }
+    ],
+    "what": {
+      "c2": "La funzione conta riceve un vettore con <code>const</code> e <code>&amp;</code>.",
+      "c6": "Un vettore del C, di 3 int.",
+      "c7": "Un std::vector con 3 int.",
+      "c8": "Aggiunge 4 in fondo a b.",
+      "c9": "Legge l'elemento di indice 10 di b, con <code>at</code>.",
+      "c10": "Chiama conta con b."
+    },
+    "start": "<p style=\"margin:0\">Comincia dalla riga 6.</p>",
+    "done": "<p><b>Sai usare std::vector.</b> Sotto trovi la prova sulla macchina vera.</p>"
+  },
+  "prova": {
+    "intro": "<p>In laboratorio, nella tua cartella, un file <code>numeri.cpp</code>.</p>",
+    "steps": "<li>Leggi dei numeri da tastiera finché scrivi 0, e mettili in un std::vector.</li>\n    <li>Stampa quanti sono e la loro somma, con un for su tutti gli elementi.</li>\n    <li>Stampa l'elemento di indice 100 con <code>at</code>: cosa succede? E con le quadre?</li>",
+    "help": "<code>std::vector&lt;int&gt; v; int x; std::cin &gt;&gt; x; while (x != 0) { v.push_back(x); std::cin &gt;&gt; x; }</code>. Poi <code>for (int n : v) somma = somma + n;</code> e <code>v.size()</code>. Con <code>v.at(100)</code> il programma si ferma: <code>terminate called after throwing an instance of 'std::out_of_range'</code>. Con <code>v[100]</code> legge memoria a caso: può stampare un numero strano, o fermarsi con un segmentation fault."
+  },
+  "deep": "<h4>std::array</h4>\n   <p>Se la grandezza è fissa: <code>std::array&lt;int, 3&gt; a = {1, 2, 3};</code> (con <code>#include &lt;array&gt;</code>). Non cresce, come il vettore del C, ma sa quanti elementi ha e ha <code>at</code>.</p>\n   <h4>Liste e tabelle</h4>\n   <p>Una lista di parole: <code>std::vector&lt;std::string&gt;</code> (<a href=\"?progetto=c-strutture#m2\">Matrici e strutture, Missione 2</a>). Una tabella che cresce: <code>std::vector&lt;std::vector&lt;int&gt;&gt;</code> (<a href=\"?progetto=c-strutture#m3\">Missione 3</a>). Niente malloc e niente free.</p>\n   <h4>Per chi conosce le successioni</h4>\n   <p>Un std::vector è una successione finita a₀, a₁, …, aₙ₋₁ che conosce il suo n. <code>for (int x : v)</code> è «per ogni termine della successione»: non serve un indice, quindi non si può sbagliare l'estremo.</p>\n   <h4>Per saperne di più</h4>\n   <p>Su cppreference.com, in inglese: <a href=\"https://en.cppreference.com/w/cpp/container/vector\">std::vector</a> · <a href=\"https://en.cppreference.com/w/cpp/language/range-for\">il for su tutti gli elementi</a>.</p>",
+  "remember": "\n   <li><code>std::vector&lt;int&gt; v;</code> (con <code>#include &lt;vector&gt;</code>): cresce con <code>push_back</code>, sa quanti elementi ha con <code>size()</code>.</li>\n   <li><code>for (int x : v)</code> scorre tutti gli elementi, senza indice.</li>\n   <li><code>v.at(i)</code> controlla l'indice; <code>v[i]</code> no.</li>\n   <li>A una funzione: <code>const std::vector&lt;int&gt; &amp;v</code>, niente copia e niente modifiche.</li>"
+}

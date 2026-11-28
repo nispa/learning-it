@@ -1,0 +1,255 @@
+{
+  "id": "m2",
+  "goals": "\n  <li>Come una funzione può cambiare una variabile del <b>chiamante</b>: le passi il suo <b>indirizzo</b>.</li>\n  <li>Come si scrive: <code>f(&amp;x)</code> nella chiamata, <code>int *p</code> nel parametro, <code>*p</code> nella funzione.</li>\n  <li>A cosa serve: per esempio a <b>scambiare</b> due variabili, o a dare più di un risultato.</li>",
+  "intro": "<p>Nella <a href=\"#m1\">Missione 1</a> la funzione lavorava su una copia, e la copia spariva. Se invece passi l'<b>indirizzo</b> della variabile, il parametro è un puntatore (lo hai visto in <a href=\"?progetto=c-puntatori#m2\">Puntatori, Missione 2</a>), e con <code>*</code> la funzione arriva alla scatola vera. <b>È come dare a qualcuno l'indirizzo di casa tua</b> invece di una foto della casa: con l'indirizzo può venire a cambiare le cose. Segui il programma con «Avanti», nei due avvii.</p>",
+  "game": {
+    "star": "g2-ind",
+    "title": "L'indirizzo di casa",
+    "howto": "Premi «Avanti» fino alla fine, nei due avvii. Poi la verifica su un altro programma."
+  },
+  "trace": {
+    "code": [
+      "void ricarica(int *p, int quanti);",
+      "int main(void) {",
+      "    int credito = 2;",
+      "    ricarica(&amp;credito, 10);",
+      "    printf(\"%d\\n\", credito);",
+      "}",
+      "void ricarica(int *p, int quanti) {",
+      "    *p = *p + quanti;",
+      "}"
+    ],
+    "runs": [
+      {
+        "label": "Con l'indirizzo",
+        "steps": [
+          {
+            "ln": 2,
+            "t": "In main, <code>credito</code> vale 2.",
+            "hi": "credito",
+            "v": {
+              "credito": 2
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">2</div><span class=\"mn\">credito</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>ricarica(&amp;credito, 10);</code> Questa volta non si passa il valore di credito: si passa il suo <b>indirizzo</b>, <code>0x7F0C</code>.",
+            "v": {
+              "credito": 2
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">2</div><span class=\"mn\">credito</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 6,
+            "t": "Nella zona di ricarica, il parametro <code>p</code> è un puntatore: riceve una copia dell'indirizzo. È sempre una copia, ma un indirizzo porta alla scatola vera: la freccia va da p a credito, nella zona di main.",
+            "hi": [
+              "p",
+              "quanti"
+            ],
+            "v": {
+              "credito": 2,
+              "p": "0x7F0C",
+              "quanti": 10
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">2</div><span class=\"mn\">credito</span><span class=\"mto\">↑ p</span></div></div><p class=\"mzone\">Stack · zona di <code>ricarica</code></p><div class=\"mrow\"><div class=\"mb ptr hi\"><span class=\"ma mono\">0x7E08</span><div class=\"mv\">0x7F0C</div><span class=\"mn\">p</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">10</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 7,
+            "t": "<code>*p</code> è la scatola dove punta p: credito. <code>*p + quanti</code> fa 2 + 10 = 12, e si scrive <b>in credito</b>.",
+            "hi": "credito",
+            "v": {
+              "credito": 12,
+              "p": "0x7F0C",
+              "quanti": 10
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb hi to\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">12</div><span class=\"mn\">credito</span><span class=\"mto\">↑ p</span></div></div><p class=\"mzone\">Stack · zona di <code>ricarica</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7E08</span><div class=\"mv\">0x7F0C</div><span class=\"mn\">p</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">10</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 8,
+            "t": "La funzione finisce: spariscono p e quanti. credito, in main, resta 12.",
+            "v": {
+              "credito": 12
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">12</div><span class=\"mn\">credito</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "Stampa 12: la funzione ha cambiato la variabile del chiamante.",
+            "v": {
+              "credito": 12
+            },
+            "out": "12\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">12</div><span class=\"mn\">credito</span><span class=\"mto\"></span></div></div></div>"
+          }
+        ],
+        "code": [
+          "void ricarica(int *p, int quanti);",
+          "int main(void) {",
+          "    int credito = 2;",
+          "    ricarica(&amp;credito, 10);",
+          "    printf(\"%d\\n\", credito);",
+          "}",
+          "void ricarica(int *p, int quanti) {",
+          "    *p = *p + quanti;",
+          "}"
+        ]
+      },
+      {
+        "label": "Con il valore",
+        "steps": [
+          {
+            "ln": 2,
+            "t": "In main, <code>credito</code> vale 2.",
+            "hi": "credito",
+            "v": {
+              "credito": 2
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">2</div><span class=\"mn\">credito</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>ricarica(credito, 10);</code> si passa il <b>valore</b> di credito, 2.",
+            "v": {
+              "credito": 2
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">2</div><span class=\"mn\">credito</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 6,
+            "t": "Il parametro <code>c</code> è un int: una scatola nuova con una copia di 2. Nessuna freccia.",
+            "hi": [
+              "c",
+              "quanti"
+            ],
+            "v": {
+              "credito": 2,
+              "c": 2,
+              "quanti": 10
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">2</div><span class=\"mn\">credito</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>ricarica</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7E08</span><div class=\"mv\">2</div><span class=\"mn\">c</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">10</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 7,
+            "t": "<code>c = c + quanti;</code> cambia la copia: c vale 12.",
+            "hi": "c",
+            "v": {
+              "credito": 2,
+              "c": 12,
+              "quanti": 10
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">2</div><span class=\"mn\">credito</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>ricarica</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7E08</span><div class=\"mv\">12</div><span class=\"mn\">c</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E04</span><div class=\"mv\">10</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 8,
+            "t": "La funzione finisce e la copia sparisce, con il suo 12.",
+            "v": {
+              "credito": 2
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">2</div><span class=\"mn\">credito</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "Stampa 2: credito non è cambiato. Il lavoro della funzione è andato perso.",
+            "v": {
+              "credito": 2
+            },
+            "out": "2\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">2</div><span class=\"mn\">credito</span><span class=\"mto\"></span></div></div></div>"
+          }
+        ],
+        "code": [
+          "void ricarica(int c, int quanti);",
+          "int main(void) {",
+          "    int credito = 2;",
+          "    ricarica(credito, 10);",
+          "    printf(\"%d\\n\", credito);",
+          "}",
+          "void ricarica(int c, int quanti) {",
+          "    c = c + quanti;",
+          "}"
+        ]
+      }
+    ]
+  },
+  "check": {
+    "intro": "<p>Un altro programma: <code>scambia</code> scambia i valori di x e y. Questa è la memoria quando il computer entra in scambia:</p><div class=\"mzones\" role=\"group\" aria-label=\"La memoria quando inizia scambia\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">1</div><span class=\"mn\">x</span><span class=\"mto\">↑ a</span></div><div class=\"mb to\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">2</div><span class=\"mn\">y</span><span class=\"mto\">↑ b</span></div></div><p class=\"mzone\">Stack · zona di <code>scambia</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7E08</span><div class=\"mv\">0x7F0C</div><span class=\"mn\">a</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x7E00</span><div class=\"mv\">0x7F08</div><span class=\"mn\">b</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7DFC</span><div class=\"mv\">—</div><span class=\"mn\">t</span><span class=\"mto\"></span></div></div></div><p>Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
+    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">void scambia(int *a, int *b) {</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"s1\" tabindex=\"0\">int t = *a;</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"s2\" tabindex=\"0\">*a = *b;</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"s3\" tabindex=\"0\">*b = t;</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">}</span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">int main(void) {</span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">    int x = 1, y = 2;</span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">    scambia(&amp;x, &amp;y);</span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\">    printf(\"%d %d\\n\", x, y);</span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\">}</span></div></div>",
+    "parts": {
+      "s1": {
+        "name": "riga 2"
+      },
+      "s2": {
+        "name": "riga 3"
+      },
+      "s3": {
+        "name": "riga 4"
+      }
+    },
+    "checks": [
+      {
+        "q": "<b>Clicca la riga che cambia <code>x</code>.</b>",
+        "a": [
+          "s2"
+        ],
+        "why": {
+          "s1": "Questa <b>legge</b> x (con <code>*a</code>) e copia 1 in t: x non cambia.",
+          "s3": "<code>*b</code> è la scatola dove punta b: è y, non x."
+        },
+        "ex": "Un altro esempio: hai l'indirizzo di casa di Lia e quello di Teo. «Porta a casa di Lia quello che c'è a casa di Teo»: cambia la casa di Lia.",
+        "ok": "Giusto: a punta a x, quindi <code>*a = *b;</code> scrive in x il valore di y: 2."
+      },
+      {
+        "q": "<b>Clicca la riga che cambia <code>y</code>.</b>",
+        "a": [
+          "s3"
+        ],
+        "why": {
+          "s1": "Questa cambia t, una scatola di scambia.",
+          "s2": "Questa cambia x: a sinistra c'è <code>*a</code>."
+        },
+        "ex": "Un altro esempio: per scambiare il contenuto di due bicchieri serve un terzo bicchiere vuoto. L'ultimo passo riempie il secondo bicchiere con quello che avevi messo da parte.",
+        "ok": "Giusto: <code>*b = t;</code> scrive in y il vecchio valore di x, messo da parte in t: 1. Alla fine x vale 2 e y vale 1."
+      },
+      {
+        "q": "Senza una di queste righe, <code>t</code> non avrebbe un valore, e y prenderebbe un valore sporco. <b>Clicca quella riga.</b>",
+        "a": [
+          "s1"
+        ],
+        "why": {
+          "s2": "Senza questa, x resta 1; ma t ha il suo valore e y riceve 1.",
+          "s3": "Senza questa, y non cambia affatto: resta 2."
+        },
+        "ex": "Un altro esempio: se ti dimentichi di versare l'acqua nel bicchiere vuoto, alla fine versi «niente» nel secondo bicchiere.",
+        "ok": "Giusto: <code>int t = *a;</code> mette da parte il vecchio valore di x. Senza, t ha un valore sporco."
+      }
+    ],
+    "bar": false,
+    "wide": true,
+    "start": "<p style=\"margin:0\">Comincia dalla riga 2.</p>",
+    "what": {
+      "s1": "Crea <code>t</code>, una scatola di scambia, e ci mette <code>*a</code>: il valore della scatola dove punta a.",
+      "s2": "A sinistra <code>*a</code>, a destra <code>*b</code>: tutti e due con l'asterisco.",
+      "s3": "A sinistra <code>*b</code>, a destra <code>t</code>."
+    },
+    "done": "<p><b>Sai passare un indirizzo.</b> Sotto trovi la prova sulla macchina vera.</p>"
+  },
+  "prova": {
+    "intro": "<p>In laboratorio, in <code>/lab/9_functions</code>, c'è <code>2_functions.c</code>: è come <code>1_functions.c</code> della Missione 1, ma con il passaggio per indirizzo.</p>",
+    "steps": "<li>Trova le tre cose che cambiano rispetto a <code>1_functions.c</code>: nel prototipo, nella chiamata, dentro la funzione.</li>\n    <li>Prevedi quanto vale <code>valore</code> alla fine. Poi compila e prova.</li>\n    <li>Confronta <code>&amp;valore</code> in main con l'indirizzo che stampa la funzione: cosa noti?</li>",
+    "help": "Il prototipo ha <code>int *</code> al posto di <code>int</code>; la chiamata passa <code>&amp;valore</code>; dentro la funzione si scrive <code>(*valore_f)++</code>. Alla fine valore vale 103. L'indirizzo stampato dalla funzione è uguale a <code>&amp;valore</code>: il puntatore contiene l'indirizzo della scatola di main."
+  },
+  "cpp": "<p>In C++ lo stesso lavoro si fa più spesso con un <b>riferimento</b>: <code>void ricarica(int &amp;c, int quanti)</code>, e la chiamata è <code>ricarica(credito, 10)</code>, senza <code>&amp;</code> e senza <code>*</code>. Vedi <a href=\"?progetto=cpp-base#m2\">Dal C al C++, Missione 2</a>.</p>",
+  "deep": "<h4>Dalla dispensa</h4>\n   <blockquote>«ritornare più di un valore da una funzione»\n    <cite>2cornot2c, <a href=\"https://github.com/TheBitPoets/2cornot2c#passaggio-di-parametri-per-indirizzo\">Passaggio di parametri per indirizzo</a>, uno dei due vantaggi</cite></blockquote>\n   <h4>Ecco perché scanf vuole &amp;</h4>\n   <p><code>scanf(\"%d\", &amp;x);</code> deve scrivere il numero letto dentro x: per questo le passi l'indirizzo di x. Con <code>scanf(\"%d\", x);</code> le daresti il valore, e scanf scriverebbe in una cella a caso.</p>\n   <h4>(*p)++ e *p++</h4>\n   <p>Nella dispensa c'è <code>(*valore_f)++</code>, con le parentesi: aggiunge 1 alla scatola dove punta il puntatore. Senza parentesi, <code>*valore_f++</code> fa un'altra cosa: il <code>++</code> va sul puntatore, che si sposta all'int dopo (<a href=\"?progetto=c-puntatori#m5\">Puntatori, Missione 5</a>), e la scatola non cambia. Nel dubbio, metti le parentesi.</p>\n   <h4>Il secondo vantaggio</h4>\n   <p>La dispensa ne dice anche un altro: con un dato grande (per esempio un vettore) passare l'indirizzo evita di copiare tutto. Per i vettori il C lo fa sempre: lo vedi nella <a href=\"#m3\">Missione 3</a>.</p>\n   <h4>Per chi conosce le equazioni</h4>\n   <p>Una funzione C restituisce un solo valore, come una funzione matematica. Per un sistema con due incognite servono due risultati: si passano gli indirizzi di x e y, e la funzione li scrive tutti e due.</p>",
+  "remember": "\n   <li>Per far cambiare a una funzione una variabile del chiamante: passale l'<b>indirizzo</b>.</li>\n   <li>Nella chiamata <code>f(&amp;x)</code>; nel parametro <code>int *p</code>; nella funzione <code>*p = …</code>.</li>\n   <li>Anche l'indirizzo arriva come copia: ma porta sempre alla stessa scatola.</li>\n   <li>Così una funzione può dare più di un risultato, come <code>scambia(&amp;x, &amp;y)</code>.</li>"
+}

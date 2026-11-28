@@ -1,0 +1,238 @@
+{
+  "id": "m1",
+  "goals": "\n  <li>Gli strati del computer: tu, i programmi, il <b>sistema operativo</b>, l'hardware.</li>\n  <li>Perché i programmi non comandano l'hardware direttamente: le <b>chiamate di sistema</b>.</li>\n  <li>Cosa sono il <b>kernel</b> e i <b>driver</b>.</li>",
+  "intro": "<p>Un computer da solo è solo hardware. I programmi che usi (il browser, un gioco, la scrittura) non comandano direttamente il disco o lo schermo: lo chiedono al <b>sistema operativo</b>. Il suo cuore, la parte che comanda davvero l'hardware, si chiama <b>kernel</b>.</p>\n  <p><b>Il sistema operativo è come la reception di un albergo</b>: gli ospiti (i programmi) non entrano in cucina o nella caldaia; chiedono alla reception, che sa a chi rivolgersi. Segui con «Avanti».</p>",
+  "game": {
+    "star": "so1-ruolo",
+    "title": "La reception dell'albergo",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica su un'altra situazione."
+  },
+  "trace": {
+    "code": [
+      "Premi «Salva» nel programma di scrittura",
+      "Il programma chiede al sistema operativo: «scrivi questo file»",
+      "Il sistema operativo controlla: puoi scrivere lì?",
+      "Il sistema operativo decide dove mettere il file sul disco",
+      "Il driver parla con il disco nella sua lingua",
+      "Il disco scrive i bit",
+      "La risposta torna su: «fatto»",
+      "Il programma ti mostra: salvato"
+    ],
+    "runs": [
+      {
+        "label": "Avvio",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Tu parli solo con il programma: premi «Salva». Gli strati, dall'alto in basso, sono: tu, i programmi, il sistema operativo, l'hardware.",
+            "v": {
+              "on": [
+                "tu",
+                "app"
+              ],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Gli strati, dall'alto in basso\"><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🙂 <b style=\"display:inline\">Tu</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">📝 <b style=\"display:inline\">Programma di scrittura</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🪟 <b style=\"display:inline\">Sistema operativo</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🔌 <b style=\"display:inline\">Driver del disco</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">💽 <b style=\"display:inline\">Disco</b></span></div></div>"
+          },
+          {
+            "ln": 1,
+            "t": "Il programma <b>non</b> scrive sul disco da solo: chiede al <b>sistema operativo</b>. Questa richiesta si chiama <b>chiamata di sistema</b>.",
+            "v": {
+              "on": [
+                "app",
+                "so"
+              ],
+              "msg": "Richiesta: «scrivi lettera.txt»"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Gli strati, dall'alto in basso\"><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🙂 <b style=\"display:inline\">Tu</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">📝 <b style=\"display:inline\">Programma di scrittura</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🪟 <b style=\"display:inline\">Sistema operativo</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🔌 <b style=\"display:inline\">Driver del disco</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">💽 <b style=\"display:inline\">Disco</b></span></div></div><p style=\"margin:6px 0\">Richiesta: «scrivi lettera.txt»</p>"
+          },
+          {
+            "ln": 2,
+            "t": "Il sistema operativo controlla che sia permesso: la cartella è tua? C'è spazio? Lo vedrai nella <a href=\"#m5\">Missione 5</a>.",
+            "v": {
+              "on": [
+                "so"
+              ],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Gli strati, dall'alto in basso\"><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🙂 <b style=\"display:inline\">Tu</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">📝 <b style=\"display:inline\">Programma di scrittura</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🪟 <b style=\"display:inline\">Sistema operativo</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🔌 <b style=\"display:inline\">Driver del disco</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">💽 <b style=\"display:inline\">Disco</b></span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "Poi decide dove mettere i byte sul disco, e si segna dove li ha messi (<a href=\"#m4\">Missione 4</a>).",
+            "v": {
+              "on": [
+                "so"
+              ],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Gli strati, dall'alto in basso\"><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🙂 <b style=\"display:inline\">Tu</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">📝 <b style=\"display:inline\">Programma di scrittura</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🪟 <b style=\"display:inline\">Sistema operativo</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🔌 <b style=\"display:inline\">Driver del disco</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">💽 <b style=\"display:inline\">Disco</b></span></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "Ogni modello di disco, stampante o scheda audio si comanda in un modo diverso. Il pezzo del sistema operativo che sa parlare con una periferica precisa si chiama <b>driver</b>.",
+            "v": {
+              "on": [
+                "so",
+                "drv"
+              ],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Gli strati, dall'alto in basso\"><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🙂 <b style=\"display:inline\">Tu</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">📝 <b style=\"display:inline\">Programma di scrittura</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🪟 <b style=\"display:inline\">Sistema operativo</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🔌 <b style=\"display:inline\">Driver del disco</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">💽 <b style=\"display:inline\">Disco</b></span></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "Il disco scrive i bit.",
+            "v": {
+              "on": [
+                "drv",
+                "hw"
+              ],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Gli strati, dall'alto in basso\"><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🙂 <b style=\"display:inline\">Tu</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">📝 <b style=\"display:inline\">Programma di scrittura</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🪟 <b style=\"display:inline\">Sistema operativo</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🔌 <b style=\"display:inline\">Driver del disco</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">💽 <b style=\"display:inline\">Disco</b></span></div></div>"
+          },
+          {
+            "ln": 6,
+            "t": "La risposta torna su, strato per strato.",
+            "v": {
+              "on": [
+                "hw",
+                "drv",
+                "so"
+              ],
+              "msg": "Risposta: «fatto»"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Gli strati, dall'alto in basso\"><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🙂 <b style=\"display:inline\">Tu</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">📝 <b style=\"display:inline\">Programma di scrittura</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🪟 <b style=\"display:inline\">Sistema operativo</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🔌 <b style=\"display:inline\">Driver del disco</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">💽 <b style=\"display:inline\">Disco</b></span></div></div><p style=\"margin:6px 0\">Risposta: «fatto»</p>"
+          },
+          {
+            "ln": 7,
+            "t": "Il programma ti dice che il file è salvato. Il programma di scrittura funziona su qualsiasi disco, perché i dettagli li conosce il sistema operativo.",
+            "v": {
+              "on": [
+                "app",
+                "tu"
+              ],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"Gli strati, dall'alto in basso\"><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">🙂 <b style=\"display:inline\">Tu</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"hi\" style=\"min-width:240px;text-align:left\">📝 <b style=\"display:inline\">Programma di scrittura</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🪟 <b style=\"display:inline\">Sistema operativo</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">🔌 <b style=\"display:inline\">Driver del disco</b></span></div><div class=\"igroups\" style=\"margin:0\"><span class=\"\" style=\"min-width:240px;text-align:left\">💽 <b style=\"display:inline\">Disco</b></span></div></div>"
+          }
+        ]
+      }
+    ],
+    "out": false,
+    "memLabel": "Gli strati"
+  },
+  "check": {
+    "intro": "<p>In un gioco c'è un'esplosione, e dalle casse esce il suono. Clicca ogni cartellino e leggi cos'è. Poi la verifica.</p>",
+    "svg": "<div class=\"fpic\" role=\"group\" aria-label=\"Un gioco suona un'esplosione: gli strati\"><button class=\"fcard part\" data-p=\"gioco\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🎮</span><span class=\"nm tx\">Il gioco</span></button><button class=\"fcard part\" data-p=\"so\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🪟</span><span class=\"nm tx\">Il sistema operativo</span></button><button class=\"fcard part\" data-p=\"drv\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🔌</span><span class=\"nm tx\">Il driver audio</span></button><button class=\"fcard part\" data-p=\"scheda\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🎛️</span><span class=\"nm tx\">La scheda audio</span></button><button class=\"fcard part\" data-p=\"casse\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🔊</span><span class=\"nm tx\">Le casse</span></button><button class=\"fcard part\" data-p=\"tu\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🙂</span><span class=\"nm tx\">Tu</span></button></div>",
+    "parts": {
+      "gioco": {
+        "name": "Il gioco"
+      },
+      "so": {
+        "name": "Il sistema operativo"
+      },
+      "drv": {
+        "name": "Il driver audio"
+      },
+      "scheda": {
+        "name": "La scheda audio"
+      },
+      "casse": {
+        "name": "Le casse"
+      },
+      "tu": {
+        "name": "Tu"
+      }
+    },
+    "checks": [
+      {
+        "q": "Nel gioco c'è un'esplosione. <b>Clicca chi decide che bisogna suonare.</b>",
+        "a": [
+          "gioco"
+        ],
+        "why": {
+          "so": "Il sistema operativo esegue la richiesta, ma non sa niente del gioco e delle sue esplosioni.",
+          "drv": "Il driver comanda la scheda audio quando glielo chiedono.",
+          "scheda": "La scheda audio fa il suono, non decide.",
+          "casse": "Le casse fanno uscire il suono.",
+          "tu": "Tu hai sparato, ma il suono lo decide il programma."
+        },
+        "ex": "Un altro esempio: all'albergo è l'ospite che decide di volere la colazione in camera.",
+        "ok": "Giusto: il gioco, il programma. Poi chiede al sistema operativo di suonare."
+      },
+      {
+        "q": "<b>Clicca chi fa da intermediario</b> tra il gioco e l'hardware.",
+        "a": [
+          "so"
+        ],
+        "why": {
+          "gioco": "Il gioco chiede: non parla direttamente con l'hardware.",
+          "drv": "Il driver è un pezzo dell'intermediario, quello specializzato nella scheda audio.",
+          "scheda": "Questa è l'hardware.",
+          "casse": "Questa è l'hardware.",
+          "tu": "Tu usi il gioco."
+        },
+        "ex": "Un altro esempio: in un ristorante il cliente non va ai fornelli: chiede al cameriere.",
+        "ok": "Giusto: il sistema operativo riceve la richiesta del gioco e la fa arrivare all'hardware."
+      },
+      {
+        "q": "Cambi la scheda audio con un altro modello. <b>Clicca la cosa da cambiare</b> perché il gioco suoni ancora.",
+        "a": [
+          "drv"
+        ],
+        "why": {
+          "gioco": "Il gioco non deve cambiare: chiede al sistema operativo, come prima.",
+          "so": "Il sistema operativo resta lo stesso: cambia solo un suo pezzo.",
+          "casse": "Le casse vanno bene con qualsiasi scheda.",
+          "scheda": "La scheda l'hai già cambiata.",
+          "tu": "Tu non devi cambiare niente."
+        },
+        "ex": "Un altro esempio: se in albergo cambiano la caldaia, serve un tecnico che conosca quel modello; gli ospiti non se ne accorgono.",
+        "ok": "Giusto: serve il driver della scheda nuova. Il gioco non se ne accorge."
+      },
+      {
+        "q": "<b>Clicca la periferica di uscita.</b>",
+        "a": [
+          "casse"
+        ],
+        "why": {
+          "scheda": "La scheda audio è dentro il case: prepara il suono.",
+          "gioco": "Questo è un programma.",
+          "so": "Questo è un programma.",
+          "drv": "Questo è un pezzo di programma.",
+          "tu": "Tu ascolti."
+        },
+        "ex": "Un altro esempio: la stampante fa uscire su carta quello che il computer prepara.",
+        "ok": "Giusto: le casse fanno uscire il suono verso di te."
+      }
+    ],
+    "what": {
+      "gioco": "Un programma.",
+      "so": "Il programma che gestisce tutti gli altri.",
+      "drv": "Il pezzo del sistema operativo che sa comandare questa scheda audio.",
+      "scheda": "L'hardware che trasforma i numeri in suono.",
+      "casse": "Una periferica di uscita.",
+      "tu": "Chi usa il computer."
+    },
+    "bar": false,
+    "start": "<p style=\"margin:0\">Comincia dal gioco.</p>",
+    "done": "<p><b>Sai cosa fa il sistema operativo.</b> Sotto trovi la prova sul computer vero.</p>"
+  },
+  "prova": {
+    "intro": "<p>Sul computer con Windows.</p>",
+    "steps": "<li>Trova quale sistema operativo c'è sul computer, e quale versione.</li>\n    <li>Trova l'elenco dei driver: c'è uno per la scheda audio? E per lo schermo?</li>\n    <li>Sul telefono: quale sistema operativo ha?</li>",
+    "help": "In Windows: Impostazioni, Sistema, Informazioni (lì c'è «Specifiche di Windows»). I driver sono in <b>Gestione dispositivi</b>: tasto destro sul pulsante Start. Ogni voce (Schede video, Controller audio…) è una periferica con il suo driver. Il telefono di solito ha Android o iOS: Impostazioni, Info sul telefono."
+  },
+  "deep": "<h4>Una chiamata di sistema vera</h4>\n   <p>In assembly si vede bene: il programma mette in un registro il numero della richiesta (1 = scrivi) e poi esegue l'istruzione <code>syscall</code>. In C lo fa <code>printf</code> per te. Lo vedi in <a href=\"?progetto=asm-base#m5\">Assembly, Missione 5</a>.</p>\n   <h4>Perché tanti sistemi operativi</h4>\n   <p>Windows (Microsoft) è il più usato sui PC; macOS c'è sui computer Apple; Linux è libero e gratuito, ed è nei server, negli smartphone Android e nella macchina virtuale del corso (<a href=\"?progetto=ambiente#m1\">Laboratorio, Missione 1</a>). Fanno tutti lo stesso lavoro.</p>\n   <h4>Per chi conosce le architetture a strati</h4>\n   <p>Come nei protocolli di rete, ogni strato offre un servizio a quello sopra e usa quello sotto, con un'interfaccia fissa. Il programma conosce solo le chiamate di sistema; il driver nasconde i dettagli dell'hardware. Così si può cambiare uno strato senza toccare gli altri.</p>",
+  "remember": "\n   <li>Il <b>sistema operativo</b> sta in mezzo tra i programmi e l'hardware.</li>\n   <li>I programmi gli fanno delle richieste: le <b>chiamate di sistema</b>.</li>\n   <li>Il <b>kernel</b> è il suo cuore; i <b>driver</b> sanno comandare ognuno una periferica.</li>"
+}

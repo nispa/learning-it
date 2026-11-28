@@ -1,0 +1,354 @@
+{
+  "id": "m3",
+  "goals": "\n  <li>Come il sistema operativo divide la RAM tra i processi.</li>\n  <li>Perché un processo non può toccare la memoria di un altro: la protezione e il <i>segmentation fault</i>.</li>\n  <li>Cosa succede quando la RAM finisce: lo <b>swap</b>.</li>",
+  "intro": "<p>Ogni processo (<a href=\"#m2\">Missione 2</a>) ha bisogno di RAM. A dargliela è il sistema operativo.</p>\n  <p><b>La RAM è come un parcheggio con i posti assegnati</b>: il custode (il sistema operativo) dà a ogni auto i suoi posti, e nessuno può parcheggiare in quelli degli altri. Segui con «Avanti».</p>",
+  "game": {
+    "star": "so3-mem",
+    "title": "Il parcheggio",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica."
+  },
+  "trace": {
+    "code": [
+      "La RAM è libera; il sistema operativo ne usa una parte",
+      "Apri Musica: il sistema operativo le dà dei blocchi",
+      "Apri Gioco",
+      "Apri Browser",
+      "Gioco sbaglia: prova a scrivere nella zona di Musica",
+      "Il sistema operativo ferma Gioco",
+      "Apri un programma grande: la RAM non basta",
+      "Il sistema operativo sposta Musica, che è ferma, sul disco",
+      "Chiudi Browser: i suoi blocchi tornano liberi"
+    ],
+    "runs": [
+      {
+        "label": "Avvio",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "La RAM, divisa in blocchi. Una parte la usa il <b>sistema operativo</b> stesso: è sempre in RAM, mentre il computer è acceso.",
+            "v": {
+              "swap": [],
+              "ram": [
+                "SO",
+                "SO",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "hi": [
+                0,
+                1
+              ],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">RAM</p><div class=\"igroups\"><span class=\"hi\" style=\"min-width:64px\">SO</span><span class=\"hi\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span></div>\n  <p style=\"margin:6px 0\">Swap (sul disco)</p><div class=\"igroups\"><span><i>vuoto</i></span></div>"
+          },
+          {
+            "ln": 1,
+            "t": "Apri Musica. Il sistema operativo cerca dei blocchi liberi e li <b>assegna</b> al processo: quella è la sua zona.",
+            "v": {
+              "swap": [],
+              "ram": [
+                "SO",
+                "SO",
+                "Musica",
+                "Musica",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "hi": [
+                2,
+                3
+              ],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">RAM</p><div class=\"igroups\"><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"hi\" style=\"min-width:64px\">Musica</span><span class=\"hi\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span></div>\n  <p style=\"margin:6px 0\">Swap (sul disco)</p><div class=\"igroups\"><span><i>vuoto</i></span></div>"
+          },
+          {
+            "ln": 2,
+            "t": "Apri Gioco: altri blocchi, solo suoi.",
+            "v": {
+              "swap": [],
+              "ram": [
+                "SO",
+                "SO",
+                "Musica",
+                "Musica",
+                "Gioco",
+                "Gioco",
+                "",
+                ""
+              ],
+              "hi": [
+                4,
+                5
+              ],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">RAM</p><div class=\"igroups\"><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"hi\" style=\"min-width:64px\">Gioco</span><span class=\"hi\" style=\"min-width:64px\">Gioco</span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span></div>\n  <p style=\"margin:6px 0\">Swap (sul disco)</p><div class=\"igroups\"><span><i>vuoto</i></span></div>"
+          },
+          {
+            "ln": 3,
+            "t": "Apri Browser. Ogni processo crede di avere una memoria tutta per sé, che parte da 0: il sistema operativo traduce i suoi indirizzi in quelli veri della RAM (<b>memoria virtuale</b>).",
+            "v": {
+              "swap": [],
+              "ram": [
+                "SO",
+                "SO",
+                "Musica",
+                "Musica",
+                "Gioco",
+                "Gioco",
+                "Browser",
+                ""
+              ],
+              "hi": [
+                6
+              ],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">RAM</p><div class=\"igroups\"><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\">Gioco</span><span class=\"\" style=\"min-width:64px\">Gioco</span><span class=\"hi\" style=\"min-width:64px\">Browser</span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span></div>\n  <p style=\"margin:6px 0\">Swap (sul disco)</p><div class=\"igroups\"><span><i>vuoto</i></span></div>"
+          },
+          {
+            "ln": 4,
+            "t": "Gioco ha un errore: prova a scrivere a un indirizzo che non è suo, nella zona di Musica.",
+            "v": {
+              "swap": [],
+              "ram": [
+                "SO",
+                "SO",
+                "Musica",
+                "Musica",
+                "Gioco",
+                "Gioco",
+                "Browser",
+                ""
+              ],
+              "hi": [
+                2
+              ],
+              "msg": "⚠ Gioco → zona di Musica"
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">RAM</p><div class=\"igroups\"><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"hi\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\">Gioco</span><span class=\"\" style=\"min-width:64px\">Gioco</span><span class=\"\" style=\"min-width:64px\">Browser</span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span></div>\n  <p style=\"margin:6px 0\">Swap (sul disco)</p><div class=\"igroups\"><span><i>vuoto</i></span></div><p style=\"margin:6px 0\">⚠ Gioco → zona di Musica</p>"
+          },
+          {
+            "ln": 5,
+            "t": "Il sistema operativo se ne accorge e <b>ferma</b> Gioco. In Linux il messaggio è <code>Segmentation fault</code> (<a href=\"?progetto=c-puntatori#m3\">Puntatori, Missione 3</a>). Musica non si è accorta di niente: le zone sono protette.",
+            "v": {
+              "swap": [],
+              "ram": [
+                "SO",
+                "SO",
+                "Musica",
+                "Musica",
+                "",
+                "",
+                "Browser",
+                ""
+              ],
+              "hi": [
+                4,
+                5
+              ],
+              "msg": "Gioco chiuso: i suoi blocchi sono liberi"
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">RAM</p><div class=\"igroups\"><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"hi\" style=\"min-width:64px\"><i>libero</i></span><span class=\"hi\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\">Browser</span><span class=\"\" style=\"min-width:64px\"><i>libero</i></span></div>\n  <p style=\"margin:6px 0\">Swap (sul disco)</p><div class=\"igroups\"><span><i>vuoto</i></span></div><p style=\"margin:6px 0\">Gioco chiuso: i suoi blocchi sono liberi</p>"
+          },
+          {
+            "ln": 6,
+            "t": "Apri un programma grande, che vuole 4 blocchi. Liberi ce ne sono solo 3.",
+            "v": {
+              "swap": [],
+              "ram": [
+                "SO",
+                "SO",
+                "Musica",
+                "Musica",
+                "Grande",
+                "Grande",
+                "Browser",
+                "Grande"
+              ],
+              "hi": [
+                4,
+                5,
+                7
+              ],
+              "msg": "Ne manca uno"
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">RAM</p><div class=\"igroups\"><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"hi\" style=\"min-width:64px\">Grande</span><span class=\"hi\" style=\"min-width:64px\">Grande</span><span class=\"\" style=\"min-width:64px\">Browser</span><span class=\"hi\" style=\"min-width:64px\">Grande</span></div>\n  <p style=\"margin:6px 0\">Swap (sul disco)</p><div class=\"igroups\"><span><i>vuoto</i></span></div><p style=\"margin:6px 0\">Ne manca uno</p>"
+          },
+          {
+            "ln": 7,
+            "t": "Il sistema operativo prende un blocco di Musica, che in questo momento è ferma, e lo copia sul disco, nello <b>swap</b>. Funziona, ma il disco è molto più lento della RAM: quando Musica riparte, aspetta.",
+            "v": {
+              "swap": [
+                "Musica (un blocco)"
+              ],
+              "ram": [
+                "SO",
+                "SO",
+                "Grande",
+                "Musica",
+                "Grande",
+                "Grande",
+                "Browser",
+                "Grande"
+              ],
+              "hi": [
+                2
+              ],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">RAM</p><div class=\"igroups\"><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"hi\" style=\"min-width:64px\">Grande</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\">Grande</span><span class=\"\" style=\"min-width:64px\">Grande</span><span class=\"\" style=\"min-width:64px\">Browser</span><span class=\"\" style=\"min-width:64px\">Grande</span></div>\n  <p style=\"margin:6px 0\">Swap (sul disco)</p><div class=\"igroups\"><span>Musica (un blocco)</span></div>"
+          },
+          {
+            "ln": 8,
+            "t": "Chiudi Browser: il sistema operativo riprende i suoi blocchi. Ora sono liberi per chi ne ha bisogno.",
+            "v": {
+              "swap": [
+                "Musica (un blocco)"
+              ],
+              "ram": [
+                "SO",
+                "SO",
+                "Grande",
+                "Musica",
+                "Grande",
+                "Grande",
+                "",
+                "Grande"
+              ],
+              "hi": [
+                6
+              ],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">RAM</p><div class=\"igroups\"><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">SO</span><span class=\"\" style=\"min-width:64px\">Grande</span><span class=\"\" style=\"min-width:64px\">Musica</span><span class=\"\" style=\"min-width:64px\">Grande</span><span class=\"\" style=\"min-width:64px\">Grande</span><span class=\"hi\" style=\"min-width:64px\"><i>libero</i></span><span class=\"\" style=\"min-width:64px\">Grande</span></div>\n  <p style=\"margin:6px 0\">Swap (sul disco)</p><div class=\"igroups\"><span>Musica (un blocco)</span></div>"
+          }
+        ]
+      }
+    ],
+    "out": false,
+    "wide": true,
+    "memLabel": "La memoria"
+  },
+  "check": {
+    "intro": "<p>La memoria dei processi. Clicca ogni cartellino e leggi cos'è. Poi la verifica.</p>",
+    "svg": "<div class=\"fpic\" role=\"group\" aria-label=\"La memoria dei processi\"><button class=\"fcard part\" data-p=\"zona\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🅿️</span><span class=\"nm tx\">La zona di memoria di un processo</span></button><button class=\"fcard part\" data-p=\"seg\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">💥</span><span class=\"nm tx\">Un processo scrive nella zona di un altro</span></button><button class=\"fcard part\" data-p=\"swap\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">💽</span><span class=\"nm tx\">Lo swap</span></button><button class=\"fcard part\" data-p=\"chiudi\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">❌</span><span class=\"nm tx\">Chiudere un programma</span></button><button class=\"fcard part\" data-p=\"so\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🪟</span><span class=\"nm tx\">Il sistema operativo</span></button><button class=\"fcard part\" data-p=\"lento\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🐢</span><span class=\"nm tx\">Il computer diventa lentissimo</span></button></div>",
+    "parts": {
+      "zona": {
+        "name": "La zona di un processo"
+      },
+      "seg": {
+        "name": "Scrivere nella zona di un altro"
+      },
+      "swap": {
+        "name": "Lo swap"
+      },
+      "chiudi": {
+        "name": "Chiudere un programma"
+      },
+      "so": {
+        "name": "Il sistema operativo"
+      },
+      "lento": {
+        "name": "Il computer lentissimo"
+      }
+    },
+    "checks": [
+      {
+        "q": "<b>Clicca chi decide quali blocchi di RAM dare a un processo.</b>",
+        "a": [
+          "so"
+        ],
+        "why": {
+          "zona": "Questa è la memoria data, non chi la dà.",
+          "seg": "Questo è un errore.",
+          "swap": "Lo swap è un posto, non decide.",
+          "chiudi": "Chiudere libera la memoria, non la assegna.",
+          "lento": "Questo è un effetto."
+        },
+        "ex": "Un altro esempio: in un hotel è la reception ad assegnare le camere, non gli ospiti.",
+        "ok": "Giusto: il sistema operativo assegna la memoria, e la riprende quando il processo finisce."
+      },
+      {
+        "q": "<b>Clicca la cosa che fa fermare il processo</b>, con un errore come «Segmentation fault».",
+        "a": [
+          "seg"
+        ],
+        "why": {
+          "zona": "Usare la propria zona va benissimo.",
+          "swap": "Lo swap rallenta, ma non ferma nessuno.",
+          "chiudi": "Chiudere è un modo normale di finire, non un errore.",
+          "so": "Il sistema operativo ferma il processo, ma la causa è un'altra.",
+          "lento": "Lento non vuol dire fermo."
+        },
+        "ex": "Un altro esempio: se parcheggi nel posto riservato di un altro, il custode ti fa uscire.",
+        "ok": "Giusto: il sistema operativo protegge le zone. Chi scrive fuori dalla sua viene fermato."
+      },
+      {
+        "q": "Hai aperto tantissimi programmi, e il computer diventa <b>lentissimo</b>. <b>Clicca dove stanno finendo dei pezzi di memoria.</b>",
+        "a": [
+          "swap"
+        ],
+        "why": {
+          "zona": "Le zone in RAM sono veloci: il problema è che la RAM è finita.",
+          "seg": "Nessuno ha sbagliato indirizzo.",
+          "chiudi": "Chiudere aiuterebbe, ma la domanda è dove finisce la memoria.",
+          "so": "Il sistema operativo li sposta; la domanda è dove.",
+          "lento": "Questo è l'effetto; la domanda è la causa."
+        },
+        "ex": "Un altro esempio: se la scrivania è piena, metti dei quaderni nello zaino; ogni volta che ti servono devi tirarli fuori.",
+        "ok": "Giusto: nello swap, sul disco. Il disco è molto più lento della RAM: per questo il computer rallenta."
+      },
+      {
+        "q": "<b>Clicca la cosa che libera la memoria di un processo.</b>",
+        "a": [
+          "chiudi"
+        ],
+        "why": {
+          "zona": "Questa è la memoria occupata.",
+          "seg": "Anche questo la libera, ma è un errore: c'è un modo normale.",
+          "swap": "Lo swap sposta, non libera.",
+          "so": "Il sistema operativo la riprende, ma quando succede una cosa precisa.",
+          "lento": "Questo è un effetto."
+        },
+        "ex": "Un altro esempio: quando esci dal parcheggio, il tuo posto torna libero.",
+        "ok": "Giusto: chiuso il programma, il sistema operativo riprende i suoi blocchi."
+      }
+    ],
+    "what": {
+      "zona": "I blocchi di RAM che il sistema operativo ha dato a un processo.",
+      "seg": "Un errore del programma.",
+      "swap": "Una parte del disco usata come RAM di riserva.",
+      "chiudi": "Un processo che finisce.",
+      "so": "Il programma che gestisce la memoria.",
+      "lento": "Una cosa che a volte succede."
+    },
+    "bar": false,
+    "start": "<p style=\"margin:0\">Comincia dalla zona di un processo.</p>",
+    "done": "<p><b>Sai come il sistema operativo gestisce la memoria.</b> Sotto trovi la prova sul computer vero.</p>"
+  },
+  "prova": {
+    "intro": "<p>Sul computer con Windows, con la Gestione attività (<a href=\"#m2\">Missione 2</a>).</p>",
+    "steps": "<li>Nella scheda delle prestazioni, trova quanta RAM ha il computer e quanta è usata.</li>\n    <li>Nella scheda dei processi, ordina per memoria: quale processo ne usa di più?</li>\n    <li>Chiudi quel programma (se puoi!) e guarda la memoria usata.</li>",
+    "help": "Scheda Prestazioni, voce Memoria: per esempio «8 GB», e la parte «In uso». Nella scheda Processi clicca sul titolo della colonna Memoria per ordinare. Spesso il primo è il browser: ogni scheda aperta è una zona di memoria. Non chiudere i processi che non conosci: possono essere del sistema operativo."
+  },
+  "deep": "<h4>La memoria di un processo, dentro</h4>\n   <p>La zona di un processo C è divisa in parti: le istruzioni, le globali, lo heap, lo stack (<a href=\"?progetto=c-memoria#m5\">Funzioni e memoria, Missione 5</a>). Il sistema operativo dà al processo questa memoria, e malloc gliene chiede altra.</p>\n   <h4>Pagine</h4>\n   <p>I blocchi del disegno, nella realtà, si chiamano <b>pagine</b>, e di solito sono di 4 KiB. Un processo ne usa migliaia. Lo swap sposta pagine, non programmi interi.</p>\n   <h4>Per chi conosce le funzioni</h4>\n   <p>La memoria virtuale è una funzione dagli indirizzi del processo agli indirizzi veri della RAM, tenuta in una tabella dal sistema operativo e applicata dall'hardware a ogni accesso. Indirizzi fuori dal dominio del processo non hanno immagine: l'accesso viene bloccato, ed è il segmentation fault.</p>",
+  "remember": "\n   <li>Il sistema operativo dà a ogni processo la sua zona di RAM, e la riprende quando il processo finisce.</li>\n   <li>Un processo non può toccare la zona di un altro: se ci prova, viene fermato (<i>segmentation fault</i>).</li>\n   <li>Se la RAM finisce, il sistema operativo usa il disco come riserva (<b>swap</b>): funziona, ma è lento.</li>"
+}

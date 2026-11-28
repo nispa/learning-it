@@ -1,0 +1,474 @@
+{
+  "id": "m4",
+  "goals": "\n  <li>Come il sistema operativo mette un file sul disco: i <b>blocchi</b> e il <b>file system</b>.</li>\n  <li>A cosa servono l'<b>estensione</b> e il <b>percorso</b>.</li>\n  <li>Cosa succede quando elimini un file.</li>",
+  "intro": "<p>Per te un file è un'icona. Per il disco è una fila di bit. Chi tiene insieme le due cose è il sistema operativo.</p>\n  <p><b>Il file system è come lo schedario di una biblioteca</b>: i libri stanno dove c'è posto, e lo schedario dice dove trovarli. Segui con «Avanti».</p>",
+  "game": {
+    "star": "so4-file",
+    "title": "Lo schedario della biblioteca",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica."
+  },
+  "trace": {
+    "code": [
+      "Salvi la foto «gita.jpg» nella cartella Foto",
+      "Il nome è gita; l'estensione è .jpg",
+      "Il sistema operativo cerca blocchi liberi",
+      "Scrive la foto in 3 blocchi, anche separati",
+      "Si segna nel file system dove l'ha messa",
+      "La cartella Foto è un elenco di nomi",
+      "Il percorso: C:\\Users\\Luca\\Foto\\gita.jpg",
+      "Doppio clic: .jpg si apre con il programma delle foto",
+      "Elimini la foto: va nel Cestino",
+      "Svuoti il Cestino: i blocchi tornano liberi"
+    ],
+    "runs": [
+      {
+        "label": "Avvio",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Sul disco ci sono già due file, A (lettera.txt) e B (canzone.mp3). Salvi una foto.",
+            "v": {
+              "disk": [
+                "A",
+                "A",
+                "",
+                "",
+                "B",
+                "",
+                "",
+                "B"
+              ],
+              "fs": [
+                [
+                  "lettera.txt",
+                  "0, 1"
+                ],
+                [
+                  "canzone.mp3",
+                  "4, 7"
+                ]
+              ],
+              "hi": [],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"\" style=\"min-width:58px\">2<b>·</b></span><span class=\"\" style=\"min-width:58px\">3<b>·</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"\" style=\"min-width:58px\">5<b>·</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr></table>"
+          },
+          {
+            "ln": 1,
+            "t": "Un file ha un <b>nome</b> e, dopo il punto, un'<b>estensione</b>: <code>.jpg</code> dice che è un'immagine JPEG (<a href=\"?progetto=informazione#m6\">Rappresentare l'informazione, Missione 6</a>).",
+            "v": {
+              "disk": [
+                "A",
+                "A",
+                "",
+                "",
+                "B",
+                "",
+                "",
+                "B"
+              ],
+              "fs": [
+                [
+                  "lettera.txt",
+                  "0, 1"
+                ],
+                [
+                  "canzone.mp3",
+                  "4, 7"
+                ]
+              ],
+              "hi": [],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"\" style=\"min-width:58px\">2<b>·</b></span><span class=\"\" style=\"min-width:58px\">3<b>·</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"\" style=\"min-width:58px\">5<b>·</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr></table>"
+          },
+          {
+            "ln": 2,
+            "t": "Il disco è diviso in <b>blocchi</b>. Il sistema operativo cerca quelli liberi: 2, 3, 5, 6.",
+            "v": {
+              "disk": [
+                "A",
+                "A",
+                "",
+                "",
+                "B",
+                "",
+                "",
+                "B"
+              ],
+              "fs": [
+                [
+                  "lettera.txt",
+                  "0, 1"
+                ],
+                [
+                  "canzone.mp3",
+                  "4, 7"
+                ]
+              ],
+              "hi": [
+                2,
+                3,
+                5
+              ],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"hi\" style=\"min-width:58px\">2<b>·</b></span><span class=\"hi\" style=\"min-width:58px\">3<b>·</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"hi\" style=\"min-width:58px\">5<b>·</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr></table>"
+          },
+          {
+            "ln": 3,
+            "t": "Scrive la foto in tre blocchi, anche se non sono uno dopo l'altro: 2, 3 e 5. Non importa: basta ricordarsi dove sono.",
+            "v": {
+              "disk": [
+                "A",
+                "A",
+                "G",
+                "G",
+                "B",
+                "G",
+                "",
+                "B"
+              ],
+              "fs": [
+                [
+                  "lettera.txt",
+                  "0, 1"
+                ],
+                [
+                  "canzone.mp3",
+                  "4, 7"
+                ]
+              ],
+              "hi": [
+                2,
+                3,
+                5
+              ],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"hi\" style=\"min-width:58px\">2<b>G</b></span><span class=\"hi\" style=\"min-width:58px\">3<b>G</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"hi\" style=\"min-width:58px\">5<b>G</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr></table>"
+          },
+          {
+            "ln": 4,
+            "t": "Se lo segna nel <b>file system</b>: il registro con i nomi dei file e i loro blocchi. Senza il registro, i blocchi sarebbero solo bit senza nome.",
+            "v": {
+              "disk": [
+                "A",
+                "A",
+                "G",
+                "G",
+                "B",
+                "G",
+                "",
+                "B"
+              ],
+              "fs": [
+                [
+                  "lettera.txt",
+                  "0, 1"
+                ],
+                [
+                  "canzone.mp3",
+                  "4, 7"
+                ],
+                [
+                  "Foto\\gita.jpg",
+                  "2, 3, 5"
+                ]
+              ],
+              "hi": [],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"\" style=\"min-width:58px\">2<b>G</b></span><span class=\"\" style=\"min-width:58px\">3<b>G</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"\" style=\"min-width:58px\">5<b>G</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr><tr><td>Foto\\gita.jpg</td><td>2, 3, 5</td></tr></table>"
+          },
+          {
+            "ln": 5,
+            "t": "Una <b>cartella</b>, per il sistema operativo, è un elenco di nomi: nella cartella Foto ora c'è gita.jpg. Le cartelle stanno una dentro l'altra, ad albero (<a href=\"?progetto=ambiente#m2\">Laboratorio, Missione 2</a>).",
+            "v": {
+              "disk": [
+                "A",
+                "A",
+                "G",
+                "G",
+                "B",
+                "G",
+                "",
+                "B"
+              ],
+              "fs": [
+                [
+                  "lettera.txt",
+                  "0, 1"
+                ],
+                [
+                  "canzone.mp3",
+                  "4, 7"
+                ],
+                [
+                  "Foto\\gita.jpg",
+                  "2, 3, 5"
+                ]
+              ],
+              "hi": [],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"\" style=\"min-width:58px\">2<b>G</b></span><span class=\"\" style=\"min-width:58px\">3<b>G</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"\" style=\"min-width:58px\">5<b>G</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr><tr><td>Foto\\gita.jpg</td><td>2, 3, 5</td></tr></table>"
+          },
+          {
+            "ln": 6,
+            "t": "Il <b>percorso</b> dice dove sta il file, cartella per cartella. In Windows parte da una lettera di disco e usa <code>\\</code>; in Linux parte da <code>/</code> e usa <code>/</code>: <code>/home/luca/Foto/gita.jpg</code>.",
+            "v": {
+              "disk": [
+                "A",
+                "A",
+                "G",
+                "G",
+                "B",
+                "G",
+                "",
+                "B"
+              ],
+              "fs": [
+                [
+                  "lettera.txt",
+                  "0, 1"
+                ],
+                [
+                  "canzone.mp3",
+                  "4, 7"
+                ],
+                [
+                  "Foto\\gita.jpg",
+                  "2, 3, 5"
+                ]
+              ],
+              "hi": [],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"\" style=\"min-width:58px\">2<b>G</b></span><span class=\"\" style=\"min-width:58px\">3<b>G</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"\" style=\"min-width:58px\">5<b>G</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr><tr><td>Foto\\gita.jpg</td><td>2, 3, 5</td></tr></table>"
+          },
+          {
+            "ln": 7,
+            "t": "Doppio clic: il sistema operativo guarda l'estensione, sceglie il programma delle foto, e gli passa il file. Il programma legge i blocchi 2, 3 e 5.",
+            "v": {
+              "disk": [
+                "A",
+                "A",
+                "G",
+                "G",
+                "B",
+                "G",
+                "",
+                "B"
+              ],
+              "fs": [
+                [
+                  "lettera.txt",
+                  "0, 1"
+                ],
+                [
+                  "canzone.mp3",
+                  "4, 7"
+                ],
+                [
+                  "Foto\\gita.jpg",
+                  "2, 3, 5"
+                ]
+              ],
+              "hi": [
+                2,
+                3,
+                5
+              ],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"hi\" style=\"min-width:58px\">2<b>G</b></span><span class=\"hi\" style=\"min-width:58px\">3<b>G</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"hi\" style=\"min-width:58px\">5<b>G</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr><tr><td>Foto\\gita.jpg</td><td>2, 3, 5</td></tr></table>"
+          },
+          {
+            "ln": 8,
+            "t": "Elimini la foto: non sparisce, va nel <b>Cestino</b>, che è solo un'altra cartella. Da lì la puoi rimettere a posto.",
+            "v": {
+              "disk": [
+                "A",
+                "A",
+                "G",
+                "G",
+                "B",
+                "G",
+                "",
+                "B"
+              ],
+              "fs": [
+                [
+                  "lettera.txt",
+                  "0, 1"
+                ],
+                [
+                  "canzone.mp3",
+                  "4, 7"
+                ],
+                [
+                  "Cestino\\gita.jpg",
+                  "2, 3, 5"
+                ]
+              ],
+              "hi": [],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"\" style=\"min-width:58px\">2<b>G</b></span><span class=\"\" style=\"min-width:58px\">3<b>G</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"\" style=\"min-width:58px\">5<b>G</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr><tr><td>Cestino\\gita.jpg</td><td>2, 3, 5</td></tr></table>"
+          },
+          {
+            "ln": 9,
+            "t": "Svuoti il Cestino: il sistema operativo cancella la riga dal registro e segna i blocchi come liberi. I bit, spesso, sono ancora lì finché un altro file non li usa: per questo a volte i programmi speciali recuperano i file cancellati.",
+            "v": {
+              "disk": [
+                "A",
+                "A",
+                "",
+                "",
+                "B",
+                "",
+                "",
+                "B"
+              ],
+              "fs": [
+                [
+                  "lettera.txt",
+                  "0, 1"
+                ],
+                [
+                  "canzone.mp3",
+                  "4, 7"
+                ]
+              ],
+              "hi": [
+                2,
+                3,
+                5
+              ],
+              "msg": ""
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Il disco, a blocchi</p><div class=\"igroups\"><span class=\"\" style=\"min-width:58px\">0<b>A</b></span><span class=\"\" style=\"min-width:58px\">1<b>A</b></span><span class=\"hi\" style=\"min-width:58px\">2<b>·</b></span><span class=\"hi\" style=\"min-width:58px\">3<b>·</b></span><span class=\"\" style=\"min-width:58px\">4<b>B</b></span><span class=\"hi\" style=\"min-width:58px\">5<b>·</b></span><span class=\"\" style=\"min-width:58px\">6<b>·</b></span><span class=\"\" style=\"min-width:58px\">7<b>B</b></span></div>\n  <table class=\"itab\"><tr><th>File system: nome</th><th>Blocchi</th></tr><tr><td>lettera.txt</td><td>0, 1</td></tr><tr><td>canzone.mp3</td><td>4, 7</td></tr></table>"
+          }
+        ]
+      }
+    ],
+    "out": false,
+    "wide": true,
+    "memLabel": "Il disco e il file system"
+  },
+  "check": {
+    "intro": "<p>Le parti di un file e del file system. Clicca ogni cartellino e leggi cos'è. Poi la verifica.</p>",
+    "svg": "<div class=\"fpic\" role=\"group\" aria-label=\"Le parti di un file e del file system\"><button class=\"fcard part\" data-p=\"est\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🏷️</span><span class=\"nm tx\">L'estensione .txt</span></button><button class=\"fcard part\" data-p=\"fs\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🗂️</span><span class=\"nm tx\">Il file system</span></button><button class=\"fcard part\" data-p=\"perc\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🧭</span><span class=\"nm tx\">Il percorso</span></button><button class=\"fcard part\" data-p=\"cest\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🗑️</span><span class=\"nm tx\">Il Cestino</span></button><button class=\"fcard part\" data-p=\"cart\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">📁</span><span class=\"nm tx\">Una cartella</span></button><button class=\"fcard part\" data-p=\"blocchi\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🧱</span><span class=\"nm tx\">I blocchi del disco</span></button></div>",
+    "parts": {
+      "est": {
+        "name": "L'estensione"
+      },
+      "fs": {
+        "name": "Il file system"
+      },
+      "perc": {
+        "name": "Il percorso"
+      },
+      "cest": {
+        "name": "Il Cestino"
+      },
+      "cart": {
+        "name": "Una cartella"
+      },
+      "blocchi": {
+        "name": "I blocchi del disco"
+      }
+    },
+    "checks": [
+      {
+        "q": "<b>Clicca la cosa che dice con quale programma aprire un file.</b>",
+        "a": [
+          "est"
+        ],
+        "why": {
+          "fs": "Il file system dice dove sta il file, non con cosa aprirlo.",
+          "perc": "Il percorso dice dove sta il file.",
+          "cest": "Il Cestino tiene i file eliminati.",
+          "cart": "Una cartella raccoglie i file.",
+          "blocchi": "I blocchi tengono i bit."
+        },
+        "ex": "Un altro esempio: l'etichetta «surgelato» sulla scatola ti dice che va nel freezer, non in dispensa.",
+        "ok": "Giusto: <code>.txt</code> vuol dire testo, e il sistema operativo lo apre con un editor di testo."
+      },
+      {
+        "q": "<b>Clicca dove il sistema operativo si segna in quali blocchi sta ogni file.</b>",
+        "a": [
+          "fs"
+        ],
+        "why": {
+          "blocchi": "I blocchi sono il posto; la domanda è dove si segna quali.",
+          "cart": "Una cartella ha i nomi, non i blocchi.",
+          "perc": "Il percorso dice in che cartella, non in quali blocchi.",
+          "est": "L'estensione dice il tipo.",
+          "cest": "Il Cestino è una cartella."
+        },
+        "ex": "Un altro esempio: in un magazzino, il registro dice in quale scaffale sta ogni scatola.",
+        "ok": "Giusto: il file system è il registro dei file."
+      },
+      {
+        "q": "Hai eliminato un file per sbaglio. <b>Clicca da dove lo puoi riprendere.</b>",
+        "a": [
+          "cest"
+        ],
+        "why": {
+          "fs": "Il registro non ha una copia del file.",
+          "blocchi": "I bit forse ci sono ancora, ma senza un programma speciale non li ritrovi.",
+          "cart": "Nella sua cartella non c'è più.",
+          "perc": "Il percorso vecchio non porta più al file.",
+          "est": "L'estensione non tiene file."
+        },
+        "ex": "Un altro esempio: un foglio buttato nel cestino della classe si recupera finché il bidello non lo svuota.",
+        "ok": "Giusto: il Cestino. Finché non lo svuoti, il file è lì."
+      },
+      {
+        "q": "<b>Clicca la cosa che scrive dove sta un file, cartella per cartella.</b>",
+        "a": [
+          "perc"
+        ],
+        "why": {
+          "cart": "Una cartella è una tappa del percorso, non tutto il percorso.",
+          "fs": "Il file system ha i blocchi; il percorso è per le persone e i programmi.",
+          "est": "L'estensione è la fine del nome.",
+          "cest": "Il Cestino è una cartella.",
+          "blocchi": "I blocchi sono il posto sul disco."
+        },
+        "ex": "Un altro esempio: un indirizzo postale: nazione, città, via, numero.",
+        "ok": "Giusto: il percorso, come C:\\Users\\Sara\\Scuola\\tema.txt."
+      }
+    ],
+    "what": {
+      "est": "La parte del nome dopo il punto.",
+      "fs": "Il registro del sistema operativo con i file e i loro blocchi.",
+      "perc": "Una riga come C:\\Users\\Sara\\Scuola\\tema.txt.",
+      "cest": "Una cartella speciale.",
+      "cart": "Un elenco di nomi di file.",
+      "blocchi": "I pezzi in cui è diviso il disco."
+    },
+    "bar": false,
+    "start": "<p style=\"margin:0\">Comincia dall'estensione.</p>",
+    "done": "<p><b>Sai cosa fa il sistema operativo con i file.</b> Sotto trovi la prova sul computer vero.</p>"
+  },
+  "prova": {
+    "intro": "<p>Sul computer con Windows, in Esplora file.</p>",
+    "steps": "<li>Fai vedere le estensioni dei file, che di solito sono nascoste.</li>\n    <li>Trova il percorso completo di un tuo file.</li>\n    <li>Elimina un file di prova e rimettilo a posto dal Cestino.</li>",
+    "help": "In Esplora file: menu Visualizza, Mostra, «Estensioni nomi file». Il percorso: clicca nella barra in alto, o tasto destro sul file e «Copia come percorso». Nel Cestino: tasto destro sul file, «Ripristina»."
+  },
+  "deep": "<h4>Nomi diversi dei file system</h4>\n   <p>Windows usa di solito il file system NTFS, Linux ext4, le chiavette USB spesso FAT32 o exFAT, che vanno bene per tutti. Per questo una chiavetta si legge su ogni computer.</p>\n   <h4>Formattare</h4>\n   <p>Formattare un disco vuol dire scriverci un file system nuovo, vuoto: il registro riparte da zero. Per questo i file «spariscono».</p>\n   <h4>Per chi conosce le strutture dati</h4>\n   <p>Un file system è un albero (le cartelle) le cui foglie (i file) puntano a liste di blocchi. Cancellare un file toglie solo il puntatore e restituisce i blocchi all'elenco dei liberi: per questo è velocissimo, e i dati restano fisicamente lì finché non vengono riscritti.</p>",
+  "remember": "\n   <li>Il disco è diviso in <b>blocchi</b>; un file può stare in blocchi sparsi.</li>\n   <li>Il <b>file system</b> è il registro dei nomi e dei blocchi; una <b>cartella</b> è un elenco di nomi.</li>\n   <li>L'<b>estensione</b> dice con che programma aprire il file; il <b>percorso</b> dice dove sta.</li>\n   <li>Elimini → Cestino; svuoti il Cestino → i blocchi tornano liberi.</li>"
+}

@@ -1,0 +1,421 @@
+{
+  "id": "m5",
+  "goals": "\n  <li>Le tre parti del <code>for</code>: <span class=\"fp1\">inizio</span>, <span class=\"fp2\">condizione</span>, <span class=\"fp3\">passo</span>.</li>\n  <li>In che ordine il computer le fa.</li>\n  <li>Che ogni <code>for</code> si può scrivere con un <code>while</code>, e al contrario.</li>",
+  "intro": "<p>Spesso un ciclo deve fare un numero preciso di giri: si usa una variabile che conta. Il <code>for</code> mette tutto quello che serve per contare in <b>una riga</b>. <b>È come il cartellino di un allenamento</b>: da dove parti, fino a quando, di quanto avanzi.</p>\n <div class=\"code\"><div class=\"ln\"><span class=\"tx\">for (<span class=\"fp1\">inizio;</span> <span class=\"fp2\">condizione;</span> <span class=\"fp3\">passo</span>) {\n    righe da ripetere\n}</span></div></div>\n <ul><li><span class=\"fp1\">inizio</span>: si fa <b>una volta sola</b>, prima di tutto;</li>\n  <li><span class=\"fp2\">condizione</span>: si controlla <b>prima di ogni giro</b>, come nel while;</li>\n  <li><span class=\"fp3\">passo</span>: si fa <b>alla fine di ogni giro</b>.</li></ul>\n <p>Segui il for con «Avanti». Poi guarda lo stesso lavoro scritto con un while: i colori sono gli stessi.</p>",
+  "game": {
+    "star": "f5-for",
+    "title": "Il cartellino",
+    "howto": "Premi «Avanti» fino alla fine, con il for e con il while. Poi la verifica su un altro ciclo."
+  },
+  "trace": {
+    "code": [
+      "for (<span class=\"fp1\">int i = 1;</span> <span class=\"fp2\">i &lt;= 3;</span> <span class=\"fp3\">i++</span>) {",
+      "    printf(\"%d \", i * 10);",
+      "}",
+      "printf(\"\\n\");"
+    ],
+    "runs": [
+      {
+        "label": "Il for",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "<span class=\"fp1\">Inizio</span>: <code>int i = 1;</code> crea la variabile del ciclo. Si fa <b>una volta sola</b>.",
+            "hi": "i",
+            "v": {
+              "i": 1
+            },
+            "out": ""
+          },
+          {
+            "ln": 0,
+            "t": "<span class=\"fp2\">Condizione</span>: 1 &lt;= 3? <b>Vero</b>: si fa un giro.",
+            "v": {
+              "i": 1
+            },
+            "out": ""
+          },
+          {
+            "ln": 1,
+            "t": "Il corpo del ciclo: stampa 1 × 10 = 10.",
+            "v": {
+              "i": 1
+            },
+            "out": "10 "
+          },
+          {
+            "ln": 2,
+            "t": "Fine del giro. Il computer torna alla riga 1, ma non all'inizio: al <b>passo</b>.",
+            "v": {
+              "i": 1
+            },
+            "out": "10 "
+          },
+          {
+            "ln": 0,
+            "t": "<span class=\"fp3\">Passo</span>: <code>i++</code>. Ora i vale 2. Poi di nuovo la condizione.",
+            "hi": "i",
+            "v": {
+              "i": 2
+            },
+            "out": "10 "
+          },
+          {
+            "ln": 0,
+            "t": "<span class=\"fp2\">Condizione</span>: 2 &lt;= 3? <b>Vero</b>: si fa un giro.",
+            "v": {
+              "i": 2
+            },
+            "out": "10 "
+          },
+          {
+            "ln": 1,
+            "t": "Il corpo del ciclo: stampa 2 × 10 = 20.",
+            "v": {
+              "i": 2
+            },
+            "out": "10 20 "
+          },
+          {
+            "ln": 2,
+            "t": "Fine del giro. Il computer torna alla riga 1, ma non all'inizio: al <b>passo</b>.",
+            "v": {
+              "i": 2
+            },
+            "out": "10 20 "
+          },
+          {
+            "ln": 0,
+            "t": "<span class=\"fp3\">Passo</span>: <code>i++</code>. Ora i vale 3. Poi di nuovo la condizione.",
+            "hi": "i",
+            "v": {
+              "i": 3
+            },
+            "out": "10 20 "
+          },
+          {
+            "ln": 0,
+            "t": "<span class=\"fp2\">Condizione</span>: 3 &lt;= 3? <b>Vero</b>: si fa un giro.",
+            "v": {
+              "i": 3
+            },
+            "out": "10 20 "
+          },
+          {
+            "ln": 1,
+            "t": "Il corpo del ciclo: stampa 3 × 10 = 30.",
+            "v": {
+              "i": 3
+            },
+            "out": "10 20 30 "
+          },
+          {
+            "ln": 2,
+            "t": "Fine del giro. Il computer torna alla riga 1, ma non all'inizio: al <b>passo</b>.",
+            "v": {
+              "i": 3
+            },
+            "out": "10 20 30 "
+          },
+          {
+            "ln": 0,
+            "t": "<span class=\"fp3\">Passo</span>: <code>i++</code>. Ora i vale 4. Poi di nuovo la condizione.",
+            "hi": "i",
+            "v": {
+              "i": 4
+            },
+            "out": "10 20 30 "
+          },
+          {
+            "ln": 0,
+            "t": "<span class=\"fp2\">Condizione</span>: 4 &lt;= 3? <b>Falso</b>: il ciclo finisce.",
+            "v": {
+              "i": 4
+            },
+            "out": "10 20 30 "
+          },
+          {
+            "ln": 3,
+            "t": "Fuori dal ciclo: va a capo. Ha stampato 10 20 30.",
+            "v": {
+              "i": 4
+            },
+            "out": "10 20 30 \n"
+          }
+        ],
+        "code": [
+          "for (<span class=\"fp1\">int i = 1;</span> <span class=\"fp2\">i &lt;= 3;</span> <span class=\"fp3\">i++</span>) {",
+          "    printf(\"%d \", i * 10);",
+          "}",
+          "printf(\"\\n\");"
+        ]
+      },
+      {
+        "label": "Lo stesso con while",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Lo stesso lavoro con un <code>while</code>. <span class=\"fp1\">Inizio</span>: prima del ciclo.",
+            "hi": "i",
+            "v": {
+              "i": 1
+            },
+            "out": ""
+          },
+          {
+            "ln": 1,
+            "t": "<span class=\"fp2\">Condizione</span>: 1 &lt;= 3? Vero: un giro.",
+            "v": {
+              "i": 1
+            },
+            "out": ""
+          },
+          {
+            "ln": 2,
+            "t": "Stampa 10.",
+            "v": {
+              "i": 1
+            },
+            "out": "10 "
+          },
+          {
+            "ln": 3,
+            "t": "<span class=\"fp3\">Passo</span>: l'ultima riga del giro. Ora i vale 2.",
+            "hi": "i",
+            "v": {
+              "i": 2
+            },
+            "out": "10 "
+          },
+          {
+            "ln": 4,
+            "t": "Torna su alla condizione.",
+            "v": {
+              "i": 2
+            },
+            "out": "10 "
+          },
+          {
+            "ln": 1,
+            "t": "<span class=\"fp2\">Condizione</span>: 2 &lt;= 3? Vero: un giro.",
+            "v": {
+              "i": 2
+            },
+            "out": "10 "
+          },
+          {
+            "ln": 2,
+            "t": "Stampa 20.",
+            "v": {
+              "i": 2
+            },
+            "out": "10 20 "
+          },
+          {
+            "ln": 3,
+            "t": "<span class=\"fp3\">Passo</span>: l'ultima riga del giro. Ora i vale 3.",
+            "hi": "i",
+            "v": {
+              "i": 3
+            },
+            "out": "10 20 "
+          },
+          {
+            "ln": 4,
+            "t": "Torna su alla condizione.",
+            "v": {
+              "i": 3
+            },
+            "out": "10 20 "
+          },
+          {
+            "ln": 1,
+            "t": "<span class=\"fp2\">Condizione</span>: 3 &lt;= 3? Vero: un giro.",
+            "v": {
+              "i": 3
+            },
+            "out": "10 20 "
+          },
+          {
+            "ln": 2,
+            "t": "Stampa 30.",
+            "v": {
+              "i": 3
+            },
+            "out": "10 20 30 "
+          },
+          {
+            "ln": 3,
+            "t": "<span class=\"fp3\">Passo</span>: l'ultima riga del giro. Ora i vale 4.",
+            "hi": "i",
+            "v": {
+              "i": 4
+            },
+            "out": "10 20 30 "
+          },
+          {
+            "ln": 4,
+            "t": "Torna su alla condizione.",
+            "v": {
+              "i": 4
+            },
+            "out": "10 20 30 "
+          },
+          {
+            "ln": 1,
+            "t": "<span class=\"fp2\">Condizione</span>: 4 &lt;= 3? Falso: fine.",
+            "v": {
+              "i": 4
+            },
+            "out": "10 20 30 "
+          },
+          {
+            "ln": 5,
+            "t": "Fuori dal ciclo: va a capo. Stesso risultato del for: 10 20 30. Il for scrive in una riga le tre parti che nel while sono sparse.",
+            "v": {
+              "i": 4
+            },
+            "out": "10 20 30 \n"
+          }
+        ],
+        "code": [
+          "<span class=\"fp1\">int i = 1;</span>",
+          "while (<span class=\"fp2\">i &lt;= 3</span>) {",
+          "    printf(\"%d \", i * 10);",
+          "    <span class=\"fp3\">i++;</span>",
+          "}",
+          "printf(\"\\n\");"
+        ]
+      }
+    ],
+    "vars": [
+      "i"
+    ]
+  },
+  "check": {
+    "intro": "<p>Un altro ciclo, scritto nei due modi: un conto alla rovescia di 2 in 2. Clicca ogni pezzo con il bordo. Poi la verifica.</p>",
+    "svg": "<div class=\"fortwo\"><div><p class=\"zt\">Con il for</p><div class=\"code fcode\" role=\"group\" aria-label=\"Il ciclo for\">\n  <div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">for (<button class=\"lnbtn part fp1b\" data-p=\"f1\" tabindex=\"0\">int k = 10;</button> <button class=\"lnbtn part fp2b\" data-p=\"f2\" tabindex=\"0\">k &gt; 0;</button> <button class=\"lnbtn part fp3b\" data-p=\"f3\" tabindex=\"0\">k = k - 2</button>) {</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">    <button class=\"lnbtn part \" data-p=\"fb\" tabindex=\"0\">printf(\"%d \", k);</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">}</span></div></div></div>\n  <div><p class=\"zt\">Con il while</p><div class=\"code fcode\" role=\"group\" aria-label=\"Il ciclo while\">\n  <div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\"><button class=\"lnbtn part fp1b\" data-p=\"w1\" tabindex=\"0\">int k = 10;</button></span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part fp2b\" data-p=\"w2\" tabindex=\"0\">while (k &gt; 0) {</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    <button class=\"lnbtn part \" data-p=\"wb\" tabindex=\"0\">printf(\"%d \", k);</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    <button class=\"lnbtn part fp3b\" data-p=\"w3\" tabindex=\"0\">k = k - 2;</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">}</span></div></div></div></div>",
+    "parts": {
+      "f1": {
+        "name": "for: int k = 10;"
+      },
+      "f2": {
+        "name": "for: k > 0;"
+      },
+      "f3": {
+        "name": "for: k = k - 2"
+      },
+      "fb": {
+        "name": "for: printf"
+      },
+      "w1": {
+        "name": "while: int k = 10;"
+      },
+      "w2": {
+        "name": "while: while (k > 0)"
+      },
+      "wb": {
+        "name": "while: printf"
+      },
+      "w3": {
+        "name": "while: k = k - 2;"
+      }
+    },
+    "checks": [
+      {
+        "q": "I colori sono spariti. <b>Nel for, clicca la parte che si fa una volta sola</b>, prima di tutto.",
+        "a": [
+          "f1"
+        ],
+        "why": {
+          "f1": "",
+          "f2": "<code>k &gt; 0</code> si controlla prima di <b>ogni</b> giro, quindi più volte.",
+          "f3": "<code>k = k - 2</code> si fa alla fine di <b>ogni</b> giro.",
+          "fb": "La printf è il corpo: si fa a ogni giro.",
+          "w1": "Questo pezzo è nel <b>while</b>: la domanda chiede il for.",
+          "w2": "Questo pezzo è nel <b>while</b>: la domanda chiede il for.",
+          "wb": "Questo pezzo è nel <b>while</b>: la domanda chiede il for.",
+          "w3": "Questo pezzo è nel <b>while</b>: la domanda chiede il for."
+        },
+        "ex": "Un altro esempio: prima di una corsa ti metti al punto di partenza una volta sola; poi fai i giri.",
+        "ok": "Giusto: <code>int k = 10;</code> è l'inizio. Si fa una volta, prima del primo controllo."
+      },
+      {
+        "q": "<b>Nel for, clicca la parte che si fa alla fine di ogni giro.</b>",
+        "a": [
+          "f3"
+        ],
+        "why": {
+          "f1": "L'inizio si fa una volta sola, prima del primo giro.",
+          "f2": "La condizione si controlla <b>prima</b> di ogni giro, non alla fine.",
+          "f3": "",
+          "fb": "La printf è il corpo, in mezzo al giro. La domanda chiede la parte scritta nella riga del for.",
+          "w1": "Questo pezzo è nel <b>while</b>: la domanda chiede il for.",
+          "w2": "Questo pezzo è nel <b>while</b>: la domanda chiede il for.",
+          "wb": "Questo pezzo è nel <b>while</b>: la domanda chiede il for.",
+          "w3": "Questo pezzo è nel <b>while</b>: la domanda chiede il for."
+        },
+        "ex": "Un altro esempio: alla fine di ogni giro di pista, il contagiri scatta di uno.",
+        "ok": "Giusto: il passo <code>k = k - 2</code> si fa alla fine di ogni giro, poi si torna alla condizione."
+      },
+      {
+        "q": "<b>Nel while, clicca la riga che fa lo stesso lavoro del passo del for</b>, <code>k = k - 2</code>.",
+        "a": [
+          "w3"
+        ],
+        "why": {
+          "f1": "Questo pezzo è nel <b>for</b>: la domanda chiede il while.",
+          "f2": "Questo pezzo è nel <b>for</b>: la domanda chiede il while.",
+          "f3": "Questo pezzo è nel <b>for</b>: la domanda chiede il while.",
+          "fb": "Questo pezzo è nel <b>for</b>: la domanda chiede il while.",
+          "w1": "Questa è l'inizio: corrisponde a <code>int k = 10;</code> del for.",
+          "w2": "Questa è la condizione: corrisponde a <code>k &gt; 0</code> del for.",
+          "wb": "Questa è il corpo, uguale nei due cicli.",
+          "w3": ""
+        },
+        "ex": "Un altro esempio: la stessa ricetta scritta in due libri diversi. Gli ingredienti sono gli stessi, in un altro ordine sulla pagina.",
+        "ok": "Giusto: nel while il passo diventa l'ultima riga del giro."
+      },
+      {
+        "q": "Il for stampa <code>10 8 6 4 2</code>. Vuoi che stampi anche lo <b>0</b>. <b>Clicca la parte del for da cambiare.</b>",
+        "a": [
+          "f2"
+        ],
+        "why": {
+          "f1": "Se cambi l'inizio, cambia il primo numero stampato, non l'ultimo.",
+          "f2": "",
+          "f3": "Se cambi il passo, cambia di quanto scende k a ogni giro.",
+          "fb": "La printf stampa k: il problema è che con k = 0 il ciclo non fa il giro.",
+          "w1": "Questo pezzo è nel <b>while</b>: la domanda chiede il for.",
+          "w2": "Questo pezzo è nel <b>while</b>: la domanda chiede il for.",
+          "wb": "Questo pezzo è nel <b>while</b>: la domanda chiede il for.",
+          "w3": "Questo pezzo è nel <b>while</b>: la domanda chiede il for."
+        },
+        "ex": "Un altro esempio: «gioca finché hai più di 0 gettoni». Con 0 gettoni non giochi. Per giocare anche con 0 la regola deve dire «0 o più».",
+        "ok": "Giusto: con <code>k &gt; 0</code> il giro con k = 0 non si fa. Con <code>k &gt;= 0</code> stampa anche 0."
+      }
+    ],
+    "bar": false,
+    "wide": true,
+    "start": "<p style=\"margin:0\">Comincia dal for, in alto.</p>",
+    "hide": "nocolor",
+    "done": "<p><b>Sai leggere un for.</b> Sotto trovi la prova sulla macchina vera.</p>",
+    "show": {
+      "f1": "<h3 style=\"margin-top:0\">for: int k = 10;</h3><p style=\"margin:0\"><span class=\"fp1\">Inizio</span>: crea k e ci mette 10. Una volta sola, prima di tutto.</p>",
+      "f2": "<h3 style=\"margin-top:0\">for: k &gt; 0;</h3><p style=\"margin:0\"><span class=\"fp2\">Condizione</span>: <code>k &gt; 0</code>? Prima di ogni giro.</p>",
+      "f3": "<h3 style=\"margin-top:0\">for: k = k - 2</h3><p style=\"margin:0\"><span class=\"fp3\">Passo</span>: toglie 2 a k. Alla fine di ogni giro, prima di guardare di nuovo la condizione.</p>",
+      "fb": "<h3 style=\"margin-top:0\">for: printf</h3><p style=\"margin:0\">Il corpo: stampa k. Il ciclo stampa <code>10 8 6 4 2</code>.</p>",
+      "w1": "<h3 style=\"margin-top:0\">while: int k = 10;</h3><p style=\"margin:0\"><span class=\"fp1\">Inizio</span>, scritto prima del while.</p>",
+      "w2": "<h3 style=\"margin-top:0\">while: while (k &gt; 0)</h3><p style=\"margin:0\"><span class=\"fp2\">Condizione</span> del while.</p>",
+      "wb": "<h3 style=\"margin-top:0\">while: printf</h3><p style=\"margin:0\">Il corpo: stampa k.</p>",
+      "w3": "<h3 style=\"margin-top:0\">while: k = k - 2;</h3><p style=\"margin:0\"><span class=\"fp3\">Passo</span>, scritto come ultima riga del giro.</p>"
+    }
+  },
+  "prova": {
+    "intro": "<p>In laboratorio, nella cartella <code>/lab/5_control_statements</code>, c'è <code>for.c</code>.</p>",
+    "steps": "<li>Leggilo con vim e trova le tre parti del for. Prima di avviarlo, scrivi su un foglio cosa stampa. Poi compilalo in <code>bin</code> e prova.</li>\n    <li>Cambia <b>una sola</b> parte perché stampi solo i numeri pari, da 0 a 8.</li>\n    <li>Ora cambialo perché conti all'indietro, da 9 a 0.</li>",
+    "help": "Stampa <code>0 1 2 3 4 5 6 7 8 9</code>. Per i pari cambia il passo: <code>i = i + 2</code>. Per contare all'indietro cambiano tutte e tre le parti: <code>for (int i = 9; i &gt;= 0; i--)</code>."
+  },
+  "deep": "<h4>Dalla dispensa</h4>\n   <blockquote>«I costrutti while e for sono equivalenti: ogni for può essere eseguito con un while e viceversa.»\n    <cite>2cornot2c, <a href=\"https://github.com/TheBitPoets/2cornot2c#while\">while</a></cite></blockquote>\n   <h4>La variabile del for vive solo nel for</h4>\n   <p>Se scrivi <code>int i</code> dentro le parentesi del for, <code>i</code> esiste solo nel ciclo: dopo la graffa finale non c'è più. È una <b>variabile locale</b> del ciclo (<a href=\"?progetto=c-base#m2\">C-Quest, Missione 2</a>).</p>\n   <h4>Le parti si possono lasciare vuote</h4>\n   <p><code>for (;;)</code>, con tutte e tre le parti vuote, è un ciclo infinito: senza condizione, il C la considera sempre vera. In <code>break_continue.c</code> la dispensa lascia vuota solo la condizione, <code>for (int j = 0; ; j++)</code>, ed esce con un <code>break</code> (Missione 6).</p>\n   <h4>Per chi conosce le sommatorie</h4>\n   <p>Un for è una sommatoria scritta per il computer: Σ da i = 1 a n diventa <code>for (int i = 1; i &lt;= n; i++) somma = somma + …;</code>. L'inizio è l'indice in basso, la condizione è l'estremo in alto.</p>",
+  "remember": "\n   <li><code>for (<span class=\"fp1\">inizio</span>; <span class=\"fp2\">condizione</span>; <span class=\"fp3\">passo</span>)</code>: le tre parti sono separate da punti e virgola.</li>\n   <li>Ordine: inizio (una volta), poi condizione → giro → passo, condizione → giro → passo…, finché la condizione è falsa.</li>\n   <li>Ogni for si può scrivere con un while: l'inizio va prima del ciclo, il passo in fondo al giro.</li>"
+}

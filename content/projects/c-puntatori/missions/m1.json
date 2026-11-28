@@ -1,0 +1,188 @@
+{
+  "id": "m1",
+  "goals": "\n  <li>Ogni variabile ha un <b>indirizzo</b>: <code>&amp;x</code> vuol dire «l'indirizzo di x».</li>\n  <li>Come si stampa un indirizzo, con <code>%p</code>.</li>\n  <li>Cos'è un <b>puntatore</b>: una variabile che contiene un indirizzo. Si dichiara con <code>*</code>.</li>",
+  "intro": "<p>Nella <a href=\"?progetto=c-dati#m1\">Missione 1 di Dati e operatori</a> hai visto che la memoria è fatta di celle, e che ogni cella ha un indirizzo. Ogni variabile occupa delle celle: il suo indirizzo è quello della prima.</p>\n <p>Un <b>puntatore</b> è una variabile che contiene un indirizzo. <b>È come una freccia</b>: indica un'altra scatola. Nei disegni la freccia è la scritta <b style=\"color:var(--addr)\">↑ nome</b> sotto la scatola indicata. Segui il programma con «Avanti».</p>",
+  "game": {
+    "star": "p1-addr",
+    "title": "Le frecce",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica su un altro programma."
+  },
+  "trace": {
+    "code": [
+      "int voto = 8;",
+      "int anni = 15;",
+      "printf(\"&amp;voto = %p\\n\", &amp;voto);",
+      "printf(\"&amp;anni = %p\\n\", &amp;anni);",
+      "int *pv;",
+      "pv = &amp;voto;",
+      "printf(\"pv = %p\\n\", pv);"
+    ],
+    "runs": [
+      {
+        "label": "Avvia",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Il computer crea <code>voto</code> e ci mette 8. Un <code>int</code> occupa 4 celle: sopra la scatola c'è l'indirizzo della prima, <code>0x1000</code>.",
+            "hi": "voto",
+            "v": {
+              "voto": 8
+            },
+            "out": "",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">8</div><span class=\"mn\">voto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">—</div><span class=\"mn\">anni</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">pv</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 1,
+            "t": "Crea <code>anni</code>. Le 4 celle di voto vanno da <code>0x1000</code> a <code>0x1003</code>, quindi anni comincia da <code>0x1004</code>.",
+            "hi": "anni",
+            "v": {
+              "voto": 8,
+              "anni": 15
+            },
+            "out": "",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">8</div><span class=\"mn\">voto</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">15</div><span class=\"mn\">anni</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">pv</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "<code>&amp;voto</code> vuol dire «<b>l'indirizzo di</b> voto». <code>%p</code> è il segnaposto per gli indirizzi. Stampa <code>0x1000</code>: il numero <b>sopra</b> la scatola, non quello dentro.",
+            "v": {
+              "voto": 8,
+              "anni": 15
+            },
+            "out": "&voto = 0x1000\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">8</div><span class=\"mn\">voto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">15</div><span class=\"mn\">anni</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">pv</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "Lo stesso per anni: stampa <code>0x1004</code>.",
+            "v": {
+              "voto": 8,
+              "anni": 15
+            },
+            "out": "&voto = 0x1000\n&anni = 0x1004\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">8</div><span class=\"mn\">voto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">15</div><span class=\"mn\">anni</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">pv</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "<code>int *pv;</code> crea un <b>puntatore</b>: una variabile che contiene un indirizzo. L'asterisco <code>*</code> dice «pv è un puntatore»; <code>int</code> dice a cosa punterà: a un int. Un puntatore occupa 8 byte. Per ora dentro c'è un valore a caso (lo vedi nella <a href=\"#m3\">Missione 3</a>).",
+            "hi": "pv",
+            "v": {
+              "voto": 8,
+              "anni": 15,
+              "pv": "???"
+            },
+            "out": "&voto = 0x1000\n&anni = 0x1004\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">8</div><span class=\"mn\">voto</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">15</div><span class=\"mn\">anni</span><span class=\"mto\"></span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">???</div><span class=\"mn\">pv</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "<code>pv = &amp;voto;</code> mette in pv l'indirizzo di voto. Ora pv <b>punta a</b> voto: sotto la scatola di voto compare la freccia <b style=\"color:var(--addr)\">↑ pv</b>.",
+            "hi": "pv",
+            "v": {
+              "voto": 8,
+              "anni": 15,
+              "pv": "0x1000"
+            },
+            "out": "&voto = 0x1000\n&anni = 0x1004\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb to\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">8</div><span class=\"mn\">voto</span><span class=\"mto\">↑ pv</span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">15</div><span class=\"mn\">anni</span><span class=\"mto\"></span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x1000</div><span class=\"mn\">pv</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 6,
+            "t": "Stampa il valore di pv: è lo stesso numero di <code>&amp;voto</code>. Il programma è finito.",
+            "v": {
+              "voto": 8,
+              "anni": 15,
+              "pv": "0x1000"
+            },
+            "out": "&voto = 0x1000\n&anni = 0x1004\npv = 0x1000\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb to\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">8</div><span class=\"mn\">voto</span><span class=\"mto\">↑ pv</span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">15</div><span class=\"mn\">anni</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x1000</div><span class=\"mn\">pv</span><span class=\"mto\"></span></div></div>"
+          }
+        ]
+      }
+    ]
+  },
+  "check": {
+    "intro": "<p>Un altro programma:</p><div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">int passi = 300;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">char lettera = 'K';</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">int *pp = &amp;passi;</span></div></div><p>Qui sotto c'è la sua memoria. Clicca ogni scatola e leggi cosa contiene. Poi la verifica.</p>",
+    "svg": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria del programma della verifica\"><div class=\"mb ptr\"><span class=\"ma mono\">0x2000</span><button class=\"mv part\" data-p=\"pp\" tabindex=\"0\" aria-label=\"pp, valore 0x2008\">0x2008</button><span class=\"mn\">pp</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x2008</span><button class=\"mv part\" data-p=\"passi\" tabindex=\"0\" aria-label=\"passi, valore 300\">300</button><span class=\"mn\">passi</span><span class=\"mto\">↑ pp</span></div><div class=\"mb\"><span class=\"ma mono\">0x200C</span><button class=\"mv part\" data-p=\"lettera\" tabindex=\"0\" aria-label=\"lettera, valore 'K'\">'K'</button><span class=\"mn\">lettera</span><span class=\"mto\"></span></div></div>",
+    "parts": {
+      "pp": {
+        "name": "pp"
+      },
+      "passi": {
+        "name": "passi"
+      },
+      "lettera": {
+        "name": "lettera"
+      }
+    },
+    "checks": [
+      {
+        "q": "<b>Clicca la variabile che contiene un indirizzo.</b>",
+        "a": [
+          "pp"
+        ],
+        "why": {
+          "passi": "Dentro passi c'è 300: un numero di passi. L'indirizzo di passi è scritto <b>sopra</b> la scatola, non dentro.",
+          "lettera": "Dentro lettera c'è un carattere, <code>'K'</code>."
+        },
+        "ex": "Un altro esempio: nella rubrica, accanto a «Marta» c'è «via Roma 3». La via non è Marta: dice dove trovarla.",
+        "ok": "Giusto: pp contiene <code>0x2008</code>. È un puntatore."
+      },
+      {
+        "q": "Ora le frecce non ci sono più. pp contiene <code>0x2008</code>: <b>clicca la variabile a cui punta.</b>",
+        "a": [
+          "passi"
+        ],
+        "why": {
+          "pp": "L'indirizzo di pp è <code>0x2000</code>, quello scritto sopra. Il valore dentro, <code>0x2008</code>, dice dove guardare: cerca la scatola che ha sopra <code>0x2008</code>.",
+          "lettera": "Sopra lettera c'è <code>0x200C</code>, non <code>0x2008</code>."
+        },
+        "ex": "Un altro esempio: un biglietto dice «armadietto 12». Non apri l'armadietto dove hai trovato il biglietto: cerchi quello con il numero 12.",
+        "ok": "Giusto: sopra passi c'è <code>0x2008</code>. pp punta a passi."
+      },
+      {
+        "q": "Il programma fa <code>printf(\"%p\\n\", &amp;passi);</code>. <b>Clicca la scatola che contiene lo stesso numero</b> che stampa.",
+        "a": [
+          "pp"
+        ],
+        "why": {
+          "passi": "Dentro passi c'è 300. <code>&amp;passi</code> è il suo <b>indirizzo</b>: <code>0x2008</code>. Quel numero è scritto sopra passi, e dentro un'altra scatola.",
+          "lettera": "Dentro lettera c'è <code>'K'</code>."
+        },
+        "ex": "Un altro esempio: il numero di una stanza d'albergo è sulla porta, non dentro la stanza. Ma puoi scriverlo su un biglietto: il biglietto contiene il numero.",
+        "ok": "Giusto: <code>&amp;passi</code> vale <code>0x2008</code>, proprio il valore di pp, perché <code>pp = &amp;passi</code>."
+      },
+      {
+        "q": "Vuoi un puntatore <code>char *pl;</code>. <b>Clicca la sola variabile</b> il cui indirizzo puoi mettere in pl.",
+        "a": [
+          "lettera"
+        ],
+        "why": {
+          "passi": "passi è un <code>int</code>: il suo indirizzo va in un <code>int *</code>, come pp.",
+          "pp": "pp è un puntatore a int, non un char: il suo indirizzo va in un altro tipo di puntatore."
+        },
+        "ex": "Un altro esempio: un portapenne ha i buchi tondi. Ci entrano le penne, non le gomme: ogni contenitore è fatto per una cosa.",
+        "ok": "Giusto: lettera è un <code>char</code>, quindi <code>char *pl = &amp;lettera;</code> va bene."
+      }
+    ],
+    "bar": false,
+    "wide": false,
+    "start": "<p style=\"margin:0\">Comincia da pp.</p>",
+    "what": {
+      "pp": "Contiene <code>0x2008</code>: un indirizzo. È un puntatore a int (<code>int *pp</code>). La freccia <b style=\"color:var(--addr)\">↑ pp</b> è sotto la scatola che ha quell'indirizzo.",
+      "passi": "Un <code>int</code> che vale 300. Il suo indirizzo, scritto sopra, è <code>0x2008</code>.",
+      "lettera": "Un <code>char</code> che vale <code>'K'</code>. Occupa una cella sola, all'indirizzo <code>0x200C</code>."
+    },
+    "hide": "noarrow",
+    "done": "<p><b>Sai cos'è un puntatore.</b> Sotto trovi la prova sulla macchina vera.</p>"
+  },
+  "prova": {
+    "intro": "<p>In laboratorio, nella cartella <code>/lab/6_pointers</code>, c'è <code>0_pointers.c</code>.</p>",
+    "steps": "<li>Leggilo con vim. Ci sono due variabili, <code>i</code> e <code>j</code>, e due puntatori, <code>p</code> e <code>q</code>. A chi punta p? E q?</li>\n    <li>Compilalo in <code>bin</code> e avvialo. La riga <code>getchar();</code> fa aspettare il programma: premi Invio per farlo continuare.</li>\n    <li>Confronta i numeri: quali indirizzi stampati sono uguali tra loro?</li>\n    <li>Avvialo una seconda volta. Gli indirizzi sono gli stessi di prima? E 42 e 107?</li>",
+    "more": "<p>Le righe con <code>*p</code> e <code>*q</code> le capisci nella Missione 2: per ora guarda solo gli indirizzi.</p>",
+    "help": "<code>p = &amp;i</code>, quindi p punta a i; q punta a j. Il valore stampato di p è uguale a <code>&amp;i</code>, quello di q è uguale a <code>&amp;j</code>. L'ultima riga scrive «p =» ma stampa q: è un errore di battitura nel programma. Di solito gli indirizzi cambiano a ogni avvio, perché il sistema operativo mette il programma in un posto diverso della memoria; 42 e 107 restano uguali."
+  },
+  "cpp": "<p>I puntatori si scrivono allo stesso modo. Il C++ ha anche il <b>riferimento</b> (<code>int &amp;r = voto;</code>): un altro nome per la stessa scatola, senza indirizzi da scrivere. Lo vedi in <a href=\"?progetto=cpp-base#m2\">Dal C al C++, Missione 2</a>.</p>",
+  "deep": "<h4>Dalla dispensa</h4>\n   <blockquote>«Un puntatore è una variabile che contiene un indirizzo di memoria (di un'altra cella di memoria).»\n    <cite>2cornot2c, <a href=\"https://github.com/TheBitPoets/2cornot2c#i-puntatori\">I puntatori</a></cite></blockquote>\n   <h4>Quanto è grande un puntatore</h4>\n   <p>Tutti i puntatori hanno la stessa grandezza, qualunque sia il tipo a cui puntano: sulle macchine del laboratorio 8 byte (64 bit). Lo verifichi con <code>sizeof(int *)</code> e <code>sizeof(char *)</code>. Il tipo (<code>int *</code>, <code>char *</code>) serve a sapere <b>cosa</b> c'è all'indirizzo: lo usi nella Missione 2 e nella Missione 5.</p>\n   <h4>Dove mette le variabili il computer</h4>\n   <p>Il computer sceglie dove mettere ogni variabile: non sempre nell'ordine in cui le scrivi, e a volte lascia qualche cella vuota tra una e l'altra. Per questo nella verifica pp viene prima di passi, anche se nel programma è scritto dopo.</p>\n   <h4>Per chi conosce le coordinate</h4>\n   <p>Un indirizzo è come la coordinata di un punto su una retta: le celle sono i punti, in ordine. Il puntatore non è il punto: è una variabile che contiene la sua coordinata.</p>",
+  "remember": "\n   <li><code>&amp;x</code> = l'indirizzo di x. Si stampa con <code>%p</code>.</li>\n   <li><code>int *p;</code> = p è un <b>puntatore</b> a int: contiene l'indirizzo di un int.</li>\n   <li><code>p = &amp;x;</code> = ora p <b>punta a</b> x.</li>\n   <li>L'indirizzo è scritto <b>sopra</b> la scatola; il valore è <b>dentro</b>.</li>"
+}

@@ -1,0 +1,351 @@
+{
+  "id": "m5",
+  "goals": "\n  <li>Cos'è un <b>utente</b>, e perché si entra con la password.</li>\n  <li>I <b>permessi</b>: leggere, scrivere, eseguire.</li>\n  <li>Cos'è un <b>amministratore</b> (in Linux root), e quando serve.</li>",
+  "intro": "<p>Lo stesso computer può essere usato da più persone. Il sistema operativo deve sapere chi sta lavorando, e cosa gli è permesso.</p>\n  <p><b>Gli utenti sono come gli abitanti di un condominio</b>: ognuno ha le chiavi di casa sua; l'amministratore ha anche le chiavi della cantina e del contatore. Segui con «Avanti».</p>",
+  "game": {
+    "star": "so5-user",
+    "title": "Le chiavi del condominio",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica."
+  },
+  "trace": {
+    "code": [
+      "Sul computer ci sono due utenti: Luca e Sara",
+      "Luca entra con la sua password",
+      "Luca apre i suoi Documenti",
+      "Luca prova ad aprire i Documenti di Sara",
+      "Luca prova a cancellare un file di Windows",
+      "Luca vuole installare un programma",
+      "Windows chiede la password di un amministratore",
+      "In Linux: i permessi r, w, x"
+    ],
+    "runs": [
+      {
+        "label": "Avvio",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Lo stesso computer, due persone. Ognuna ha il suo <b>utente</b>: un nome, una password, i suoi file e le sue impostazioni.",
+            "v": {
+              "who": "nessuno",
+              "rows": [
+                [
+                  "Documenti di Luca",
+                  "?",
+                  "?"
+                ],
+                [
+                  "Documenti di Sara",
+                  "?",
+                  "?"
+                ],
+                [
+                  "File di Windows",
+                  "?",
+                  "?"
+                ]
+              ],
+              "hi": -1
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Utente: <b>nessuno</b></p><table class=\"itab\"><tr><th>Cosa</th><th>Leggere</th><th>Scrivere</th></tr><tr><td>Documenti di Luca</td><td>?</td><td>?</td></tr><tr><td>Documenti di Sara</td><td>?</td><td>?</td></tr><tr><td>File di Windows</td><td>?</td><td>?</td></tr></table>"
+          },
+          {
+            "ln": 1,
+            "t": "Luca scrive la sua password. Il sistema operativo ora sa chi sta usando il computer: ogni processo che Luca apre lavora «a nome di Luca».",
+            "v": {
+              "who": "Luca",
+              "rows": [
+                [
+                  "Documenti di Luca",
+                  "?",
+                  "?"
+                ],
+                [
+                  "Documenti di Sara",
+                  "?",
+                  "?"
+                ],
+                [
+                  "File di Windows",
+                  "?",
+                  "?"
+                ]
+              ],
+              "hi": -1
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Utente: <b>Luca</b></p><table class=\"itab\"><tr><th>Cosa</th><th>Leggere</th><th>Scrivere</th></tr><tr><td>Documenti di Luca</td><td>?</td><td>?</td></tr><tr><td>Documenti di Sara</td><td>?</td><td>?</td></tr><tr><td>File di Windows</td><td>?</td><td>?</td></tr></table>"
+          },
+          {
+            "ln": 2,
+            "t": "I suoi Documenti: Luca li può leggere e cambiare. Il sistema operativo controlla i <b>permessi</b> a ogni richiesta (<a href=\"#m1\">Missione 1</a>).",
+            "v": {
+              "who": "Luca",
+              "rows": [
+                [
+                  "Documenti di Luca",
+                  "✓ sì",
+                  "✓ sì"
+                ],
+                [
+                  "Documenti di Sara",
+                  "?",
+                  "?"
+                ],
+                [
+                  "File di Windows",
+                  "?",
+                  "?"
+                ]
+              ],
+              "hi": 0
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Utente: <b>Luca</b></p><table class=\"itab\"><tr><th>Cosa</th><th>Leggere</th><th>Scrivere</th></tr><tr class=\"hi\"><td>Documenti di Luca</td><td>✓ sì</td><td>✓ sì</td></tr><tr><td>Documenti di Sara</td><td>?</td><td>?</td></tr><tr><td>File di Windows</td><td>?</td><td>?</td></tr></table>"
+          },
+          {
+            "ln": 3,
+            "t": "I Documenti di Sara: vietato. Il sistema operativo risponde «accesso negato». I file di Sara sono al sicuro anche se il computer è lo stesso.",
+            "v": {
+              "who": "Luca",
+              "rows": [
+                [
+                  "Documenti di Luca",
+                  "✓ sì",
+                  "✓ sì"
+                ],
+                [
+                  "Documenti di Sara",
+                  "✗ no",
+                  "✗ no"
+                ],
+                [
+                  "File di Windows",
+                  "?",
+                  "?"
+                ]
+              ],
+              "hi": 1
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Utente: <b>Luca</b></p><table class=\"itab\"><tr><th>Cosa</th><th>Leggere</th><th>Scrivere</th></tr><tr><td>Documenti di Luca</td><td>✓ sì</td><td>✓ sì</td></tr><tr class=\"hi\"><td>Documenti di Sara</td><td>✗ no</td><td>✗ no</td></tr><tr><td>File di Windows</td><td>?</td><td>?</td></tr></table>"
+          },
+          {
+            "ln": 4,
+            "t": "Un file del sistema operativo: Luca lo può leggere, ma non cambiare né cancellare. Così un errore, o un programma cattivo aperto da Luca, non rompe il computer.",
+            "v": {
+              "who": "Luca",
+              "rows": [
+                [
+                  "Documenti di Luca",
+                  "✓ sì",
+                  "✓ sì"
+                ],
+                [
+                  "Documenti di Sara",
+                  "✗ no",
+                  "✗ no"
+                ],
+                [
+                  "File di Windows",
+                  "✓ sì",
+                  "✗ no"
+                ]
+              ],
+              "hi": 2
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Utente: <b>Luca</b></p><table class=\"itab\"><tr><th>Cosa</th><th>Leggere</th><th>Scrivere</th></tr><tr><td>Documenti di Luca</td><td>✓ sì</td><td>✓ sì</td></tr><tr><td>Documenti di Sara</td><td>✗ no</td><td>✗ no</td></tr><tr class=\"hi\"><td>File di Windows</td><td>✓ sì</td><td>✗ no</td></tr></table>"
+          },
+          {
+            "ln": 5,
+            "t": "Installare un programma per tutti vuol dire scrivere nelle cartelle del sistema: un utente normale non può.",
+            "v": {
+              "who": "Luca",
+              "rows": [
+                [
+                  "Documenti di Luca",
+                  "✓ sì",
+                  "✓ sì"
+                ],
+                [
+                  "Documenti di Sara",
+                  "✗ no",
+                  "✗ no"
+                ],
+                [
+                  "File di Windows",
+                  "✓ sì",
+                  "✗ no"
+                ]
+              ],
+              "hi": -1
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Utente: <b>Luca</b></p><table class=\"itab\"><tr><th>Cosa</th><th>Leggere</th><th>Scrivere</th></tr><tr><td>Documenti di Luca</td><td>✓ sì</td><td>✓ sì</td></tr><tr><td>Documenti di Sara</td><td>✗ no</td><td>✗ no</td></tr><tr><td>File di Windows</td><td>✓ sì</td><td>✗ no</td></tr></table>"
+          },
+          {
+            "ln": 6,
+            "t": "Serve un <b>amministratore</b>: un utente che può cambiare tutto. Windows chiede la sua password, e solo per questa operazione. In Linux l'amministratore si chiama <b>root</b>, e un comando si fa da amministratore scrivendo <code>sudo</code> davanti.",
+            "v": {
+              "who": "amministratore (per un momento)",
+              "rows": [
+                [
+                  "Documenti di Luca",
+                  "✓ sì",
+                  "✓ sì"
+                ],
+                [
+                  "Documenti di Sara",
+                  "✓ sì",
+                  "✓ sì"
+                ],
+                [
+                  "File di Windows",
+                  "✓ sì",
+                  "✓ sì"
+                ]
+              ],
+              "hi": -1
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Utente: <b>amministratore (per un momento)</b></p><table class=\"itab\"><tr><th>Cosa</th><th>Leggere</th><th>Scrivere</th></tr><tr><td>Documenti di Luca</td><td>✓ sì</td><td>✓ sì</td></tr><tr><td>Documenti di Sara</td><td>✓ sì</td><td>✓ sì</td></tr><tr><td>File di Windows</td><td>✓ sì</td><td>✓ sì</td></tr></table>"
+          },
+          {
+            "ln": 7,
+            "t": "In Linux ogni file ha tre permessi: <b>r</b> leggere (<i>read</i>), <b>w</b> scrivere (<i>write</i>), <b>x</b> eseguire (<i>execute</i>), cioè avviarlo come programma. Un programma che hai compilato con gcc ha la x: per questo lo puoi avviare (<a href=\"?progetto=c-base#m4\">C-Quest, Missione 4</a>).",
+            "v": {
+              "who": "Luca",
+              "rows": [
+                [
+                  "Documenti di Luca",
+                  "✓ sì",
+                  "✓ sì"
+                ],
+                [
+                  "Documenti di Sara",
+                  "✗ no",
+                  "✗ no"
+                ],
+                [
+                  "File di Windows",
+                  "✓ sì",
+                  "✗ no"
+                ]
+              ],
+              "hi": -1
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Utente: <b>Luca</b></p><table class=\"itab\"><tr><th>Cosa</th><th>Leggere</th><th>Scrivere</th></tr><tr><td>Documenti di Luca</td><td>✓ sì</td><td>✓ sì</td></tr><tr><td>Documenti di Sara</td><td>✗ no</td><td>✗ no</td></tr><tr><td>File di Windows</td><td>✓ sì</td><td>✗ no</td></tr></table>"
+          }
+        ]
+      }
+    ],
+    "out": false,
+    "memLabel": "Cosa può fare"
+  },
+  "check": {
+    "intro": "<p>Utenti e permessi. Clicca ogni cartellino e leggi cos'è. Poi la verifica.</p>",
+    "svg": "<div class=\"fpic\" role=\"group\" aria-label=\"Utenti e permessi\"><button class=\"fcard part\" data-p=\"r\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">👁️</span><span class=\"nm tx\">Leggere (r)</span></button><button class=\"fcard part\" data-p=\"w\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">✏️</span><span class=\"nm tx\">Scrivere (w)</span></button><button class=\"fcard part\" data-p=\"x\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">▶️</span><span class=\"nm tx\">Eseguire (x)</span></button><button class=\"fcard part\" data-p=\"admin\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🔑</span><span class=\"nm tx\">Amministratore (root)</span></button><button class=\"fcard part\" data-p=\"pwd\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🔒</span><span class=\"nm tx\">La password</span></button><button class=\"fcard part\" data-p=\"user\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🙂</span><span class=\"nm tx\">Un utente normale</span></button></div>",
+    "parts": {
+      "r": {
+        "name": "Leggere"
+      },
+      "w": {
+        "name": "Scrivere"
+      },
+      "x": {
+        "name": "Eseguire"
+      },
+      "admin": {
+        "name": "Amministratore"
+      },
+      "pwd": {
+        "name": "La password"
+      },
+      "user": {
+        "name": "Un utente normale"
+      }
+    },
+    "checks": [
+      {
+        "q": "Sara vuole correggere il suo tema. <b>Clicca il permesso che le serve.</b>",
+        "a": [
+          "w"
+        ],
+        "why": {
+          "r": "Con la lettura il tema si apre, ma non si può cambiare.",
+          "x": "Il tema non è un programma: non si esegue.",
+          "admin": "Questa è una persona, non un permesso.",
+          "pwd": "La password serve a entrare, non a cambiare un file.",
+          "user": "Questa è una persona, non un permesso."
+        },
+        "ex": "Un altro esempio: in biblioteca puoi leggere i libri, ma non scriverci sopra.",
+        "ok": "Giusto: scrivere (w). Sul suo tema Sara ce l'ha."
+      },
+      {
+        "q": "Luca ha compilato un programma con gcc e lo vuole avviare. <b>Clicca il permesso che serve.</b>",
+        "a": [
+          "x"
+        ],
+        "why": {
+          "r": "Leggere un programma vuol dire guardarne i byte, non avviarlo.",
+          "w": "Scrivere serve a cambiare il file.",
+          "admin": "Questa è una persona, non un permesso.",
+          "pwd": "Non serve nessuna password: il programma è suo.",
+          "user": "Questa è una persona, non un permesso."
+        },
+        "ex": "Un altro esempio: avere lo spartito non vuol dire che ti lascino suonare in teatro: serve un permesso diverso.",
+        "ok": "Giusto: eseguire (x). gcc la mette da solo ai programmi che crea."
+      },
+      {
+        "q": "<b>Clicca chi può installare un programma per tutti gli utenti.</b>",
+        "a": [
+          "admin"
+        ],
+        "why": {
+          "user": "Un utente normale può cambiare solo i suoi file.",
+          "r": "Questo è un permesso, non una persona.",
+          "w": "Questo è un permesso, non una persona.",
+          "x": "Questo è un permesso, non una persona.",
+          "pwd": "Serve una password, ma di un utente preciso."
+        },
+        "ex": "Un altro esempio: in condominio chiunque può entrare in casa sua, ma solo l'amministratore apre la cantina comune.",
+        "ok": "Giusto: l'amministratore (in Linux root). Per questo Windows ti chiede la sua password."
+      },
+      {
+        "q": "Ultima: <b>clicca la cosa che dimostra al sistema operativo chi sei.</b>",
+        "a": [
+          "pwd"
+        ],
+        "why": {
+          "user": "Questo è chi sei; la domanda è come lo dimostri.",
+          "admin": "Anche l'amministratore deve dimostrarlo, allo stesso modo.",
+          "r": "Questo è un permesso, non una persona.",
+          "w": "Questo è un permesso, non una persona.",
+          "x": "Questo è un permesso, non una persona."
+        },
+        "ex": "Un altro esempio: per ritirare un pacco mostri il documento: il tuo nome da solo non basta.",
+        "ok": "Giusto: la password. Per questo non va mai detta a nessuno."
+      }
+    ],
+    "what": {
+      "r": "Il permesso di aprire e guardare un file.",
+      "w": "Il permesso di cambiare o cancellare un file.",
+      "x": "Il permesso di avviare un file come programma.",
+      "admin": "Un utente che può cambiare tutto il computer.",
+      "pwd": "La parola segreta di un utente.",
+      "user": "Un utente che può cambiare solo i suoi file."
+    },
+    "bar": false,
+    "start": "<p style=\"margin:0\">Comincia da leggere.</p>",
+    "done": "<p><b>Sai come il sistema operativo protegge i file.</b> Sotto trovi la prova sul computer vero. Hai finito il percorso: il prossimo è il <a href=\"?progetto=ambiente#home\">Laboratorio</a>.</p>"
+  },
+  "prova": {
+    "intro": "<p>Sul computer con Windows.</p>",
+    "steps": "<li>Trova con quale utente sei entrato, e se è un amministratore.</li>\n    <li>Prendi un tuo file e guarda chi può leggerlo e cambiarlo.</li>",
+    "help": "Impostazioni, Account, Informazioni personali: sotto il nome c'è scritto «Amministratore» o «Account standard». Per i permessi: tasto destro sul file, Proprietà, scheda <b>Sicurezza</b>: in alto gli utenti e i gruppi, in basso cosa può fare ognuno (Lettura, Scrittura…)."
+  },
+  "deep": "<h4>Perché non usare sempre l'amministratore</h4>\n   <p>Se lavori sempre come amministratore, ogni programma che apri può cambiare tutto il computer, anche un virus. Con un utente normale un errore resta tra i tuoi file. Per questo Linux chiede <code>sudo</code> solo quando serve.</p>\n   <h4>I permessi in Linux</h4>\n   <p>Ogni file ha i permessi r, w, x per tre gruppi di persone: il proprietario, il suo gruppo, tutti gli altri. Il comando <code>ls -l</code> li mostra così: <code>-rwxr-xr--</code>. Li ritrovi nel Laboratorio.</p>\n   <h4>Per chi conosce la logica</h4>\n   <p>Un permesso è una relazione tra utenti, file e azioni: (Luca, tema.txt, scrivere) è vero o falso. Il sistema operativo valuta questa relazione a ogni chiamata di sistema, prima di eseguirla. L'amministratore è l'utente per cui la relazione è sempre vera.</p>",
+  "remember": "\n   <li>Ogni persona ha il suo <b>utente</b>; la <b>password</b> dimostra chi sei.</li>\n   <li>Il sistema operativo controlla i <b>permessi</b>: leggere (r), scrivere (w), eseguire (x).</li>\n   <li>L'<b>amministratore</b> (in Linux root, con <code>sudo</code>) può cambiare tutto: usalo solo quando serve.</li>"
+}

@@ -1,0 +1,310 @@
+{
+  "id": "m7",
+  "goals": "\n  <li>Che un vettore <b>non</b> è un puntatore, anche se il suo nome in un calcolo diventa un indirizzo.</li>\n  <li>Cosa si può cambiare: i char di un vettore sì, il vettore intero no; un puntatore si può spostare.</li>\n  <li>Cos'è un <b>letterale stringa</b>, e perché si usa <code>const char *</code>.</li>",
+  "intro": "<p>Ci sono due modi di avere una stringa: un <b>vettore</b> di char con la sua copia del testo, o un <b>puntatore</b> che indica un testo che c'è già. Un vettore <b>è come una lavagna appesa al muro</b>: puoi riscrivere le lettere, ma non puoi spostare la lavagna. Un puntatore è il dito che indica: lo puoi spostare quando vuoi. Segui il programma con «Avanti».</p>",
+  "game": {
+    "star": "p7-mod",
+    "title": "La lavagna e il dito",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica su un altro programma."
+  },
+  "trace": {
+    "code": [
+      "char gioco[] = \"dama\";",
+      "gioco[0] = 'l';",
+      "printf(\"%s\\n\", gioco);",
+      "const char *msg = \"sole\";",
+      "printf(\"%s\\n\", msg);",
+      "msg = \"luna\";",
+      "printf(\"%s\\n\", msg);"
+    ],
+    "runs": [
+      {
+        "label": "Avvia",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "<code>char gioco[] = \"dama\";</code> crea un <b>vettore</b> di 5 char (4 lettere e <code>\\0</code>) e ci <b>copia</b> «dama». Il vettore è tuo: i suoi char si possono cambiare. Più in là, in una zona a parte, ci sono i <b>letterali</b>: le stringhe scritte tra virgolette nel programma, come <code>\"sole\"</code> e <code>\"luna\"</code>. Il bordo a puntini vuol dire: <b>sola lettura</b>, non vanno cambiati.",
+            "hi": [
+              "gioco[0]",
+              "gioco[1]",
+              "gioco[2]",
+              "gioco[3]",
+              "gioco[4]"
+            ],
+            "v": {
+              "«sole»": "'s'",
+              "sole1": "'o'",
+              "sole2": "'l'",
+              "sole3": "'e'",
+              "sole4": "'\\0'",
+              "«luna»": "'l'",
+              "luna1": "'u'",
+              "luna2": "'n'",
+              "luna3": "'a'",
+              "luna4": "'\\0'",
+              "gioco[0]": "'d'",
+              "gioco[1]": "'a'",
+              "gioco[2]": "'m'",
+              "gioco[3]": "'a'",
+              "gioco[4]": "'\\0'"
+            },
+            "out": "",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria: il vettore gioco, il puntatore msg e i letterali\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'d'</div><span class=\"mn\">gioco[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'m'</div><span class=\"mn\">gioco[2]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'\\0'</div><span class=\"mn\">gioco[4]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">msg</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">'s'</div><span class=\"mn\">«sole»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4001</span><div class=\"mv\">'o'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4002</span><div class=\"mv\">'l'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4003</span><div class=\"mv\">'e'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4005</span><div class=\"mv\">'l'</div><span class=\"mn\">«luna»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4006</span><div class=\"mv\">'u'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4007</span><div class=\"mv\">'n'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4008</span><div class=\"mv\">'a'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4009</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 1,
+            "t": "<code>gioco[0] = 'l';</code> cambia un char del vettore: si può.",
+            "hi": "gioco[0]",
+            "v": {
+              "«sole»": "'s'",
+              "sole1": "'o'",
+              "sole2": "'l'",
+              "sole3": "'e'",
+              "sole4": "'\\0'",
+              "«luna»": "'l'",
+              "luna1": "'u'",
+              "luna2": "'n'",
+              "luna3": "'a'",
+              "luna4": "'\\0'",
+              "gioco[0]": "'l'",
+              "gioco[1]": "'a'",
+              "gioco[2]": "'m'",
+              "gioco[3]": "'a'",
+              "gioco[4]": "'\\0'"
+            },
+            "out": "",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria: il vettore gioco, il puntatore msg e i letterali\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'l'</div><span class=\"mn\">gioco[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'m'</div><span class=\"mn\">gioco[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'\\0'</div><span class=\"mn\">gioco[4]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">msg</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">'s'</div><span class=\"mn\">«sole»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4001</span><div class=\"mv\">'o'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4002</span><div class=\"mv\">'l'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4003</span><div class=\"mv\">'e'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4005</span><div class=\"mv\">'l'</div><span class=\"mn\">«luna»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4006</span><div class=\"mv\">'u'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4007</span><div class=\"mv\">'n'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4008</span><div class=\"mv\">'a'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4009</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "Stampa «lama».",
+            "v": {
+              "«sole»": "'s'",
+              "sole1": "'o'",
+              "sole2": "'l'",
+              "sole3": "'e'",
+              "sole4": "'\\0'",
+              "«luna»": "'l'",
+              "luna1": "'u'",
+              "luna2": "'n'",
+              "luna3": "'a'",
+              "luna4": "'\\0'",
+              "gioco[0]": "'l'",
+              "gioco[1]": "'a'",
+              "gioco[2]": "'m'",
+              "gioco[3]": "'a'",
+              "gioco[4]": "'\\0'"
+            },
+            "out": "lama\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria: il vettore gioco, il puntatore msg e i letterali\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'l'</div><span class=\"mn\">gioco[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'m'</div><span class=\"mn\">gioco[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'\\0'</div><span class=\"mn\">gioco[4]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">msg</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">'s'</div><span class=\"mn\">«sole»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4001</span><div class=\"mv\">'o'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4002</span><div class=\"mv\">'l'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4003</span><div class=\"mv\">'e'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4005</span><div class=\"mv\">'l'</div><span class=\"mn\">«luna»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4006</span><div class=\"mv\">'u'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4007</span><div class=\"mv\">'n'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4008</span><div class=\"mv\">'a'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4009</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>const char *msg = \"sole\";</code> crea un <b>puntatore</b> e lo fa puntare al primo char del letterale. Non copia niente: dentro msg c'è solo un indirizzo. <code>const</code> vuol dire: attraverso msg i char si leggono, ma non si cambiano.",
+            "hi": "msg",
+            "v": {
+              "«sole»": "'s'",
+              "sole1": "'o'",
+              "sole2": "'l'",
+              "sole3": "'e'",
+              "sole4": "'\\0'",
+              "«luna»": "'l'",
+              "luna1": "'u'",
+              "luna2": "'n'",
+              "luna3": "'a'",
+              "luna4": "'\\0'",
+              "gioco[0]": "'l'",
+              "gioco[1]": "'a'",
+              "gioco[2]": "'m'",
+              "gioco[3]": "'a'",
+              "gioco[4]": "'\\0'",
+              "msg": "0x4000"
+            },
+            "out": "lama\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria: il vettore gioco, il puntatore msg e i letterali\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'l'</div><span class=\"mn\">gioco[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'m'</div><span class=\"mn\">gioco[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'\\0'</div><span class=\"mn\">gioco[4]</span><span class=\"mto\"></span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x4000</div><span class=\"mn\">msg</span><span class=\"mto\"></span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">'s'</div><span class=\"mn\">«sole»</span><span class=\"mto\">↑ msg</span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4001</span><div class=\"mv\">'o'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4002</span><div class=\"mv\">'l'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4003</span><div class=\"mv\">'e'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4005</span><div class=\"mv\">'l'</div><span class=\"mn\">«luna»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4006</span><div class=\"mv\">'u'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4007</span><div class=\"mv\">'n'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4008</span><div class=\"mv\">'a'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4009</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "Stampa «sole»: %s parte dall'indirizzo in msg.",
+            "v": {
+              "«sole»": "'s'",
+              "sole1": "'o'",
+              "sole2": "'l'",
+              "sole3": "'e'",
+              "sole4": "'\\0'",
+              "«luna»": "'l'",
+              "luna1": "'u'",
+              "luna2": "'n'",
+              "luna3": "'a'",
+              "luna4": "'\\0'",
+              "gioco[0]": "'l'",
+              "gioco[1]": "'a'",
+              "gioco[2]": "'m'",
+              "gioco[3]": "'a'",
+              "gioco[4]": "'\\0'",
+              "msg": "0x4000"
+            },
+            "out": "lama\nsole\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria: il vettore gioco, il puntatore msg e i letterali\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'l'</div><span class=\"mn\">gioco[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'m'</div><span class=\"mn\">gioco[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'\\0'</div><span class=\"mn\">gioco[4]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x4000</div><span class=\"mn\">msg</span><span class=\"mto\"></span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">'s'</div><span class=\"mn\">«sole»</span><span class=\"mto\">↑ msg</span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4001</span><div class=\"mv\">'o'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4002</span><div class=\"mv\">'l'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4003</span><div class=\"mv\">'e'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4005</span><div class=\"mv\">'l'</div><span class=\"mn\">«luna»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4006</span><div class=\"mv\">'u'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4007</span><div class=\"mv\">'n'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4008</span><div class=\"mv\">'a'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4009</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "<code>msg = \"luna\";</code> il puntatore si può <b>spostare</b>: ora punta al letterale «luna». I char di «sole» non sono cambiati.",
+            "hi": "msg",
+            "v": {
+              "«sole»": "'s'",
+              "sole1": "'o'",
+              "sole2": "'l'",
+              "sole3": "'e'",
+              "sole4": "'\\0'",
+              "«luna»": "'l'",
+              "luna1": "'u'",
+              "luna2": "'n'",
+              "luna3": "'a'",
+              "luna4": "'\\0'",
+              "gioco[0]": "'l'",
+              "gioco[1]": "'a'",
+              "gioco[2]": "'m'",
+              "gioco[3]": "'a'",
+              "gioco[4]": "'\\0'",
+              "msg": "0x4005"
+            },
+            "out": "lama\nsole\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria: il vettore gioco, il puntatore msg e i letterali\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'l'</div><span class=\"mn\">gioco[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'m'</div><span class=\"mn\">gioco[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'\\0'</div><span class=\"mn\">gioco[4]</span><span class=\"mto\"></span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x4005</div><span class=\"mn\">msg</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">'s'</div><span class=\"mn\">«sole»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4001</span><div class=\"mv\">'o'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4002</span><div class=\"mv\">'l'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4003</span><div class=\"mv\">'e'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x4005</span><div class=\"mv\">'l'</div><span class=\"mn\">«luna»</span><span class=\"mto\">↑ msg</span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4006</span><div class=\"mv\">'u'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4007</span><div class=\"mv\">'n'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4008</span><div class=\"mv\">'a'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4009</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 6,
+            "t": "Stampa «luna».",
+            "v": {
+              "«sole»": "'s'",
+              "sole1": "'o'",
+              "sole2": "'l'",
+              "sole3": "'e'",
+              "sole4": "'\\0'",
+              "«luna»": "'l'",
+              "luna1": "'u'",
+              "luna2": "'n'",
+              "luna3": "'a'",
+              "luna4": "'\\0'",
+              "gioco[0]": "'l'",
+              "gioco[1]": "'a'",
+              "gioco[2]": "'m'",
+              "gioco[3]": "'a'",
+              "gioco[4]": "'\\0'",
+              "msg": "0x4005"
+            },
+            "out": "lama\nsole\nluna\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria: il vettore gioco, il puntatore msg e i letterali\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'l'</div><span class=\"mn\">gioco[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'m'</div><span class=\"mn\">gioco[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'a'</div><span class=\"mn\">gioco[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'\\0'</div><span class=\"mn\">gioco[4]</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0x4005</div><span class=\"mn\">msg</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4000</span><div class=\"mv\">'s'</div><span class=\"mn\">«sole»</span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4001</span><div class=\"mv\">'o'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4002</span><div class=\"mv\">'l'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4003</span><div class=\"mv\">'e'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4004</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro to\"><span class=\"ma mono\">0x4005</span><div class=\"mv\">'l'</div><span class=\"mn\">«luna»</span><span class=\"mto\">↑ msg</span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4006</span><div class=\"mv\">'u'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4007</span><div class=\"mv\">'n'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4008</span><div class=\"mv\">'a'</div><span class=\"mn\"></span><span class=\"mto\"></span></div><div class=\"mb ro\"><span class=\"ma mono\">0x4009</span><div class=\"mv\">'\\0'</div><span class=\"mn\"></span><span class=\"mto\"></span></div></div>"
+          }
+        ]
+      }
+    ],
+    "wide": true
+  },
+  "check": {
+    "intro": "\n      <div class=\"scroll\"><table class=\"rtable\"><tr><th></th><th>Vettore <code>char gioco[] = \"dama\";</code></th><th>Puntatore <code>const char *msg = \"sole\";</code></th></tr>\n      <tr><td>Cambiare un char</td><td><code>gioco[0] = 'l';</code> sì</td><td><code>msg[0] = 'S';</code> no</td></tr>\n      <tr><td>Cambiare tutto</td><td><code>gioco = \"lago\";</code> no</td><td><code>msg = \"luna\";</code> sì</td></tr></table></div>\n      <p>Per un vettore di int vale lo stesso: gli elementi si cambiano, il vettore intero no. Ora un altro programma: le righe da 6 a 11 sono sei prove diverse, da scrivere <b>una alla volta</b> dopo le prime quattro. Clicca le righe con il bordo e leggi cosa c'è a sinistra e a destra dell'uguale. Poi la verifica.</p>",
+    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">int voti[3] = {6, 7, 8};</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">int *pv = voti;</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">char nome[] = \"Ada\";</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">const char *saluto = \"ciao\";</span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">/* una di queste righe, da sola: */</span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"l1\" tabindex=\"0\">voti = pv;</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"l2\" tabindex=\"0\">pv = voti + 1;</button></span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"l3\" tabindex=\"0\">nome[0] = 'E';</button></span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"l4\" tabindex=\"0\">nome = \"Eva\";</button></span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"l5\" tabindex=\"0\">saluto = \"salve\";</button></span></div><div class=\"ln\"><span class=\"no\">11</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"l6\" tabindex=\"0\">saluto[0] = 'C';</button></span></div></div>",
+    "parts": {
+      "l1": {
+        "name": "riga 6"
+      },
+      "l2": {
+        "name": "riga 7"
+      },
+      "l3": {
+        "name": "riga 8"
+      },
+      "l4": {
+        "name": "riga 9"
+      },
+      "l5": {
+        "name": "riga 10"
+      },
+      "l6": {
+        "name": "riga 11"
+      }
+    },
+    "checks": [
+      {
+        "q": "Un vettore non si può riassegnare. <b>Clicca la riga con voti che il compilatore rifiuta.</b>",
+        "a": [
+          "l1"
+        ],
+        "why": {
+          "l2": "Qui si cambia <code>pv</code>, un puntatore: si può. <code>voti</code> a destra si legge soltanto.",
+          "l3": "Questa riga non parla di voti.",
+          "l4": "Questa riga non parla di voti.",
+          "l5": "Questa riga non parla di voti.",
+          "l6": "Questa riga non parla di voti."
+        },
+        "ex": "Un altro esempio: puoi riscrivere quello che c'è sulla lavagna dell'aula, ma non puoi dire «da oggi la lavagna è quella dell'aula accanto».",
+        "ok": "Giusto: <code>voti = pv;</code> non si compila. gcc dice <i>assignment to expression with array type</i>."
+      },
+      {
+        "q": "<b>Clicca la riga con nome che il compilatore rifiuta.</b>",
+        "a": [
+          "l4"
+        ],
+        "why": {
+          "l3": "Cambiare un char del vettore si può: nome diventa «Eda».",
+          "l1": "Questa riga non parla di nome.",
+          "l2": "Questa riga non parla di nome.",
+          "l5": "Questa riga non parla di nome.",
+          "l6": "Questa riga non parla di nome."
+        },
+        "ex": "Un altro esempio: su un quaderno puoi cancellare una lettera e scriverne un'altra. Non puoi sostituire il quaderno scrivendo il nome di un altro quaderno.",
+        "ok": "Giusto: <code>nome = \"Eva\";</code> non si compila, come <code>voti = pv;</code>. Per copiare un'altra stringa nel vettore c'è <code>strcpy(nome, \"Eva\");</code>."
+      },
+      {
+        "q": "<code>saluto</code> è un <code>const char *</code>. <b>Clicca la riga con saluto che il compilatore rifiuta.</b>",
+        "a": [
+          "l6"
+        ],
+        "why": {
+          "l5": "Spostare il puntatore su un altro letterale si può: <code>const</code> protegge i char, non il puntatore.",
+          "l1": "Questa riga non parla di saluto.",
+          "l2": "Questa riga non parla di saluto.",
+          "l3": "Questa riga non parla di saluto.",
+          "l4": "Questa riga non parla di saluto."
+        },
+        "ex": "Un altro esempio: in un museo puoi indicare un quadro, poi un altro. Ma non puoi ridipingerli.",
+        "ok": "Giusto: <code>saluto[0] = 'C';</code> prova a cambiare un letterale. gcc dice <i>assignment of read-only location</i>."
+      },
+      {
+        "q": "Ultima: <b>clicca la sola riga che cambia un char</b> ed è permessa.",
+        "a": [
+          "l3"
+        ],
+        "why": {
+          "l6": "Questa cambia un char di un letterale: <code>const</code> lo vieta.",
+          "l4": "Questa prova a cambiare tutto il vettore in una volta, non un char: non si può.",
+          "l1": "Questa riga non cambia un char.",
+          "l2": "Questa sposta un puntatore: non cambia nessun char.",
+          "l5": "Questa sposta un puntatore: non cambia nessun char."
+        },
+        "ex": "Un altro esempio: sulla lavagna puoi cancellare la prima lettera di una parola e scriverne un'altra.",
+        "ok": "Giusto: <code>nome[0] = 'E';</code> cambia un char del vettore. Ora nome è «Eda»."
+      }
+    ],
+    "bar": false,
+    "wide": true,
+    "start": "<p style=\"margin:0\">Comincia dalla riga 6.</p>",
+    "what": {
+      "l1": "A sinistra <code>voti</code>, il nome di un vettore. A destra <code>pv</code>, un puntatore.",
+      "l2": "A sinistra <code>pv</code>, un puntatore. A destra <code>voti + 1</code>: l'indirizzo di voti[1].",
+      "l3": "A sinistra <code>nome[0]</code>, un elemento del vettore nome. A destra un char.",
+      "l4": "A sinistra <code>nome</code>, il nome di un vettore. A destra un letterale stringa.",
+      "l5": "A sinistra <code>saluto</code>, un puntatore. A destra un letterale stringa.",
+      "l6": "A sinistra <code>saluto[0]</code>, il primo char dove punta saluto. A destra un char."
+    },
+    "done": "<p><b>Sai cosa si può cambiare.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso: il prossimo è «Funzioni e memoria».</p>"
+  },
+  "prova": {
+    "intro": "<p>In laboratorio ci sono <code>/lab/6_pointers/6_pointers.c</code> e <code>/lab/8_strings/5_strings.c</code>.</p>",
+    "steps": "<li><code>6_pointers.c</code> non si compila apposta: compilalo e leggi cosa dice gcc. A quali righe si riferisce ogni messaggio?</li>\n    <li>Leggi <code>5_strings.c</code> e prevedi cosa stampa (una delle righe è vuota). Poi compila e prova.</li>\n    <li>Togli il commento alla riga <code>ciao = \"miao\";</code> e compila. Cosa dice gcc? Poi rimetti il commento.</li>\n    <li>Sotto la riga <code>ciao_ = \"miao\";</code> aggiungi <code>ciao_[0] = 'm';</code> e compila.</li>",
+    "help": "In <code>6_pointers.c</code>: per <code>a = p;</code> gcc scrive <i>assignment to expression with array type</i>; per <code>a++</code> <i>lvalue required as increment operand</i>. Per <code>p = &amp;a;</code> scrive solo un avviso (warning): <code>&amp;a</code> si può scrivere, ma è l'indirizzo di tutto il vettore, che ha un altro tipo. <code>5_strings.c</code> stampa miao, ciao, una riga vuota, ciao e miao. <code>ciao = \"miao\";</code> dà lo stesso errore di <code>a = p;</code>: ciao è un vettore. <code>ciao_[0] = 'm';</code> dà <i>assignment of read-only location</i>: ciao_ è un <code>const char *</code>."
+  },
+  "cpp": "<p>In C++ un letterale stringa è sempre <code>const</code>: <code>char *s = \"ciao\";</code> senza const non è permesso, e il compilatore te lo segnala. Si scrive <code>const char *s = \"ciao\";</code>, oppure si usa <code>std::string</code>. Vedi il percorso <a href=\"?progetto=cpp-base#home\">Dal C al C++</a>.</p>",
+  "deep": "<h4>Dalla dispensa</h4>\n   <blockquote>«un array non è un puntatore»\n    <cite>2cornot2c, <a href=\"https://github.com/TheBitPoets/2cornot2c#relazione-tra-array-e-puntatori\">Relazione tra array e puntatori</a></cite></blockquote>\n   <blockquote>«tentare di modificare il letterale produce comportamento indefinito»\n    <cite>2cornot2c, <a href=\"https://github.com/TheBitPoets/2cornot2c#dettagli-sullinizializzazione\">Dettagli sull'inizializzazione</a></cite></blockquote>\n   <h4>sizeof di un vettore e di un puntatore</h4>\n   <p>Con <code>int a[3];</code> e <code>int *p = a;</code>, <code>sizeof a</code> vale 12 (tre int) e <code>sizeof p</code> vale 8 (un puntatore). Con sizeof il nome del vettore <b>non</b> diventa un indirizzo: sizeof vede tutto il vettore. Per questo <code>sizeof(v) / sizeof(v[0])</code> della <a href=\"#m4\">Missione 4</a> funziona con un vettore, e non con un puntatore.</p>\n   <h4>char * senza const</h4>\n   <p>In C si può scrivere <code>char *s = \"ciao\";</code> senza const, come in <code>1_strings.c</code>, e il compilatore non dice niente. Ma se poi scrivi <code>s[0] = 'm';</code> provi a cambiare un letterale: è un comportamento indefinito, spesso un <i>Segmentation fault</i>. Con <code>const</code> te lo dice il compilatore, prima di avviare il programma.</p>\n   <h4>Copiare una stringa in un vettore</h4>\n   <p><code>strcpy(gioco, \"lago\");</code> (in <code>string.h</code>) copia i char uno alla volta, <code>\\0</code> compreso. Non controlla lo spazio: gioco deve avere almeno 5 posti.</p>\n   <h4>Per chi conosce le tabelle</h4>\n   <p>Il vettore è la tabella: i suoi valori si cambiano, ma la tabella resta quella. Il puntatore è un segno che indica una riga: si sposta su un'altra riga, o su un'altra tabella.</p>",
+  "remember": "\n   <li>Un vettore <b>non</b> si riassegna: <code>v = …;</code> e <code>v++</code> non si compilano. I suoi elementi sì: <code>v[0] = …;</code>.</li>\n   <li>Un puntatore si sposta: <code>p = …;</code>, <code>p++</code>.</li>\n   <li><code>char s[] = \"ciao\";</code> = una copia tua, che puoi cambiare. <code>const char *s = \"ciao\";</code> = punta a un letterale, che non si cambia.</li>\n   <li>Per copiare una stringa in un vettore: <code>strcpy</code>, se c'è spazio.</li>"
+}

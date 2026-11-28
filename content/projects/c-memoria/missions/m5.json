@@ -1,0 +1,346 @@
+{
+  "id": "m5",
+  "goals": "\n  <li>In quali <b>zone</b> il sistema operativo divide la memoria di un programma: text, data, BSS, heap, stack.</li>\n  <li>Quali variabili partono da 0 da sole, e quali no.</li>\n  <li>Cosa fa <code>static</code> su una variabile dentro una funzione.</li>",
+  "intro": "<p>Hai visto lo stack (<a href=\"#m1\">Missione 1</a>) e l'heap (<a href=\"#m4\">Missione 4</a>). Ci sono altre zone. <b>È come un palazzo a piani</b>: al piano più basso le istruzioni del programma (<b>text</b>); sopra le variabili che durano per tutto il programma (<b>data</b> e <b>BSS</b>); poi la memoria in prestito (<b>heap</b>); in cima le variabili delle funzioni (<b>stack</b>). Segui il programma con «Avanti»: <code>gioca</code> viene chiamata due volte.</p>",
+  "game": {
+    "star": "g5-zone",
+    "title": "Il palazzo",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica: dove sta ogni cosa."
+  },
+  "trace": {
+    "code": [
+      "int record = 100;     /* fuori dalle funzioni, con un valore */",
+      "int giocate;          /* fuori dalle funzioni, senza valore */",
+      "void gioca(void) {",
+      "    static int volte;",
+      "    int punti = 5;",
+      "    volte++;",
+      "    giocate++;",
+      "    printf(\"%d %d %d\\n\", volte, giocate, punti);",
+      "}",
+      "int main(void) {",
+      "    gioca();",
+      "    gioca();",
+      "}"
+    ],
+    "runs": [
+      {
+        "label": "Avvia",
+        "steps": [
+          {
+            "ln": 9,
+            "t": "Prima che main parta, il sistema operativo prepara le <b>zone</b> della memoria. <b>Text</b>: le istruzioni del programma. <b>Data</b>: <code>record</code>, che ha un valore scritto, 100. <b>BSS</b>: le variabili globali e <code>static</code> senza valore, <code>giocate</code> e <code>volte</code>: partono da 0. Lo stack per ora non serve.",
+            "hi": [
+              "record",
+              "giocate",
+              "volte",
+              "gioca, main"
+            ],
+            "v": {
+              "record": 100,
+              "giocate": 0,
+              "volte": 0,
+              "gioca, main": "istruzioni"
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">0</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">0</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 10,
+            "t": "main chiama <code>gioca()</code>.",
+            "v": {
+              "record": 100,
+              "giocate": 0,
+              "volte": 0,
+              "gioca, main": "istruzioni"
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">0</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">0</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>static int volte;</code> non crea niente adesso: volte esiste già, nel BSS, dall'avvio. <code>static</code> vuol dire proprio questo: la variabile si vede solo dentro gioca, ma non sta nello stack.",
+            "v": {
+              "record": 100,
+              "giocate": 0,
+              "volte": 0,
+              "gioca, main": "istruzioni"
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">0</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">0</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "<code>punti</code> è una variabile locale normale: nasce nello stack, con 5.",
+            "hi": "punti",
+            "v": {
+              "record": 100,
+              "giocate": 0,
+              "volte": 0,
+              "gioca, main": "istruzioni",
+              "punti": 5
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">Stack · zona di <code>gioca</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">0</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">0</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "<code>volte++</code>: volte diventa 1.",
+            "hi": "volte",
+            "v": {
+              "record": 100,
+              "giocate": 0,
+              "volte": 1,
+              "gioca, main": "istruzioni",
+              "punti": 5
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">Stack · zona di <code>gioca</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">0</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">1</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 6,
+            "t": "<code>giocate++</code>: giocate diventa 1.",
+            "hi": "giocate",
+            "v": {
+              "record": 100,
+              "giocate": 1,
+              "volte": 1,
+              "gioca, main": "istruzioni",
+              "punti": 5
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">Stack · zona di <code>gioca</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">1</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">1</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 7,
+            "t": "Stampa 1 1 5.",
+            "v": {
+              "record": 100,
+              "giocate": 1,
+              "volte": 1,
+              "gioca, main": "istruzioni",
+              "punti": 5
+            },
+            "out": "1 1 5\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">Stack · zona di <code>gioca</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">1</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">1</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 8,
+            "t": "gioca finisce: la sua zona dello stack sparisce, con punti. volte e giocate restano: alla prossima chiamata ci saranno ancora.",
+            "v": {
+              "record": 100,
+              "giocate": 1,
+              "volte": 1,
+              "gioca, main": "istruzioni"
+            },
+            "out": "1 1 5\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">1</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">1</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 11,
+            "t": "main chiama <code>gioca()</code> per la seconda volta.",
+            "v": {
+              "record": 100,
+              "giocate": 1,
+              "volte": 1,
+              "gioca, main": "istruzioni"
+            },
+            "out": "1 1 5\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">1</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">1</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "Di nuovo <code>static int volte;</code>: non crea niente, e non rimette volte a 0. volte vale ancora 1.",
+            "v": {
+              "record": 100,
+              "giocate": 1,
+              "volte": 1,
+              "gioca, main": "istruzioni"
+            },
+            "out": "1 1 5\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">1</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">1</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "<code>punti</code> è una variabile locale normale: nasce nello stack <b>di nuovo</b>, con 5.",
+            "hi": "punti",
+            "v": {
+              "record": 100,
+              "giocate": 1,
+              "volte": 1,
+              "gioca, main": "istruzioni",
+              "punti": 5
+            },
+            "out": "1 1 5\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">Stack · zona di <code>gioca</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">1</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">1</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "<code>volte++</code>: volte diventa 2.",
+            "hi": "volte",
+            "v": {
+              "record": 100,
+              "giocate": 1,
+              "volte": 2,
+              "gioca, main": "istruzioni",
+              "punti": 5
+            },
+            "out": "1 1 5\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">Stack · zona di <code>gioca</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">1</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">2</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 6,
+            "t": "<code>giocate++</code>: giocate diventa 2.",
+            "hi": "giocate",
+            "v": {
+              "record": 100,
+              "giocate": 2,
+              "volte": 2,
+              "gioca, main": "istruzioni",
+              "punti": 5
+            },
+            "out": "1 1 5\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">Stack · zona di <code>gioca</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">2</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">2</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 7,
+            "t": "Stampa 2 2 5.",
+            "v": {
+              "record": 100,
+              "giocate": 2,
+              "volte": 2,
+              "gioca, main": "istruzioni",
+              "punti": 5
+            },
+            "out": "1 1 5\n2 2 5\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">Stack · zona di <code>gioca</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">5</div><span class=\"mn\">punti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">2</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">2</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 8,
+            "t": "gioca finisce: la sua zona dello stack sparisce, con punti. volte e giocate restano: sono durate per tutto il programma.",
+            "v": {
+              "record": 100,
+              "giocate": 2,
+              "volte": 2,
+              "gioca, main": "istruzioni"
+            },
+            "out": "1 1 5\n2 2 5\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma, divisa in zone\"><p class=\"mzone\">BSS · globali e static senza valore (partono da 0)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4020</span><div class=\"mv\">2</div><span class=\"mn\">giocate</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x4024</span><div class=\"mv\">2</div><span class=\"mn\">volte</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Data · globali e static con un valore</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x4010</span><div class=\"mv\">100</div><span class=\"mn\">record</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Text · le istruzioni (sola lettura)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">istruzioni</div><span class=\"mn\">gioca, main</span><span class=\"mto\"></span></div></div></div>"
+          }
+        ]
+      }
+    ],
+    "wide": true
+  },
+  "check": {
+    "intro": "<p>Le zone della memoria di un programma, dagli indirizzi alti (in cima) a quelli bassi. Clicca ogni zona e leggi cosa contiene. Poi la verifica, su cose di altri programmi.</p>",
+    "svg": "<div class=\"zcol\" role=\"group\" aria-label=\"Le zone della memoria, dagli indirizzi alti a quelli bassi\">\n  <button class=\"lnbtn part\" data-p=\"stack\" tabindex=\"0\">Stack</button>\n  <div class=\"zgap\">↓ lo stack cresce verso il basso · spazio libero · l'heap cresce verso l'alto ↑</div>\n  <button class=\"lnbtn part\" data-p=\"heap\" tabindex=\"0\">Heap</button>\n  <button class=\"lnbtn part\" data-p=\"bss\" tabindex=\"0\">BSS</button>\n  <button class=\"lnbtn part\" data-p=\"data\" tabindex=\"0\">Data</button>\n  <button class=\"lnbtn part\" data-p=\"text\" tabindex=\"0\">Text</button></div>",
+    "parts": {
+      "stack": {
+        "name": "Stack"
+      },
+      "heap": {
+        "name": "Heap"
+      },
+      "bss": {
+        "name": "BSS"
+      },
+      "data": {
+        "name": "Data"
+      },
+      "text": {
+        "name": "Text"
+      }
+    },
+    "checks": [
+      {
+        "q": "<code>static int conta;</code> scritta <b>dentro</b> una funzione. <b>Clicca la sua zona.</b>",
+        "a": [
+          "bss"
+        ],
+        "why": {
+          "stack": "È dentro una funzione, ma è <code>static</code>: non sta nello stack, dura per tutto il programma.",
+          "data": "Non ha un valore scritto: va nel BSS, che parte da 0.",
+          "heap": "L'heap è solo per la memoria chiesta con malloc.",
+          "text": "Il text ha le istruzioni, non le variabili."
+        },
+        "ex": "Un altro esempio: il registro di classe resta in aula tutto l'anno, anche se lo usa solo un professore.",
+        "ok": "Giusto: static e senza valore, quindi BSS, e parte da 0."
+      },
+      {
+        "q": "<code>int *q = (int *) malloc(100 * sizeof(int));</code> dentro main. <b>Clicca la zona dove stanno i 100 int.</b>",
+        "a": [
+          "heap"
+        ],
+        "why": {
+          "stack": "q, il puntatore, è una variabile locale: lui sta nello stack. Ma i 100 int che malloc ha dato sono altrove.",
+          "bss": "Il BSS è per le variabili globali e static.",
+          "data": "Data è per le variabili globali e static con un valore.",
+          "text": "Il text ha le istruzioni."
+        },
+        "ex": "Un altro esempio: il biglietto con il numero dell'armadietto è nella tua tasca; le cose sono nell'armadietto, in un altro posto.",
+        "ok": "Giusto: la memoria di malloc viene dall'heap. Nello stack c'è solo q, con l'indirizzo."
+      },
+      {
+        "q": "<code>double media = 6.5;</code> scritta <b>fuori</b> da ogni funzione. <b>Clicca la sua zona.</b>",
+        "a": [
+          "data"
+        ],
+        "why": {
+          "bss": "Ha un valore scritto, 6.5: non va nel BSS.",
+          "stack": "È fuori da ogni funzione: è globale, non sta nello stack.",
+          "heap": "Non è chiesta con malloc.",
+          "text": "Il text ha le istruzioni."
+        },
+        "ex": "Un altro esempio: un cartello appeso in corridoio con un orario scritto sopra: c'è dal primo giorno, con quel valore.",
+        "ok": "Giusto: globale e con un valore, quindi Data."
+      },
+      {
+        "q": "Il parametro <code>x</code> di <code>int doppio(int x)</code>. <b>Clicca la sua zona.</b>",
+        "a": [
+          "stack"
+        ],
+        "why": {
+          "bss": "Un parametro non dura per tutto il programma: nasce a ogni chiamata.",
+          "data": "Un parametro non è globale.",
+          "heap": "Nessuno l'ha chiesto con malloc.",
+          "text": "Il text ha le istruzioni di doppio, non i suoi valori."
+        },
+        "ex": "Un altro esempio: il foglio di brutta di un compito: lo prendi quando inizi l'esercizio e lo butti alla fine.",
+        "ok": "Giusto: i parametri sono nella zona della funzione, nello stack (<a href=\"#m1\">Missione 1</a>)."
+      },
+      {
+        "q": "Ultima: le <b>istruzioni</b> compilate della funzione <code>doppio</code>. <b>Clicca la loro zona.</b>",
+        "a": [
+          "text"
+        ],
+        "why": {
+          "stack": "Nello stack ci sono i valori della chiamata (x), non le istruzioni.",
+          "heap": "L'heap è per la memoria chiesta con malloc.",
+          "bss": "Il BSS è per le variabili.",
+          "data": "Data è per le variabili."
+        },
+        "ex": "Un altro esempio: il ricettario sta sullo scaffale e non cambia; le pentole sul fuoco sono un'altra cosa.",
+        "ok": "Giusto: le istruzioni stanno nel text, in sola lettura."
+      }
+    ],
+    "bar": false,
+    "wide": false,
+    "start": "<p style=\"margin:0\">Comincia dallo stack, in cima.</p>",
+    "what": {
+      "stack": "Le variabili locali e i parametri delle funzioni. Ogni chiamata ci aggiunge una zona; quando la funzione finisce, la zona sparisce. Sta agli indirizzi più alti e cresce verso il basso.",
+      "heap": "La memoria chiesta con <code>malloc</code>. Resta finché non chiami <code>free</code>. Cresce verso l'alto, verso lo stack.",
+      "bss": "Le variabili globali e <code>static</code> <b>senza</b> un valore scritto. Il sistema operativo le mette a 0 prima di avviare il programma.",
+      "data": "Le variabili globali e <code>static</code> <b>con</b> un valore scritto nella dichiarazione, come <code>int record = 100;</code>.",
+      "text": "Le istruzioni del programma, già compilate. È in sola lettura, così il programma non può cambiarsi da solo."
+    },
+    "done": "<p><b>Sai dove sta ogni cosa.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso: il prossimo è «Matrici e strutture».</p>"
+  },
+  "prova": {
+    "intro": "<p>In laboratorio, nella cartella <code>/lab/1_variables</code>, c'è <code>1_static_local.c</code>.</p>",
+    "steps": "<li>Leggilo: main chiama <code>call_me</code> cinque volte. Dentro ci sono <code>count</code> (static) e <code>bad_count</code> (normale). Prevedi i due valori all'ultima chiamata.</li>\n    <li>Compila e avvia. Confronta gli indirizzi di count e di bad_count: sono vicini?</li>\n    <li>Togli <code>static</code> e riprova. Cosa cambia?</li>",
+    "help": "Alla quinta chiamata count vale 5 e bad_count vale 1: count dura per tutto il programma, bad_count nasce a ogni chiamata con 0 e diventa 1. Gli indirizzi sono lontani: count sta nel BSS, vicino al codice (un numero che spesso comincia con <code>0x55</code> o <code>0x56</code>), bad_count nello stack (spesso <code>0x7ff…</code>). Senza static, count è una variabile locale senza valore iniziale: ha un valore sporco. Può stampare numeri a caso, o anche sembrare giusta per caso, perché a ogni chiamata la funzione riusa le stesse celle dello stack. Non ci si può contare."
+  },
+  "deep": "<h4>Dalla dispensa</h4>\n   <blockquote>«quando il puntatore allo stack incontra il puntatore all'heap, lo spazio di memoria libera per il programma è esaurito.»\n    <cite>2cornot2c, <a href=\"https://github.com/TheBitPoets/2cornot2c#sezioni-di-memoria-di-un-programma-c\">Sezioni di memoria di un programma C</a></cite></blockquote>\n   <h4>Chi parte da 0</h4>\n   <p>Le variabili globali e <code>static</code> senza valore partono da 0: le azzera il sistema operativo (sono nel BSS). Le variabili locali normali <b>no</b>: hanno un valore sporco (<a href=\"?progetto=c-puntatori#m3\">Puntatori, Missione 3</a>). La dispensa lo spiega in <a href=\"https://github.com/TheBitPoets/2cornot2c#linizializzazione-delle-variabili\">L'inizializzazione delle variabili</a>.</p>\n   <h4>static e globale: cosa cambia</h4>\n   <p>Nel programma da seguire, <code>volte</code> e <code>giocate</code> durano tutte e due per tutto il programma. La differenza è chi le vede: giocate è globale, la vede ogni funzione del file; volte è static dentro gioca, la vede solo gioca. Le variabili globali e i file diversi sono nel percorso «Programmi in più file».</p>\n   <h4>E i letterali stringa?</h4>\n   <p>I letterali come <code>\"ciao\"</code> (<a href=\"?progetto=c-puntatori#m7\">Puntatori, Missione 7</a>) stanno in una parte in sola lettura, vicino al text. Per questo non vanno cambiati.</p>\n   <h4>Per chi conosce i grafici di memoria</h4>\n   <p>Se metti gli indirizzi su un asse verticale, dal basso all'alto: text, data, BSS, poi l'heap che sale e lo stack che scende dall'alto. Lo spazio libero è in mezzo, e si consuma dai due lati.</p>",
+  "remember": "\n   <li><b>Text</b>: le istruzioni. <b>Data</b>: globali e static con un valore. <b>BSS</b>: globali e static senza valore, a 0.</li>\n   <li><b>Heap</b>: la memoria di malloc, finché non chiami free. <b>Stack</b>: parametri e variabili locali, finché la funzione non finisce.</li>\n   <li><code>static int n;</code> dentro una funzione: parte da 0, si vede solo lì, e tiene il valore da una chiamata all'altra.</li>"
+}

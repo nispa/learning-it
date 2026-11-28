@@ -1,14 +1,55 @@
 /* Tutti i contenuti di content/ passano la validazione, e la validazione trova davvero gli errori. */
 import { expect, test } from 'vitest';
 import catalog from '../../content/catalog.json';
+import { missions, missionData } from './all-missions';
 import { order, projects } from './content';
 import { validate } from './validate';
 
 const files = Object.fromEntries(Object.values(projects).map(p => [`${p.id}/project.json`, p]));
 
+const mfiles = missionData;
+
 test('i contenuti di content/ sono validi', () => {
-  expect(validate(catalog, files)).toEqual([]);
+  expect(validate(catalog, files, mfiles)).toEqual([]);
 });
+
+test('ci sono le 51 missioni di dati della v1.0, ognuna con la sua stella', () => {
+  const keys = Object.keys(missions);
+  expect(keys.length).toBe(51);
+  for (const k of keys) {
+    const [pid, mid] = k.split('/'), meta = projects[pid].missions.find(m => m.id === mid)!;
+    expect(meta.stars, k).toContain(missions[k].game.star);
+  }
+  expect(Object.values(missions).filter(m => m.gdb).length).toBe(2);
+});
+
+test('una missione ha trace oppure gdb, uno solo', () => {
+  const m = structuredClone(missions['c-moduli/m1']);
+  delete m.trace;
+  expect(validate(catalog, files, { ...mfiles, 'c-moduli/m1': m })[0]).toMatch(/c-moduli\/m1\.json.*uno solo/);
+});
+
+test('la validazione delle missioni trova gli errori', () => {
+  const bad = (key: string, edit: (m: any) => void) => {
+    const m = structuredClone(missions[key]); edit(m);
+    return validate(catalog, files, { ...mfiles, [key]: m });
+  };
+  const k = 'c-moduli/m1';
+  const ids = Object.keys(missions[k].check.parts), c0 = missions[k].check.checks[0];
+  const wrong = ids.find(i => !c0.a.includes(i))!;
+  expect(bad(k, m => { delete m.check.checks[0].why[wrong]; })).toEqual([expect.stringMatching(new RegExp(`${k}\.json, verifica 1: manca la spiegazione per «${wrong}»`))]);
+  expect(bad(k, m => { m.check.checks[0].a.push('nonePezzo'); })).toEqual([expect.stringMatching(/«nonePezzo» non è un pezzo/)]);
+  expect(bad(k, m => { m.check.checks[0].ex = ''; m.check.checks[0].ok = ''; })).toEqual([expect.stringMatching(/esempio diverso/), expect.stringMatching(/frase della risposta giusta/)]);
+  expect(bad(k, m => { m.trace.runs[0].steps[0].ln = 999; })).toEqual([expect.stringMatching(/ln 999 è fuori dal codice/)]);
+  expect(bad(k, m => { m.trace.runs[0].steps[0].ln = -1; })).toEqual([]);
+  expect(bad(k, m => { m.remember += '<a href="#m42">x</a><a href="?progetto=nessuno">y</a>'; }))
+    .toEqual([expect.stringMatching(/progetto «nessuno»/), expect.stringMatching(/link a «#m42»/)]);
+  expect(bad(k, m => { m.game.star = 'stella-inventata'; })).toEqual([expect.stringMatching(/stella «stella-inventata»/)]);
+  expect(bad(k, m => { m.id = 'm9'; })).toEqual([expect.stringMatching(/l'id «m9»/)]);
+  expect(bad(k, m => { const id = Object.keys(m.check.parts)[0]; delete m.check.what?.[id]; delete m.check.show?.[id]; })).toEqual([expect.stringMatching(/né what né show/)]);
+  expect(validate(catalog, files, { 'nessuno/m1': missions[k] })).toEqual([expect.stringMatching(/progetto «nessuno» non esiste/)]);
+});
+
 
 test('ci sono tutti i progetti e tutte le missioni della v1.0', () => {
   expect(order.length).toBe(13);

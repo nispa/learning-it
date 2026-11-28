@@ -1,0 +1,265 @@
+{
+  "id": "m3",
+  "goals": "\n  <li>Come si chiede una matrice con <code>malloc</code>: prima il vettore di puntatori, poi una riga per ognuno.</li>\n  <li>Cos'è un <b>puntatore a puntatore</b>, <code>char **</code>.</li>\n  <li>Come si restituisce: prima le righe, poi il vettore di puntatori. Un <code>free</code> per ogni <code>malloc</code>.</li>",
+  "intro": "<p>Nella <a href=\"?progetto=c-memoria#m4\">Missione 4 di Funzioni e memoria</a> hai chiesto un vettore con <code>malloc</code>. Una matrice si chiede in due passi. <b>È come prendere in prestito uno scaffale e poi una scatola per ogni ripiano</b>: lo scaffale è il vettore dei puntatori, le scatole sono le righe. Per restituire si fa al contrario. Segui il programma con «Avanti».</p>",
+  "game": {
+    "star": "h3-dyn",
+    "title": "Lo scaffale e le scatole",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica su un altro programma."
+  },
+  "trace": {
+    "code": [
+      "char **lista = (char **) malloc(2 * sizeof(char *));",
+      "for (int k = 0; k &lt; 2; k++)",
+      "    lista[k] = (char *) malloc(4 * sizeof(char));",
+      "strcpy(lista[0], \"uno\");",
+      "strcpy(lista[1], \"due\");",
+      "printf(\"%s %s\\n\", lista[0], lista[1]);",
+      "for (int k = 0; k &lt; 2; k++)",
+      "    free(lista[k]);",
+      "free(lista);"
+    ],
+    "runs": [
+      {
+        "label": "Avvia",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Primo <code>malloc</code>: lo spazio per 2 <b>puntatori</b> a char, 2 × 8 = 16 byte. È il vettore delle righe, ancora senza righe. <code>lista</code> è un <code>char **</code>: un puntatore a puntatore, perché punta a dei puntatori.",
+            "hi": [
+              "lista",
+              "lista[0]",
+              "lista[1]"
+            ],
+            "v": {
+              "lista": "0x5000",
+              "lista[0]": "???",
+              "lista[1]": "???"
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · <code>main</code></p><div class=\"mrow\"><div class=\"mb ptr hi\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">lista</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · il vettore di puntatori, uno per riga</p><div class=\"mrow\"><div class=\"mb ptr hi to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">???</div><span class=\"mn\">lista[0]</span><span class=\"mto\">↑ lista</span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">???</div><span class=\"mn\">lista[1]</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "k = 0: un altro <code>malloc</code>, 4 char per la riga 0. Il suo indirizzo va in <code>lista[0]</code>.",
+            "hi": [
+              "lista[0]",
+              "riga 0"
+            ],
+            "v": {
+              "lista": "0x5000",
+              "lista[0]": "0x5020",
+              "lista[1]": "???",
+              "riga 0": "? ? ? ?"
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · <code>main</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">lista</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · il vettore di puntatori, uno per riga</p><div class=\"mrow\"><div class=\"mb ptr hi to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">0x5020</div><span class=\"mn\">lista[0]</span><span class=\"mto\">↑ lista</span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">???</div><span class=\"mn\">lista[1]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · le righe</p><div class=\"mrow\"><div class=\"mb hi to\"><span class=\"ma mono\">0x5020</span><div class=\"mv\">? ? ? ?</div><span class=\"mn\">riga 0</span><span class=\"mto\">↑ lista[0]</span></div></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "k = 1: un altro <code>malloc</code>, 4 char per la riga 1. Il suo indirizzo va in <code>lista[1]</code>.",
+            "hi": [
+              "lista[1]",
+              "riga 1"
+            ],
+            "v": {
+              "lista": "0x5000",
+              "lista[0]": "0x5020",
+              "lista[1]": "0x5030",
+              "riga 0": "? ? ? ?",
+              "riga 1": "? ? ? ?"
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · <code>main</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">lista</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · il vettore di puntatori, uno per riga</p><div class=\"mrow\"><div class=\"mb ptr to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">0x5020</div><span class=\"mn\">lista[0]</span><span class=\"mto\">↑ lista</span></div><div class=\"mb ptr hi\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">0x5030</div><span class=\"mn\">lista[1]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · le righe</p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x5020</span><div class=\"mv\">? ? ? ?</div><span class=\"mn\">riga 0</span><span class=\"mto\">↑ lista[0]</span></div><div class=\"mb hi to\"><span class=\"ma mono\">0x5030</span><div class=\"mv\">? ? ? ?</div><span class=\"mn\">riga 1</span><span class=\"mto\">↑ lista[1]</span></div></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>strcpy</code> copia «uno» nella riga 0. Si usa strcpy, non <code>lista[0] = \"uno\";</code>: quella riga sposterebbe il puntatore sul letterale, e la riga chiesta con malloc andrebbe persa.",
+            "hi": "riga 0",
+            "v": {
+              "lista": "0x5000",
+              "lista[0]": "0x5020",
+              "lista[1]": "0x5030",
+              "riga 0": "u n o \\0",
+              "riga 1": "? ? ? ?"
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · <code>main</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">lista</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · il vettore di puntatori, uno per riga</p><div class=\"mrow\"><div class=\"mb ptr to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">0x5020</div><span class=\"mn\">lista[0]</span><span class=\"mto\">↑ lista</span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">0x5030</div><span class=\"mn\">lista[1]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · le righe</p><div class=\"mrow\"><div class=\"mb hi to\"><span class=\"ma mono\">0x5020</span><div class=\"mv\">u n o \\0</div><span class=\"mn\">riga 0</span><span class=\"mto\">↑ lista[0]</span></div><div class=\"mb to\"><span class=\"ma mono\">0x5030</span><div class=\"mv\">? ? ? ?</div><span class=\"mn\">riga 1</span><span class=\"mto\">↑ lista[1]</span></div></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "E «due» nella riga 1.",
+            "hi": "riga 1",
+            "v": {
+              "lista": "0x5000",
+              "lista[0]": "0x5020",
+              "lista[1]": "0x5030",
+              "riga 0": "u n o \\0",
+              "riga 1": "d u e \\0"
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · <code>main</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">lista</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · il vettore di puntatori, uno per riga</p><div class=\"mrow\"><div class=\"mb ptr to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">0x5020</div><span class=\"mn\">lista[0]</span><span class=\"mto\">↑ lista</span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">0x5030</div><span class=\"mn\">lista[1]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · le righe</p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x5020</span><div class=\"mv\">u n o \\0</div><span class=\"mn\">riga 0</span><span class=\"mto\">↑ lista[0]</span></div><div class=\"mb hi to\"><span class=\"ma mono\">0x5030</span><div class=\"mv\">d u e \\0</div><span class=\"mn\">riga 1</span><span class=\"mto\">↑ lista[1]</span></div></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "Si usa come una lista normale: stampa «uno due». E <code>lista[1][0]</code> sarebbe la d.",
+            "v": {
+              "lista": "0x5000",
+              "lista[0]": "0x5020",
+              "lista[1]": "0x5030",
+              "riga 0": "u n o \\0",
+              "riga 1": "d u e \\0"
+            },
+            "out": "uno due\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · <code>main</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">lista</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · il vettore di puntatori, uno per riga</p><div class=\"mrow\"><div class=\"mb ptr to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">0x5020</div><span class=\"mn\">lista[0]</span><span class=\"mto\">↑ lista</span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">0x5030</div><span class=\"mn\">lista[1]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · le righe</p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x5020</span><div class=\"mv\">u n o \\0</div><span class=\"mn\">riga 0</span><span class=\"mto\">↑ lista[0]</span></div><div class=\"mb to\"><span class=\"ma mono\">0x5030</span><div class=\"mv\">d u e \\0</div><span class=\"mn\">riga 1</span><span class=\"mto\">↑ lista[1]</span></div></div></div>"
+          },
+          {
+            "ln": 7,
+            "t": "<code>free(lista[0])</code> restituisce la riga 0. Per farlo legge <code>lista[0]</code>: per questo il vettore di puntatori deve esserci ancora.",
+            "v": {
+              "lista": "0x5000",
+              "lista[0]": "0x5020",
+              "lista[1]": "0x5030",
+              "riga 1": "d u e \\0"
+            },
+            "out": "uno due\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · <code>main</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">lista</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · il vettore di puntatori, uno per riga</p><div class=\"mrow\"><div class=\"mb ptr to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">0x5020</div><span class=\"mn\">lista[0]</span><span class=\"mto\">↑ lista</span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">0x5030</div><span class=\"mn\">lista[1]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · le righe</p><div class=\"mrow\"><div class=\"mb to\"><span class=\"ma mono\">0x5030</span><div class=\"mv\">d u e \\0</div><span class=\"mn\">riga 1</span><span class=\"mto\">↑ lista[1]</span></div></div></div>"
+          },
+          {
+            "ln": 7,
+            "t": "<code>free(lista[1])</code> restituisce la riga 1. Per farlo legge <code>lista[1]</code>: per questo il vettore di puntatori deve esserci ancora.",
+            "v": {
+              "lista": "0x5000",
+              "lista[0]": "0x5020",
+              "lista[1]": "0x5030"
+            },
+            "out": "uno due\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · <code>main</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">lista</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Heap · il vettore di puntatori, uno per riga</p><div class=\"mrow\"><div class=\"mb ptr to\"><span class=\"ma mono\">0x5000</span><div class=\"mv\">0x5020</div><span class=\"mn\">lista[0]</span><span class=\"mto\">↑ lista</span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x5008</span><div class=\"mv\">0x5030</div><span class=\"mn\">lista[1]</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 8,
+            "t": "<code>free(lista)</code>: per ultimo, il vettore dei puntatori. Ora tutta la memoria chiesta è restituita. lista contiene ancora <code>0x5000</code>, ma non va più usato.",
+            "v": {
+              "lista": "0x5000"
+            },
+            "out": "uno due\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: stack e heap\"><p class=\"mzone\">Stack · <code>main</code></p><div class=\"mrow\"><div class=\"mb ptr\"><span class=\"ma mono\">0x7F00</span><div class=\"mv\">0x5000</div><span class=\"mn\">lista</span><span class=\"mto\"></span></div></div></div>"
+          }
+        ]
+      }
+    ],
+    "wide": true
+  },
+  "check": {
+    "intro": "<p>Un altro programma: una matrice di int, 3 righe da 5, chiesta con malloc. Ha un errore. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
+    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">int righe = 3;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"d1\" tabindex=\"0\">int **m = (int **) malloc(righe * sizeof(int *));</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"d2\" tabindex=\"0\">for (int i = 0; i &lt; righe; i++)</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"d3\" tabindex=\"0\">m[i] = (int *) malloc(5 * sizeof(int));</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"d4\" tabindex=\"0\">m[2][4] = 7;</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"d5\" tabindex=\"0\">free(m);</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"d6\" tabindex=\"0\">for (int i = 0; i &lt; righe; i++)</button></span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"d7\" tabindex=\"0\">free(m[i]);</button></span></div></div>",
+    "parts": {
+      "d1": {
+        "name": "riga 2"
+      },
+      "d2": {
+        "name": "riga 3"
+      },
+      "d3": {
+        "name": "riga 4"
+      },
+      "d4": {
+        "name": "riga 5"
+      },
+      "d5": {
+        "name": "riga 6"
+      },
+      "d6": {
+        "name": "riga 7"
+      },
+      "d7": {
+        "name": "riga 8"
+      }
+    },
+    "checks": [
+      {
+        "q": "<b>Clicca la riga che chiede la memoria per le righe della matrice</b>, quella dove vanno i numeri.",
+        "a": [
+          "d3"
+        ],
+        "why": {
+          "d1": "Questa chiede lo spazio per i 3 <b>puntatori</b>, uno per riga: non le righe con i numeri.",
+          "d2": "Questa ripete, ma non chiede niente da sola.",
+          "d4": "Questa usa la memoria.",
+          "d5": "Questa restituisce.",
+          "d6": "Questa ripete, per restituire.",
+          "d7": "Questa restituisce."
+        },
+        "ex": "Un altro esempio: prima compri lo scaffale, poi una scatola per ogni ripiano. Le cose vanno nelle scatole.",
+        "ok": "Giusto: <code>malloc(5 * sizeof(int))</code>, una volta per riga: 3 righe da 5 int."
+      },
+      {
+        "q": "<code>m[2][4] = 7;</code> scrive nell'ultimo elemento della terza riga. <b>Clicca la riga che l'ha preparato.</b>",
+        "a": [
+          "d3"
+        ],
+        "why": {
+          "d1": "Questa prepara il puntatore <code>m[2]</code>, non i 5 int della riga.",
+          "d2": "Il ciclo ripete la riga sotto: è lei che chiede la memoria.",
+          "d4": "Questa la usa.",
+          "d5": "Questa restituisce.",
+          "d6": "Questa ripete, per restituire.",
+          "d7": "Questa restituisce."
+        },
+        "ex": "Un altro esempio: per mettere un libro nella terza scatola, la terza scatola deve essere stata comprata.",
+        "ok": "Giusto: al giro i = 2 la riga 4 ha chiesto i 5 int della terza riga; <code>m[2][4]</code> è l'ultimo, l'indice 4."
+      },
+      {
+        "q": "Due righe sono nell'ordine sbagliato. <b>Clicca la riga che va spostata in fondo.</b>",
+        "a": [
+          "d5"
+        ],
+        "why": {
+          "d7": "<code>free(m[i])</code> deve venire prima: per sapere quale riga restituire legge <code>m[i]</code>, che è dentro il vettore dei puntatori.",
+          "d6": "Il ciclo può restare: è la riga 6 che va spostata.",
+          "d1": "Questa chiede, all'inizio: è al suo posto.",
+          "d2": "Questo ciclo chiede le righe: è al suo posto.",
+          "d3": "Questa chiede le righe: è al suo posto.",
+          "d4": "Questa usa la matrice prima di restituirla: è al suo posto."
+        },
+        "ex": "Un altro esempio: se restituisci prima lo scaffale, non sai più dove erano le scatole da restituire.",
+        "ok": "Giusto: <code>free(m)</code> va per ultimo. Dopo, leggere <code>m[i]</code> vuol dire usare memoria già restituita."
+      },
+      {
+        "q": "Ultima: senza una di queste righe, le 3 righe di numeri resterebbero occupate fino alla fine (un <i>memory leak</i>). <b>Clicca quella riga.</b>",
+        "a": [
+          "d7"
+        ],
+        "why": {
+          "d5": "<code>free(m)</code> restituisce solo i 3 puntatori. Le righe sono state chieste con altri malloc, e vanno restituite una per una.",
+          "d6": "Il ciclo da solo non restituisce niente: è la riga dentro che lo fa.",
+          "d1": "Questa chiede, non restituisce.",
+          "d2": "Questo ciclo chiede.",
+          "d3": "Questa chiede.",
+          "d4": "Questa scrive."
+        },
+        "ex": "Un altro esempio: restituisci lo scaffale ma tieni le scatole: le scatole restano tue, ingombrano, e nessuno le usa.",
+        "ok": "Giusto: un <code>free</code> per ogni <code>malloc</code>. Qui sono 4 malloc: 1 per i puntatori e 3 per le righe."
+      }
+    ],
+    "what": {
+      "d1": "Chiede lo spazio per 3 puntatori a int.",
+      "d2": "Un ciclo con i da 0 a 2.",
+      "d3": "Dentro il ciclo: chiede lo spazio per 5 int, e mette l'indirizzo in <code>m[i]</code>.",
+      "d4": "Scrive 7 in <code>m[2][4]</code>.",
+      "d5": "Chiama <code>free(m)</code>.",
+      "d6": "Un altro ciclo con i da 0 a 2.",
+      "d7": "Dentro il ciclo: chiama <code>free(m[i])</code>."
+    },
+    "start": "<p style=\"margin:0\">Comincia dalla riga 2.</p>",
+    "done": "<p><b>Sai chiedere e restituire una matrice.</b> Sotto trovi la prova sulla macchina vera.</p>"
+  },
+  "prova": {
+    "intro": "<p>In laboratorio, in <code>/lab/6_pointers</code>, ci sono <code>11_pointers.c</code> e <code>12_pointers.c</code>.</p>",
+    "steps": "<li>Leggi <code>11_pointers.c</code>: i mesi in tre modi, l'ultimo con malloc. Conta i malloc e i free: sono lo stesso numero?</li>\n    <li>Compilalo e avvialo con 7.</li>\n    <li>Nel programma c'è un blocco tra commenti con <code>matrice_dinamica[0] = \"Gennaio\";</code> e così via. Leggi il commento sopra: perché quelle righe, insieme ai free alla fine, sono un errore?</li>\n    <li><code>12_pointers.c</code> fa lo stesso con i pianeti, ma con delle funzioni. Trova la funzione che chiede la memoria e quella che la restituisce.</li>",
+    "help": "In <code>11_pointers.c</code> ci sono 13 malloc (1 per i 12 puntatori, 12 per le righe) e 13 free. Con 7 stampa «7 -&gt; Luglio» tre volte. Con <code>matrice_dinamica[0] = \"Gennaio\";</code> il puntatore va sul letterale: la riga chiesta con malloc è persa (memory leak), e poi <code>free</code> riceve l'indirizzo di un letterale, che non viene da malloc. È un comportamento indefinito: di solito il programma si ferma con un messaggio come <i>free(): invalid pointer</i>. In <code>12_pointers.c</code> sono <code>alloc_planets_mat_dyn</code> e <code>dealloc_planets_mat_dyn</code>."
+  },
+  "cpp": "<p>In C++ una matrice che cresce si scrive di solito <code>std::vector&lt;std::vector&lt;int&gt;&gt;</code>: chiede e restituisce la memoria da sola, righe comprese. Vedi il percorso <a href=\"?progetto=cpp-base#home\">Dal C al C++</a>.</p>",
+  "deep": "<h4>Dalla dispensa</h4>\n   <blockquote>«Usa l'allocazione dinamica solo quando la dimensione del vettore o della matrice non e' nota se non durante l'esecuzione»\n    <cite>2cornot2c, <a href=\"https://github.com/TheBitPoets/2cornot2c#allocazione-dinamica-di-matrici\">Allocazione dinamica di matrici</a>, dal laboratorio 11_pointers.c</cite></blockquote>\n   <h4>Le righe non sono in fila</h4>\n   <p>In una matrice normale (<a href=\"#m1\">Missione 1</a>) le righe sono una dopo l'altra. Qui ogni riga ha il suo malloc: può stare ovunque nell'heap. Per questo la formula <code>i × colonne + j</code> non vale: si usano sempre i due indici.</p>\n   <h4>Righe di lunghezza diversa</h4>\n   <p>Siccome ogni riga ha il suo malloc, ogni riga può avere la sua lunghezza: per i mesi, <code>malloc(strlen(mese) + 1)</code>, il posto giusto per ognuno. È quello che dice il commento di <code>11_pointers.c</code>.</p>\n   <h4>Per chi conosce le matrici sparse</h4>\n   <p>Una matrice triangolare (solo i valori sotto la diagonale) si tiene bene così: la riga i ha i + 1 elementi, e si chiede solo quello che serve.</p>",
+  "remember": "\n   <li><code>m = malloc(righe * sizeof(int *))</code>: i puntatori. Poi per ogni riga <code>m[i] = malloc(colonne * sizeof(int))</code>.</li>\n   <li><code>m</code> è un <b>puntatore a puntatore</b>: <code>int **</code>. Si usa con due indici: <code>m[i][j]</code>.</li>\n   <li>Per restituire, al contrario: prima <code>free(m[i])</code> per ogni riga, poi <code>free(m)</code>.</li>\n   <li>Un <code>free</code> per ogni <code>malloc</code>. Mai <code>free</code> di un indirizzo che non viene da malloc.</li>"
+}

@@ -1,0 +1,925 @@
+{
+  "id": "m3",
+  "goals": "\n  <li>Cos'è un sistema <b>posizionale</b>: la base, le cifre, il <b>peso</b> di ogni posizione.</li>\n  <li>Passare da base 2, 8 e 16 a base 10, sommando cifra × peso.</li>\n  <li>I pesi dopo la virgola.</li>",
+  "intro": "<p>Un <b>numero</b> è una quantità; il modo di scriverlo è un <b>numerale</b>. Dieci si scrive 10, X, oppure 1010 in binario: è sempre lo stesso numero. Noi scriviamo in <b>base 10</b>: dieci cifre, e ogni posizione vale 10 volte quella a destra. Il computer usa la base 2; per leggere meglio i bit si usano anche la base 8 (<b>ottale</b>) e la base 16 (<b>esadecimale</b>).</p>\n  <p><b>Le posizioni sono come i cassetti di un mobile</b>: ogni cassetto vale «base» volte quello alla sua destra. La base si scrive piccola in basso: 101<sub>2</sub>. Segui il procedimento con «Avanti», nei quattro avvii.</p>",
+  "game": {
+    "star": "n3-pos",
+    "title": "I cassetti del mobile",
+    "howto": "Premi «Avanti» fino alla fine, nei quattro avvii. Poi la verifica."
+  },
+  "trace": {
+    "code": [
+      "7354 in base 10",
+      "4 × 1 = 4",
+      "5 × 10 = 50",
+      "3 × 100 = 300",
+      "7 × 1000 = 7000",
+      "Totale"
+    ],
+    "runs": [
+      {
+        "label": "7354 in base 10",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Il numero 7354 in base 10, quella di tutti i giorni. Ogni cifra vale di più a seconda di <b>dove</b> sta: è un sistema <b>posizionale</b>. Le posizioni si contano da destra.",
+            "v": {
+              "cells": [
+                {
+                  "d": "7",
+                  "w": 1000
+                },
+                {
+                  "d": "3",
+                  "w": 100
+                },
+                {
+                  "d": "5",
+                  "w": 10
+                },
+                {
+                  "d": "4",
+                  "w": 1
+                }
+              ],
+              "on": -1,
+              "sum": 0
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>7</b>× 1000</span><span class=\"\"><b>3</b>× 100</span><span class=\"\"><b>5</b>× 10</span><span class=\"\"><b>4</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>0</b></p>"
+          },
+          {
+            "ln": 1,
+            "t": "4 nella posizione che pesa 1 vale 4 × 1 = 4. Questa è la cifra <b>meno significativa</b>.",
+            "v": {
+              "cells": [
+                {
+                  "d": "7",
+                  "w": 1000
+                },
+                {
+                  "d": "3",
+                  "w": 100
+                },
+                {
+                  "d": "5",
+                  "w": 10
+                },
+                {
+                  "d": "4",
+                  "w": 1
+                }
+              ],
+              "on": 3,
+              "sum": 4
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>7</b>× 1000</span><span class=\"\"><b>3</b>× 100</span><span class=\"\"><b>5</b>× 10</span><span class=\"hi\"><b>4</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>4</b></p>"
+          },
+          {
+            "ln": 2,
+            "t": "5 nella posizione che pesa 10 vale 5 × 10 = 50.",
+            "v": {
+              "cells": [
+                {
+                  "d": "7",
+                  "w": 1000
+                },
+                {
+                  "d": "3",
+                  "w": 100
+                },
+                {
+                  "d": "5",
+                  "w": 10
+                },
+                {
+                  "d": "4",
+                  "w": 1
+                }
+              ],
+              "on": 2,
+              "sum": 54
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>7</b>× 1000</span><span class=\"\"><b>3</b>× 100</span><span class=\"hi\"><b>5</b>× 10</span><span class=\"\"><b>4</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>54</b></p>"
+          },
+          {
+            "ln": 3,
+            "t": "3 nella posizione che pesa 100 vale 3 × 100 = 300.",
+            "v": {
+              "cells": [
+                {
+                  "d": "7",
+                  "w": 1000
+                },
+                {
+                  "d": "3",
+                  "w": 100
+                },
+                {
+                  "d": "5",
+                  "w": 10
+                },
+                {
+                  "d": "4",
+                  "w": 1
+                }
+              ],
+              "on": 1,
+              "sum": 354
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>7</b>× 1000</span><span class=\"hi\"><b>3</b>× 100</span><span class=\"\"><b>5</b>× 10</span><span class=\"\"><b>4</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>354</b></p>"
+          },
+          {
+            "ln": 4,
+            "t": "7 nella posizione che pesa 1000 vale 7 × 1000 = 7000.",
+            "v": {
+              "cells": [
+                {
+                  "d": "7",
+                  "w": 1000
+                },
+                {
+                  "d": "3",
+                  "w": 100
+                },
+                {
+                  "d": "5",
+                  "w": 10
+                },
+                {
+                  "d": "4",
+                  "w": 1
+                }
+              ],
+              "on": 0,
+              "sum": 7354
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"hi\"><b>7</b>× 1000</span><span class=\"\"><b>3</b>× 100</span><span class=\"\"><b>5</b>× 10</span><span class=\"\"><b>4</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>7354</b></p>"
+          },
+          {
+            "ln": 5,
+            "t": "Sommando: 7354<sub>10</sub> = <b>7354</b> in base 10.",
+            "v": {
+              "cells": [
+                {
+                  "d": "7",
+                  "w": 1000
+                },
+                {
+                  "d": "3",
+                  "w": 100
+                },
+                {
+                  "d": "5",
+                  "w": 10
+                },
+                {
+                  "d": "4",
+                  "w": 1
+                }
+              ],
+              "on": -1,
+              "sum": 7354
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>7</b>× 1000</span><span class=\"\"><b>3</b>× 100</span><span class=\"\"><b>5</b>× 10</span><span class=\"\"><b>4</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>7354</b></p>"
+          }
+        ],
+        "code": [
+          "7354 in base 10",
+          "4 × 1 = 4",
+          "5 × 10 = 50",
+          "3 × 100 = 300",
+          "7 × 1000 = 7000",
+          "Totale"
+        ]
+      },
+      {
+        "label": "101101 in base 2",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Lo stesso metodo in base 2: le cifre sono solo 0 e 1, e ogni posizione vale il doppio di quella a destra: 1, 2, 4, 8, 16, 32.",
+            "v": {
+              "cells": [
+                {
+                  "d": "1",
+                  "w": 32
+                },
+                {
+                  "d": "0",
+                  "w": 16
+                },
+                {
+                  "d": "1",
+                  "w": 8
+                },
+                {
+                  "d": "1",
+                  "w": 4
+                },
+                {
+                  "d": "0",
+                  "w": 2
+                },
+                {
+                  "d": "1",
+                  "w": 1
+                }
+              ],
+              "on": -1,
+              "sum": 0
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 32</span><span class=\"\"><b>0</b>× 16</span><span class=\"\"><b>1</b>× 8</span><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>0</b></p>"
+          },
+          {
+            "ln": 1,
+            "t": "1 nella posizione che pesa 1 vale 1 × 1 = 1. Questa è la cifra <b>meno significativa</b>.",
+            "v": {
+              "cells": [
+                {
+                  "d": "1",
+                  "w": 32
+                },
+                {
+                  "d": "0",
+                  "w": 16
+                },
+                {
+                  "d": "1",
+                  "w": 8
+                },
+                {
+                  "d": "1",
+                  "w": 4
+                },
+                {
+                  "d": "0",
+                  "w": 2
+                },
+                {
+                  "d": "1",
+                  "w": 1
+                }
+              ],
+              "on": 5,
+              "sum": 1
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 32</span><span class=\"\"><b>0</b>× 16</span><span class=\"\"><b>1</b>× 8</span><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"hi\"><b>1</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>1</b></p>"
+          },
+          {
+            "ln": 2,
+            "t": "0 nella posizione che pesa 2 vale 0 × 2 = 0.",
+            "v": {
+              "cells": [
+                {
+                  "d": "1",
+                  "w": 32
+                },
+                {
+                  "d": "0",
+                  "w": 16
+                },
+                {
+                  "d": "1",
+                  "w": 8
+                },
+                {
+                  "d": "1",
+                  "w": 4
+                },
+                {
+                  "d": "0",
+                  "w": 2
+                },
+                {
+                  "d": "1",
+                  "w": 1
+                }
+              ],
+              "on": 4,
+              "sum": 1
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 32</span><span class=\"\"><b>0</b>× 16</span><span class=\"\"><b>1</b>× 8</span><span class=\"\"><b>1</b>× 4</span><span class=\"hi\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>1</b></p>"
+          },
+          {
+            "ln": 3,
+            "t": "1 nella posizione che pesa 4 vale 1 × 4 = 4.",
+            "v": {
+              "cells": [
+                {
+                  "d": "1",
+                  "w": 32
+                },
+                {
+                  "d": "0",
+                  "w": 16
+                },
+                {
+                  "d": "1",
+                  "w": 8
+                },
+                {
+                  "d": "1",
+                  "w": 4
+                },
+                {
+                  "d": "0",
+                  "w": 2
+                },
+                {
+                  "d": "1",
+                  "w": 1
+                }
+              ],
+              "on": 3,
+              "sum": 5
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 32</span><span class=\"\"><b>0</b>× 16</span><span class=\"\"><b>1</b>× 8</span><span class=\"hi\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>5</b></p>"
+          },
+          {
+            "ln": 4,
+            "t": "1 nella posizione che pesa 8 vale 1 × 8 = 8.",
+            "v": {
+              "cells": [
+                {
+                  "d": "1",
+                  "w": 32
+                },
+                {
+                  "d": "0",
+                  "w": 16
+                },
+                {
+                  "d": "1",
+                  "w": 8
+                },
+                {
+                  "d": "1",
+                  "w": 4
+                },
+                {
+                  "d": "0",
+                  "w": 2
+                },
+                {
+                  "d": "1",
+                  "w": 1
+                }
+              ],
+              "on": 2,
+              "sum": 13
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 32</span><span class=\"\"><b>0</b>× 16</span><span class=\"hi\"><b>1</b>× 8</span><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>13</b></p>"
+          },
+          {
+            "ln": 5,
+            "t": "0 nella posizione che pesa 16 vale 0 × 16 = 0.",
+            "v": {
+              "cells": [
+                {
+                  "d": "1",
+                  "w": 32
+                },
+                {
+                  "d": "0",
+                  "w": 16
+                },
+                {
+                  "d": "1",
+                  "w": 8
+                },
+                {
+                  "d": "1",
+                  "w": 4
+                },
+                {
+                  "d": "0",
+                  "w": 2
+                },
+                {
+                  "d": "1",
+                  "w": 1
+                }
+              ],
+              "on": 1,
+              "sum": 13
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 32</span><span class=\"hi\"><b>0</b>× 16</span><span class=\"\"><b>1</b>× 8</span><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>13</b></p>"
+          },
+          {
+            "ln": 6,
+            "t": "1 nella posizione che pesa 32 vale 1 × 32 = 32.",
+            "v": {
+              "cells": [
+                {
+                  "d": "1",
+                  "w": 32
+                },
+                {
+                  "d": "0",
+                  "w": 16
+                },
+                {
+                  "d": "1",
+                  "w": 8
+                },
+                {
+                  "d": "1",
+                  "w": 4
+                },
+                {
+                  "d": "0",
+                  "w": 2
+                },
+                {
+                  "d": "1",
+                  "w": 1
+                }
+              ],
+              "on": 0,
+              "sum": 45
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"hi\"><b>1</b>× 32</span><span class=\"\"><b>0</b>× 16</span><span class=\"\"><b>1</b>× 8</span><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>45</b></p>"
+          },
+          {
+            "ln": 7,
+            "t": "Sommando: 101101<sub>2</sub> = <b>45</b> in base 10.",
+            "v": {
+              "cells": [
+                {
+                  "d": "1",
+                  "w": 32
+                },
+                {
+                  "d": "0",
+                  "w": 16
+                },
+                {
+                  "d": "1",
+                  "w": 8
+                },
+                {
+                  "d": "1",
+                  "w": 4
+                },
+                {
+                  "d": "0",
+                  "w": 2
+                },
+                {
+                  "d": "1",
+                  "w": 1
+                }
+              ],
+              "on": -1,
+              "sum": 45
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 32</span><span class=\"\"><b>0</b>× 16</span><span class=\"\"><b>1</b>× 8</span><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>45</b></p>"
+          }
+        ],
+        "code": [
+          "101101 in base 2",
+          "1 × 1 = 1",
+          "0 × 2 = 0",
+          "1 × 4 = 4",
+          "1 × 8 = 8",
+          "0 × 16 = 0",
+          "1 × 32 = 32",
+          "Totale"
+        ]
+      },
+      {
+        "label": "2F in base 16",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "In base 16 servono 16 cifre: dopo il 9 si usano le lettere, A = 10, B = 11, … F = 15. Ogni posizione vale 16 volte quella a destra.",
+            "v": {
+              "cells": [
+                {
+                  "d": "2",
+                  "w": 16
+                },
+                {
+                  "d": "F",
+                  "w": 1
+                }
+              ],
+              "on": -1,
+              "sum": 0
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>2</b>× 16</span><span class=\"\"><b>F</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>0</b></p>"
+          },
+          {
+            "ln": 1,
+            "t": "F (cioè 15) nella posizione che pesa 1 vale F × 1 = 15. Questa è la cifra <b>meno significativa</b>.",
+            "v": {
+              "cells": [
+                {
+                  "d": "2",
+                  "w": 16
+                },
+                {
+                  "d": "F",
+                  "w": 1
+                }
+              ],
+              "on": 1,
+              "sum": 15
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>2</b>× 16</span><span class=\"hi\"><b>F</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>15</b></p>"
+          },
+          {
+            "ln": 2,
+            "t": "2 nella posizione che pesa 16 vale 2 × 16 = 32.",
+            "v": {
+              "cells": [
+                {
+                  "d": "2",
+                  "w": 16
+                },
+                {
+                  "d": "F",
+                  "w": 1
+                }
+              ],
+              "on": 0,
+              "sum": 47
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"hi\"><b>2</b>× 16</span><span class=\"\"><b>F</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>47</b></p>"
+          },
+          {
+            "ln": 3,
+            "t": "Sommando: 2F<sub>16</sub> = <b>47</b> in base 10.",
+            "v": {
+              "cells": [
+                {
+                  "d": "2",
+                  "w": 16
+                },
+                {
+                  "d": "F",
+                  "w": 1
+                }
+              ],
+              "on": -1,
+              "sum": 47
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>2</b>× 16</span><span class=\"\"><b>F</b>× 1</span></div><p style=\"margin:4px 0\">Somma: <b>47</b></p>"
+          }
+        ],
+        "code": [
+          "2F in base 16",
+          "F × 1 = 15",
+          "2 × 16 = 32",
+          "Totale"
+        ]
+      },
+      {
+        "label": "101,11 in base 2",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Un numero binario con la virgola. Dopo la virgola i pesi continuano a dividersi per 2: ½ = 0,5, ¼ = 0,25…",
+            "v": {
+              "cells": [
+                {
+                  "d": "1",
+                  "w": 4
+                },
+                {
+                  "d": "0",
+                  "w": 2
+                },
+                {
+                  "d": "1",
+                  "w": 1
+                },
+                {
+                  "d": "1",
+                  "w": 0.5
+                },
+                {
+                  "d": "1",
+                  "w": 0.25
+                }
+              ],
+              "on": -1,
+              "sum": 0
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span><span class=\"\"><b>1</b>× 0,5</span><span class=\"\"><b>1</b>× 0,25</span></div><p style=\"margin:4px 0\">Somma: <b>0</b></p>"
+          },
+          {
+            "ln": 1,
+            "t": "1 nella posizione che pesa 1 vale 1 × 1 = 1.",
+            "v": {
+              "cells": [
+                {
+                  "d": "1",
+                  "w": 4
+                },
+                {
+                  "d": "0",
+                  "w": 2
+                },
+                {
+                  "d": "1",
+                  "w": 1
+                },
+                {
+                  "d": "1",
+                  "w": 0.5
+                },
+                {
+                  "d": "1",
+                  "w": 0.25
+                }
+              ],
+              "on": 2,
+              "sum": 1
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"hi\"><b>1</b>× 1</span><span class=\"\"><b>1</b>× 0,5</span><span class=\"\"><b>1</b>× 0,25</span></div><p style=\"margin:4px 0\">Somma: <b>1</b></p>"
+          },
+          {
+            "ln": 2,
+            "t": "0 nella posizione che pesa 2 vale 0 × 2 = 0.",
+            "v": {
+              "cells": [
+                {
+                  "d": "1",
+                  "w": 4
+                },
+                {
+                  "d": "0",
+                  "w": 2
+                },
+                {
+                  "d": "1",
+                  "w": 1
+                },
+                {
+                  "d": "1",
+                  "w": 0.5
+                },
+                {
+                  "d": "1",
+                  "w": 0.25
+                }
+              ],
+              "on": 1,
+              "sum": 1
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 4</span><span class=\"hi\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span><span class=\"\"><b>1</b>× 0,5</span><span class=\"\"><b>1</b>× 0,25</span></div><p style=\"margin:4px 0\">Somma: <b>1</b></p>"
+          },
+          {
+            "ln": 3,
+            "t": "1 nella posizione che pesa 4 vale 1 × 4 = 4.",
+            "v": {
+              "cells": [
+                {
+                  "d": "1",
+                  "w": 4
+                },
+                {
+                  "d": "0",
+                  "w": 2
+                },
+                {
+                  "d": "1",
+                  "w": 1
+                },
+                {
+                  "d": "1",
+                  "w": 0.5
+                },
+                {
+                  "d": "1",
+                  "w": 0.25
+                }
+              ],
+              "on": 0,
+              "sum": 5
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"hi\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span><span class=\"\"><b>1</b>× 0,5</span><span class=\"\"><b>1</b>× 0,25</span></div><p style=\"margin:4px 0\">Somma: <b>5</b></p>"
+          },
+          {
+            "ln": 4,
+            "t": "1 nella posizione che pesa 0,5 vale 1 × 0,5 = 0,5.",
+            "v": {
+              "cells": [
+                {
+                  "d": "1",
+                  "w": 4
+                },
+                {
+                  "d": "0",
+                  "w": 2
+                },
+                {
+                  "d": "1",
+                  "w": 1
+                },
+                {
+                  "d": "1",
+                  "w": 0.5
+                },
+                {
+                  "d": "1",
+                  "w": 0.25
+                }
+              ],
+              "on": 3,
+              "sum": 5.5
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span><span class=\"hi\"><b>1</b>× 0,5</span><span class=\"\"><b>1</b>× 0,25</span></div><p style=\"margin:4px 0\">Somma: <b>5,5</b></p>"
+          },
+          {
+            "ln": 5,
+            "t": "1 nella posizione che pesa 0,25 vale 1 × 0,25 = 0,25.",
+            "v": {
+              "cells": [
+                {
+                  "d": "1",
+                  "w": 4
+                },
+                {
+                  "d": "0",
+                  "w": 2
+                },
+                {
+                  "d": "1",
+                  "w": 1
+                },
+                {
+                  "d": "1",
+                  "w": 0.5
+                },
+                {
+                  "d": "1",
+                  "w": 0.25
+                }
+              ],
+              "on": 4,
+              "sum": 5.75
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span><span class=\"\"><b>1</b>× 0,5</span><span class=\"hi\"><b>1</b>× 0,25</span></div><p style=\"margin:4px 0\">Somma: <b>5,75</b></p>"
+          },
+          {
+            "ln": 6,
+            "t": "Sommando: 101,11<sub>2</sub> = <b>5,75</b> in base 10.",
+            "v": {
+              "cells": [
+                {
+                  "d": "1",
+                  "w": 4
+                },
+                {
+                  "d": "0",
+                  "w": 2
+                },
+                {
+                  "d": "1",
+                  "w": 1
+                },
+                {
+                  "d": "1",
+                  "w": 0.5
+                },
+                {
+                  "d": "1",
+                  "w": 0.25
+                }
+              ],
+              "on": -1,
+              "sum": 5.75
+            },
+            "out": "",
+            "mem": "<div class=\"igroups\"><span class=\"\"><b>1</b>× 4</span><span class=\"\"><b>0</b>× 2</span><span class=\"\"><b>1</b>× 1</span><span class=\"\"><b>1</b>× 0,5</span><span class=\"\"><b>1</b>× 0,25</span></div><p style=\"margin:4px 0\">Somma: <b>5,75</b></p>"
+          }
+        ],
+        "code": [
+          "101,11 in base 2",
+          "1 × 1 = 1",
+          "0 × 2 = 0",
+          "1 × 4 = 4",
+          "1 × 0,5 = 0,5",
+          "1 × 0,25 = 0,25",
+          "Totale"
+        ]
+      }
+    ],
+    "out": false,
+    "memLabel": "Le cifre e i loro pesi"
+  },
+  "check": {
+    "intro": "<p>Quattro numeri in basi diverse. Clicca ogni cartellino e leggi in che base è. Poi la verifica: i conti falli tu, anche su un foglio.</p>",
+    "svg": "<div class=\"fpic\" role=\"group\" aria-label=\"Quattro numeri in basi diverse\"><button class=\"fcard part\" data-p=\"a\" tabindex=\"0\"><span class=\"nm tx\">352<sub>8</sub></span></button><button class=\"fcard part\" data-p=\"b\" tabindex=\"0\"><span class=\"nm tx\">1012<sub>2</sub></span></button><button class=\"fcard part\" data-p=\"c\" tabindex=\"0\"><span class=\"nm tx\">1A<sub>16</sub></span></button><button class=\"fcard part\" data-p=\"d\" tabindex=\"0\"><span class=\"nm tx\">11011<sub>2</sub></span></button></div>",
+    "parts": {
+      "a": {
+        "name": "352 in base 8"
+      },
+      "b": {
+        "name": "1012 in base 2"
+      },
+      "c": {
+        "name": "1A in base 16"
+      },
+      "d": {
+        "name": "11011 in base 2"
+      }
+    },
+    "checks": [
+      {
+        "q": "Un numero non è scritto bene: ha una cifra che nella sua base non esiste. <b>Clicca quel numero.</b>",
+        "a": [
+          "b"
+        ],
+        "why": {
+          "a": "In base 8 le cifre vanno da 0 a 7: 3, 5 e 2 vanno bene.",
+          "c": "In base 16 dopo il 9 ci sono le lettere da A a F: 1 e A vanno bene.",
+          "d": "In base 2 ci sono solo 0 e 1: qui va bene."
+        },
+        "ex": "Un altro esempio: in un orologio non c'è l'ora 25. Le cifre di una base vanno da 0 alla base meno uno.",
+        "ok": "Giusto: in base 2 le cifre sono solo 0 e 1. Il 2 non esiste."
+      },
+      {
+        "q": "<b>Clicca il numero che vale 26</b> in base 10.",
+        "a": [
+          "c"
+        ],
+        "why": {
+          "a": "3 × 64 + 5 × 8 + 2 = 234.",
+          "b": "Questo numero non è scritto bene.",
+          "d": "16 + 8 + 2 + 1 = 27, uno in più."
+        },
+        "ex": "Un altro esempio: 2 monete da 10 e 6 da 1 fanno 26; 1 moneta da 16 e 10 da 1, anche.",
+        "ok": "Giusto: 1A<sub>16</sub> = 1 × 16 + 10 (la A) = 26."
+      },
+      {
+        "q": "<b>Clicca il numero che vale 234</b> in base 10.",
+        "a": [
+          "a"
+        ],
+        "why": {
+          "b": "Questo numero non è scritto bene.",
+          "c": "Vale 26.",
+          "d": "Vale 27."
+        },
+        "ex": "Un altro esempio: 234 secondi sono 3 minuti e 54 secondi: anche lì ogni posizione pesa diverso.",
+        "ok": "Giusto: 352<sub>8</sub> = 3 × 64 + 5 × 8 + 2 × 1 = 192 + 40 + 2 = 234."
+      },
+      {
+        "q": "<b>Clicca il numero in cui la cifra più a sinistra pesa 64.</b>",
+        "a": [
+          "a"
+        ],
+        "why": {
+          "b": "In base 2 la quarta posizione da destra pesa 8.",
+          "c": "Qui la cifra a sinistra è nella seconda posizione di base 16: pesa 16.",
+          "d": "Qui la cifra a sinistra è nella quinta posizione di base 2: pesa 16."
+        },
+        "ex": "Un altro esempio: nel numero 500 il 5 pesa 100, perché è nella terza posizione di base 10: 10 × 10.",
+        "ok": "Giusto: in 352<sub>8</sub> il 3 è nella terza posizione: pesa 8 × 8 = 64."
+      }
+    ],
+    "what": {
+      "a": "Un numero in base 8, l'<b>ottale</b>: le cifre vanno da 0 a 7, i pesi sono 1, 8, 64…",
+      "b": "Un numero che dice di essere in base 2: i pesi sono 1, 2, 4, 8…",
+      "c": "Un numero in base 16: i pesi sono 1, 16, 256…",
+      "d": "Un numero in base 2: i pesi sono 1, 2, 4, 8, 16."
+    },
+    "bar": false,
+    "start": "<p style=\"margin:0\">Comincia dal primo numero.</p>",
+    "done": "<p><b>Sai leggere un numero in qualsiasi base.</b> Sotto trovi la prova sul computer vero.</p>"
+  },
+  "prova": {
+    "intro": "<p>Con la calcolatrice del computer, in modalità <b>Programmatore</b>.</p>",
+    "steps": "<li>Trova la modalità che mostra un numero in BIN, OCT, DEC e HEX insieme.</li>\n    <li>Prima calcola a mano quanto vale 110010<sub>2</sub>, poi controlla con la calcolatrice.</li>\n    <li>Fai lo stesso con 77<sub>8</sub> e con FF<sub>16</sub>.</li>",
+    "help": "Nella Calcolatrice di Windows apri il menu (le tre righe in alto a sinistra) e scegli «Programmatore». Clicca BIN, scrivi 110010 e leggi la riga DEC: 32 + 16 + 2 = 50. 77<sub>8</sub> = 7 × 8 + 7 = 63; FF<sub>16</sub> = 15 × 16 + 15 = 255."
+  },
+  "deep": "<h4>Dalle lezioni del corso</h4>\n   <blockquote>«Un sistema si chiama posizionale se una stessa cifra ha un valore diverso (peso) a seconda della posizione»\n    <cite>Unità di apprendimento 1, <a href=\"https://github.com/TheBitPoets/2cornot2c/blob/main/lab/lessons/UDA_1/UA1_LEZ03_SISTEMI_DI_NUMERAZIONE_POSIZIONALE.pptx\">Sistemi di numerazione posizionale</a></cite></blockquote>\n   <h4>E i numeri romani?</h4>\n   <p>I numeri romani non sono posizionali: X vale sempre dieci, dovunque sia. Per questo fare i conti in numeri romani è così difficile, e scrivere numeri grandi richiede tanti simboli.</p>\n   <h4>Più cifre, numeri più corti</h4>\n   <p>Lo stesso numero è più lungo in una base piccola: 255 è <code>11111111</code> in base 2, <code>377</code> in base 8, <code>FF</code> in base 16. Per questo l'esadecimale si usa per leggere i bit (<a href=\"#m5\">Missione 5</a>).</p>\n   <h4>Per chi conosce i polinomi</h4>\n   <p>Un numerale in base <i>b</i> è un polinomio in <i>b</i> con coefficienti tra 0 e <i>b</i> − 1: 352<sub>8</sub> = 3<i>b</i>² + 5<i>b</i> + 2 con <i>b</i> = 8. Le cifre dopo la virgola sono le potenze negative: 0,11<sub>2</sub> = 1·2<sup>−1</sup> + 1·2<sup>−2</sup>.</p>",
+  "remember": "\n   <li>In un sistema <b>posizionale</b> ogni posizione pesa «base» volte quella alla sua destra.</li>\n   <li>In base <i>b</i> le cifre vanno da 0 a <i>b</i> − 1; in base 16 dopo il 9 ci sono A–F (10–15).</li>\n   <li>Per passare a base 10: somma ogni cifra × il suo peso. Dopo la virgola i pesi sono ½, ¼, ⅛…</li>"
+}

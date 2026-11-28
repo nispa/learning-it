@@ -11,8 +11,8 @@ missioni. Il piano e a che punto siamo: [docs/migrazione-react.md](docs/migrazio
 
 - **v1.0** (ramo `master`, tag `v1.0`): [nispa.github.io/learning-it](https://nispa.github.io/learning-it/), su GitHub Pages.
   Anche su Cloudflare: [learning-it.nisspa.workers.dev](https://learning-it.nisspa.workers.dev/).
-- **v2.0** (questo ramo): per ora menu, pagine dei percorsi, glossario e «I tuoi progressi» sono nuovi. Le missioni si aprono
-  ancora nella v1.0, che il build copia in `dist/legacy/`.
+- **v2.0** (questo ramo): menu, pagine dei percorsi, glossario, «I tuoi progressi» e 51 missioni su 71 sono già nuovi.
+  Le altre 20 (quelle con un gioco su misura) si aprono ancora nella v1.0, che il build copia in `dist/legacy/`.
 
 I progressi (le stelle) sono salvati nel browser, separati per ogni indirizzo: quelli di un sito non si vedono su un altro, né aprendo
 la v1.0 dal disco. Per portarli da un indirizzo all'altro, nel menu della v2.0 c'è **«I tuoi progressi»**:
@@ -57,6 +57,7 @@ npm install
 npm run dev     # la v2.0 in sviluppo
 npm test        # Vitest (v2.0) e i test della v1.0 in legacy/
 npm run build   # crea dist/, da pubblicare (con dentro legacy/)
+npm run test:browser   # prova le missioni nel browser (serve Edge, o BROWSER=chrome)
 node scripts/convert-old.ts   # rifà content/ dalla v1.0 (serve Edge, o BROWSER=chrome)
 ```
 

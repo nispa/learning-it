@@ -1,0 +1,418 @@
+{
+  "id": "m4",
+  "goals": "\n  <li>Cosa fa un <b>salto</b>: <code>jmp</code>, sempre; <code>jnz</code>, <code>je</code>, <code>jne</code>, <code>jg</code>, <code>jl</code>, solo se i flag dicono di sì.</li>\n  <li>Cosa fa <code>cmp</code>: un confronto che cambia solo i flag.</li>\n  <li>Come si scrivono un ciclo e un if in assembly.</li>",
+  "intro": "<p>La CPU esegue le righe una dopo l'altra. Un <b>salto</b> le fa continuare da un'altra parte, da un'<b>etichetta</b> (<code>Giro:</code>).</p>\n  <p><b>È come «torna alla casella 5» nel gioco dell'oca</b>: l'etichetta è la casella. <code>jmp</code> salta sempre. Gli altri salti guardano i flag (<a href=\"#m3\">Missione 3</a>): <code>jz</code>/<code>je</code> se ZF è acceso (zero, uguale), <code>jnz</code>/<code>jne</code> se è spento; <code>jg</code> (maggiore) e <code>jl</code> (minore) dopo un confronto. <code>cmp a,b</code> confronta: calcola a − b, tiene i flag e butta via il risultato. Segui il programma con «Avanti».</p>",
+  "game": {
+    "star": "a4-jmp",
+    "title": "Il gioco dell'oca",
+    "howto": "Premi «Avanti» fino alla fine. Guarda come la riga gialla torna su. Poi la verifica su un altro programma."
+  },
+  "trace": {
+    "code": [
+      "    mov rax,0",
+      "    mov rcx,3",
+      "Giro:",
+      "    add rax,rcx",
+      "    dec rcx",
+      "    jnz Giro",
+      "    cmp rax,5",
+      "    jg Grande",
+      "    mov rbx,0",
+      "    jmp Fine",
+      "Grande:",
+      "    mov rbx,1",
+      "Fine:"
+    ],
+    "runs": [
+      {
+        "label": "Avvio",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "<code>mov rax,0</code>: rax terrà la somma.",
+            "hi": "rax",
+            "v": {
+              "fl": {
+                "ZF": 0,
+                "SF": 0,
+                "CF": 0,
+                "OF": 0
+              },
+              "fhi": [],
+              "rax": "0"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 00\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RAX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+          },
+          {
+            "ln": 1,
+            "t": "<code>mov rcx,3</code>: rcx conta i giri che mancano.",
+            "hi": "rcx",
+            "v": {
+              "fl": {
+                "ZF": 0,
+                "SF": 0,
+                "CF": 0,
+                "OF": 0
+              },
+              "fhi": [],
+              "rax": "0",
+              "rcx": "3"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 03\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">03</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RCX</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "<code>Giro:</code> è un'<b>etichetta</b>: non è un'istruzione, è il nome di questo punto del codice. Serve per tornarci.",
+            "v": {
+              "fl": {
+                "ZF": 0,
+                "SF": 0,
+                "CF": 0,
+                "OF": 0
+              },
+              "fhi": [],
+              "rax": "0",
+              "rcx": "3"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 03\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">03</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>add rax,rcx</code>: rax diventa 3.",
+            "hi": "rax",
+            "v": {
+              "fl": {
+                "ZF": 0,
+                "SF": 0,
+                "CF": 0,
+                "OF": 0
+              },
+              "fhi": [],
+              "rax": "3",
+              "rcx": "3"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 03\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">03</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RAX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 03\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">03</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "<code>dec rcx</code>: rcx diventa 2. Non è 0: ZF resta spento.",
+            "hi": "rcx",
+            "v": {
+              "fl": {
+                "ZF": 0,
+                "SF": 0,
+                "CF": 0,
+                "OF": 0
+              },
+              "fhi": [],
+              "rax": "3",
+              "rcx": "2"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 03\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">03</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 02\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">02</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RCX</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "<code>jnz Giro</code>: «salta a Giro se <b>non</b> è zero», cioè se ZF è spento. È spento: la CPU torna su, a Giro.",
+            "v": {
+              "fl": {
+                "ZF": 0,
+                "SF": 0,
+                "CF": 0,
+                "OF": 0
+              },
+              "fhi": [],
+              "rax": "3",
+              "rcx": "2"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 03\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">03</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 02\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">02</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>add rax,rcx</code>: rax diventa 5.",
+            "hi": "rax",
+            "v": {
+              "fl": {
+                "ZF": 0,
+                "SF": 0,
+                "CF": 0,
+                "OF": 0
+              },
+              "fhi": [],
+              "rax": "5",
+              "rcx": "2"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 05\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">05</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RAX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 02\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">02</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "<code>dec rcx</code>: rcx diventa 1. Non è 0: ZF resta spento.",
+            "hi": "rcx",
+            "v": {
+              "fl": {
+                "ZF": 0,
+                "SF": 0,
+                "CF": 0,
+                "OF": 0
+              },
+              "fhi": [],
+              "rax": "5",
+              "rcx": "1"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 05\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">05</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 01\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">01</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RCX</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "<code>jnz Giro</code>: «salta a Giro se <b>non</b> è zero», cioè se ZF è spento. È spento: la CPU torna su, a Giro.",
+            "v": {
+              "fl": {
+                "ZF": 0,
+                "SF": 0,
+                "CF": 0,
+                "OF": 0
+              },
+              "fhi": [],
+              "rax": "5",
+              "rcx": "1"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 05\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">05</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 01\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">01</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>add rax,rcx</code>: rax diventa 6.",
+            "hi": "rax",
+            "v": {
+              "fl": {
+                "ZF": 0,
+                "SF": 0,
+                "CF": 0,
+                "OF": 0
+              },
+              "fhi": [],
+              "rax": "6",
+              "rcx": "1"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 06\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">06</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RAX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 01\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">01</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "<code>dec rcx</code>: rcx diventa 0. Si accende <b>ZF</b>.",
+            "hi": "rcx",
+            "v": {
+              "fl": {
+                "ZF": 1,
+                "SF": 0,
+                "CF": 0,
+                "OF": 0
+              },
+              "fhi": [
+                "ZF"
+              ],
+              "rax": "6",
+              "rcx": "0"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 06\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">06</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 00\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RCX</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf hi on\"><b>ZF</b> 1</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "<code>jnz Giro</code>: ZF è acceso, quindi <b>non</b> salta. La CPU va alla riga sotto: il ciclo è finito. rax = 3 + 2 + 1 = 6.",
+            "v": {
+              "fl": {
+                "ZF": 1,
+                "SF": 0,
+                "CF": 0,
+                "OF": 0
+              },
+              "fhi": [],
+              "rax": "6",
+              "rcx": "0"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 06\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">06</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf on\"><b>ZF</b> 1</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+          },
+          {
+            "ln": 6,
+            "t": "<code>cmp rax,5</code> confronta: calcola rax − 5 = 1, butta via il risultato e tiene solo i flag. rax non cambia. Il risultato non è 0 e non è negativo: ZF e SF spenti.",
+            "hi": null,
+            "v": {
+              "fl": {
+                "ZF": 0,
+                "SF": 0,
+                "CF": 0,
+                "OF": 0
+              },
+              "fhi": [
+                "ZF"
+              ],
+              "rax": "6",
+              "rcx": "0"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 06\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">06</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf hi\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+          },
+          {
+            "ln": 7,
+            "t": "<code>jg Grande</code>: «salta se è maggiore». Dopo il cmp, maggiore vuol dire: non zero, e non negativo. È così: salta a Grande. La riga 9 e la 10 vengono saltate.",
+            "v": {
+              "fl": {
+                "ZF": 0,
+                "SF": 0,
+                "CF": 0,
+                "OF": 0
+              },
+              "fhi": [],
+              "rax": "6",
+              "rcx": "0"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 06\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">06</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: ?? ?? ?? ?? ?? ?? ?? ??\"><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span><span class=\"rb\">??</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+          },
+          {
+            "ln": 11,
+            "t": "<code>mov rbx,1</code>: rbx = 1 vuol dire «la somma è grande». In C sarebbe <code>if (rax &gt; 5) rbx = 1; else rbx = 0;</code>.",
+            "hi": "rbx",
+            "v": {
+              "fl": {
+                "ZF": 0,
+                "SF": 0,
+                "CF": 0,
+                "OF": 0
+              },
+              "fhi": [],
+              "rax": "6",
+              "rcx": "0",
+              "rbx": "1"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 06\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">06</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: 00 00 00 00 00 00 00 01\"><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">00</span><span class=\"rb hi\">01</span><span class=\"rtag\" style=\"grid-column:1 / span 8\">RBX</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+          },
+          {
+            "ln": 12,
+            "t": "<code>Fine:</code> è l'etichetta dove si ritrovano le due strade. Se la somma fosse stata piccola, la CPU avrebbe fatto <code>mov rbx,0</code> e poi <code>jmp Fine</code>, un salto che si fa sempre, per non eseguire anche <code>mov rbx,1</code>.",
+            "v": {
+              "fl": {
+                "ZF": 0,
+                "SF": 0,
+                "CF": 0,
+                "OF": 0
+              },
+              "fhi": [],
+              "rax": "6",
+              "rcx": "0",
+              "rbx": "1"
+            },
+            "out": "",
+            "mem": "<div class=\"regs\" role=\"group\" aria-label=\"I registri rax, rbx, rcx e i flag\"><div class=\"rrow\"><span class=\"rn mono\">RAX</span><div class=\"rbs\" aria-label=\"RAX: 00 00 00 00 00 00 00 06\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">06</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RBX</span><div class=\"rbs\" aria-label=\"RBX: 00 00 00 00 00 00 00 01\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">01</span></div></div><div class=\"rrow\"><span class=\"rn mono\">RCX</span><div class=\"rbs\" aria-label=\"RCX: 00 00 00 00 00 00 00 00\"><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span><span class=\"rb\">00</span></div></div><div class=\"rflags\" aria-label=\"I flag\"><span class=\"rf\"><b>ZF</b> 0</span><span class=\"rf\"><b>SF</b> 0</span><span class=\"rf\"><b>CF</b> 0</span><span class=\"rf\"><b>OF</b> 0</span></div></div>"
+          }
+        ]
+      }
+    ],
+    "out": false,
+    "memLabel": "I registri e i flag"
+  },
+  "check": {
+    "intro": "<p>Un altro ciclo. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
+    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">    mov rcx,10</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"a\" tabindex=\"0\">Conta:</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"b\" tabindex=\"0\">dec rcx</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c\" tabindex=\"0\">cmp rcx,4</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"d\" tabindex=\"0\">jne Conta</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"e\" tabindex=\"0\">mov rax,rcx</button></span></div></div>",
+    "parts": {
+      "a": {
+        "name": "riga 2"
+      },
+      "b": {
+        "name": "riga 3"
+      },
+      "c": {
+        "name": "riga 4"
+      },
+      "d": {
+        "name": "riga 5"
+      },
+      "e": {
+        "name": "riga 6"
+      }
+    },
+    "checks": [
+      {
+        "q": "Il ciclo continua finché rcx è diverso da 4. <b>Clicca la riga che decide se tornare indietro.</b>",
+        "a": [
+          "d"
+        ],
+        "why": {
+          "a": "Questa è la casella dove si torna, non chi decide di tornarci.",
+          "b": "Questa cambia rcx: non salta.",
+          "c": "Questa confronta e accende i flag, ma non salta: la decisione la prende la riga dopo, guardando i flag.",
+          "e": "Questa viene dopo il ciclo."
+        },
+        "ex": "Un altro esempio: il cartello «strada chiusa, torna indietro» ti fa tornare; la piazza dove torni è solo un posto.",
+        "ok": "Giusto: <code>jne Conta</code> salta indietro se il confronto ha detto «diverso», cioè se ZF è spento."
+      },
+      {
+        "q": "<b>Clicca la riga che non è un'istruzione: è solo un segnalibro.</b>",
+        "a": [
+          "a"
+        ],
+        "why": {
+          "b": "dec è un'istruzione: toglie 1.",
+          "c": "cmp è un'istruzione: confronta.",
+          "d": "jne è un'istruzione: salta.",
+          "e": "mov è un'istruzione: copia."
+        },
+        "ex": "Un altro esempio: il titolo di un capitolo non si «fa»: ti dice solo dove comincia.",
+        "ok": "Giusto: <code>Conta:</code>, con i due punti, è un'etichetta: il nome di quel punto del codice."
+      },
+      {
+        "q": "<code>cmp</code> non cambia rcx: cambia solo i flag. <b>Clicca la riga che cambia rcx a ogni giro.</b>",
+        "a": [
+          "b"
+        ],
+        "why": {
+          "a": "Un'etichetta non cambia niente.",
+          "c": "cmp calcola rcx − 4, ma butta via il risultato.",
+          "d": "Un salto cambia la prossima riga da fare, non rcx.",
+          "e": "Questa cambia rax, e una volta sola, dopo il ciclo."
+        },
+        "ex": "Un altro esempio: guardare l'orologio non cambia l'ora; è il tempo che passa a cambiarla.",
+        "ok": "Giusto: <code>dec rcx</code>. Da 10 scende a 9, 8, … finché arriva a 4."
+      },
+      {
+        "q": "Ultima: in C questo ciclo è <code>do { rcx--; } while (rcx != 4);</code> (<a href=\"?progetto=c-flusso#m4\">Decisioni e cicli, Missione 4</a>). <b>Clicca la riga che fa il confronto <code>rcx != 4</code>.</b>",
+        "a": [
+          "c"
+        ],
+        "why": {
+          "a": "L'etichetta è l'inizio del do.",
+          "b": "Questa è <code>rcx--</code>.",
+          "d": "jne usa il risultato del confronto; il confronto vero è la riga prima.",
+          "e": "Questa viene dopo il while."
+        },
+        "ex": "Un altro esempio: l'arbitro guarda se la palla è entrata (il confronto), poi fischia (il salto).",
+        "ok": "Giusto: <code>cmp rcx,4</code> confronta; poi <code>jne</code> salta se sono diversi. In assembly un <code>while</code> è sempre un cmp più un salto."
+      }
+    ],
+    "what": {
+      "a": "L'etichetta <code>Conta</code>.",
+      "b": "Toglie 1 da rcx.",
+      "c": "Confronta rcx con 4.",
+      "d": "Salta a Conta se il confronto dice «diverso».",
+      "e": "Copia rcx in rax."
+    },
+    "start": "<p style=\"margin:0\">Comincia dalla riga 2.</p>",
+    "done": "<p><b>Sai leggere i salti e i cicli in assembly.</b> Sotto trovi la prova sulla macchina vera.</p>"
+  },
+  "prova": {
+    "intro": "<p>Nella macchina del corso: guardi come gcc traduce un <code>for</code>.</p>",
+    "steps": "<li>Scrivi un programma C con <code>int s = 0;</code> e un <code>for</code> con i da 0 a 2 che fa <code>s = s + i;</code>.</li>\n    <li>Fai fare a gcc il file assembly, con la sintassi di questo percorso, e aprilo.</li>\n    <li>Trova le etichette (cominciano con <code>.L</code>), il <code>cmp</code> e il salto che torna indietro. Con che numero confronta?</li>",
+    "help": "<code>gcc -S -masm=intel ciclo.c</code>, poi apri <code>ciclo.s</code>. In fondo al ciclo c'è qualcosa come <code>cmp DWORD PTR [rbp-8], 2</code> e <code>jle .L3</code>: <code>jle</code> salta se è «minore o uguale». gcc ha trasformato <code>i &lt; 3</code> in <code>i &lt;= 2</code>, e ha messo il controllo in fondo: all'inizio c'è un <code>jmp</code> che va dritto al controllo."
+  },
+  "deep": "<h4>Dalla dispensa</h4>\n   <blockquote>«CMP è in gran parte un'operazione di sottrazione in cui il risultato della sottrazione viene scartato e solo i flag vengono influenzati.»\n    <cite>2cornot2c, Programmazione Assembly, <a href=\"https://github.com/TheBitPoets/2cornot2c/blob/main/ASM_PROGRAMMING.md#confronti-con-cmp\">Confronti con CMP</a></cite></blockquote>\n   <h4>Maggiore con o senza segno</h4>\n   <p><code>jg</code> e <code>jl</code> confrontano numeri con segno (guardano SF e OF). Per i numeri senza segno ci sono <code>ja</code> (above, sopra) e <code>jb</code> (below, sotto), che guardano CF. Con FF e 01: con segno FF è −1, minore; senza segno è 255, maggiore.</p>\n   <h4>Due nomi per lo stesso salto</h4>\n   <p><code>je</code> e <code>jz</code> sono la stessa istruzione: dopo un cmp, «uguale» vuol dire «la differenza è zero». Lo stesso per <code>jne</code> e <code>jnz</code>. Si sceglie il nome che si legge meglio.</p>\n   <h4>Per chi conosce i diagrammi di flusso</h4>\n   <p>Ogni rombo di un diagramma di flusso diventa un cmp più un salto condizionato; ogni freccia che torna indietro è un salto verso un'etichetta più in alto. L'assembly è il diagramma di flusso scritto riga per riga.</p>",
+  "remember": "\n   <li>Un'<b>etichetta</b> (<code>Giro:</code>) è il nome di un punto del codice.</li>\n   <li><code>jmp</code> salta sempre; <code>je</code>, <code>jne</code>, <code>jz</code>, <code>jnz</code>, <code>jg</code>, <code>jl</code> solo se i flag dicono di sì.</li>\n   <li><code>cmp a,b</code> calcola a − b, tiene i flag e non cambia a.</li>\n   <li>Un ciclo è: lavoro, poi un salto condizionato che torna all'etichetta.</li>"
+}

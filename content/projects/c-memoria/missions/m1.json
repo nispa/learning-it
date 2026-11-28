@@ -1,0 +1,216 @@
+{
+  "id": "m1",
+  "goals": "\n  <li>Dove stanno le variabili di una funzione: nello <b>stack</b>, in una zona che il computer prepara a ogni chiamata.</li>\n  <li>Che il parametro è una <b>scatola nuova</b>, con un altro indirizzo: per questo cambiarlo non cambia la variabile del chiamante.</li>\n  <li>Che la zona della funzione <b>sparisce</b> quando la funzione finisce.</li>",
+  "intro": "<p>Nella <a href=\"?progetto=c-base#m3\">Missione 3 di C-Quest</a> hai visto che un parametro riceve una copia del valore. Ora guardi la memoria, con gli indirizzi. Quando chiami una funzione, il computer le prepara una zona di memoria. <b>È come un foglio di brutta</b>: ci copia i dati, la funzione fa i suoi conti, il risultato torna a chi ha chiamato, e il foglio si butta. Segui il programma con «Avanti».</p>",
+  "game": {
+    "star": "g1-copia",
+    "title": "Il foglio di brutta",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica su un altro programma."
+  },
+  "trace": {
+    "code": [
+      "int aggiungi(int n, int quanti);",
+      "int main(void) {",
+      "    int monete = 10;",
+      "    int tot = aggiungi(monete, 5);",
+      "    printf(\"%d %d\\n\", monete, tot);",
+      "}",
+      "int aggiungi(int n, int quanti) {",
+      "    n = n + quanti;",
+      "    return n;",
+      "}"
+    ],
+    "runs": [
+      {
+        "label": "Avvia",
+        "steps": [
+          {
+            "ln": 2,
+            "t": "Il programma parte da <code>main</code>. Il computer gli prepara una zona nello <b>stack</b>, la memoria delle variabili locali, e ci crea <code>monete</code> = 10.",
+            "hi": "monete",
+            "v": {
+              "monete": 10
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">10</div><span class=\"mn\">monete</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">—</div><span class=\"mn\">tot</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "Chiamata: <code>aggiungi(monete, 5)</code>. main si ferma su questa riga e aspetta.",
+            "v": {
+              "monete": 10
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">10</div><span class=\"mn\">monete</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">—</div><span class=\"mn\">tot</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 6,
+            "t": "Il computer prepara la zona di <code>aggiungi</code>, <b>sotto</b> quella di main: lo stack cresce verso il basso, verso indirizzi più piccoli. Crea i parametri <code>n</code> e <code>quanti</code> e ci <b>copia</b> 10 e 5. Guarda l'indirizzo di n: è un'altra scatola, non monete.",
+            "hi": [
+              "n",
+              "quanti"
+            ],
+            "v": {
+              "monete": 10,
+              "n": 10,
+              "quanti": 5
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">10</div><span class=\"mn\">monete</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">—</div><span class=\"mn\">tot</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>aggiungi</code> (più in basso)</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">10</div><span class=\"mn\">n</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7E08</span><div class=\"mv\">5</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 7,
+            "t": "<code>n = n + quanti;</code> n diventa 15. Cambia la copia: monete, nella zona di main, resta 10.",
+            "hi": "n",
+            "v": {
+              "monete": 10,
+              "n": 15,
+              "quanti": 5
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">10</div><span class=\"mn\">monete</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">—</div><span class=\"mn\">tot</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>aggiungi</code> (più in basso)</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">15</div><span class=\"mn\">n</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E08</span><div class=\"mv\">5</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 8,
+            "t": "<code>return n;</code> restituisce 15 a chi ha chiamato, cioè a main.",
+            "v": {
+              "monete": 10,
+              "n": 15,
+              "quanti": 5
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">10</div><span class=\"mn\">monete</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">—</div><span class=\"mn\">tot</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>aggiungi</code> (più in basso)</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7E0C</span><div class=\"mv\">15</div><span class=\"mn\">n</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E08</span><div class=\"mv\">5</div><span class=\"mn\">quanti</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 9,
+            "t": "La funzione finisce: la sua zona dello stack <b>sparisce</b>, con n e quanti dentro. Il computer torna in main, sulla riga della chiamata.",
+            "v": {
+              "monete": 10
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">10</div><span class=\"mn\">monete</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">—</div><span class=\"mn\">tot</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "Il valore restituito, 15, va in <code>tot</code>.",
+            "hi": "tot",
+            "v": {
+              "monete": 10,
+              "tot": 15
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">10</div><span class=\"mn\">monete</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">15</div><span class=\"mn\">tot</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "Stampa 10 15: monete non è cambiata, tot ha il risultato.",
+            "v": {
+              "monete": 10,
+              "tot": 15
+            },
+            "out": "10 15\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria: lo stack\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><div class=\"mv\">10</div><span class=\"mn\">monete</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><div class=\"mv\">15</div><span class=\"mn\">tot</span><span class=\"mto\"></span></div></div></div>"
+          }
+        ]
+      }
+    ]
+  },
+  "check": {
+    "intro": "<p>Un altro programma. Il computer è dentro <code>cambia</code>, fermo un attimo prima del <code>return</code>:</p><div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">int cambia(int x, int y);</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">int main(void) {</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    int punti = 7;</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    int vite = 3;</span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">    int r = cambia(punti, vite);</span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">}</span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">int cambia(int x, int y) {</span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">    x = x * 2;</span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\">    y = 0;</span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\">    return x + y;   /* il computer è fermo qui */</span></div><div class=\"ln\"><span class=\"no\">11</span><span class=\"tx\">}</span></div></div><p>Questa è la memoria in quel momento. Clicca ogni scatola e leggi cos'è. Poi la verifica.</p>",
+    "svg": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria del programma della verifica\"><p class=\"mzone\">Stack · zona di <code>main</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7F0C</span><button class=\"mv part\" data-p=\"punti\" tabindex=\"0\" aria-label=\"punti, valore 7\">7</button><span class=\"mn\">punti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F08</span><button class=\"mv part\" data-p=\"vite\" tabindex=\"0\" aria-label=\"vite, valore 3\">3</button><span class=\"mn\">vite</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7F04</span><button class=\"mv part\" data-p=\"r\" tabindex=\"0\" aria-label=\"r, valore —\">—</button><span class=\"mn\">r</span><span class=\"mto\"></span></div></div><p class=\"mzone\">Stack · zona di <code>cambia</code></p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x7E0C</span><button class=\"mv part\" data-p=\"x\" tabindex=\"0\" aria-label=\"x, valore 14\">14</button><span class=\"mn\">x</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x7E08</span><button class=\"mv part\" data-p=\"y\" tabindex=\"0\" aria-label=\"y, valore 0\">0</button><span class=\"mn\">y</span><span class=\"mto\"></span></div></div></div>",
+    "parts": {
+      "punti": {
+        "name": "punti"
+      },
+      "vite": {
+        "name": "vite"
+      },
+      "r": {
+        "name": "r"
+      },
+      "x": {
+        "name": "x"
+      },
+      "y": {
+        "name": "y"
+      }
+    },
+    "checks": [
+      {
+        "q": "<b>Clicca la copia di <code>punti</code>.</b>",
+        "a": [
+          "x"
+        ],
+        "why": {
+          "punti": "Questa è punti stessa, nella zona di main.",
+          "vite": "Questa è vite, nella zona di main.",
+          "r": "r è in main, e aspetta il risultato.",
+          "y": "y riceve il <b>secondo</b> valore della chiamata: è la copia di vite."
+        },
+        "ex": "Un altro esempio: copi un numero di telefono dalla rubrica su un post-it. Il post-it è un altro foglio: se ci scarabocchi sopra, la rubrica non cambia.",
+        "ok": "Giusto: x ha ricevuto 7, poi è diventata 14. Ha un altro indirizzo: è un'altra scatola."
+      },
+      {
+        "q": "<code>y = 0;</code> ha cambiato una sola scatola. <b>Clicca quella.</b>",
+        "a": [
+          "y"
+        ],
+        "why": {
+          "vite": "y è una copia: vite resta 3.",
+          "punti": "punti non è nemmeno nella riga.",
+          "x": "x è cambiata con la riga prima, <code>x = x * 2;</code>.",
+          "r": "r non ha ancora un valore."
+        },
+        "ex": "Un altro esempio: correggi un errore sulla fotocopia di un compito. L'originale, sulla cattedra, ha ancora l'errore.",
+        "ok": "Giusto: y vale 0; vite, in main, vale ancora 3."
+      },
+      {
+        "q": "Ora <code>return x + y;</code>. <b>Clicca la scatola che riceverà il valore.</b>",
+        "a": [
+          "r"
+        ],
+        "why": {
+          "x": "x è nella zona di cambia, che sta per sparire.",
+          "y": "y è nella zona di cambia, che sta per sparire.",
+          "punti": "punti resta 7: il valore va nella variabile a sinistra dell'uguale, nella riga della chiamata.",
+          "vite": "vite resta 3: il valore va nella variabile a sinistra dell'uguale."
+        },
+        "ex": "Un altro esempio: fai un conto sul foglio di brutta, poi scrivi solo il risultato sul foglio del compito.",
+        "ok": "Giusto: r riceve 14 + 0 = 14."
+      },
+      {
+        "q": "La funzione finisce. <b>Clicca una scatola che sparisce.</b>",
+        "a": [
+          "x",
+          "y"
+        ],
+        "why": {
+          "punti": "Questa scatola è nella zona di main: resta finché main non finisce.",
+          "vite": "Questa scatola è nella zona di main: resta finché main non finisce.",
+          "r": "Questa scatola è nella zona di main: resta finché main non finisce."
+        },
+        "ex": "Un altro esempio: finito il conto, il foglio di brutta si butta. Il foglio del compito resta.",
+        "ok": "Giusto: x e y sono nella zona di cambia, e la zona sparisce quando la funzione finisce."
+      }
+    ],
+    "bar": false,
+    "wide": false,
+    "start": "<p style=\"margin:0\">Comincia da punti.</p>",
+    "what": {
+      "punti": "Una variabile di main. Vale 7.",
+      "vite": "Una variabile di main. Vale 3.",
+      "r": "Una variabile di main. Non ha ancora un valore: lo riceverà quando la chiamata finisce.",
+      "x": "Il primo parametro di cambia. Ora vale 14.",
+      "y": "Il secondo parametro di cambia. Ora vale 0."
+    },
+    "done": "<p><b>Sai dove sta la copia.</b> Sotto trovi la prova sulla macchina vera.</p>"
+  },
+  "prova": {
+    "intro": "<p>In laboratorio, nella cartella <code>/lab/9_functions</code>, c'è <code>1_functions.c</code>.</p>",
+    "steps": "<li>Leggilo con vim. Prima di avviarlo, scrivi su un foglio quanto valgono <code>valore</code> e <code>risultato</code> alla fine.</li>\n    <li>Compilalo in <code>bin</code> e avvialo. Confronta <code>&amp;valore</code> e <code>&amp;valore_f</code>: sono uguali? Quale è più piccolo?</li>\n    <li>Nella chiamata metti 10 al posto di 3. Cosa cambia, e cosa resta uguale?</li>",
+    "help": "<code>valore</code> resta 100 e <code>risultato</code> vale 103. Gli indirizzi sono diversi: <code>valore_f</code> è un'altra scatola, nella zona di <code>incrementa</code>, e di solito ha l'indirizzo più piccolo, perché lo stack cresce verso il basso. Con 10, risultato vale 110 e valore resta 100. L'indirizzo di valore_f è lo stesso a ogni giro del ciclo: è sempre la stessa scatola."
+  },
+  "cpp": "<p>In C++ un parametro può essere un <b>riferimento</b> (<code>int &amp;n</code>): allora non c'è la copia, e la funzione lavora sulla scatola del chiamante. Lo vedi in <a href=\"?progetto=cpp-base#m2\">Dal C al C++, Missione 2</a>.</p>",
+  "deep": "<h4>Dalla dispensa</h4>\n   <blockquote>«I parametri di ingresso di una funzione sono passati sempre per valore»\n    <cite>2cornot2c, <a href=\"https://github.com/TheBitPoets/2cornot2c#passaggio-di-parametri-per-valore\">Passaggio di parametri per valore</a></cite></blockquote>\n   <h4>Cosa c'è ancora nella zona</h4>\n   <p>Oltre ai parametri e alle variabili locali, nella zona di una funzione il computer scrive anche l'<b>indirizzo di ritorno</b>: il punto di main da cui ripartire quando la funzione finisce. Nei disegni non c'è, per non riempirli.</p>\n   <h4>Restituire una variabile locale</h4>\n   <p><code>return n;</code> va bene: restituisce una copia del valore. Restituire l'<b>indirizzo</b> di una variabile locale (<code>return &amp;n;</code>) invece è un errore: quando la funzione finisce, quella scatola non c'è più. gcc ti avvisa con un warning.</p>\n   <h4>Per chi conosce le funzioni composte</h4>\n   <p>Per calcolare f(g(x)) serve prima g. Nello stack la zona di g si apre dopo quella di f e si chiude prima: l'ultima zona aperta è la prima a chiudersi. Per questo si chiama <i>stack</i>, «pila»: come una pila di piatti, si prende sempre quello in cima.</p>",
+  "remember": "\n   <li>A ogni chiamata il computer prepara una <b>zona nello stack</b> per la funzione: parametri e variabili locali.</li>\n   <li>Il parametro è una <b>scatola nuova</b>, con un altro indirizzo: riceve una copia del valore.</li>\n   <li>Cambiare il parametro <b>non</b> cambia la variabile del chiamante.</li>\n   <li>Quando la funzione finisce, la sua zona sparisce. Resta solo il valore del <code>return</code>.</li>"
+}

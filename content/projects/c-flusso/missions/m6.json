@@ -1,0 +1,376 @@
+{
+  "id": "m6",
+  "goals": "\n  <li>Come <code>break</code> fa uscire subito da un ciclo.</li>\n  <li>Come <code>continue</code> salta il resto del giro e passa al giro dopo.</li>",
+  "intro": "<p>A volte un ciclo deve fermarsi prima, o saltare un giro. Per questo ci sono due parole. <b>È come una playlist</b>:</p>\n <ul><li><code>continue</code> è come premere «avanti»: la canzone di adesso finisce, la playlist continua con la prossima.</li>\n  <li><code>break</code> è come spegnere la musica: la playlist finisce, e fai altro.</li></ul>\n <p><code>break</code> lo conosci già dallo <a href=\"#m3\">switch</a>: fa la stessa cosa, esce. Di solito tutti e due stanno dentro un <code>if</code>. Segui il programma con «Avanti».</p>",
+  "game": {
+    "star": "f6-bc",
+    "title": "La playlist",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica su un altro ciclo."
+  },
+  "trace": {
+    "code": [
+      "for (int n = 1; n &lt;= 6; n++) {",
+      "    if (n == 5) {",
+      "        break;",
+      "    }",
+      "    if (n % 2 == 0) {",
+      "        continue;",
+      "    }",
+      "    printf(\"%d \", n);",
+      "}",
+      "printf(\"Fine\\n\");"
+    ],
+    "runs": [
+      {
+        "label": "Avvia",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Inizio del for: <code>n</code> vale 1.",
+            "hi": "n",
+            "v": {
+              "n": 1
+            },
+            "out": ""
+          },
+          {
+            "ln": 0,
+            "t": "Condizione: 1 &lt;= 6? Vero: un giro.",
+            "v": {
+              "n": 1
+            },
+            "out": ""
+          },
+          {
+            "ln": 1,
+            "t": "1 == 5? Falso: salta il break.",
+            "v": {
+              "n": 1
+            },
+            "out": ""
+          },
+          {
+            "ln": 4,
+            "t": "1 % 2 vale 1: 1 è dispari. Falso: salta il continue.",
+            "v": {
+              "n": 1
+            },
+            "out": ""
+          },
+          {
+            "ln": 7,
+            "t": "Stampa 1.",
+            "v": {
+              "n": 1
+            },
+            "out": "1 "
+          },
+          {
+            "ln": 8,
+            "t": "Fine del giro.",
+            "v": {
+              "n": 1
+            },
+            "out": "1 "
+          },
+          {
+            "ln": 0,
+            "t": "Passo: <code>n++</code>. Ora n vale 2.",
+            "hi": "n",
+            "v": {
+              "n": 2
+            },
+            "out": "1 "
+          },
+          {
+            "ln": 0,
+            "t": "Condizione: 2 &lt;= 6? Vero: un giro.",
+            "v": {
+              "n": 2
+            },
+            "out": "1 "
+          },
+          {
+            "ln": 1,
+            "t": "2 == 5? Falso: salta il break.",
+            "v": {
+              "n": 2
+            },
+            "out": "1 "
+          },
+          {
+            "ln": 4,
+            "t": "2 % 2 vale 0: 2 è pari. Vero.",
+            "v": {
+              "n": 2
+            },
+            "out": "1 "
+          },
+          {
+            "ln": 5,
+            "t": "<code>continue</code>: salta il resto del giro. La printf non si fa. Si va al passo del for.",
+            "v": {
+              "n": 2
+            },
+            "out": "1 "
+          },
+          {
+            "ln": 0,
+            "t": "Passo: <code>n++</code>. Ora n vale 3.",
+            "hi": "n",
+            "v": {
+              "n": 3
+            },
+            "out": "1 "
+          },
+          {
+            "ln": 0,
+            "t": "Condizione: 3 &lt;= 6? Vero: un giro.",
+            "v": {
+              "n": 3
+            },
+            "out": "1 "
+          },
+          {
+            "ln": 1,
+            "t": "3 == 5? Falso: salta il break.",
+            "v": {
+              "n": 3
+            },
+            "out": "1 "
+          },
+          {
+            "ln": 4,
+            "t": "3 % 2 vale 1: 3 è dispari. Falso: salta il continue.",
+            "v": {
+              "n": 3
+            },
+            "out": "1 "
+          },
+          {
+            "ln": 7,
+            "t": "Stampa 3.",
+            "v": {
+              "n": 3
+            },
+            "out": "1 3 "
+          },
+          {
+            "ln": 8,
+            "t": "Fine del giro.",
+            "v": {
+              "n": 3
+            },
+            "out": "1 3 "
+          },
+          {
+            "ln": 0,
+            "t": "Passo: <code>n++</code>. Ora n vale 4.",
+            "hi": "n",
+            "v": {
+              "n": 4
+            },
+            "out": "1 3 "
+          },
+          {
+            "ln": 0,
+            "t": "Condizione: 4 &lt;= 6? Vero: un giro.",
+            "v": {
+              "n": 4
+            },
+            "out": "1 3 "
+          },
+          {
+            "ln": 1,
+            "t": "4 == 5? Falso: salta il break.",
+            "v": {
+              "n": 4
+            },
+            "out": "1 3 "
+          },
+          {
+            "ln": 4,
+            "t": "4 % 2 vale 0: 4 è pari. Vero.",
+            "v": {
+              "n": 4
+            },
+            "out": "1 3 "
+          },
+          {
+            "ln": 5,
+            "t": "<code>continue</code>: salta il resto del giro. La printf non si fa. Si va al passo del for.",
+            "v": {
+              "n": 4
+            },
+            "out": "1 3 "
+          },
+          {
+            "ln": 0,
+            "t": "Passo: <code>n++</code>. Ora n vale 5.",
+            "hi": "n",
+            "v": {
+              "n": 5
+            },
+            "out": "1 3 "
+          },
+          {
+            "ln": 0,
+            "t": "Condizione: 5 &lt;= 6? Vero: un giro.",
+            "v": {
+              "n": 5
+            },
+            "out": "1 3 "
+          },
+          {
+            "ln": 1,
+            "t": "5 == 5? <b>Vero</b>.",
+            "v": {
+              "n": 5
+            },
+            "out": "1 3 "
+          },
+          {
+            "ln": 2,
+            "t": "<code>break</code>: il ciclo finisce <b>subito</b>. Il giro con 6 non si farà mai, anche se 6 &lt;= 6.",
+            "v": {
+              "n": 5
+            },
+            "out": "1 3 "
+          },
+          {
+            "ln": 9,
+            "t": "Fuori dal ciclo. Stampa «Fine». In tutto: <code>1 3 Fine</code>.",
+            "v": {
+              "n": 5
+            },
+            "out": "1 3 Fine\n"
+          }
+        ]
+      }
+    ],
+    "vars": [
+      "n"
+    ]
+  },
+  "check": {
+    "intro": "<p>Un altro ciclo: stampa i multipli di 3. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>",
+    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il ciclo dei multipli di 3\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">int i = 0;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"w\" tabindex=\"0\">while (1) {</button></span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"inc\" tabindex=\"0\">i++;</button></span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c3\" tabindex=\"0\">if (i % 3 != 0) {</button></span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">        <button class=\"lnbtn part\" data-p=\"co\" tabindex=\"0\">continue;</button></span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\">    }</span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"p\" tabindex=\"0\">printf(\"%d \", i);</button></span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\">    <button class=\"lnbtn part\" data-p=\"c9\" tabindex=\"0\">if (i &gt;= 9) {</button></span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\">        <button class=\"lnbtn part\" data-p=\"br\" tabindex=\"0\">break;</button></span></div><div class=\"ln\"><span class=\"no\">10</span><span class=\"tx\">    }</span></div><div class=\"ln\"><span class=\"no\">11</span><span class=\"tx\">}</span></div><div class=\"ln\"><span class=\"no\">12</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"f\" tabindex=\"0\">printf(\"Fine\\n\");</button></span></div></div>",
+    "parts": {
+      "w": {
+        "name": "riga 2"
+      },
+      "inc": {
+        "name": "riga 3"
+      },
+      "c3": {
+        "name": "riga 4"
+      },
+      "co": {
+        "name": "riga 5"
+      },
+      "p": {
+        "name": "riga 7"
+      },
+      "c9": {
+        "name": "riga 8"
+      },
+      "br": {
+        "name": "riga 9"
+      },
+      "f": {
+        "name": "riga 12"
+      }
+    },
+    "checks": [
+      {
+        "q": "<b>Clicca la riga che salta subito al giro dopo.</b>",
+        "a": [
+          "co"
+        ],
+        "why": {
+          "w": "Questa riga fa partire ogni giro, ma non salta niente.",
+          "inc": "Questa aggiunge 1 a i.",
+          "c3": "Questa è la domanda che decide <b>se</b> saltare. Il salto lo fa la riga sotto.",
+          "p": "Questa stampa.",
+          "c9": "Questa decide se uscire dal ciclo.",
+          "br": "<code>break</code> non va al giro dopo: esce dal ciclo.",
+          "f": "Questa è fuori dal ciclo."
+        },
+        "ex": "Un altro esempio: guardi una serie, e un episodio non ti piace. Lo salti e passi all'episodio dopo: la serie continua.",
+        "ok": "Giusto: <code>continue</code> salta il resto del giro (la printf e il secondo if) e torna su."
+      },
+      {
+        "q": "<code>while (1)</code> da solo non finisce mai. <b>Clicca la riga che fa uscire dal ciclo.</b>",
+        "a": [
+          "br"
+        ],
+        "why": {
+          "w": "<code>while (1)</code> non può far uscire: la sua condizione è sempre vera.",
+          "inc": "Questa aggiunge 1 a i.",
+          "c3": "Questa decide se saltare al giro dopo.",
+          "co": "<code>continue</code> resta nel ciclo: va al giro dopo.",
+          "p": "Questa stampa.",
+          "c9": "Questa è la domanda. Ad uscire è la riga sotto.",
+          "f": "Questa è già fuori dal ciclo."
+        },
+        "ex": "Un altro esempio: un tapis roulant che non si ferma da solo. Per scendere premi il pulsante rosso.",
+        "ok": "Giusto: <code>break</code> fa uscire dal ciclo. Il programma va alla riga 12."
+      },
+      {
+        "q": "i vale <b>4</b>. <b>Clicca l'ultima riga che il computer fa in quel giro.</b>",
+        "a": [
+          "co"
+        ],
+        "why": {
+          "w": "Questa è all'inizio del giro, non alla fine.",
+          "inc": "Questa porta i a 4, ma dopo il computer va avanti.",
+          "c3": "4 % 3 vale 1, che non è 0: la condizione è vera e il computer fa la riga sotto.",
+          "p": "Con 4 non ci arriva: il <code>continue</code> salta il resto del giro.",
+          "c9": "Con 4 non ci arriva.",
+          "br": "Con 4 non ci arriva.",
+          "f": "Questa si fa una volta sola, alla fine del programma."
+        },
+        "ex": "Un altro esempio: nella playlist arriva una canzone che non ti piace. Premi «avanti» e la canzone finisce lì.",
+        "ok": "Giusto: 4 non è un multiplo di 3, quindi <code>continue</code>: il giro finisce qui e si torna su."
+      },
+      {
+        "q": "i vale <b>9</b> e il computer fa il <code>break</code>. <b>Clicca la riga che fa subito dopo.</b>",
+        "a": [
+          "f"
+        ],
+        "why": {
+          "w": "Dopo il break il computer non torna al while: il ciclo è finito.",
+          "inc": "Dopo il break non ci sono altri giri.",
+          "c3": "Dopo il break non ci sono altri giri.",
+          "co": "Dopo il break non ci sono altri giri.",
+          "p": "Il 9 è già stato stampato prima del break.",
+          "br": "Questa è la riga del <code>break</code>: la domanda chiede quella che il computer fa subito dopo.",
+          "c9": "Questa riga si è già fatta: è vera, e per questo c'è il break."
+        },
+        "ex": "Un altro esempio: spegni la musica. Non passi a un'altra canzone: la playlist è finita, e fai altro.",
+        "ok": "Giusto: dopo il break il computer va alla prima riga dopo il ciclo e stampa «Fine»."
+      }
+    ],
+    "bar": false,
+    "wide": true,
+    "start": "<p style=\"margin:0\">Comincia dalla riga 2.</p>",
+    "what": {
+      "w": "<code>while (1)</code>: la condizione è 1, cioè sempre vera. Da solo, questo ciclo non finirebbe mai.",
+      "inc": "Aggiunge 1 a i, all'inizio di ogni giro.",
+      "c3": "<code>i % 3 != 0</code>: il resto della divisione per 3 non è 0? Cioè: i <b>non</b> è un multiplo di 3?",
+      "co": "<code>continue</code>: salta il resto del giro e torna alla condizione del while.",
+      "p": "Stampa i. Ci si arriva solo se i è un multiplo di 3. Il programma stampa <code>3 6 9</code>.",
+      "c9": "<code>i &gt;= 9</code>? Quando i arriva a 9 è vera.",
+      "br": "<code>break</code>: esce dal ciclo, anche se la condizione del while è sempre vera.",
+      "f": "Stampa «Fine», dopo il ciclo."
+    },
+    "done": "<p><b>Sai usare break e continue.</b> Hai completato il percorso «Decisioni e cicli»! Sotto trovi la prova sulla macchina vera e il riassunto.</p>"
+  },
+  "prova": {
+    "intro": "<p>In laboratorio, nella cartella <code>/lab/5_control_statements</code>, c'è <code>break_continue.c</code>. Ha due cicli: un <code>while (1)</code> e un <code>for</code> senza condizione.</p>",
+    "steps": "<li>Leggilo con vim. Per ogni ciclo trova: dove esce, e quali numeri salta.</li>\n    <li>Prima di avviarlo, scrivi su un foglio le due righe che stampa. Poi compilalo in <code>bin</code> e prova.</li>\n    <li>Nel for, cambia <code>j % 2 == 0</code> in <code>j % 2 == 1</code>. Cosa stampa adesso?</li>",
+    "help": "Tutti e due i cicli saltano i pari con <code>continue</code> ed escono con <code>break</code> quando arrivano a 10: stampano <code>1 3 5 7 9</code> due volte. Con <code>j % 2 == 1</code> il for salta i dispari e stampa <code>0 2 4 6 8</code>."
+  },
+  "deep": "<h4>Dalla dispensa</h4>\n   <blockquote>«break termina immediatamente il ciclo più interno nel quale è contenuta»\n    <cite>2cornot2c, <a href=\"https://github.com/TheBitPoets/2cornot2c#break-e-continue\">break e continue</a></cite></blockquote>\n   <h4>Il ciclo più interno</h4>\n   <p>Se c'è un ciclo dentro un altro ciclo, <code>break</code> esce solo da quello in cui si trova: il ciclo fuori continua.</p>\n   <h4>continue nel for e nel while</h4>\n   <p>Nel <code>for</code>, <code>continue</code> salta al <b>passo</b> (per esempio <code>j++</code>) e poi alla condizione. Nel <code>while</code> salta direttamente alla condizione: se il passo era in fondo al giro, non si fa. Per questo in <code>break_continue.c</code>, nel while, c'è un <code>++i</code> prima del <code>continue</code>: senza, i resterebbe pari per sempre.</p>\n   <h4>Per chi conosce gli algoritmi di ricerca</h4>\n   <p>Il <code>break</code> serve a fermare una ricerca appena si trova quello che si cerca: non serve guardare il resto. Il <code>continue</code> serve a scartare i casi che non interessano, senza un if che racchiude tutto il resto del giro.</p>",
+  "remember": "\n   <li><code>break</code>: esce subito dal ciclo (o dallo switch). Il programma va alla riga dopo il ciclo.</li>\n   <li><code>continue</code>: salta il resto del giro e passa al giro dopo. Nel for prima fa il passo.</li>\n   <li>Con <code>while (1)</code> o <code>for (;;)</code> il ciclo finisce solo con un <code>break</code>.</li>"
+}

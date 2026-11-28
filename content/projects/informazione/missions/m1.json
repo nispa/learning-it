@@ -1,0 +1,193 @@
+{
+  "id": "m1",
+  "goals": "\n  <li>Gli elementi di una comunicazione: messaggio, trasmettitore, canale, ricevitore, codice, protocollo.</li>\n  <li>Cos'è un <b>codice</b>: un alfabeto sorgente scritto con un alfabeto in codice.</li>\n  <li>Quanti simboli servono per rappresentare un certo numero di cose.</li>",
+  "intro": "<p>Per comunicare con il computer, o tra due computer, bisogna mettersi d'accordo su due cose: <b>quali simboli</b> usare e <b>cosa vogliono dire</b>. In ogni comunicazione ci sono un <b>messaggio</b>, chi lo manda (il <b>trasmettitore</b>), dove viaggia (il <b>canale</b>), chi lo riceve (il <b>ricevitore</b>), il <b>codice</b> con cui è scritto e le regole del messaggio (il <b>protocollo</b>).</p>\n  <p><b>Un codice è come un cifrario segreto tra due amici</b>: funziona solo se tutti e due hanno la stessa tabella. Segui il procedimento con «Avanti»: si costruisce un codice per i giorni della settimana.</p>",
+  "game": {
+    "star": "n1-com",
+    "title": "Il cifrario dei giorni",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica su un esempio diverso."
+  },
+  "trace": {
+    "code": [
+      "Alfabeto sorgente: i 7 giorni della settimana",
+      "Alfabeto in codice: 2 simboli, A e B",
+      "Parole di 1 simbolo:  A  B",
+      "Parole di 2 simboli:  AA  AB  BA  BB",
+      "Parole di 3 simboli:  AAA  AAB  …  BBB",
+      "Lunedì = AAA, Martedì = AAB, …",
+      "Lunghezza variabile: il codice Morse"
+    ],
+    "runs": [
+      {
+        "label": "Avvio",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "L'<b>alfabeto sorgente</b> sono le cose da rappresentare: qui i 7 giorni della settimana.",
+            "v": {},
+            "out": "",
+            "mem": "<p class=\"howto\" style=\"margin:6px 0\">Ancora nessun codice.</p>"
+          },
+          {
+            "ln": 1,
+            "t": "L'<b>alfabeto in codice</b> sono i simboli che puoi usare: qui solo due, A e B. Il computer fa lo stesso con 0 e 1.",
+            "v": {},
+            "out": "",
+            "mem": "<p class=\"howto\" style=\"margin:6px 0\">Ancora nessun codice.</p>"
+          },
+          {
+            "ln": 2,
+            "t": "Con parole di 1 simbolo ci sono solo 2 codici, A e B: 4 giorni hanno A e 3 hanno B. Se ricevi A, non sai se è lunedì o giovedì.",
+            "v": {
+              "n": 1
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Parole di <b>1</b> simbolo: <b>2</b> combinazioni per 7 giorni.</p>\n  <table class=\"itab\"><tr><th>Giorno</th><th>Codice</th></tr><tr class=\"hi\"><td>Lunedì</td><td class=\"mono\">A</td></tr><tr class=\"hi\"><td>Martedì</td><td class=\"mono\">A</td></tr><tr class=\"hi\"><td>Mercoledì</td><td class=\"mono\">A</td></tr><tr class=\"hi\"><td>Giovedì</td><td class=\"mono\">A</td></tr><tr class=\"hi\"><td>Venerdì</td><td class=\"mono\">B</td></tr><tr class=\"hi\"><td>Sabato</td><td class=\"mono\">B</td></tr><tr class=\"hi\"><td>Domenica</td><td class=\"mono\">B</td></tr></table>\n  <p class=\"howto\" style=\"margin:4px 0\">Le righe gialle hanno lo stesso codice di un'altra: chi riceve non sa quale giorno è.</p>"
+          },
+          {
+            "ln": 3,
+            "t": "Con 2 simboli i codici sono 4 (2 × 2): ancora troppo pochi per 7 giorni.",
+            "v": {
+              "n": 2
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Parole di <b>2</b> simboli: <b>4</b> combinazioni per 7 giorni.</p>\n  <table class=\"itab\"><tr><th>Giorno</th><th>Codice</th></tr><tr class=\"hi\"><td>Lunedì</td><td class=\"mono\">AA</td></tr><tr class=\"hi\"><td>Martedì</td><td class=\"mono\">AA</td></tr><tr class=\"hi\"><td>Mercoledì</td><td class=\"mono\">AB</td></tr><tr class=\"hi\"><td>Giovedì</td><td class=\"mono\">AB</td></tr><tr class=\"hi\"><td>Venerdì</td><td class=\"mono\">BA</td></tr><tr class=\"hi\"><td>Sabato</td><td class=\"mono\">BA</td></tr><tr><td>Domenica</td><td class=\"mono\">BB</td></tr></table>\n  <p class=\"howto\" style=\"margin:4px 0\">Le righe gialle hanno lo stesso codice di un'altra: chi riceve non sa quale giorno è.</p>"
+          },
+          {
+            "ln": 4,
+            "t": "Con 3 simboli i codici sono 8 (2 × 2 × 2): bastano. Ogni giorno ha il suo, e ne avanza uno, BBB.",
+            "v": {
+              "n": 3
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Parole di <b>3</b> simboli: <b>8</b> combinazioni per 7 giorni.</p>\n  <table class=\"itab\"><tr><th>Giorno</th><th>Codice</th></tr><tr><td>Lunedì</td><td class=\"mono\">AAA</td></tr><tr><td>Martedì</td><td class=\"mono\">AAB</td></tr><tr><td>Mercoledì</td><td class=\"mono\">ABA</td></tr><tr><td>Giovedì</td><td class=\"mono\">ABB</td></tr><tr><td>Venerdì</td><td class=\"mono\">BAA</td></tr><tr><td>Sabato</td><td class=\"mono\">BAB</td></tr><tr><td>Domenica</td><td class=\"mono\">BBA</td></tr></table>\n  "
+          },
+          {
+            "ln": 5,
+            "t": "Questa tabella è il <b>codice</b>. Tutte le parole hanno la stessa lunghezza, 3: si chiama codifica <b>a lunghezza fissa</b>. Chi riceve legge 3 simboli alla volta.",
+            "v": {
+              "n": 3
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Parole di <b>3</b> simboli: <b>8</b> combinazioni per 7 giorni.</p>\n  <table class=\"itab\"><tr><th>Giorno</th><th>Codice</th></tr><tr><td>Lunedì</td><td class=\"mono\">AAA</td></tr><tr><td>Martedì</td><td class=\"mono\">AAB</td></tr><tr><td>Mercoledì</td><td class=\"mono\">ABA</td></tr><tr><td>Giovedì</td><td class=\"mono\">ABB</td></tr><tr><td>Venerdì</td><td class=\"mono\">BAA</td></tr><tr><td>Sabato</td><td class=\"mono\">BAB</td></tr><tr><td>Domenica</td><td class=\"mono\">BBA</td></tr></table>\n  "
+          },
+          {
+            "ln": 6,
+            "t": "Esistono anche codici <b>a lunghezza variabile</b>: nel Morse la E, una lettera molto usata, è un punto solo; la Q è lunga quattro segni. Così i messaggi diventano più corti.",
+            "v": {
+              "n": 3
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Parole di <b>3</b> simboli: <b>8</b> combinazioni per 7 giorni.</p>\n  <table class=\"itab\"><tr><th>Giorno</th><th>Codice</th></tr><tr><td>Lunedì</td><td class=\"mono\">AAA</td></tr><tr><td>Martedì</td><td class=\"mono\">AAB</td></tr><tr><td>Mercoledì</td><td class=\"mono\">ABA</td></tr><tr><td>Giovedì</td><td class=\"mono\">ABB</td></tr><tr><td>Venerdì</td><td class=\"mono\">BAA</td></tr><tr><td>Sabato</td><td class=\"mono\">BAB</td></tr><tr><td>Domenica</td><td class=\"mono\">BBA</td></tr></table>\n  "
+          }
+        ]
+      }
+    ],
+    "out": false,
+    "memLabel": "Il codice"
+  },
+  "check": {
+    "intro": "<p>Luca manda un SMS a Sara: «arrivo alle 5». Clicca ogni cartellino e leggi che pezzo della comunicazione è. Poi la verifica.</p>",
+    "svg": "<div class=\"fpic\" role=\"group\" aria-label=\"Luca manda un SMS a Sara: i pezzi della comunicazione\"><button class=\"fcard part\" data-p=\"msg\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">💬</span><span class=\"nm tx\">Il testo «arrivo alle 5»</span></button><button class=\"fcard part\" data-p=\"tx\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">📱</span><span class=\"nm tx\">Il telefono di Luca</span></button><button class=\"fcard part\" data-p=\"can\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">📡</span><span class=\"nm tx\">Le onde radio</span></button><button class=\"fcard part\" data-p=\"rx\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">📲</span><span class=\"nm tx\">Il telefono di Sara</span></button><button class=\"fcard part\" data-p=\"cod\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🔢</span><span class=\"nm tx\">Le lettere scritte come numeri</span></button><button class=\"fcard part\" data-p=\"prot\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">📏</span><span class=\"nm tx\">La regola: al massimo 160 caratteri</span></button></div>",
+    "parts": {
+      "msg": {
+        "name": "Il testo"
+      },
+      "tx": {
+        "name": "Il telefono di Luca"
+      },
+      "can": {
+        "name": "Le onde radio"
+      },
+      "rx": {
+        "name": "Il telefono di Sara"
+      },
+      "cod": {
+        "name": "Le lettere come numeri"
+      },
+      "prot": {
+        "name": "La regola dei 160 caratteri"
+      }
+    },
+    "checks": [
+      {
+        "q": "<b>Clicca il canale.</b>",
+        "a": [
+          "can"
+        ],
+        "why": {
+          "msg": "Questo è quello che viaggia, non dove viaggia.",
+          "tx": "Questo manda il messaggio.",
+          "rx": "Questo lo riceve.",
+          "cod": "Questo dice come scrivere il messaggio con dei simboli.",
+          "prot": "Questa è una regola sul messaggio."
+        },
+        "ex": "Un altro esempio: con due barattoli e uno spago, il canale è lo spago.",
+        "ok": "Giusto: le onde radio sono il canale, il mezzo dove viaggia il messaggio."
+      },
+      {
+        "q": "<b>Clicca il protocollo.</b>",
+        "a": [
+          "prot"
+        ],
+        "why": {
+          "cod": "Il codice dice come scrivere ogni lettera; il protocollo dice com'è fatto tutto il messaggio.",
+          "msg": "Questo è il messaggio.",
+          "tx": "Questo è un apparecchio.",
+          "rx": "Questo è un apparecchio.",
+          "can": "Questo è il canale."
+        },
+        "ex": "Un altro esempio: nelle lettere di carta, il protocollo dice che l'indirizzo va sulla busta, il francobollo in alto a destra.",
+        "ok": "Giusto: la regola dei 160 caratteri vale per tutti e due i telefoni. È un pezzo del protocollo degli SMS."
+      },
+      {
+        "q": "<b>Clicca il codice.</b>",
+        "a": [
+          "cod"
+        ],
+        "why": {
+          "prot": "Il protocollo è una regola su tutto il messaggio, non su come si scrive ogni simbolo.",
+          "msg": "Questo è quello da dire, prima di trasformarlo.",
+          "tx": "Questo è un apparecchio.",
+          "rx": "Questo è un apparecchio.",
+          "can": "Questo è il canale."
+        },
+        "ex": "Un altro esempio: nel linguaggio dei segni dei sub, «pollice in su» vuol dire «risaliamo».",
+        "ok": "Giusto: ogni lettera diventa un numero, cioè dei bit. Lo vedrai nella <a href=\"#m2\">Missione 2</a>."
+      },
+      {
+        "q": "Sara riceve dei bit, ma il suo telefono usa un codice diverso da quello di Luca. <b>Clicca il pezzo che non riesce a fare il suo lavoro.</b>",
+        "a": [
+          "rx"
+        ],
+        "why": {
+          "tx": "Il telefono di Luca ha fatto il suo lavoro: ha mandato.",
+          "can": "Il canale ha portato i bit: sono arrivati.",
+          "msg": "Il messaggio era giusto, alla partenza.",
+          "cod": "Il codice di Luca è giusto: il problema è che Sara ne usa un altro.",
+          "prot": "Le regole sul messaggio sono rispettate: il problema è nel leggere i simboli."
+        },
+        "ex": "Un altro esempio: ricevi una lettera scritta in un alfabeto che non conosci. È arrivata, ma non la puoi leggere.",
+        "ok": "Giusto: il ricevitore deve rimettere i bit in lettere, e senza la stessa tabella non ci riesce. Escono caratteri strani: è il primo livello della comunicazione, i simboli."
+      }
+    ],
+    "what": {
+      "msg": "Il <b>messaggio</b>: quello che Luca vuole dire a Sara.",
+      "tx": "Il <b>trasmettitore</b>: l'apparecchio che manda il messaggio.",
+      "can": "Il <b>canale</b>: dove viaggia il messaggio, dal telefono di Luca alla rete e poi a quello di Sara.",
+      "rx": "Il <b>ricevitore</b>: l'apparecchio che riceve il messaggio e lo rimette in lettere.",
+      "cod": "Il <b>codice</b>: ogni lettera diventa un numero, e il numero diventa bit.",
+      "prot": "Il <b>protocollo</b>: una regola che i due telefoni rispettano tutti e due, su com'è fatto un messaggio."
+    },
+    "bar": false,
+    "start": "<p style=\"margin:0\">Comincia dal testo.</p>",
+    "done": "<p><b>Sai riconoscere i pezzi di una comunicazione.</b> Sotto trovi la prova sul computer vero.</p>"
+  },
+  "prova": {
+    "intro": "<p>Sul tuo telefono, o sul computer, con un'app di messaggi.</p>",
+    "steps": "<li>Manda un messaggio a qualcuno. Trova il messaggio, il trasmettitore, il canale, il ricevitore.</li>\n    <li>Inventa un codice con due simboli (per esempio ☀ e 🌙) per i 12 mesi. Di quanti simboli per parola hai bisogno?</li>",
+    "help": "Con il Wi-Fi il canale sono le onde radio fino al router, poi i cavi di Internet. Per 12 mesi: con 3 simboli hai 8 parole, troppo poche; con 4 ne hai 16 (2 × 2 × 2 × 2), e ne avanzano 4."
+  },
+  "deep": "<h4>Dalle lezioni del corso</h4>\n   <blockquote>«La comunicazione prevede due specifici livelli […] primo livello: trasmissione dei simboli; secondo livello: trasmissione del significato»\n    <cite>Unità di apprendimento 1, <a href=\"https://github.com/TheBitPoets/2cornot2c/blob/main/lab/lessons/UDA_1/UA1_LEZ01_INFORMAZIONE_E_COMUNICAZIONE.pptx\">Informazione e comunicazione</a></cite></blockquote>\n   <h4>Disturbo e rumore</h4>\n   <p>Nel canale il messaggio si può rovinare. Un <b>disturbo</b> è prevedibile, e si può togliere; un <b>rumore</b> no. Per accorgersi degli errori si aggiungono simboli in più al codice: il messaggio è più lungo, ma più sicuro.</p>\n   <h4>Per chi conosce il calcolo combinatorio</h4>\n   <p>Con un alfabeto di <i>k</i> simboli e parole lunghe <i>n</i> ci sono <i>k</i><sup>n</sup> parole diverse. Per <i>N</i> cose servono parole lunghe almeno log<sub>k</sub> <i>N</i>, arrotondato in su: per 7 giorni con 2 simboli, log₂ 7 ≈ 2,8, quindi 3.</p>",
+  "remember": "\n   <li>Una comunicazione ha: messaggio, trasmettitore, canale, ricevitore, codice, protocollo.</li>\n   <li>Un <b>codice</b> trasforma l'alfabeto sorgente in parole dell'alfabeto in codice.</li>\n   <li>Con 2 simboli e parole di n simboli hai 2 × 2 × … (n volte) parole: 2, 4, 8, 16…</li>\n   <li>Lunghezza fissa: tutte le parole lunghe uguali. Variabile: le cose frequenti hanno parole corte (Morse).</li>"
+}

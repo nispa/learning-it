@@ -1,0 +1,258 @@
+{
+  "id": "m3",
+  "goals": "\n  <li>Cosa succede, in ordine, quando accendi il computer.</li>\n  <li>Cos'è il <b>firmware</b> (UEFI, una volta BIOS), e perché parte per primo.</li>\n  <li>Dove sta il <b>sistema operativo</b>, e quando prende il comando.</li>",
+  "intro": "<p>Quando premi il pulsante, il computer ha la RAM vuota e non sa ancora niente. Deve trovare il <b>sistema operativo</b> e caricarlo: è il programma che poi gestisce tutti gli altri.</p>\n  <p><b>È come aprire un negozio la mattina</b>: il custode accende le luci e controlla che tutto funzioni; poi arriva il direttore, e il negozio apre ai clienti. Segui con «Avanti».</p>",
+  "game": {
+    "star": "pc-avvio",
+    "title": "Il negozio che apre",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica."
+  },
+  "trace": {
+    "code": [
+      "Premi il pulsante di accensione",
+      "L'alimentatore dà corrente a tutti i pezzi",
+      "Parte il firmware della scheda madre",
+      "Il firmware controlla i pezzi",
+      "Il firmware cerca il disco da cui partire",
+      "Il sistema operativo passa dal disco alla RAM",
+      "Il sistema operativo prende il comando",
+      "Ti chiede chi sei: utente e password",
+      "Il desktop: ora puoi aprire i programmi"
+    ],
+    "runs": [
+      {
+        "label": "Avvio",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Il computer è spento: la RAM è vuota, perché senza corrente si svuota (<a href=\"#m2\">Missione 2</a>). Sul disco ci sono il sistema operativo, i programmi e i tuoi file. Premi il pulsante.",
+            "v": {
+              "boss": "nessuno",
+              "ram": "",
+              "on": []
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Chi comanda: <b>nessuno</b> · In RAM: <b>niente</b></p><div class=\"igroups\" role=\"group\" aria-label=\"I pezzi dell'accensione\"><span class=\"\" style=\"min-width:96px\"><b>🔌</b>Alimentatore</span><span class=\"\" style=\"min-width:96px\"><b>🔧</b>Firmware</span><span class=\"\" style=\"min-width:96px\"><b>🗒️</b>RAM</span><span class=\"\" style=\"min-width:96px\"><b>💽</b>Disco</span><span class=\"\" style=\"min-width:96px\"><b>🪟</b>Sistema operativo</span><span class=\"\" style=\"min-width:96px\"><b>🖥️</b>Monitor</span></div>"
+          },
+          {
+            "ln": 1,
+            "t": "L'<b>alimentatore</b> prende la corrente dalla presa e la dà alla scheda madre, alla CPU, alla RAM, al disco.",
+            "v": {
+              "boss": "nessuno",
+              "ram": "",
+              "on": [
+                "ali"
+              ]
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Chi comanda: <b>nessuno</b> · In RAM: <b>niente</b></p><div class=\"igroups\" role=\"group\" aria-label=\"I pezzi dell'accensione\"><span class=\"hi\" style=\"min-width:96px\"><b>🔌</b>Alimentatore</span><span class=\"\" style=\"min-width:96px\"><b>🔧</b>Firmware</span><span class=\"\" style=\"min-width:96px\"><b>🗒️</b>RAM</span><span class=\"\" style=\"min-width:96px\"><b>💽</b>Disco</span><span class=\"\" style=\"min-width:96px\"><b>🪟</b>Sistema operativo</span><span class=\"\" style=\"min-width:96px\"><b>🖥️</b>Monitor</span></div>"
+          },
+          {
+            "ln": 2,
+            "t": "La CPU comincia da un piccolo programma che sta in un chip della scheda madre, non sul disco: il <b>firmware</b>. Oggi si chiama <b>UEFI</b>; nei computer vecchi si chiamava BIOS. È il primo programma che parte, sempre.",
+            "v": {
+              "boss": "il firmware",
+              "ram": "",
+              "on": [
+                "fw"
+              ]
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Chi comanda: <b>il firmware</b> · In RAM: <b>niente</b></p><div class=\"igroups\" role=\"group\" aria-label=\"I pezzi dell'accensione\"><span class=\"\" style=\"min-width:96px\"><b>🔌</b>Alimentatore</span><span class=\"hi\" style=\"min-width:96px\"><b>🔧</b>Firmware</span><span class=\"\" style=\"min-width:96px\"><b>🗒️</b>RAM</span><span class=\"\" style=\"min-width:96px\"><b>💽</b>Disco</span><span class=\"\" style=\"min-width:96px\"><b>🪟</b>Sistema operativo</span><span class=\"\" style=\"min-width:96px\"><b>🖥️</b>Monitor</span></div>"
+          },
+          {
+            "ln": 3,
+            "t": "Il firmware controlla che i pezzi ci siano e rispondano: la RAM, la tastiera, i dischi. Se qualcosa non va, si ferma e lo segnala con un messaggio o con dei bip.",
+            "v": {
+              "boss": "il firmware",
+              "ram": "",
+              "on": [
+                "fw",
+                "ram",
+                "disk"
+              ]
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Chi comanda: <b>il firmware</b> · In RAM: <b>niente</b></p><div class=\"igroups\" role=\"group\" aria-label=\"I pezzi dell'accensione\"><span class=\"\" style=\"min-width:96px\"><b>🔌</b>Alimentatore</span><span class=\"hi\" style=\"min-width:96px\"><b>🔧</b>Firmware</span><span class=\"hi\" style=\"min-width:96px\"><b>🗒️</b>RAM</span><span class=\"hi\" style=\"min-width:96px\"><b>💽</b>Disco</span><span class=\"\" style=\"min-width:96px\"><b>🪟</b>Sistema operativo</span><span class=\"\" style=\"min-width:96px\"><b>🖥️</b>Monitor</span></div>"
+          },
+          {
+            "ln": 4,
+            "t": "Poi cerca il disco da cui partire, quello con il sistema operativo. Se non lo trova, scrive un messaggio come «nessun dispositivo di avvio».",
+            "v": {
+              "boss": "il firmware",
+              "ram": "",
+              "on": [
+                "fw",
+                "disk"
+              ]
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Chi comanda: <b>il firmware</b> · In RAM: <b>niente</b></p><div class=\"igroups\" role=\"group\" aria-label=\"I pezzi dell'accensione\"><span class=\"\" style=\"min-width:96px\"><b>🔌</b>Alimentatore</span><span class=\"hi\" style=\"min-width:96px\"><b>🔧</b>Firmware</span><span class=\"\" style=\"min-width:96px\"><b>🗒️</b>RAM</span><span class=\"hi\" style=\"min-width:96px\"><b>💽</b>Disco</span><span class=\"\" style=\"min-width:96px\"><b>🪟</b>Sistema operativo</span><span class=\"\" style=\"min-width:96px\"><b>🖥️</b>Monitor</span></div>"
+          },
+          {
+            "ln": 5,
+            "t": "Il <b>sistema operativo</b> (Windows, Linux, macOS) viene copiato dal disco alla RAM, come ogni programma.",
+            "v": {
+              "boss": "il firmware",
+              "ram": "il sistema operativo",
+              "on": [
+                "disk",
+                "ram"
+              ]
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Chi comanda: <b>il firmware</b> · In RAM: <b>il sistema operativo</b></p><div class=\"igroups\" role=\"group\" aria-label=\"I pezzi dell'accensione\"><span class=\"\" style=\"min-width:96px\"><b>🔌</b>Alimentatore</span><span class=\"\" style=\"min-width:96px\"><b>🔧</b>Firmware</span><span class=\"hi\" style=\"min-width:96px\"><b>🗒️</b>RAM</span><span class=\"hi\" style=\"min-width:96px\"><b>💽</b>Disco</span><span class=\"\" style=\"min-width:96px\"><b>🪟</b>Sistema operativo</span><span class=\"\" style=\"min-width:96px\"><b>🖥️</b>Monitor</span></div>"
+          },
+          {
+            "ln": 6,
+            "t": "Ora comanda il sistema operativo: è il programma che gestisce tutti gli altri, la memoria, i file e le periferiche. Il firmware ha finito il suo lavoro. Tutta questa parte si chiama <b>avvio</b> (in inglese <i>boot</i>).",
+            "v": {
+              "boss": "il sistema operativo",
+              "ram": "il sistema operativo",
+              "on": [
+                "os"
+              ]
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Chi comanda: <b>il sistema operativo</b> · In RAM: <b>il sistema operativo</b></p><div class=\"igroups\" role=\"group\" aria-label=\"I pezzi dell'accensione\"><span class=\"\" style=\"min-width:96px\"><b>🔌</b>Alimentatore</span><span class=\"\" style=\"min-width:96px\"><b>🔧</b>Firmware</span><span class=\"\" style=\"min-width:96px\"><b>🗒️</b>RAM</span><span class=\"\" style=\"min-width:96px\"><b>💽</b>Disco</span><span class=\"hi\" style=\"min-width:96px\"><b>🪟</b>Sistema operativo</span><span class=\"\" style=\"min-width:96px\"><b>🖥️</b>Monitor</span></div>"
+          },
+          {
+            "ln": 7,
+            "t": "Il sistema operativo chiede chi sei: ogni persona ha il suo <b>utente</b>, con i suoi file e le sue impostazioni. Qui per la prima volta il computer aspetta te.",
+            "v": {
+              "boss": "il sistema operativo",
+              "ram": "il sistema operativo",
+              "on": [
+                "os",
+                "out"
+              ]
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Chi comanda: <b>il sistema operativo</b> · In RAM: <b>il sistema operativo</b></p><div class=\"igroups\" role=\"group\" aria-label=\"I pezzi dell'accensione\"><span class=\"\" style=\"min-width:96px\"><b>🔌</b>Alimentatore</span><span class=\"\" style=\"min-width:96px\"><b>🔧</b>Firmware</span><span class=\"\" style=\"min-width:96px\"><b>🗒️</b>RAM</span><span class=\"\" style=\"min-width:96px\"><b>💽</b>Disco</span><span class=\"hi\" style=\"min-width:96px\"><b>🪟</b>Sistema operativo</span><span class=\"hi\" style=\"min-width:96px\"><b>🖥️</b>Monitor</span></div>"
+          },
+          {
+            "ln": 8,
+            "t": "Il desktop. Da qui ogni programma che apri passa dal disco alla RAM, sotto il controllo del sistema operativo.",
+            "v": {
+              "boss": "il sistema operativo",
+              "ram": "il sistema operativo",
+              "on": [
+                "os",
+                "out"
+              ]
+            },
+            "out": "",
+            "mem": "<p style=\"margin:4px 0\">Chi comanda: <b>il sistema operativo</b> · In RAM: <b>il sistema operativo</b></p><div class=\"igroups\" role=\"group\" aria-label=\"I pezzi dell'accensione\"><span class=\"\" style=\"min-width:96px\"><b>🔌</b>Alimentatore</span><span class=\"\" style=\"min-width:96px\"><b>🔧</b>Firmware</span><span class=\"\" style=\"min-width:96px\"><b>🗒️</b>RAM</span><span class=\"\" style=\"min-width:96px\"><b>💽</b>Disco</span><span class=\"hi\" style=\"min-width:96px\"><b>🪟</b>Sistema operativo</span><span class=\"hi\" style=\"min-width:96px\"><b>🖥️</b>Monitor</span></div>"
+          }
+        ]
+      }
+    ],
+    "out": false,
+    "wide": true,
+    "memLabel": "L'accensione"
+  },
+  "check": {
+    "intro": "<p>I pezzi e i passi dell'accensione. Clicca ogni cartellino e leggi cos'è. Poi la verifica.</p>",
+    "svg": "<div class=\"fpic\" role=\"group\" aria-label=\"I pezzi e i passi dell'accensione\"><button class=\"fcard part\" data-p=\"ali\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🔌</span><span class=\"nm tx\">Alimentatore</span></button><button class=\"fcard part\" data-p=\"fw\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🔧</span><span class=\"nm tx\">Firmware (UEFI)</span></button><button class=\"fcard part\" data-p=\"os\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🪟</span><span class=\"nm tx\">Sistema operativo</span></button><button class=\"fcard part\" data-p=\"ram\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🗒️</span><span class=\"nm tx\">RAM</span></button><button class=\"fcard part\" data-p=\"disk\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">💽</span><span class=\"nm tx\">Disco</span></button><button class=\"fcard part\" data-p=\"login\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🔑</span><span class=\"nm tx\">Schermata di accesso</span></button></div>",
+    "parts": {
+      "ali": {
+        "name": "Alimentatore"
+      },
+      "fw": {
+        "name": "Firmware"
+      },
+      "os": {
+        "name": "Sistema operativo"
+      },
+      "ram": {
+        "name": "RAM"
+      },
+      "disk": {
+        "name": "Disco"
+      },
+      "login": {
+        "name": "Schermata di accesso"
+      }
+    },
+    "checks": [
+      {
+        "q": "<b>Clicca il primo programma che parte</b>, prima di tutti gli altri.",
+        "a": [
+          "fw"
+        ],
+        "why": {
+          "os": "Il sistema operativo parte dopo: qualcuno deve prima trovarlo sul disco e caricarlo.",
+          "ali": "L'alimentatore è un pezzo, non un programma.",
+          "ram": "La RAM è una memoria, ed è vuota all'accensione.",
+          "disk": "Il disco è una memoria, non un programma.",
+          "login": "Questa arriva quasi alla fine."
+        },
+        "ex": "Un altro esempio: in un teatro, prima dello spettacolo, il tecnico accende le luci e controlla il palco; poi entrano gli attori.",
+        "ok": "Giusto: il firmware, nel chip della scheda madre. Non sta sul disco: per questo può partire per primo."
+      },
+      {
+        "q": "<b>Clicca dove sta il sistema operativo a computer spento.</b>",
+        "a": [
+          "disk"
+        ],
+        "why": {
+          "ram": "La RAM a computer spento è vuota.",
+          "fw": "Nel chip del firmware c'è solo il firmware: piccolo.",
+          "os": "Questo è il programma; la domanda è dove sta.",
+          "ali": "L'alimentatore non tiene programmi.",
+          "login": "Questa è una schermata del sistema operativo."
+        },
+        "ex": "Un altro esempio: le ricette sono nel ricettario sullo scaffale; sul tavolo della cucina le apri solo quando cucini.",
+        "ok": "Giusto: sul disco. All'accensione viene copiato in RAM."
+      },
+      {
+        "q": "Il computer è acceso e lavori. <b>Clicca dove sta la copia del sistema operativo che sta lavorando.</b>",
+        "a": [
+          "ram"
+        ],
+        "why": {
+          "disk": "Sul disco c'è l'originale; la CPU però lavora su una copia in un altro pezzo.",
+          "fw": "Il firmware ha finito il suo lavoro all'avvio.",
+          "os": "Questo è il programma; la domanda è dove sta.",
+          "ali": "L'alimentatore non tiene programmi.",
+          "login": "Questa è una schermata."
+        },
+        "ex": "Un altro esempio: lo spartito originale resta in biblioteca; il musicista suona dalla fotocopia sul leggio.",
+        "ok": "Giusto: nella RAM, come ogni programma che sta lavorando."
+      },
+      {
+        "q": "Ultima: <b>clicca il passo in cui il computer smette di fare tutto da solo e aspetta te.</b>",
+        "a": [
+          "login"
+        ],
+        "why": {
+          "ali": "Qui il computer non aspetta: dà la corrente e basta.",
+          "fw": "Il firmware lavora da solo.",
+          "os": "Il sistema operativo si carica da solo; poi ti chiede una cosa.",
+          "ram": "La RAM è una memoria, non un passo.",
+          "disk": "Il disco è una memoria, non un passo."
+        },
+        "ex": "Un altro esempio: il negozio apre da solo le serrande alle 9, ma per comprare qualcosa aspetta che entri un cliente.",
+        "ok": "Giusto: la schermata di accesso. Il sistema operativo vuole sapere chi sei, per darti i tuoi file."
+      }
+    ],
+    "what": {
+      "ali": "Dà la corrente a tutti i pezzi.",
+      "fw": "Il programma nel chip della scheda madre.",
+      "os": "Il programma che gestisce tutti gli altri.",
+      "ram": "La memoria veloce, che senza corrente si svuota.",
+      "disk": "La memoria che tiene i file anche a computer spento.",
+      "login": "Dove scegli l'utente e scrivi la password."
+    },
+    "bar": false,
+    "start": "<p style=\"margin:0\">Comincia dall'alimentatore.</p>",
+    "done": "<p><b>Sai cosa succede quando accendi il computer.</b> Sotto trovi la prova sul computer vero.</p>"
+  },
+  "prova": {
+    "intro": "<p>Sul computer, quando lo accendi (o lo riavvii).</p>",
+    "steps": "<li>Guarda lo schermo appena premi il pulsante: chi scrive per primo? Il marchio di chi ha fatto il computer, o quello del sistema operativo?</li>\n    <li>Conta quanti secondi passano fino alla schermata di accesso.</li>\n    <li>Riesci a capire quando finisce il lavoro del firmware e comincia quello del sistema operativo?</li>",
+    "help": "Per primo compare il marchio del produttore del computer (o della scheda madre): è il firmware. Poi compare il logo di Windows (o di Linux): il sistema operativo si sta caricando. Spesso il firmware dice anche quale tasto premere per entrare nelle sue impostazioni (F2, Canc, F12): non cambiare niente lì senza il docente."
+  },
+  "deep": "<h4>Il bootloader</h4>\n   <p>Tra il firmware e il sistema operativo c'è un piccolo programma, il <b>bootloader</b> (per Linux di solito GRUB): sa dove sta il sistema operativo sul disco e lo carica. Se sul computer ci sono due sistemi operativi, è lui che ti fa scegliere.</p>\n   <h4>Avvio e macchina virtuale</h4>\n   <p>La macchina virtuale del corso fa lo stesso percorso, ma tutto simulato: un firmware finto, un disco finto (un file), e poi Ubuntu. La vedi nel <a href=\"?progetto=ambiente#m1\">Laboratorio, Missione 1</a>.</p>\n   <h4>Per chi conosce i sistemi a stati</h4>\n   <p>L'avvio è una catena di passaggi di consegne: ogni programma è abbastanza piccolo da essere caricato da quello prima, e carica quello dopo, più grande (firmware → bootloader → sistema operativo). In inglese si dice <i>bootstrapping</i>: tirarsi su da soli per i lacci degli stivali.</p>",
+  "remember": "\n   <li>All'accensione la RAM è vuota: parte il <b>firmware</b> (UEFI), che sta in un chip della scheda madre.</li>\n   <li>Il firmware controlla i pezzi e cerca il disco con il <b>sistema operativo</b>.</li>\n   <li>Il sistema operativo passa dal disco alla RAM e prende il comando; poi ti chiede chi sei.</li>"
+}

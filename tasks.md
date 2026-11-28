@@ -210,9 +210,9 @@ Il piano, le fasi e a che punto siamo stanno in `docs/migrazione-react.md`. La v
 il ramo `react`.
 
 - [x] **Fase 0** · Vite + React + TS, v1.0 in `legacy/`, CI.
-- [~] **Fase 1** · contenuti in JSON, schema e validazione, progressi con esporta/importa, menu, progetto e glossario in
-  React. Manca la logica pura in `engine/` (si porta con i componenti che la usano).
-- [ ] **Fase 2** · le 51 missioni-dati dai JSON.
+- [x] **Fase 1** · contenuti in JSON, schema e validazione, progressi con esporta/importa, menu, progetto e glossario in
+  React.
+- [x] **Fase 2** · le 51 missioni-dati dai JSON, in React; `npm run test:browser` le prova tutte.
 - [ ] **Fase 3** · l'editor delle missioni.
 - [ ] **Fase 4** · le 20 missioni su misura.
 - [ ] **Fase 5** · Playwright su tutto, `react` diventa `master`.

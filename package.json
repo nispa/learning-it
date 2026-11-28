@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run && npm run test:legacy",
     "test:new": "vitest run",
+    "test:browser": "node scripts/prova-missioni.ts",
     "test:legacy": "node --test legacy/tests/"
   },
   "dependencies": {

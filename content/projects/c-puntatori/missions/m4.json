@@ -1,0 +1,621 @@
+{
+  "id": "m4",
+  "goals": "\n  <li>Cos'è un <b>vettore</b> (in inglese <i>array</i>): tanti valori dello stesso tipo, in fila nella memoria.</li>\n  <li>Come si sceglie un elemento con l'<b>indice</b>: <code>gol[0]</code> è il primo.</li>\n  <li>Come si danno i valori a un vettore, e perché non si va mai oltre l'ultimo elemento.</li>",
+  "intro": "<p>Un vettore è <b>come una fila di armadietti uguali</b>, numerati da 0. Si scrive così:</p>\n <div class=\"code\"><div class=\"ln\"><span class=\"tx\">tipo nome[quanti];       per esempio:   int gol[4];</span></div></div>\n <p><code>int gol[4];</code> crea 4 int, uno dopo l'altro, con un nome solo: <code>gol</code>. Ognuno si chiama <b>elemento</b>. Per sceglierne uno scrivi il suo numero tra quadre, l'<b>indice</b>: <code>gol[0]</code>, <code>gol[1]</code>, <code>gol[2]</code>, <code>gol[3]</code>. Segui il programma con «Avanti», in tutti e tre gli avvii.</p>",
+  "game": {
+    "star": "p4-vet",
+    "title": "Gli armadietti",
+    "howto": "Premi «Avanti» fino alla fine, con tutti e tre gli avvii. Poi la verifica su un altro vettore."
+  },
+  "trace": {
+    "code": [
+      "int gol[4] = {2, 0, 3, 1};",
+      "gol[1] = 5;",
+      "for (int i = 0; i &lt; 4; i++)",
+      "    printf(\"%d \", gol[i]);"
+    ],
+    "runs": [
+      {
+        "label": "Con i valori",
+        "code": [
+          "int gol[4] = {2, 0, 3, 1};",
+          "gol[1] = 5;",
+          "for (int i = 0; i &lt; 4; i++)",
+          "    printf(\"%d \", gol[i]);"
+        ],
+        "steps": [
+          {
+            "ln": 0,
+            "t": "<code>int gol[4]</code> crea un <b>vettore</b> di 4 int, uno dopo l'altro. Le graffe danno i valori in ordine: 2, 0, 3, 1. Ogni int occupa 4 celle, quindi gli indirizzi vanno di 4 in 4.",
+            "hi": [
+              "gol[0]",
+              "gol[1]",
+              "gol[2]",
+              "gol[3]"
+            ],
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 0,
+              "gol[2]": 3,
+              "gol[3]": 1
+            },
+            "out": "",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">0</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 1,
+            "t": "<code>gol[1]</code> è il <b>secondo</b> elemento: gli indici partono da 0. Ora vale 5.",
+            "hi": "gol[1]",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1
+            },
+            "out": "",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i vale 0: 0 &lt; 4 è vero.",
+            "hi": "i",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1,
+              "i": 0
+            },
+            "out": "",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>gol[i]</code> con i = 0 è <code>gol[0]</code>: stampa 2.",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1,
+              "i": 0
+            },
+            "out": "2 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i vale 1: 1 &lt; 4 è vero.",
+            "hi": "i",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1,
+              "i": 1
+            },
+            "out": "2 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>gol[i]</code> con i = 1 è <code>gol[1]</code>: stampa 5.",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1,
+              "i": 1
+            },
+            "out": "2 5 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i vale 2: 2 &lt; 4 è vero.",
+            "hi": "i",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1,
+              "i": 2
+            },
+            "out": "2 5 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>gol[i]</code> con i = 2 è <code>gol[2]</code>: stampa 3.",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1,
+              "i": 2
+            },
+            "out": "2 5 3 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i vale 3: 3 &lt; 4 è vero.",
+            "hi": "i",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1,
+              "i": 3
+            },
+            "out": "2 5 3 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>gol[i]</code> con i = 3 è <code>gol[3]</code>: stampa 1.",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1,
+              "i": 3
+            },
+            "out": "2 5 3 1 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i vale 4: 4 &lt; 4 è <b>falso</b>. Il ciclo finisce: <code>gol[4]</code> non esiste, e il ciclo non ci arriva.",
+            "hi": "i",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1,
+              "i": 4
+            },
+            "out": "2 5 3 1 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">4</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          }
+        ]
+      },
+      {
+        "label": "Con {0}",
+        "code": [
+          "int gol[4] = {0};",
+          "gol[1] = 5;",
+          "for (int i = 0; i &lt; 4; i++)",
+          "    printf(\"%d \", gol[i]);"
+        ],
+        "steps": [
+          {
+            "ln": 0,
+            "t": "<code>{0}</code> dà 0 al primo elemento. Gli elementi che nelle graffe non hanno un valore diventano 0 anche loro: quindi sono tutti 0.",
+            "hi": [
+              "gol[0]",
+              "gol[1]",
+              "gol[2]",
+              "gol[3]"
+            ],
+            "v": {
+              "gol[0]": 0,
+              "gol[1]": 0,
+              "gol[2]": 0,
+              "gol[3]": 0
+            },
+            "out": "",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">0</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 1,
+            "t": "<code>gol[1]</code> è il <b>secondo</b> elemento: gli indici partono da 0. Ora vale 5.",
+            "hi": "gol[1]",
+            "v": {
+              "gol[0]": 0,
+              "gol[1]": 5,
+              "gol[2]": 0,
+              "gol[3]": 0
+            },
+            "out": "",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i vale 0: 0 &lt; 4 è vero.",
+            "hi": "i",
+            "v": {
+              "gol[0]": 0,
+              "gol[1]": 5,
+              "gol[2]": 0,
+              "gol[3]": 0,
+              "i": 0
+            },
+            "out": "",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>gol[i]</code> con i = 0 è <code>gol[0]</code>: stampa 0.",
+            "v": {
+              "gol[0]": 0,
+              "gol[1]": 5,
+              "gol[2]": 0,
+              "gol[3]": 0,
+              "i": 0
+            },
+            "out": "0 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i vale 1: 1 &lt; 4 è vero.",
+            "hi": "i",
+            "v": {
+              "gol[0]": 0,
+              "gol[1]": 5,
+              "gol[2]": 0,
+              "gol[3]": 0,
+              "i": 1
+            },
+            "out": "0 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>gol[i]</code> con i = 1 è <code>gol[1]</code>: stampa 5.",
+            "v": {
+              "gol[0]": 0,
+              "gol[1]": 5,
+              "gol[2]": 0,
+              "gol[3]": 0,
+              "i": 1
+            },
+            "out": "0 5 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i vale 2: 2 &lt; 4 è vero.",
+            "hi": "i",
+            "v": {
+              "gol[0]": 0,
+              "gol[1]": 5,
+              "gol[2]": 0,
+              "gol[3]": 0,
+              "i": 2
+            },
+            "out": "0 5 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>gol[i]</code> con i = 2 è <code>gol[2]</code>: stampa 0.",
+            "v": {
+              "gol[0]": 0,
+              "gol[1]": 5,
+              "gol[2]": 0,
+              "gol[3]": 0,
+              "i": 2
+            },
+            "out": "0 5 0 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i vale 3: 3 &lt; 4 è vero.",
+            "hi": "i",
+            "v": {
+              "gol[0]": 0,
+              "gol[1]": 5,
+              "gol[2]": 0,
+              "gol[3]": 0,
+              "i": 3
+            },
+            "out": "0 5 0 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>gol[i]</code> con i = 3 è <code>gol[3]</code>: stampa 0.",
+            "v": {
+              "gol[0]": 0,
+              "gol[1]": 5,
+              "gol[2]": 0,
+              "gol[3]": 0,
+              "i": 3
+            },
+            "out": "0 5 0 0 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i vale 4: 4 &lt; 4 è <b>falso</b>. Il ciclo finisce: <code>gol[4]</code> non esiste, e il ciclo non ci arriva.",
+            "hi": "i",
+            "v": {
+              "gol[0]": 0,
+              "gol[1]": 5,
+              "gol[2]": 0,
+              "gol[3]": 0,
+              "i": 4
+            },
+            "out": "0 5 0 0 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">0</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">4</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          }
+        ]
+      },
+      {
+        "label": "Quadre vuote",
+        "code": [
+          "int gol[] = {2, 0, 3, 1};",
+          "gol[1] = 5;",
+          "for (int i = 0; i &lt; 4; i++)",
+          "    printf(\"%d \", gol[i]);"
+        ],
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Le quadre sono vuote: il computer conta i valori nelle graffe (4) e fa un vettore di 4 elementi.",
+            "hi": [
+              "gol[0]",
+              "gol[1]",
+              "gol[2]",
+              "gol[3]"
+            ],
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 0,
+              "gol[2]": 3,
+              "gol[3]": 1
+            },
+            "out": "",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">0</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 1,
+            "t": "<code>gol[1]</code> è il <b>secondo</b> elemento: gli indici partono da 0. Ora vale 5.",
+            "hi": "gol[1]",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1
+            },
+            "out": "",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i vale 0: 0 &lt; 4 è vero.",
+            "hi": "i",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1,
+              "i": 0
+            },
+            "out": "",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>gol[i]</code> con i = 0 è <code>gol[0]</code>: stampa 2.",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1,
+              "i": 0
+            },
+            "out": "2 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i vale 1: 1 &lt; 4 è vero.",
+            "hi": "i",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1,
+              "i": 1
+            },
+            "out": "2 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>gol[i]</code> con i = 1 è <code>gol[1]</code>: stampa 5.",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1,
+              "i": 1
+            },
+            "out": "2 5 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i vale 2: 2 &lt; 4 è vero.",
+            "hi": "i",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1,
+              "i": 2
+            },
+            "out": "2 5 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>gol[i]</code> con i = 2 è <code>gol[2]</code>: stampa 3.",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1,
+              "i": 2
+            },
+            "out": "2 5 3 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i vale 3: 3 &lt; 4 è vero.",
+            "hi": "i",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1,
+              "i": 3
+            },
+            "out": "2 5 3 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>gol[i]</code> con i = 3 è <code>gol[3]</code>: stampa 1.",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1,
+              "i": 3
+            },
+            "out": "2 5 3 1 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i vale 4: 4 &lt; 4 è <b>falso</b>. Il ciclo finisce: <code>gol[4]</code> non esiste, e il ciclo non ci arriva.",
+            "hi": "i",
+            "v": {
+              "gol[0]": 2,
+              "gol[1]": 5,
+              "gol[2]": 3,
+              "gol[3]": 1,
+              "i": 4
+            },
+            "out": "2 5 3 1 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">2</div><span class=\"mn\">gol[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">5</div><span class=\"mn\">gol[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">gol[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">gol[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">4</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          }
+        ]
+      }
+    ],
+    "wide": true
+  },
+  "check": {
+    "intro": "<p>Un altro vettore, <code>posti</code>, nella sua memoria. Clicca ogni scatola e leggi cos'è. Poi la verifica.</p>",
+    "svg": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria del vettore posti\"><div class=\"mb\"><span class=\"ma mono\">0x3000</span><button class=\"mv part\" data-p=\"e0\" tabindex=\"0\" aria-label=\"posti, valore 7\">7</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x3004</span><button class=\"mv part\" data-p=\"e1\" tabindex=\"0\" aria-label=\"posti, valore 7\">7</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x3008</span><button class=\"mv part\" data-p=\"e2\" tabindex=\"0\" aria-label=\"posti, valore 9\">9</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x300C</span><button class=\"mv part\" data-p=\"e3\" tabindex=\"0\" aria-label=\"posti, valore 2\">2</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x3010</span><button class=\"mv part\" data-p=\"e4\" tabindex=\"0\" aria-label=\"posti, valore 4\">4</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb out\"><span class=\"ma mono\">0x3014</span><button class=\"mv part\" data-p=\"e5\" tabindex=\"0\" aria-label=\"(altro), valore ?\">?</button><span class=\"mn\">(altro)</span><span class=\"mto\"></span></div></div>",
+    "parts": {
+      "e0": {
+        "name": "la scatola 1"
+      },
+      "e1": {
+        "name": "la scatola 2"
+      },
+      "e2": {
+        "name": "la scatola 3"
+      },
+      "e3": {
+        "name": "la scatola 4"
+      },
+      "e4": {
+        "name": "la scatola 5"
+      },
+      "e5": {
+        "name": "la scatola dopo"
+      }
+    },
+    "checks": [
+      {
+        "q": "Il programma è <code>int posti[5] = {7, 7, 9, 2, 4};</code>. <b>Clicca <code>posti[0]</code>.</b>",
+        "a": [
+          "e0"
+        ],
+        "why": {
+          "e1": "Questo è il secondo elemento: gli indici partono da 0, quindi è posti[1].",
+          "e2": "Questo è il terzo: posti[2].",
+          "e3": "Questo è il quarto: posti[3].",
+          "e4": "Questo è l'ultimo: posti[4].",
+          "e5": "Questa scatola non è di posti."
+        },
+        "ex": "Un altro esempio: in molti ascensori il piano terra è lo 0. Il primo piano che trovi è lo 0, non l'1.",
+        "ok": "Giusto: <code>posti[0]</code> è il primo elemento."
+      },
+      {
+        "q": "<b>Clicca l'ultimo elemento</b> di posti.",
+        "a": [
+          "e4"
+        ],
+        "why": {
+          "e0": "Questo è il primo.",
+          "e1": "Dopo questo ce ne sono altri tre.",
+          "e2": "Dopo questo ce ne sono altri due.",
+          "e3": "Dopo questo ce n'è ancora uno.",
+          "e5": "Questa scatola è dopo la fine: posti ha 5 elementi, da posti[0] a posti[4]."
+        },
+        "ex": "Un altro esempio: 5 armadietti numerati da 0. Conti 0, 1, 2, 3, 4: l'ultimo è il 4, anche se gli armadietti sono 5.",
+        "ok": "Giusto: l'ultimo è <code>posti[4]</code>. Con 5 elementi, l'indice più grande è 5 - 1 = 4."
+      },
+      {
+        "q": "Il programma fa <code>posti[5] = 1;</code>. <b>Clicca dove andrebbe a scrivere.</b>",
+        "a": [
+          "e5"
+        ],
+        "why": {
+          "e4": "Questo è posti[4]. posti[5] è uno più in là.",
+          "e0": "Il computer non ricomincia da capo: va avanti, oltre la fine.",
+          "e1": "Conta da posti[0]: questo è posti[1].",
+          "e2": "Conta da posti[0]: questo è posti[2].",
+          "e3": "Conta da posti[0]: questo è posti[3]."
+        },
+        "ex": "Un altro esempio: in una fila di 5 sedie, la «sesta sedia» non c'è. Se ti siedi lì, finisci sulla sedia di qualcun altro.",
+        "ok": "Giusto: <b>fuori dal vettore</b>. Il C non controlla, e scrive nella memoria di qualcos'altro. È un comportamento indefinito: non farlo mai."
+      },
+      {
+        "q": "Nella verifica vedi solo il primo indirizzo, <code>0x3000</code>. Un int occupa 4 byte. <b>Clicca l'elemento che comincia da <code>0x3008</code>.</b>",
+        "a": [
+          "e2"
+        ],
+        "why": {
+          "e0": "Questo comincia da 0x3000.",
+          "e1": "Questo comincia da 0x3000 + 4 = 0x3004.",
+          "e3": "Questo comincia da 0x300C: 0x3000 più 4, più 4, più 4. Troppo avanti.",
+          "e4": "Questo comincia da 0x3010: troppo avanti.",
+          "e5": "Questa scatola non è di posti."
+        },
+        "ex": "Un altro esempio: le case di una via numerate di 4 in 4: 0, 4, 8, 12. La casa numero 8 è la terza.",
+        "ok": "Giusto: 0x3000, 0x3004, 0x3008. È <code>posti[2]</code>, il terzo."
+      }
+    ],
+    "bar": false,
+    "wide": true,
+    "start": "<p style=\"margin:0\">Comincia dalla prima scatola a sinistra.</p>",
+    "what": {
+      "e0": "Un elemento di <code>posti</code>. Vale 7. Comincia dall'indirizzo <code>0x3000</code>.",
+      "e1": "Un elemento di <code>posti</code>. Vale 7. Comincia dall'indirizzo <code>0x3004</code>.",
+      "e2": "Un elemento di <code>posti</code>. Vale 9. Comincia dall'indirizzo <code>0x3008</code>.",
+      "e3": "Un elemento di <code>posti</code>. Vale 2. Comincia dall'indirizzo <code>0x300C</code>.",
+      "e4": "Un elemento di <code>posti</code>. Vale 4. Comincia dall'indirizzo <code>0x3010</code>.",
+      "e5": "Questa scatola viene subito dopo posti, ma <b>non è sua</b>: è di un'altra variabile, o di nessuno."
+    },
+    "hide": "noaddr",
+    "done": "<p><b>Sai usare un vettore.</b> Sotto trovi la prova sulla macchina vera.</p>"
+  },
+  "after": "<div class=\"card\"><h3 style=\"margin-top:0\">Quanti elementi ha un vettore?</h3>\n   <p><code>sizeof</code> (lo hai visto in <a href=\"?progetto=c-dati#m6\">Dati e operatori</a>) con il nome di un vettore dà i byte di <b>tutto</b> il vettore. Diviso i byte di un elemento, dà quanti elementi ci sono:</p>\n   <div class=\"code\"><div class=\"ln\"><span class=\"tx\">int gol[4];\nsizeof(gol)                    16 byte (4 elementi da 4 byte)\nsizeof(gol[0])                 4 byte\nsizeof(gol) / sizeof(gol[0])   4 elementi</span></div></div></div>",
+  "prova": {
+    "intro": "<p>In laboratorio, nella cartella <code>/lab/7_array</code>, ci sono <code>0_array.c</code>, <code>1_array.c</code>, <code>2_array.c</code>, <code>3_array.c</code> e <code>5_array.c</code>.</p>",
+    "steps": "<li>Leggi i primi tre con vim: cosa stampano? Compilali in <code>bin</code> e controlla.</li>\n    <li>In <code>2_array.c</code> metti <code>{7}</code> al posto di <code>{0}</code>. Prima di provare, scrivi cosa ti aspetti.</li>\n    <li><code>3_array.c</code> usa <code>#define N 5</code>. Vuoi un vettore di 8 elementi: quali righe devi cambiare?</li>\n    <li>In <code>5_array.c</code> prevedi i tre numeri che stampa. Poi metti 10 al posto di 100 e prova di nuovo.</li>",
+    "help": "<code>0_array.c</code> e <code>1_array.c</code> stampano <code>1 2 3 4 5</code>; <code>2_array.c</code> stampa <code>0 0 0 0 0</code>. Con <code>{7}</code> stampa <code>7 0 0 0 0</code>, non 7 7 7 7 7: le graffe danno 7 solo al primo, gli altri diventano 0. In <code>3_array.c</code> basta cambiare la riga del <code>#define</code>: N è usato sia nella dichiarazione sia nel ciclo. <code>5_array.c</code> stampa 400, 4 e 100; con 10 stampa 40, 4 e 10."
+  },
+  "cpp": "<p>I vettori del C funzionano uguali anche in C++. Di solito però in C++ si usano <code>std::array</code> e <code>std::vector</code>, che sanno quanti elementi hanno e possono controllare l'indice. Vedi il percorso <a href=\"?progetto=cpp-base#home\">Dal C al C++</a>.</p>",
+  "deep": "<h4>Dalla dispensa</h4>\n   <blockquote>«Il primo elemento di un vettore ha indice zero»\n    <cite>2cornot2c, <a href=\"https://github.com/TheBitPoets/2cornot2c#vettori\">Vettori</a></cite></blockquote>\n   <blockquote>«Se si accede oltre il limite massimo il comportamento del programma è indefinito»\n    <cite>2cornot2c, <a href=\"https://github.com/TheBitPoets/2cornot2c#vettori\">Vettori</a></cite></blockquote>\n   <h4>Perché si parte da 0</h4>\n   <p>L'indice dice di quanti elementi spostarti dal primo: <code>gol[0]</code> è il primo (zero passi), <code>gol[3]</code> è tre passi più avanti. Lo vedi con gli indirizzi nella <a href=\"#m5\">Missione 5</a>.</p>\n   <h4>La grandezza è una costante</h4>\n   <p>Il numero tra quadre nella dichiarazione è una <b>costante</b>, come 4 o <code>N</code> di un <code>#define</code>. Per questo si usa spesso <code>#define</code>: se cambi la grandezza, la cambi in un posto solo. Un vettore non può crescere mentre il programma gira: per questo c'è la memoria dinamica, nel percorso «Funzioni e memoria».</p>\n   <h4>Per chi conosce i vettori della matematica</h4>\n   <p>In matematica v = (v<sub>1</sub>, …, v<sub>n</sub>) parte da 1. In C si parte da 0: <code>v[0]</code> è v<sub>1</sub> e <code>v[n-1]</code> è v<sub>n</sub>. E <code>v[n]</code> non esiste.</p>",
+  "remember": "\n   <li><code>int gol[4];</code> = 4 int in fila, con un nome solo. Tutti dello stesso tipo.</li>\n   <li>Gli indici vanno da <b>0</b> a <b>N - 1</b>. <code>gol[4]</code> è fuori: non scriverci mai.</li>\n   <li><code>{2, 0, 3, 1}</code> dà i valori in ordine; quelli che mancano diventano 0. <code>int gol[] = {…}</code> conta da solo.</li>\n   <li>Quanti elementi: <code>sizeof(v) / sizeof(v[0])</code>.</li>"
+}

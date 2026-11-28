@@ -1,0 +1,417 @@
+{
+  "id": "m7",
+  "goals": "\n  <li>Come un suono diventa bit: frequenza di campionamento e bit di quantizzazione.</li>\n  <li>Quanto pesa un minuto di audio, e cosa cambia con MP3 e MIDI.</li>\n  <li>Cos'è il <b>framerate</b>, e perché i video sono sempre compressi.</li>",
+  "intro": "<p>Suoni e video si digitalizzano come la temperatura (<a href=\"#m2\">Missione 2</a>) e le immagini (<a href=\"#m6\">Missione 6</a>): si campiona, si quantizza, si scrive in bit. Solo che le letture sono tantissime.</p>\n  <p><b>Un video è come un blocchetto di disegni sfogliato velocemente</b>: ogni pagina è ferma, ma sfogliandole vedi il movimento. Segui il procedimento con «Avanti».</p>",
+  "game": {
+    "star": "n7-av",
+    "title": "Il blocchetto sfogliato",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica."
+  },
+  "trace": {
+    "code": [
+      "Il suono è analogico: un'onda che cambia nel tempo",
+      "Campionamento: 44.100 letture al secondo",
+      "Quantizzazione: 16 bit per lettura",
+      "Stereo: 2 canali",
+      "1 secondo: 44.100 × 16 × 2 bit",
+      "1 minuto di CD",
+      "MP3: circa 12 volte meno",
+      "MIDI: le note, non il suono",
+      "Video: 24 immagini al secondo",
+      "1 secondo di video HD, senza compressione"
+    ],
+    "runs": [
+      {
+        "label": "Avvio",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Il suono è aria che vibra: un microfono lo trasforma in un segnale elettrico che sale e scende senza salti. È analogico, come la temperatura della <a href=\"#m2\">Missione 2</a>.",
+            "v": {
+              "rows": []
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr></table>"
+          },
+          {
+            "ln": 1,
+            "t": "Per un CD audio il segnale si legge 44.100 volte al secondo: la <b>frequenza di campionamento</b>, 44.100 Hz (hertz, «volte al secondo»).",
+            "v": {
+              "rows": [
+                [
+                  "Letture al secondo",
+                  "44.100"
+                ]
+              ]
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr><tr class=\"hi\"><td>Letture al secondo</td><td>44.100</td></tr></table>"
+          },
+          {
+            "ln": 2,
+            "t": "Ogni lettura diventa un numero di 16 bit: 65.536 livelli possibili. È la <b>quantizzazione</b>.",
+            "v": {
+              "rows": [
+                [
+                  "Letture al secondo",
+                  "44.100"
+                ],
+                [
+                  "Bit per lettura",
+                  "16"
+                ]
+              ]
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr><tr><td>Letture al secondo</td><td>44.100</td></tr><tr class=\"hi\"><td>Bit per lettura</td><td>16</td></tr></table>"
+          },
+          {
+            "ln": 3,
+            "t": "Stereo: un canale per l'altoparlante di sinistra e uno per quello di destra.",
+            "v": {
+              "rows": [
+                [
+                  "Letture al secondo",
+                  "44.100"
+                ],
+                [
+                  "Bit per lettura",
+                  "16"
+                ],
+                [
+                  "Canali",
+                  "2"
+                ]
+              ]
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr><tr><td>Letture al secondo</td><td>44.100</td></tr><tr><td>Bit per lettura</td><td>16</td></tr><tr class=\"hi\"><td>Canali</td><td>2</td></tr></table>"
+          },
+          {
+            "ln": 4,
+            "t": "44.100 × 16 × 2 = 1.411.200 bit in un secondo, cioè 176.400 byte (diviso 8).",
+            "v": {
+              "rows": [
+                [
+                  "Letture al secondo",
+                  "44.100"
+                ],
+                [
+                  "Bit per lettura",
+                  "16"
+                ],
+                [
+                  "Canali",
+                  "2"
+                ],
+                [
+                  "1 secondo",
+                  "1.411.200 bit = 176.400 byte"
+                ]
+              ]
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr><tr><td>Letture al secondo</td><td>44.100</td></tr><tr><td>Bit per lettura</td><td>16</td></tr><tr><td>Canali</td><td>2</td></tr><tr class=\"hi\"><td>1 secondo</td><td>1.411.200 bit = 176.400 byte</td></tr></table>"
+          },
+          {
+            "ln": 5,
+            "t": "Per 60 secondi: 10.584.000 byte, circa 10 MB al minuto. È il formato WAV, quello dei CD.",
+            "v": {
+              "rows": [
+                [
+                  "Letture al secondo",
+                  "44.100"
+                ],
+                [
+                  "Bit per lettura",
+                  "16"
+                ],
+                [
+                  "Canali",
+                  "2"
+                ],
+                [
+                  "1 secondo",
+                  "1.411.200 bit = 176.400 byte"
+                ],
+                [
+                  "1 minuto di CD",
+                  "10.584.000 byte (circa 10 MB)"
+                ]
+              ]
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr><tr><td>Letture al secondo</td><td>44.100</td></tr><tr><td>Bit per lettura</td><td>16</td></tr><tr><td>Canali</td><td>2</td></tr><tr><td>1 secondo</td><td>1.411.200 bit = 176.400 byte</td></tr><tr class=\"hi\"><td>1 minuto di CD</td><td>10.584.000 byte (circa 10 MB)</td></tr></table>"
+          },
+          {
+            "ln": 6,
+            "t": "L'<b>MP3</b> comprime circa 12 volte: toglie i suoni che l'orecchio non sente, perché troppo deboli o coperti da altri più forti. È una compressione con perdita, come il JPEG.",
+            "v": {
+              "rows": [
+                [
+                  "Letture al secondo",
+                  "44.100"
+                ],
+                [
+                  "Bit per lettura",
+                  "16"
+                ],
+                [
+                  "Canali",
+                  "2"
+                ],
+                [
+                  "1 secondo",
+                  "1.411.200 bit = 176.400 byte"
+                ],
+                [
+                  "1 minuto di CD",
+                  "10.584.000 byte (circa 10 MB)"
+                ],
+                [
+                  "1 minuto di MP3",
+                  "circa 1 MB"
+                ]
+              ]
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr><tr><td>Letture al secondo</td><td>44.100</td></tr><tr><td>Bit per lettura</td><td>16</td></tr><tr><td>Canali</td><td>2</td></tr><tr><td>1 secondo</td><td>1.411.200 bit = 176.400 byte</td></tr><tr><td>1 minuto di CD</td><td>10.584.000 byte (circa 10 MB)</td></tr><tr class=\"hi\"><td>1 minuto di MP3</td><td>circa 1 MB</td></tr></table>"
+          },
+          {
+            "ln": 7,
+            "t": "Il <b>MIDI</b> non salva il suono: salva le note, come uno spartito (quale strumento, quale nota, quanto dura). Pesa pochissimo; il suono lo crea chi lo suona, cioè il computer.",
+            "v": {
+              "rows": [
+                [
+                  "Letture al secondo",
+                  "44.100"
+                ],
+                [
+                  "Bit per lettura",
+                  "16"
+                ],
+                [
+                  "Canali",
+                  "2"
+                ],
+                [
+                  "1 secondo",
+                  "1.411.200 bit = 176.400 byte"
+                ],
+                [
+                  "1 minuto di CD",
+                  "10.584.000 byte (circa 10 MB)"
+                ],
+                [
+                  "1 minuto di MP3",
+                  "circa 1 MB"
+                ],
+                [
+                  "1 ora di MIDI",
+                  "circa 500 KB"
+                ]
+              ]
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr><tr><td>Letture al secondo</td><td>44.100</td></tr><tr><td>Bit per lettura</td><td>16</td></tr><tr><td>Canali</td><td>2</td></tr><tr><td>1 secondo</td><td>1.411.200 bit = 176.400 byte</td></tr><tr><td>1 minuto di CD</td><td>10.584.000 byte (circa 10 MB)</td></tr><tr><td>1 minuto di MP3</td><td>circa 1 MB</td></tr><tr class=\"hi\"><td>1 ora di MIDI</td><td>circa 500 KB</td></tr></table>"
+          },
+          {
+            "ln": 8,
+            "t": "Un video è una fila di immagini, i fotogrammi. L'occhio tiene un'immagine per circa 1/10 di secondo: se le immagini arrivano più in fretta, vedi un movimento continuo. Al cinema sono 24 al secondo: il <b>framerate</b> (fps).",
+            "v": {
+              "rows": [
+                [
+                  "Letture al secondo",
+                  "44.100"
+                ],
+                [
+                  "Bit per lettura",
+                  "16"
+                ],
+                [
+                  "Canali",
+                  "2"
+                ],
+                [
+                  "1 secondo",
+                  "1.411.200 bit = 176.400 byte"
+                ],
+                [
+                  "1 minuto di CD",
+                  "10.584.000 byte (circa 10 MB)"
+                ],
+                [
+                  "1 minuto di MP3",
+                  "circa 1 MB"
+                ],
+                [
+                  "1 ora di MIDI",
+                  "circa 500 KB"
+                ],
+                [
+                  "Immagini al secondo",
+                  "24"
+                ]
+              ]
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr><tr><td>Letture al secondo</td><td>44.100</td></tr><tr><td>Bit per lettura</td><td>16</td></tr><tr><td>Canali</td><td>2</td></tr><tr><td>1 secondo</td><td>1.411.200 bit = 176.400 byte</td></tr><tr><td>1 minuto di CD</td><td>10.584.000 byte (circa 10 MB)</td></tr><tr><td>1 minuto di MP3</td><td>circa 1 MB</td></tr><tr><td>1 ora di MIDI</td><td>circa 500 KB</td></tr><tr class=\"hi\"><td>Immagini al secondo</td><td>24</td></tr></table>"
+          },
+          {
+            "ln": 9,
+            "t": "Una immagine 1920 × 1080 in RGB pesa 6.220.800 byte (<a href=\"#m6\">Missione 6</a>); per 24 fa 149.299.200 byte, circa 150 MB in un secondo. Per questo i video sono sempre compressi.",
+            "v": {
+              "rows": [
+                [
+                  "Letture al secondo",
+                  "44.100"
+                ],
+                [
+                  "Bit per lettura",
+                  "16"
+                ],
+                [
+                  "Canali",
+                  "2"
+                ],
+                [
+                  "1 secondo",
+                  "1.411.200 bit = 176.400 byte"
+                ],
+                [
+                  "1 minuto di CD",
+                  "10.584.000 byte (circa 10 MB)"
+                ],
+                [
+                  "1 minuto di MP3",
+                  "circa 1 MB"
+                ],
+                [
+                  "1 ora di MIDI",
+                  "circa 500 KB"
+                ],
+                [
+                  "Immagini al secondo",
+                  "24"
+                ],
+                [
+                  "1 secondo di video HD",
+                  "149.299.200 byte (circa 150 MB)"
+                ]
+              ]
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Cosa</th><th>Quanto</th></tr><tr><td>Letture al secondo</td><td>44.100</td></tr><tr><td>Bit per lettura</td><td>16</td></tr><tr><td>Canali</td><td>2</td></tr><tr><td>1 secondo</td><td>1.411.200 bit = 176.400 byte</td></tr><tr><td>1 minuto di CD</td><td>10.584.000 byte (circa 10 MB)</td></tr><tr><td>1 minuto di MP3</td><td>circa 1 MB</td></tr><tr><td>1 ora di MIDI</td><td>circa 500 KB</td></tr><tr><td>Immagini al secondo</td><td>24</td></tr><tr class=\"hi\"><td>1 secondo di video HD</td><td>149.299.200 byte (circa 150 MB)</td></tr></table>"
+          }
+        ]
+      }
+    ],
+    "out": false,
+    "wide": true,
+    "memLabel": "I conti"
+  },
+  "check": {
+    "intro": "<p>Formati e misure dell'audio e del video. Clicca ogni cartellino e leggi cos'è. Poi la verifica.</p>",
+    "svg": "<div class=\"fpic\" role=\"group\" aria-label=\"Formati e parole dell'audio e del video\"><button class=\"fcard part\" data-p=\"wav\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">💿</span><span class=\"nm tx\">WAV (CD audio)</span></button><button class=\"fcard part\" data-p=\"mp3\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🎧</span><span class=\"nm tx\">MP3</span></button><button class=\"fcard part\" data-p=\"midi\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🎹</span><span class=\"nm tx\">MIDI</span></button><button class=\"fcard part\" data-p=\"fc\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">〰️</span><span class=\"nm tx\">Frequenza di campionamento</span></button><button class=\"fcard part\" data-p=\"q\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">📶</span><span class=\"nm tx\">Bit di quantizzazione</span></button><button class=\"fcard part\" data-p=\"fps\" tabindex=\"0\"><span class=\"ic\" aria-hidden=\"true\">🎞️</span><span class=\"nm tx\">Framerate</span></button></div>",
+    "parts": {
+      "wav": {
+        "name": "WAV"
+      },
+      "mp3": {
+        "name": "MP3"
+      },
+      "midi": {
+        "name": "MIDI"
+      },
+      "fc": {
+        "name": "Frequenza di campionamento"
+      },
+      "q": {
+        "name": "Bit di quantizzazione"
+      },
+      "fps": {
+        "name": "Framerate"
+      }
+    },
+    "checks": [
+      {
+        "q": "<b>Clicca il formato che contiene le note da suonare, non il suono.</b>",
+        "a": [
+          "midi"
+        ],
+        "why": {
+          "wav": "Il WAV ha tutte le letture del suono vero.",
+          "mp3": "L'MP3 ha il suono vero, compresso.",
+          "fc": "Questa è una misura, non un formato di file.",
+          "q": "Questa è una misura, non un formato di file.",
+          "fps": "Questa è una misura, non un formato di file."
+        },
+        "ex": "Un altro esempio: lo spartito di una canzone non è la canzone registrata: è l'elenco di cosa suonare.",
+        "ok": "Giusto: il MIDI salva le note. Per questo un'ora di musica pesa pochi KB, e suona diversa su computer diversi."
+      },
+      {
+        "q": "<b>Clicca il formato che toglie i suoni che l'orecchio non sente</b>, per pesare meno.",
+        "a": [
+          "mp3"
+        ],
+        "why": {
+          "wav": "Il WAV non comprime: ha tutto.",
+          "midi": "Il MIDI non ha suoni da togliere: ha le note.",
+          "fc": "Questa è una misura, non un formato di file.",
+          "q": "Questa è una misura, non un formato di file.",
+          "fps": "Questa è una misura, non un formato di file."
+        },
+        "ex": "Un altro esempio: in una foto JPEG spariscono piccole differenze di colore che l'occhio non nota.",
+        "ok": "Giusto: l'MP3 è una compressione con perdita: circa 12 volte più piccolo di un WAV."
+      },
+      {
+        "q": "<b>Clicca la misura che dice quante immagini al secondo ha un video.</b>",
+        "a": [
+          "fps"
+        ],
+        "why": {
+          "fc": "Questa dice quante letture al secondo ha un suono.",
+          "q": "Questa dice con quanti bit si scrive ogni lettura.",
+          "wav": "Questo è un formato di file, non una misura.",
+          "mp3": "Questo è un formato di file, non una misura.",
+          "midi": "Questo è un formato di file, non una misura."
+        },
+        "ex": "Un altro esempio: un blocchetto con 12 disegni sfogliato in mezzo secondo fa 24 disegni al secondo.",
+        "ok": "Giusto: il framerate, in fps (<i>frames per second</i>). Al cinema 24."
+      },
+      {
+        "q": "<b>Clicca la misura che, per un CD, vale 44.100.</b>",
+        "a": [
+          "fc"
+        ],
+        "why": {
+          "q": "Per un CD i bit di quantizzazione sono 16.",
+          "fps": "Il framerate è dei video.",
+          "wav": "Questo è un formato di file, non una misura.",
+          "mp3": "Questo è un formato di file, non una misura.",
+          "midi": "Questo è un formato di file, non una misura."
+        },
+        "ex": "Un altro esempio: un termometro che legge la temperatura ogni minuto ha una frequenza di una lettura al minuto.",
+        "ok": "Giusto: 44.100 letture al secondo, cioè 44.100 Hz."
+      }
+    ],
+    "what": {
+      "wav": "Un formato audio: tutte le letture del suono, senza compressione.",
+      "mp3": "Un formato audio compresso.",
+      "midi": "Un formato per la musica, fatto di note.",
+      "fc": "Quante letture al secondo di un suono.",
+      "q": "Con quanti bit si scrive ogni lettura.",
+      "fps": "Quante immagini al secondo in un video."
+    },
+    "bar": false,
+    "start": "<p style=\"margin:0\">Comincia dai formati.</p>",
+    "done": "<p><b>Sai come suoni e video diventano bit.</b> Sotto trovi la prova sul computer vero. Hai finito il percorso.</p>"
+  },
+  "prova": {
+    "intro": "<p>Sul computer, con un file audio e un video.</p>",
+    "steps": "<li>Trova la «velocità in bit» di un file audio (MP3 o WAV).</li>\n    <li>Confrontala con quella di un CD, 1.411 kbps. Quante volte più piccola è?</li>\n    <li>Trova il framerate di un video.</li>",
+    "help": "In Windows: tasto destro sul file, Proprietà, scheda Dettagli. Un MP3 ha spesso 128 o 320 kbps (kilobit al secondo): 1.411 / 128 ≈ 11, circa 11 volte più piccolo. Per un video la stessa scheda mostra «Frequenza fotogrammi», per esempio 30 fotogrammi al secondo."
+  },
+  "deep": "<h4>Dalle lezioni del corso</h4>\n   <blockquote>«nel file MIDI non è presente il suono (timbro), ma solamente il codice dello strumento un numero che individua la nota e il suo valore musicale»\n    <cite>Unità di apprendimento 1, <a href=\"https://github.com/TheBitPoets/2cornot2c/blob/main/lab/lessons/UDA_1/UA1_LEZ07_SUONI_IMMAGINI_IN_MOVIMENTO.pptx\">Suoni e immagini in movimento</a></cite></blockquote>\n   <h4>Contenitore e codec</h4>\n   <p>Un file video (MP4, AVI, MOV) è un <b>contenitore</b>: dentro ci sono il video e l'audio, ognuno compresso con un suo <b>codec</b>, il programma che codifica e decodifica (H.264, AAC…). Se un lettore non conosce il codec, il file non si apre, anche se il contenitore è giusto.</p>\n   <h4>Per chi conosce l'analisi di Fourier</h4>\n   <p>L'orecchio sente fino a circa 20.000 Hz; per il teorema del campionamento servono più di 40.000 letture al secondo: da qui 44.100. L'MP3 lavora sulle frequenze: elimina quelle mascherate da altre più forti vicine (mascheramento psicoacustico).</p>",
+  "remember": "\n   <li>Audio: <b>frequenza di campionamento</b> (letture al secondo) × <b>bit</b> per lettura × canali.</li>\n   <li>Un minuto di CD (44.100 Hz, 16 bit, stereo) è circa 10 MB; un MP3 circa 1 MB; il MIDI salva le note, non il suono.</li>\n   <li>Un video è una fila di immagini: il <b>framerate</b> (fps) dice quante al secondo. Senza compressione peserebbe troppo.</li>"
+}

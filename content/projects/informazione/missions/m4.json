@@ -1,0 +1,756 @@
+{
+  "id": "m4",
+  "goals": "\n  <li>Passare da base 10 a base 2, 8, 16 con le <b>divisioni ripetute</b>.</li>\n  <li>Perché i resti si leggono dall'ultimo al primo.</li>\n  <li>Passare in base 2 la parte dopo la virgola, con le moltiplicazioni ripetute.</li>",
+  "intro": "<p>Nella <a href=\"#m3\">Missione 3</a> sei andato da una base qualsiasi alla base 10. Il contrario si fa così: dividi il numero per la base di arrivo, poi dividi il quoziente, finché il quoziente è 0. I <b>resti</b> sono le cifre.</p>\n  <p><b>È come fare le pile di monete</b>: metti le monete in pile da 2 (o da 8, o da 16); quello che avanza è una cifra; con le pile rifai lo stesso. Segui il procedimento con «Avanti», nei quattro avvii.</p>",
+  "game": {
+    "star": "n4-div",
+    "title": "Le pile di monete",
+    "howto": "Premi «Avanti» fino alla fine, nei quattro avvii. Poi la verifica."
+  },
+  "trace": {
+    "code": [
+      "59 in base 2",
+      "59 : 2 = 29  resto 1",
+      "29 : 2 = 14  resto 1",
+      "14 : 2 = 7  resto 0",
+      "7 : 2 = 3  resto 1",
+      "3 : 2 = 1  resto 1",
+      "1 : 2 = 0  resto 1",
+      "Leggo i resti dal basso in alto"
+    ],
+    "runs": [
+      {
+        "label": "59 in base 2",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Voglio scrivere 59 in base 2. Lo divido per 2, e poi divido il quoziente, e così via, finché il quoziente diventa 0.",
+            "v": {
+              "rows": [],
+              "res": "",
+              "hi": -1
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 1,
+            "t": "59 diviso 2 fa 29, con resto 1. Ora divido 29. Il primo resto è la cifra <b>meno significativa</b>, quella a destra.",
+            "v": {
+              "rows": [
+                [
+                  59,
+                  29,
+                  1
+                ]
+              ],
+              "res": "",
+              "hi": 0
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr class=\"hi\"><td>59</td><td>29</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 2,
+            "t": "29 diviso 2 fa 14, con resto 1. Ora divido 14.",
+            "v": {
+              "rows": [
+                [
+                  59,
+                  29,
+                  1
+                ],
+                [
+                  29,
+                  14,
+                  1
+                ]
+              ],
+              "res": "",
+              "hi": 1
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>59</td><td>29</td><td><b>1</b></td></tr><tr class=\"hi\"><td>29</td><td>14</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 3,
+            "t": "14 diviso 2 fa 7, con resto 0. Ora divido 7.",
+            "v": {
+              "rows": [
+                [
+                  59,
+                  29,
+                  1
+                ],
+                [
+                  29,
+                  14,
+                  1
+                ],
+                [
+                  14,
+                  7,
+                  0
+                ]
+              ],
+              "res": "",
+              "hi": 2
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>59</td><td>29</td><td><b>1</b></td></tr><tr><td>29</td><td>14</td><td><b>1</b></td></tr><tr class=\"hi\"><td>14</td><td>7</td><td><b>0</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 4,
+            "t": "7 diviso 2 fa 3, con resto 1. Ora divido 3.",
+            "v": {
+              "rows": [
+                [
+                  59,
+                  29,
+                  1
+                ],
+                [
+                  29,
+                  14,
+                  1
+                ],
+                [
+                  14,
+                  7,
+                  0
+                ],
+                [
+                  7,
+                  3,
+                  1
+                ]
+              ],
+              "res": "",
+              "hi": 3
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>59</td><td>29</td><td><b>1</b></td></tr><tr><td>29</td><td>14</td><td><b>1</b></td></tr><tr><td>14</td><td>7</td><td><b>0</b></td></tr><tr class=\"hi\"><td>7</td><td>3</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 5,
+            "t": "3 diviso 2 fa 1, con resto 1. Ora divido 1.",
+            "v": {
+              "rows": [
+                [
+                  59,
+                  29,
+                  1
+                ],
+                [
+                  29,
+                  14,
+                  1
+                ],
+                [
+                  14,
+                  7,
+                  0
+                ],
+                [
+                  7,
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  1,
+                  1
+                ]
+              ],
+              "res": "",
+              "hi": 4
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>59</td><td>29</td><td><b>1</b></td></tr><tr><td>29</td><td>14</td><td><b>1</b></td></tr><tr><td>14</td><td>7</td><td><b>0</b></td></tr><tr><td>7</td><td>3</td><td><b>1</b></td></tr><tr class=\"hi\"><td>3</td><td>1</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 6,
+            "t": "1 diviso 2 fa 0, con resto 1. Il quoziente è 0: ho finito.",
+            "v": {
+              "rows": [
+                [
+                  59,
+                  29,
+                  1
+                ],
+                [
+                  29,
+                  14,
+                  1
+                ],
+                [
+                  14,
+                  7,
+                  0
+                ],
+                [
+                  7,
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              "res": "",
+              "hi": 5
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>59</td><td>29</td><td><b>1</b></td></tr><tr><td>29</td><td>14</td><td><b>1</b></td></tr><tr><td>14</td><td>7</td><td><b>0</b></td></tr><tr><td>7</td><td>3</td><td><b>1</b></td></tr><tr><td>3</td><td>1</td><td><b>1</b></td></tr><tr class=\"hi\"><td>1</td><td>0</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 7,
+            "t": "Leggo i resti <b>dall'ultimo al primo</b>, dal basso in alto: 59 = <b>111011</b><sub>2</sub>.",
+            "v": {
+              "rows": [
+                [
+                  59,
+                  29,
+                  1
+                ],
+                [
+                  29,
+                  14,
+                  1
+                ],
+                [
+                  14,
+                  7,
+                  0
+                ],
+                [
+                  7,
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              "res": "111011",
+              "hi": -1
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>59</td><td>29</td><td><b>1</b></td></tr><tr><td>29</td><td>14</td><td><b>1</b></td></tr><tr><td>14</td><td>7</td><td><b>0</b></td></tr><tr><td>7</td><td>3</td><td><b>1</b></td></tr><tr><td>3</td><td>1</td><td><b>1</b></td></tr><tr><td>1</td><td>0</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>111011</b></p>"
+          }
+        ],
+        "code": [
+          "59 in base 2",
+          "59 : 2 = 29  resto 1",
+          "29 : 2 = 14  resto 1",
+          "14 : 2 = 7  resto 0",
+          "7 : 2 = 3  resto 1",
+          "3 : 2 = 1  resto 1",
+          "1 : 2 = 0  resto 1",
+          "Leggo i resti dal basso in alto"
+        ]
+      },
+      {
+        "label": "3157 in base 8",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Voglio scrivere 3157 in base 8. Lo divido per 8, e poi divido il quoziente, e così via, finché il quoziente diventa 0.",
+            "v": {
+              "rows": [],
+              "res": "",
+              "hi": -1
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 1,
+            "t": "3157 diviso 8 fa 394, con resto 5. Ora divido 394. Il primo resto è la cifra <b>meno significativa</b>, quella a destra.",
+            "v": {
+              "rows": [
+                [
+                  3157,
+                  394,
+                  5
+                ]
+              ],
+              "res": "",
+              "hi": 0
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr class=\"hi\"><td>3157</td><td>394</td><td><b>5</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 2,
+            "t": "394 diviso 8 fa 49, con resto 2. Ora divido 49.",
+            "v": {
+              "rows": [
+                [
+                  3157,
+                  394,
+                  5
+                ],
+                [
+                  394,
+                  49,
+                  2
+                ]
+              ],
+              "res": "",
+              "hi": 1
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>3157</td><td>394</td><td><b>5</b></td></tr><tr class=\"hi\"><td>394</td><td>49</td><td><b>2</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 3,
+            "t": "49 diviso 8 fa 6, con resto 1. Ora divido 6.",
+            "v": {
+              "rows": [
+                [
+                  3157,
+                  394,
+                  5
+                ],
+                [
+                  394,
+                  49,
+                  2
+                ],
+                [
+                  49,
+                  6,
+                  1
+                ]
+              ],
+              "res": "",
+              "hi": 2
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>3157</td><td>394</td><td><b>5</b></td></tr><tr><td>394</td><td>49</td><td><b>2</b></td></tr><tr class=\"hi\"><td>49</td><td>6</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 4,
+            "t": "6 diviso 8 fa 0, con resto 6. Il quoziente è 0: ho finito.",
+            "v": {
+              "rows": [
+                [
+                  3157,
+                  394,
+                  5
+                ],
+                [
+                  394,
+                  49,
+                  2
+                ],
+                [
+                  49,
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  0,
+                  6
+                ]
+              ],
+              "res": "",
+              "hi": 3
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>3157</td><td>394</td><td><b>5</b></td></tr><tr><td>394</td><td>49</td><td><b>2</b></td></tr><tr><td>49</td><td>6</td><td><b>1</b></td></tr><tr class=\"hi\"><td>6</td><td>0</td><td><b>6</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 5,
+            "t": "Leggo i resti <b>dall'ultimo al primo</b>, dal basso in alto: 3157 = <b>6125</b><sub>8</sub>.",
+            "v": {
+              "rows": [
+                [
+                  3157,
+                  394,
+                  5
+                ],
+                [
+                  394,
+                  49,
+                  2
+                ],
+                [
+                  49,
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  0,
+                  6
+                ]
+              ],
+              "res": "6125",
+              "hi": -1
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>3157</td><td>394</td><td><b>5</b></td></tr><tr><td>394</td><td>49</td><td><b>2</b></td></tr><tr><td>49</td><td>6</td><td><b>1</b></td></tr><tr><td>6</td><td>0</td><td><b>6</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>6125</b></p>"
+          }
+        ],
+        "code": [
+          "3157 in base 8",
+          "3157 : 8 = 394  resto 5",
+          "394 : 8 = 49  resto 2",
+          "49 : 8 = 6  resto 1",
+          "6 : 8 = 0  resto 6",
+          "Leggo i resti dal basso in alto"
+        ]
+      },
+      {
+        "label": "3157 in base 16",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Voglio scrivere 3157 in base 16. Lo divido per 16, e poi divido il quoziente, e così via, finché il quoziente diventa 0.",
+            "v": {
+              "rows": [],
+              "res": "",
+              "hi": -1
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 1,
+            "t": "3157 diviso 16 fa 197, con resto 5. Ora divido 197. Il primo resto è la cifra <b>meno significativa</b>, quella a destra.",
+            "v": {
+              "rows": [
+                [
+                  3157,
+                  197,
+                  5
+                ]
+              ],
+              "res": "",
+              "hi": 0
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr class=\"hi\"><td>3157</td><td>197</td><td><b>5</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 2,
+            "t": "197 diviso 16 fa 12, con resto 5. Ora divido 12.",
+            "v": {
+              "rows": [
+                [
+                  3157,
+                  197,
+                  5
+                ],
+                [
+                  197,
+                  12,
+                  5
+                ]
+              ],
+              "res": "",
+              "hi": 1
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>3157</td><td>197</td><td><b>5</b></td></tr><tr class=\"hi\"><td>197</td><td>12</td><td><b>5</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 3,
+            "t": "12 diviso 16 fa 0, con resto 12, che in base 16 si scrive C. Il quoziente è 0: ho finito.",
+            "v": {
+              "rows": [
+                [
+                  3157,
+                  197,
+                  5
+                ],
+                [
+                  197,
+                  12,
+                  5
+                ],
+                [
+                  12,
+                  0,
+                  12
+                ]
+              ],
+              "res": "",
+              "hi": 2
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>3157</td><td>197</td><td><b>5</b></td></tr><tr><td>197</td><td>12</td><td><b>5</b></td></tr><tr class=\"hi\"><td>12</td><td>0</td><td><b>C</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 4,
+            "t": "Leggo i resti <b>dall'ultimo al primo</b>, dal basso in alto: 3157 = <b>C55</b><sub>16</sub>.",
+            "v": {
+              "rows": [
+                [
+                  3157,
+                  197,
+                  5
+                ],
+                [
+                  197,
+                  12,
+                  5
+                ],
+                [
+                  12,
+                  0,
+                  12
+                ]
+              ],
+              "res": "C55",
+              "hi": -1
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>3157</td><td>197</td><td><b>5</b></td></tr><tr><td>197</td><td>12</td><td><b>5</b></td></tr><tr><td>12</td><td>0</td><td><b>C</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>C55</b></p>"
+          }
+        ],
+        "code": [
+          "3157 in base 16",
+          "3157 : 16 = 197  resto 5",
+          "197 : 16 = 12  resto 5",
+          "12 : 16 = 0  resto 12 (C)",
+          "Leggo i resti dal basso in alto"
+        ]
+      },
+      {
+        "label": "0,625 in base 2",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Per la parte dopo la virgola si fa il contrario: si <b>moltiplica</b> per la base, e la parte intera del risultato è la cifra.",
+            "v": {
+              "rows": [],
+              "res": "",
+              "hi": -1,
+              "frac": 1
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Numero</th><th>× 2</th><th>Cifra</th></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 1,
+            "t": "0,625 × 2 = 1,25: la cifra è 1; continuo con 0,25.",
+            "v": {
+              "rows": [
+                [
+                  0.625,
+                  1
+                ]
+              ],
+              "res": "",
+              "hi": 0,
+              "frac": 1
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Numero</th><th>× 2</th><th>Cifra</th></tr><tr class=\"hi\"><td>0,625</td><td>1,25</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 2,
+            "t": "0,25 × 2 = 0,5: la cifra è 0; continuo con 0,5.",
+            "v": {
+              "rows": [
+                [
+                  0.625,
+                  1
+                ],
+                [
+                  0.25,
+                  0
+                ]
+              ],
+              "res": "",
+              "hi": 1,
+              "frac": 1
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Numero</th><th>× 2</th><th>Cifra</th></tr><tr><td>0,625</td><td>1,25</td><td><b>1</b></td></tr><tr class=\"hi\"><td>0,25</td><td>0,5</td><td><b>0</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 3,
+            "t": "0,5 × 2 = 1,0: la cifra è 1; resta 0, ho finito.",
+            "v": {
+              "rows": [
+                [
+                  0.625,
+                  1
+                ],
+                [
+                  0.25,
+                  0
+                ],
+                [
+                  0.5,
+                  1
+                ]
+              ],
+              "res": "",
+              "hi": 2,
+              "frac": 1
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Numero</th><th>× 2</th><th>Cifra</th></tr><tr><td>0,625</td><td>1,25</td><td><b>1</b></td></tr><tr><td>0,25</td><td>0,5</td><td><b>0</b></td></tr><tr class=\"hi\"><td>0,5</td><td>1</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>…</b></p>"
+          },
+          {
+            "ln": 4,
+            "t": "Qui le cifre si leggono <b>dall'alto in basso</b>, nell'ordine in cui sono uscite: 0,625 = <b>0,101</b><sub>2</sub>. Controllo: ½ + ⅛ = 0,5 + 0,125.",
+            "v": {
+              "rows": [
+                [
+                  0.625,
+                  1
+                ],
+                [
+                  0.25,
+                  0
+                ],
+                [
+                  0.5,
+                  1
+                ]
+              ],
+              "res": "0,101",
+              "hi": -1,
+              "frac": 1
+            },
+            "out": "",
+            "mem": "<table class=\"itab\"><tr><th>Numero</th><th>× 2</th><th>Cifra</th></tr><tr><td>0,625</td><td>1,25</td><td><b>1</b></td></tr><tr><td>0,25</td><td>0,5</td><td><b>0</b></td></tr><tr><td>0,5</td><td>1</td><td><b>1</b></td></tr></table><p style=\"margin:4px 0\">Risultato: <b>0,101</b></p>"
+          }
+        ],
+        "code": [
+          "0,625 in base 2",
+          "0,625 × 2 = 1,25   cifra 1",
+          "0,25 × 2 = 0,5     cifra 0",
+          "0,5 × 2 = 1,0      cifra 1",
+          "Leggo le cifre dall'alto in basso"
+        ]
+      }
+    ],
+    "out": false,
+    "memLabel": "La tabella"
+  },
+  "check": {
+    "intro": "<p>La tabella di 43 in base 2, e due modi di leggere i resti. Clicca i resti e i due risultati, e leggi cosa sono. Poi la verifica.</p>",
+    "svg": "<table class=\"itab\" role=\"group\" aria-label=\"La tabella di 43 in base 2\"><tr><th>Dividendo</th><th>Quoziente</th><th>Resto</th></tr><tr><td>43</td><td>21</td><td><button class=\"lnbtn part\" data-p=\"r0\" tabindex=\"0\">1</button></td></tr><tr><td>21</td><td>10</td><td><button class=\"lnbtn part\" data-p=\"r1\" tabindex=\"0\">1</button></td></tr><tr><td>10</td><td>5</td><td><button class=\"lnbtn part\" data-p=\"r2\" tabindex=\"0\">0</button></td></tr><tr><td>5</td><td>2</td><td><button class=\"lnbtn part\" data-p=\"r3\" tabindex=\"0\">1</button></td></tr><tr><td>2</td><td>1</td><td><button class=\"lnbtn part\" data-p=\"r4\" tabindex=\"0\">0</button></td></tr><tr><td>1</td><td>0</td><td><button class=\"lnbtn part\" data-p=\"r5\" tabindex=\"0\">1</button></td></tr></table><div class=\"fpic\" role=\"group\" aria-label=\"Due modi di leggere i resti\"><button class=\"fcard part\" data-p=\"ok\" tabindex=\"0\"><span class=\"nm tx\">Risultato A: <b>101011</b></span></button><button class=\"fcard part\" data-p=\"ko\" tabindex=\"0\"><span class=\"nm tx\">Risultato B: <b>110101</b></span></button></div>",
+    "parts": {
+      "r0": {
+        "name": "resto della riga 1"
+      },
+      "r1": {
+        "name": "resto della riga 2"
+      },
+      "r2": {
+        "name": "resto della riga 3"
+      },
+      "r3": {
+        "name": "resto della riga 4"
+      },
+      "r4": {
+        "name": "resto della riga 5"
+      },
+      "r5": {
+        "name": "resto della riga 6"
+      },
+      "ok": {
+        "name": "Risultato A"
+      },
+      "ko": {
+        "name": "Risultato B"
+      }
+    },
+    "checks": [
+      {
+        "q": "<b>Clicca il resto che diventa la cifra più significativa</b>, quella a sinistra.",
+        "a": [
+          "r5"
+        ],
+        "why": {
+          "r0": "Il primo resto è la cifra meno significativa, quella a destra.",
+          "r1": "Questo resto sta in mezzo al numero.",
+          "r2": "Questo resto sta in mezzo al numero.",
+          "r3": "Questo resto sta in mezzo al numero.",
+          "r4": "Questo resto sta in mezzo al numero.",
+          "ok": "Clicca un resto nella tabella.",
+          "ko": "Clicca un resto nella tabella."
+        },
+        "ex": "Un altro esempio: impilando dei piatti, l'ultimo che metti è quello in cima.",
+        "ok": "Giusto: l'ultimo resto, quello della riga 1 : 2, è la cifra più a sinistra."
+      },
+      {
+        "q": "<b>Clicca il resto che diventa la cifra che pesa 8.</b>",
+        "a": [
+          "r3"
+        ],
+        "why": {
+          "r0": "Questo resto pesa 1: il primo pesa 1, il secondo 2, il terzo 4…",
+          "r1": "Questo resto pesa 2: il primo pesa 1, il secondo 2, il terzo 4…",
+          "r2": "Questo resto pesa 4: il primo pesa 1, il secondo 2, il terzo 4…",
+          "r4": "Questo resto pesa 16: il primo pesa 1, il secondo 2, il terzo 4…",
+          "r5": "Questo resto pesa 32: il primo pesa 1, il secondo 2, il terzo 4…",
+          "ok": "Clicca un resto nella tabella.",
+          "ko": "Clicca un resto nella tabella."
+        },
+        "ex": "Un altro esempio: nella fila dei pesi 1, 2, 4, 8, l'8 è il quarto partendo da destra.",
+        "ok": "Giusto: il quarto resto, quello di 5 : 2, pesa 8. Vale 1."
+      },
+      {
+        "q": "<b>Clicca il risultato letto nel verso giusto.</b>",
+        "a": [
+          "ok"
+        ],
+        "why": {
+          "r0": "Clicca uno dei due risultati.",
+          "r1": "Clicca uno dei due risultati.",
+          "r2": "Clicca uno dei due risultati.",
+          "r3": "Clicca uno dei due risultati.",
+          "r4": "Clicca uno dei due risultati.",
+          "r5": "Clicca uno dei due risultati.",
+          "ko": "Questo legge i resti dall'alto in basso: il primo resto finirebbe a sinistra, ma pesa 1."
+        },
+        "ex": "Un altro esempio: per rifare un percorso al contrario, parti dall'ultima tappa.",
+        "ok": "Giusto: 101011<sub>2</sub> = 32 + 8 + 2 + 1 = 43."
+      }
+    ],
+    "what": {
+      "r0": "43 : 2 = 21, resto 1.",
+      "r1": "21 : 2 = 10, resto 1.",
+      "r2": "10 : 2 = 5, resto 0.",
+      "r3": "5 : 2 = 2, resto 1.",
+      "r4": "2 : 2 = 1, resto 0.",
+      "r5": "1 : 2 = 0, resto 1.",
+      "ok": "I resti letti dal basso in alto.",
+      "ko": "I resti letti dall'alto in basso."
+    },
+    "wide": true,
+    "start": "<p style=\"margin:0\">Comincia dal primo resto, in alto.</p>",
+    "done": "<p><b>Sai passare da base 10 a un'altra base.</b> Sotto trovi la prova sul computer vero.</p>"
+  },
+  "prova": {
+    "intro": "<p>Su un foglio, e poi con la calcolatrice in modalità Programmatore (<a href=\"#m3\">Missione 3</a>).</p>",
+    "steps": "<li>Scrivi 100 in base 2 con le divisioni ripetute.</li>\n    <li>Scrivi 100 in base 16.</li>\n    <li>Controlla tutti e due con la calcolatrice.</li>",
+    "help": "100 : 2 = 50 resto 0, 25 r 0, 12 r 1, 6 r 0, 3 r 0, 1 r 1, 0 r 1: dal basso, 1100100. In base 16: 100 : 16 = 6 resto 4, 6 : 16 = 0 resto 6: 64. Nella calcolatrice clicca DEC, scrivi 100, e leggi BIN e HEX."
+  },
+  "deep": "<h4>Dalle lezioni del corso</h4>\n   <blockquote>«Questo algoritmo è applicabile per la conversione dalla base decimale a tutte le altre basi, modificando volta per volta il divisore»\n    <cite>Unità di apprendimento 1, <a href=\"https://github.com/TheBitPoets/2cornot2c/blob/main/lab/lessons/UDA_1/UA1_LEZ04b_CONVERSIONE_DA_DECIMALE_INTERO_ALLE_DIVERSE_BASI.pptx\">Conversione da decimale intero alle diverse basi</a></cite></blockquote>\n   <h4>Quando la virgola non finisce</h4>\n   <p>0,625 in base 2 finisce dopo tre cifre. 0,1 invece no: 0,1 × 2 = 0,2, poi 0,4, 0,8, 1,6, 1,2, 0,4… e si ripete per sempre, come 1/3 = 0,333… in base 10. Per questo il computer non scrive molti numeri con la virgola in modo esatto: in <a href=\"?progetto=c-strutture#m5\">Matrici e strutture, Missione 5</a>, 29,2 viene stampato 29.200001.</p>\n   <h4>Per chi conosce la divisione euclidea</h4>\n   <p>Ogni passo è <i>n</i> = <i>b</i>·<i>q</i> + <i>r</i> con 0 ≤ <i>r</i> &lt; <i>b</i>. Ripetendo su <i>q</i> si ottiene <i>n</i> = <i>r</i>₀ + <i>b</i>(<i>r</i>₁ + <i>b</i>(<i>r</i>₂ + …)): lo schema di Horner al contrario. Per questo il primo resto è la cifra delle unità.</p>",
+  "remember": "\n   <li>Da base 10 a base <i>b</i>: dividi per <i>b</i> finché il quoziente è 0; i resti, <b>dall'ultimo al primo</b>, sono le cifre.</li>\n   <li>Il primo resto è la cifra meno significativa (a destra).</li>\n   <li>Dopo la virgola: moltiplica per <i>b</i>; la parte intera è la cifra; le cifre si leggono dalla prima all'ultima.</li>"
+}

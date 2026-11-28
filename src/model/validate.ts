@@ -1,8 +1,12 @@
 /* I controlli che uno schema da solo non vede, perché legano più file: gli stessi di legacy/tests/projects.test.js
-   e catalog.test.js. Restituisce l'elenco degli errori, in italiano (vuoto = tutto a posto). */
-import { Catalog, Project } from './schema';
+   e catalog.test.js, più quelli di checkData in legacy/src/components/explore-check.js per le missioni di dati.
+   Restituisce l'elenco degli errori, in italiano (vuoto = tutto a posto).
+   missionData: le missioni di dati, con chiave '<progetto>/<missione>' (es. 'c-moduli/m1'). */
+import { Catalog, Project, TraceMission } from './schema';
 
-export function validate(catalogData: unknown, projectData: Record<string, unknown>): string[] {
+const LINK = /href="\?progetto=([^"#]+)(?:#([^"]*))?"/g;
+
+export function validate(catalogData: unknown, projectData: Record<string, unknown>, missionData: Record<string, unknown> = {}): string[] {
   const err: string[] = [];
   const cat = Catalog.safeParse(catalogData);
   if (!cat.success) err.push(...cat.error.issues.map(i => `catalog.json, ${i.path.join('.')}: ${i.message}`));
@@ -35,13 +39,54 @@ export function validate(catalogData: unknown, projectData: Record<string, unkno
     dup(`${p.id}: parola del glossario`, p.glossary.map(g => g.word.toLowerCase()));
     for (const g of p.glossary) if (!mids.includes(g.mission)) err.push(`${p.id}: la parola «${g.word}» rimanda alla missione «${g.mission}», che non esiste`);
     // Link interni nell'HTML: ?progetto=<id>#<vista> e #<vista> devono portare a qualcosa che c'è.
-    const views = (q: Project) => ['home', 'glossario', ...q.missions.map(m => m.id)];
     const html = [p.home, p.footer, ...p.missions.map(m => m.desc), ...p.glossary.map(g => g.html)].join('\n');
-    for (const [, pid, v] of html.matchAll(/href="\?progetto=([^"#]+)(?:#([^"]*))?"/g)) {
-      if (!P[pid]) err.push(`${p.id}: link al progetto «${pid}», che non esiste`);
-      else if (v && !views(P[pid]).includes(v)) err.push(`${p.id}: link a «${pid}#${v}», che non esiste`);
+    links(html, p.id, p);
+  }
+
+  // Le missioni di dati: ognuna rimanda a un progetto e a una missione di project.json.
+  const strings = (x: unknown): string[] => typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(strings) : [];
+  for (const [key, data] of Object.entries(missionData)) {
+    const file = `${key}.json`, r = TraceMission.safeParse(data);
+    if (!r.success) { err.push(...r.error.issues.map(i => `${file}, ${i.path.join('.')}: ${i.message}`)); continue; }
+    const m = r.data, [pid, mid] = key.split('/'), p = P[pid], meta = p?.missions.find(x => x.id === mid);
+    if (!p) { err.push(`${file}: il progetto «${pid}» non esiste`); continue; }
+    if (m.id !== mid) err.push(`${file}: l'id «${m.id}» non è quello del file («${mid}»)`);
+    if (!meta) err.push(`${file}: la missione «${mid}» non c'è in ${pid}/project.json`);
+    else if (!meta.stars.includes(m.game.star)) err.push(`${file}: la stella «${m.game.star}» non è tra quelle della missione (${meta.stars.join(', ')})`);
+
+    // Come checkData: ogni risposta è un pezzo, ogni pezzo sbagliato ha il suo perché, e ogni verifica ha ex e ok.
+    const c = m.check, ids = Object.keys(c.parts);
+    c.checks.forEach((q, i) => {
+      const at = `${file}, verifica ${i + 1}`;
+      for (const a of q.a) if (!ids.includes(a)) err.push(`${at}: la risposta «${a}» non è un pezzo del disegno`);
+      for (const id of ids) if (!q.a.includes(id) && !q.why[id]) err.push(`${at}: manca la spiegazione per «${id}»`);
+      if (!q.ex) err.push(`${at}: manca l'esempio diverso (ex)`);
+      if (!q.ok) err.push(`${at}: manca la frase della risposta giusta (ok)`);
+    });
+    for (const id of ids) if (!c.what?.[id] && !c.show?.[id]) err.push(`${file}: il pezzo «${id}» non ha né what né show`);
+
+    // ln è la posizione nel codice dell'avvio (intestazioni dei file comprese), oppure -1.
+    m.trace?.runs.forEach(run => {
+      const n = (run.code ?? m.trace!.code).length;
+      run.steps.forEach((st, i) => { if (st.ln >= n) err.push(`${file}, avvio «${run.label}», passo ${i + 1}: ln ${st.ln} è fuori dal codice (${n} righe)`); });
+    });
+    // I file e le righe del programma di GDB devono esistere, sennò exec si rompe a metà prova.
+    if (m.gdb) {
+      const { files, funcs, states } = m.gdb.prog;
+      for (const [f, [file2, ln]] of Object.entries(funcs)) if (!files[file2]?.[ln - 1]) err.push(`${file}: la funzione «${f}» punta a ${file2}:${ln}, che non c'è`);
+      states.forEach((st, i) => { if (!st.end && !files[st.f ?? '']?.[(st.ln ?? 0) - 1]) err.push(`${file}: lo stato ${i + 1} punta a ${st.f}:${st.ln}, che non c'è`); });
     }
-    for (const [, v] of html.matchAll(/href="#([^"]+)"/g)) if (!views(p).includes(v)) err.push(`${p.id}: link a «#${v}», che non esiste`);
+    links(strings(m).join('\n'), file, p);
   }
   return err;
+
+  // ?progetto=<id>#<vista> e #<vista> in un pezzo di HTML: owner dice dove sta, p è il progetto della pagina.
+  function links(html: string, owner: string, p: Project) {
+    const views = (q: Project) => ['home', 'glossario', ...q.missions.map(m => m.id)];
+    for (const [, pid, v] of html.matchAll(LINK)) {
+      if (!P[pid]) err.push(`${owner}: link al progetto «${pid}», che non esiste`);
+      else if (v && !views(P[pid]).includes(v)) err.push(`${owner}: link a «${pid}#${v}», che non esiste`);
+    }
+    for (const [, v] of html.matchAll(/href="#([^"]+)"/g)) if (!views(p).includes(v)) err.push(`${owner}: link a «#${v}», che non esiste`);
+  }
 }

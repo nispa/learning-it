@@ -172,7 +172,7 @@ rifacendo la conversione, per le missioni-dati, o a mano.
 ### A che punto siamo (28/11/2026)
 
 1. Collegare Cloudflare Pages (lo fa il proprietario del repository).
-2. **Fase 1, fatta in parte:**
+2. **Fase 1, fatta** (la logica pura si porta con i componenti che la usano):
    - [x] il README di `react` parla della v2.0;
    - [x] `content/`: catalogo e 13 progetti in JSON, con l'elenco delle missioni e le stelle di ognuna (71 missioni,
      123 stelle). Li scrive `scripts/convert-old.ts`, che apre la v1.0 in Edge con `playwright-core`: le stelle si
@@ -187,9 +187,27 @@ rifacendo la conversione, per le missioni-dati, o a mano.
      375 px in chiaro e in scuro, console vuota;
    - [ ] la logica pura in `engine/`, con i test in Vitest: shell, preprocessore, `folderTree`, `cToJs`, `gdbSim`,
      `regBoxes`, `memBoxes`, `codeTrace.record`. Si porta insieme ai componenti che la usano (fasi 2 e 4);
-   - [ ] le prove nel browser come test (Playwright), invece che a mano.
+   - [x] le prove nel browser come script: `npm run test:browser` (`scripts/prova-missioni.ts`, Edge con
+     `playwright-core`). Non gira in CI: lì servirebbe scaricare un browser.
+3. **Fase 2, fatta:**
+   - le 51 missioni-dati sono in `content/projects/<id>/missions/<missione>.json`, scritte da `scripts/convert-old.ts`.
+     Al posto delle funzioni ci sono i dati: i passi già calcolati, la memoria di ogni passo come HTML già disegnato
+     (`mem`), le spiegazioni dei pezzi (`show`). I compiti del GDB finto sono condizioni (`when`), tradotte a mano in
+     `scripts/gdb-tasks.ts`;
+   - schema `TraceMission` e i controlli di `checkData` diventati validazione, con i test;
+   - `src/engine/`: `gdb.ts` (il GDB finto), `check.ts` (esplora e verifica), `trace.ts`, `next.ts`, con i test;
+   - `src/components/` (CodeTrace, ExploreCheck, CheckSteps, GdbSim) e `src/missions/TraceMission.tsx`: stesso
+     HTML e stesse classi della v1.0. Le missioni si caricano solo quando le apri;
+   - `npm run test:browser` prende le 51 stelle: segue gli avvii, sbaglia apposta, controlla spiegazione ed esempio,
+     console vuota, 375 px in chiaro e in scuro. Gli screenshot sono uguali a quelli della v1.0;
+   - piccole differenze volute: la ✓ anche sull'ultimo avvio; il «Suggerimento» di GDB resta aperto fino al compito dopo.
 
-Nella v1.0 il link «Menu» di una missione porta al menu della v1.0: va bene finché le missioni non sono in React.
+   Da fare più avanti: la memoria salvata come HTML (`mem`) va bene per mostrarla, ma l'editor non la può modificare.
+   Diventerà una delle «viste» dichiarative (sopra) quando serve all'editor, nella fase 3.
+4. **Prossimo: fase 3**, l'editor delle missioni.
+
+Nella v1.0 il link «Menu» di una missione porta al menu della v1.0: va bene finché le 20 missioni su misura non sono in
+React (fase 4).
 
 ## Test e controlli (in CI, a ogni push)
 

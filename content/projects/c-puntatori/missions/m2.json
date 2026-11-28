@@ -1,0 +1,210 @@
+{
+  "id": "m2",
+  "goals": "\n  <li>Cosa vuol dire <code>*p</code>: la scatola dove punta p.</li>\n  <li>Come si <b>legge</b> e si <b>scrive</b> una variabile attraverso un puntatore.</li>\n  <li>La differenza tra <code>p = …</code> (sposti la freccia) e <code>*p = …</code> (cambi la scatola indicata).</li>",
+  "intro": "<p>L'asterisco <code>*</code> ha due usi, e dipende da dove lo trovi:</p>\n <ul><li><b>In una dichiarazione</b>, <code>int *p;</code>: dice «p è un puntatore». L'hai visto nella <a href=\"#m1\">Missione 1</a>.</li>\n  <li><b>In un calcolo</b>, <code>*p</code>: vuol dire «la scatola dove punta p». <b>È come seguire la freccia</b> fino alla scatola indicata. La dispensa lo chiama <b>operatore di dereferenziazione</b>.</li></ul>\n <p>Segui il programma con «Avanti» e guarda quale scatola cambia a ogni riga.</p>",
+  "game": {
+    "star": "p2-deref",
+    "title": "Segui la freccia",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica su un altro programma."
+  },
+  "trace": {
+    "code": [
+      "int pane = 3;",
+      "int latte = 1;",
+      "int *pc = &amp;pane;",
+      "printf(\"%d\\n\", *pc);",
+      "*pc = 5;",
+      "pc = &amp;latte;",
+      "*pc = *pc + 1;",
+      "printf(\"%d %d\\n\", pane, latte);"
+    ],
+    "runs": [
+      {
+        "label": "Avvia",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Il computer crea <code>pane</code> e ci mette 3.",
+            "hi": "pane",
+            "v": {
+              "pane": 3
+            },
+            "out": "",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">—</div><span class=\"mn\">pc</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">pane</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">—</div><span class=\"mn\">latte</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 1,
+            "t": "Crea <code>latte</code> e ci mette 1.",
+            "hi": "latte",
+            "v": {
+              "pane": 3,
+              "latte": 1
+            },
+            "out": "",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">—</div><span class=\"mn\">pc</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">pane</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">latte</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "<code>int *pc = &amp;pane;</code> crea il puntatore e gli dà subito l'indirizzo di pane. Qui l'asterisco dice solo «pc è un puntatore».",
+            "hi": "pc",
+            "v": {
+              "pane": 3,
+              "latte": 1,
+              "pc": "0x1008"
+            },
+            "out": "",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x1008</div><span class=\"mn\">pc</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">pane</span><span class=\"mto\">↑ pc</span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">latte</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "Qui l'asterisco è in un calcolo: <code>*pc</code> vuol dire «<b>la scatola dove punta pc</b>». Il computer guarda dentro pc (<code>0x1008</code>), segue la freccia fino a pane e legge 3. Stampa 3.",
+            "v": {
+              "pane": 3,
+              "latte": 1,
+              "pc": "0x1008"
+            },
+            "out": "3\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x1008</div><span class=\"mn\">pc</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">pane</span><span class=\"mto\">↑ pc</span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">latte</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "<code>*pc = 5;</code> scrive 5 nella scatola dove punta pc. pc non cambia: cambia <b>pane</b>. Nella riga il nome pane non c'è, ma pane cambia lo stesso.",
+            "hi": "pane",
+            "v": {
+              "pane": 5,
+              "latte": 1,
+              "pc": "0x1008"
+            },
+            "out": "3\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x1008</div><span class=\"mn\">pc</span><span class=\"mto\"></span></div><div class=\"mb hi to\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">5</div><span class=\"mn\">pane</span><span class=\"mto\">↑ pc</span></div><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">latte</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "<code>pc = &amp;latte;</code> è <b>senza</b> asterisco: cambia pc. La freccia si sposta su latte. pane resta 5.",
+            "hi": "pc",
+            "v": {
+              "pane": 5,
+              "latte": 1,
+              "pc": "0x100C"
+            },
+            "out": "3\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x100C</div><span class=\"mn\">pc</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">5</div><span class=\"mn\">pane</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">1</div><span class=\"mn\">latte</span><span class=\"mto\">↑ pc</span></div></div>"
+          },
+          {
+            "ln": 6,
+            "t": "<code>*pc = *pc + 1;</code> A destra, <code>*pc</code> legge latte: 1, più 1 fa 2. A sinistra, <code>*pc</code> scrive 2 in latte.",
+            "hi": "latte",
+            "v": {
+              "pane": 5,
+              "latte": 2,
+              "pc": "0x100C"
+            },
+            "out": "3\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x100C</div><span class=\"mn\">pc</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">5</div><span class=\"mn\">pane</span><span class=\"mto\"></span></div><div class=\"mb hi to\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">2</div><span class=\"mn\">latte</span><span class=\"mto\">↑ pc</span></div></div>"
+          },
+          {
+            "ln": 7,
+            "t": "Stampa pane e latte: 5 e 2. Tutti e due sono cambiati attraverso pc.",
+            "v": {
+              "pane": 5,
+              "latte": 2,
+              "pc": "0x100C"
+            },
+            "out": "3\n5 2\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb ptr\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0x100C</div><span class=\"mn\">pc</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">5</div><span class=\"mn\">pane</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">2</div><span class=\"mn\">latte</span><span class=\"mto\">↑ pc</span></div></div>"
+          }
+        ]
+      }
+    ]
+  },
+  "check": {
+    "intro": "<p>Un altro programma. Le righe da 6 a 9 sono quattro prove diverse: immagina di scriverne <b>una sola</b> dopo le prime quattro righe. Questa è la memoria prima della prova:</p><div class=\"mrow\" role=\"group\" aria-label=\"La memoria prima della prova\"><div class=\"mb ptr\"><span class=\"ma mono\">0x3000</span><div class=\"mv\">0x3010</div><span class=\"mn\">x</span><span class=\"mto\"></span></div><div class=\"mb ptr\"><span class=\"ma mono\">0x3008</span><div class=\"mv\">0x3014</div><span class=\"mn\">y</span><span class=\"mto\"></span></div><div class=\"mb to\"><span class=\"ma mono\">0x3010</span><div class=\"mv\">4</div><span class=\"mn\">rossi</span><span class=\"mto\">↑ x</span></div><div class=\"mb to\"><span class=\"ma mono\">0x3014</span><div class=\"mv\">9</div><span class=\"mn\">blu</span><span class=\"mto\">↑ y</span></div></div><p>Clicca le righe con il bordo e leggi cosa c'è a sinistra e a destra dell'uguale. Poi la verifica.</p>",
+    "svg": "<div class=\"code fcode\" role=\"group\" aria-label=\"Il programma della verifica\"><div class=\"ln\"><span class=\"no\">1</span><span class=\"tx\">int rossi = 4;</span></div><div class=\"ln\"><span class=\"no\">2</span><span class=\"tx\">int blu = 9;</span></div><div class=\"ln\"><span class=\"no\">3</span><span class=\"tx\">int *x = &amp;rossi;</span></div><div class=\"ln\"><span class=\"no\">4</span><span class=\"tx\">int *y = &amp;blu;</span></div><div class=\"ln\"><span class=\"no\">5</span><span class=\"tx\">/* una di queste righe, da sola: */</span></div><div class=\"ln\"><span class=\"no\">6</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"r1\" tabindex=\"0\">x = y;</button></span></div><div class=\"ln\"><span class=\"no\">7</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"r2\" tabindex=\"0\">*x = *y;</button></span></div><div class=\"ln\"><span class=\"no\">8</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"r3\" tabindex=\"0\">*x = y;</button></span></div><div class=\"ln\"><span class=\"no\">9</span><span class=\"tx\"><button class=\"lnbtn part\" data-p=\"r4\" tabindex=\"0\">x = *y;</button></span></div></div>",
+    "parts": {
+      "r1": {
+        "name": "riga 6"
+      },
+      "r2": {
+        "name": "riga 7"
+      },
+      "r3": {
+        "name": "riga 8"
+      },
+      "r4": {
+        "name": "riga 9"
+      }
+    },
+    "checks": [
+      {
+        "q": "Dopo quale riga <b>x punta a blu</b>? Clicca la riga.",
+        "a": [
+          "r1"
+        ],
+        "why": {
+          "r2": "Con gli asterischi si lavora sulle scatole puntate: rossi diventa 9, ma x punta ancora a rossi.",
+          "r3": "A sinistra c'è <code>*x</code>, cioè la scatola rossi, non x: la freccia non si sposta.",
+          "r4": "A destra c'è <code>*y</code>, cioè 9: un numero, non un indirizzo."
+        },
+        "ex": "Un altro esempio: due cartelli stradali. Giri il primo perché indichi lo stesso paese del secondo: i paesi restano dove sono, cambia solo dove indica il cartello.",
+        "ok": "Giusto: <code>x = y</code> copia l'indirizzo. Ora x e y puntano tutti e due a blu."
+      },
+      {
+        "q": "Dopo quale riga <b>rossi vale 9</b>? Clicca la riga.",
+        "a": [
+          "r2"
+        ],
+        "why": {
+          "r1": "<code>x = y</code> sposta la freccia di x, ma dentro rossi c'è ancora 4.",
+          "r3": "A destra c'è <code>y</code>: un indirizzo, non 9.",
+          "r4": "A sinistra c'è <code>x</code> senza asterisco: si cambia il puntatore, non rossi."
+        },
+        "ex": "Un altro esempio: copi il numero scritto nel quaderno di Ugo dentro il quaderno di Ada. I quaderni restano al loro posto; cambia quello che c'è scritto in quello di Ada.",
+        "ok": "Giusto: <code>*x = *y</code> legge 9 da blu e lo scrive in rossi. Le frecce restano ferme."
+      },
+      {
+        "q": "Due righe sono sbagliate: mescolano un indirizzo e un numero. <b>Clicca quella che mette un indirizzo dentro un int.</b>",
+        "a": [
+          "r3"
+        ],
+        "why": {
+          "r1": "Qui ci sono due puntatori: un indirizzo in un puntatore va bene.",
+          "r2": "Qui ci sono due int: un numero in un int va bene.",
+          "r4": "Questa fa il contrario: mette un int (9) in un puntatore."
+        },
+        "ex": "Un altro esempio: nella casella «età» di un modulo scrivi un indirizzo di casa. Sono tutte e due cose scritte, ma la casella è per un'altra cosa.",
+        "ok": "Giusto: <code>*x</code> è un int (la scatola rossi), <code>y</code> è un indirizzo. Il compilatore protesta."
+      },
+      {
+        "q": "<b>Clicca l'altra riga sbagliata.</b>",
+        "a": [
+          "r4"
+        ],
+        "why": {
+          "r1": "Qui ci sono due puntatori: va bene.",
+          "r2": "Qui ci sono due int: va bene.",
+          "r3": "Questa l'hai già trovata. Cerca quella al contrario: un numero dentro un puntatore."
+        },
+        "ex": "Un altro esempio: nella casella «indirizzo» di un modulo scrivi la tua età.",
+        "ok": "Giusto: x è un puntatore, <code>*y</code> è un int. Con x = 9, x punterebbe alla cella 9, che non è del programma."
+      }
+    ],
+    "bar": false,
+    "wide": true,
+    "start": "<p style=\"margin:0\">Comincia dalla riga 6.</p>",
+    "what": {
+      "r1": "A sinistra <code>x</code>, a destra <code>y</code>: tutti e due <b>senza</b> asterisco. Sono i due puntatori.",
+      "r2": "A sinistra <code>*x</code>, a destra <code>*y</code>: tutti e due <b>con</b> l'asterisco. Sono le scatole dove puntano.",
+      "r3": "A sinistra <code>*x</code>, con l'asterisco. A destra <code>y</code>, senza.",
+      "r4": "A sinistra <code>x</code>, senza asterisco. A destra <code>*y</code>, con."
+    },
+    "done": "<p><b>Sai usare l'asterisco.</b> Sotto trovi la prova sulla macchina vera.</p>"
+  },
+  "prova": {
+    "intro": "<p>In laboratorio, in <code>/lab/6_pointers</code>, c'è <code>1_pointers.c</code>. In fondo ha quattro righe tra commenti, numerate da (1) a (4): sono come le quattro righe della verifica.</p>",
+    "steps": "<li>Dopo la riga (4), prima della graffa, aggiungi una <code>printf</code> che stampa <code>i</code>, <code>j</code>, <code>*p</code> e <code>*q</code>.</li>\n    <li>Togli il commento alla riga (1), e solo a quella. Prima di compilare, scrivi su un foglio cosa stamperà la tua printf. Poi compila e prova.</li>\n    <li>Rimetti il commento alla (1) e fai lo stesso con la (2).</li>\n    <li>Poi prova la (3) e la (4): leggi cosa scrive il compilatore.</li>",
+    "help": "Con la (1), p punta a j: i = 42, j = 107, *p = 107, *q = 107. Con la (2), 107 viene copiato in i: i = 107, j = 107, *p = 107, *q = 107. Con la (3) e la (4) gcc scrive un avviso (warning) che dice «makes integer from pointer» o «makes pointer from integer»: stai mescolando un indirizzo e un numero. Con la (4), la tua printf usa <code>*p</code> con p = 107: il programma tocca la cella 107 e si ferma con <i>Segmentation fault</i> (lo vedi nella Missione 3)."
+  },
+  "cpp": "<p>In C++ le righe come <code>*x = y;</code> e <code>x = *y;</code> sono sempre <b>errori</b>, non avvisi: il C++ non mette mai da solo un indirizzo in un int, o un int in un puntatore. Vedi il percorso <a href=\"?progetto=cpp-base#home\">Dal C al C++</a>.</p>",
+  "deep": "<h4>Dalla dispensa</h4>\n   <blockquote>«L'operazione di accesso alla locazione di memoria di una variabile attraverso un puntatore è detta dereferenziazione»\n    <cite>2cornot2c, <a href=\"https://github.com/TheBitPoets/2cornot2c#i-puntatori\">I puntatori</a></cite></blockquote>\n   <h4>Gli spazi intorno all'asterisco</h4>\n   <p><code>int *p;</code>, <code>int* p;</code> e <code>int * p;</code> sono la stessa cosa. Attenzione però a <code>int* p, q;</code>: qui solo p è un puntatore, q è un int normale. Per avere due puntatori: <code>int *p, *q;</code>.</p>\n   <h4>Per chi conosce gli indici</h4>\n   <p>Pensa a una successione x<sub>1</sub>, x<sub>2</sub>, … e a una variabile k che contiene un indice. k è il puntatore, x<sub>k</sub> è <code>*p</code>. Cambiare k (<code>p = …</code>) vuol dire guardare un altro termine; scrivere x<sub>k</sub> (<code>*p = …</code>) vuol dire cambiare il termine che stai guardando.</p>",
+  "remember": "\n   <li><code>int *p;</code> nella dichiarazione: p è un puntatore.</li>\n   <li><code>*p</code> in un calcolo: la scatola dove punta p. Si può leggere (<code>x = *p;</code>) e scrivere (<code>*p = 5;</code>).</li>\n   <li><code>p = q;</code> sposta la freccia. <code>*p = *q;</code> copia il valore da una scatola all'altra.</li>\n   <li>Un indirizzo va in un puntatore, un numero va in un int: non si mescolano.</li>"
+}

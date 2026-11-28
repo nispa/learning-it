@@ -1,0 +1,424 @@
+{
+  "id": "m1",
+  "goals": "\n  <li>Cos'è una <b>matrice</b>: un vettore con due indici, <b>riga</b> e <b>colonna</b>.</li>\n  <li>Come si riempie una matrice con due cicli <code>for</code>, uno dentro l'altro.</li>\n  <li>Come sta in memoria: una fila sola, riga dopo riga. Il numero dell'elemento nella fila è <code>i × colonne + j</code>.</li>",
+  "intro": "<p>Una matrice si scrive con due coppie di quadre: <code>int tab[2][3];</code> ha 2 righe e 3 colonne. <b>È come i posti di un cinema</b>: la fila e il numero del posto. Però la memoria non ha righe, è una fila sola: il computer mette prima tutti i posti della fila 0, poi quelli della fila 1. Segui il programma con «Avanti».</p>",
+  "game": {
+    "star": "h1-mat",
+    "title": "I posti del cinema",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica su un'altra matrice."
+  },
+  "trace": {
+    "code": [
+      "#define R 2",
+      "#define COL 3",
+      "int tab[R][COL];",
+      "for (int i = 0; i &lt; R; i++)",
+      "    for (int j = 0; j &lt; COL; j++)",
+      "        tab[i][j] = i * COL + j;",
+      "printf(\"%d\\n\", tab[1][2]);"
+    ],
+    "runs": [
+      {
+        "label": "Avvia",
+        "steps": [
+          {
+            "ln": 2,
+            "t": "<code>int tab[R][COL];</code> con R = 2 e COL = 3: una <b>matrice</b> di 2 righe e 3 colonne, 6 int. Il primo indice è la riga, il secondo la colonna. In memoria i 6 int sono <b>in fila</b>: prima tutta la riga 0, poi la riga 1. Per ora hanno valori sporchi.",
+            "hi": [
+              "tab[0][0]",
+              "tab[0][1]",
+              "tab[0][2]",
+              "tab[1][0]",
+              "tab[1][1]",
+              "tab[1][2]"
+            ],
+            "v": {
+              "tab[0][0]": "???",
+              "tab[0][1]": "???",
+              "tab[0][2]": "???",
+              "tab[1][0]": "???",
+              "tab[1][1]": "???",
+              "tab[1][2]": "???"
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria della matrice\"><p class=\"mzone\"><code>tab[0]</code>, la riga 0</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">???</div><span class=\"mn\">tab[0][0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">???</div><span class=\"mn\">tab[0][1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">???</div><span class=\"mn\">tab[0][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab[1]</code>, la riga 1: in memoria viene subito dopo la riga 0</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1014</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I contatori</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x101C</span><div class=\"mv\">—</div><span class=\"mn\">j</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "Il ciclo di fuori sceglie la riga: i = 0.",
+            "hi": "i",
+            "v": {
+              "tab[0][0]": "???",
+              "tab[0][1]": "???",
+              "tab[0][2]": "???",
+              "tab[1][0]": "???",
+              "tab[1][1]": "???",
+              "tab[1][2]": "???",
+              "i": 0
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria della matrice\"><p class=\"mzone\"><code>tab[0]</code>, la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">???</div><span class=\"mn\">tab[0][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">???</div><span class=\"mn\">tab[0][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">???</div><span class=\"mn\">tab[0][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab[1]</code>, la riga 1: in memoria viene subito dopo la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1014</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I contatori</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x101C</span><div class=\"mv\">—</div><span class=\"mn\">j</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "Il ciclo di dentro scorre le colonne: j = 0. <code>tab[0][0] = 0 * 3 + 0 = 0</code>. 0 è anche la sua posizione nella fila della memoria, contando da 0.",
+            "hi": [
+              "tab[0][0]",
+              "j"
+            ],
+            "v": {
+              "tab[0][0]": 0,
+              "tab[0][1]": "???",
+              "tab[0][2]": "???",
+              "tab[1][0]": "???",
+              "tab[1][1]": "???",
+              "tab[1][2]": "???",
+              "i": 0,
+              "j": 0
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria della matrice\"><p class=\"mzone\"><code>tab[0]</code>, la riga 0</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">tab[0][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">???</div><span class=\"mn\">tab[0][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">???</div><span class=\"mn\">tab[0][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab[1]</code>, la riga 1: in memoria viene subito dopo la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1014</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I contatori</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x101C</span><div class=\"mv\">0</div><span class=\"mn\">j</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "Il ciclo di dentro scorre le colonne: j = 1. <code>tab[0][1] = 0 * 3 + 1 = 1</code>. 1 è anche la sua posizione nella fila della memoria, contando da 0.",
+            "hi": [
+              "tab[0][1]",
+              "j"
+            ],
+            "v": {
+              "tab[0][0]": 0,
+              "tab[0][1]": 1,
+              "tab[0][2]": "???",
+              "tab[1][0]": "???",
+              "tab[1][1]": "???",
+              "tab[1][2]": "???",
+              "i": 0,
+              "j": 1
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria della matrice\"><p class=\"mzone\"><code>tab[0]</code>, la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">tab[0][0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">1</div><span class=\"mn\">tab[0][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">???</div><span class=\"mn\">tab[0][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab[1]</code>, la riga 1: in memoria viene subito dopo la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1014</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I contatori</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x101C</span><div class=\"mv\">1</div><span class=\"mn\">j</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "Il ciclo di dentro scorre le colonne: j = 2. <code>tab[0][2] = 0 * 3 + 2 = 2</code>. 2 è anche la sua posizione nella fila della memoria, contando da 0.",
+            "hi": [
+              "tab[0][2]",
+              "j"
+            ],
+            "v": {
+              "tab[0][0]": 0,
+              "tab[0][1]": 1,
+              "tab[0][2]": 2,
+              "tab[1][0]": "???",
+              "tab[1][1]": "???",
+              "tab[1][2]": "???",
+              "i": 0,
+              "j": 2
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria della matrice\"><p class=\"mzone\"><code>tab[0]</code>, la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">tab[0][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">1</div><span class=\"mn\">tab[0][1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">2</div><span class=\"mn\">tab[0][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab[1]</code>, la riga 1: in memoria viene subito dopo la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1014</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I contatori</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x101C</span><div class=\"mv\">2</div><span class=\"mn\">j</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "j vale 3: 3 &lt; 3 è falso, la riga 0 è finita.",
+            "hi": "j",
+            "v": {
+              "tab[0][0]": 0,
+              "tab[0][1]": 1,
+              "tab[0][2]": 2,
+              "tab[1][0]": "???",
+              "tab[1][1]": "???",
+              "tab[1][2]": "???",
+              "i": 0,
+              "j": 3
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria della matrice\"><p class=\"mzone\"><code>tab[0]</code>, la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">tab[0][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">1</div><span class=\"mn\">tab[0][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">2</div><span class=\"mn\">tab[0][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab[1]</code>, la riga 1: in memoria viene subito dopo la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1014</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I contatori</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x101C</span><div class=\"mv\">3</div><span class=\"mn\">j</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "Il ciclo di fuori sceglie la riga: i = 1.",
+            "hi": "i",
+            "v": {
+              "tab[0][0]": 0,
+              "tab[0][1]": 1,
+              "tab[0][2]": 2,
+              "tab[1][0]": "???",
+              "tab[1][1]": "???",
+              "tab[1][2]": "???",
+              "i": 1,
+              "j": 3
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria della matrice\"><p class=\"mzone\"><code>tab[0]</code>, la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">tab[0][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">1</div><span class=\"mn\">tab[0][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">2</div><span class=\"mn\">tab[0][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab[1]</code>, la riga 1: in memoria viene subito dopo la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1014</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I contatori</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x101C</span><div class=\"mv\">3</div><span class=\"mn\">j</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "Il ciclo di dentro scorre le colonne: j = 0. <code>tab[1][0] = 1 * 3 + 0 = 3</code>. 3 è anche la sua posizione nella fila della memoria, contando da 0.",
+            "hi": [
+              "tab[1][0]",
+              "j"
+            ],
+            "v": {
+              "tab[0][0]": 0,
+              "tab[0][1]": 1,
+              "tab[0][2]": 2,
+              "tab[1][0]": 3,
+              "tab[1][1]": "???",
+              "tab[1][2]": "???",
+              "i": 1,
+              "j": 0
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria della matrice\"><p class=\"mzone\"><code>tab[0]</code>, la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">tab[0][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">1</div><span class=\"mn\">tab[0][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">2</div><span class=\"mn\">tab[0][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab[1]</code>, la riga 1: in memoria viene subito dopo la riga 0</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">3</div><span class=\"mn\">tab[1][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1014</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I contatori</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x101C</span><div class=\"mv\">0</div><span class=\"mn\">j</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "Il ciclo di dentro scorre le colonne: j = 1. <code>tab[1][1] = 1 * 3 + 1 = 4</code>. 4 è anche la sua posizione nella fila della memoria, contando da 0.",
+            "hi": [
+              "tab[1][1]",
+              "j"
+            ],
+            "v": {
+              "tab[0][0]": 0,
+              "tab[0][1]": 1,
+              "tab[0][2]": 2,
+              "tab[1][0]": 3,
+              "tab[1][1]": 4,
+              "tab[1][2]": "???",
+              "i": 1,
+              "j": 1
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria della matrice\"><p class=\"mzone\"><code>tab[0]</code>, la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">tab[0][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">1</div><span class=\"mn\">tab[0][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">2</div><span class=\"mn\">tab[0][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab[1]</code>, la riga 1: in memoria viene subito dopo la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">3</div><span class=\"mn\">tab[1][0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">4</div><span class=\"mn\">tab[1][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1014</span><div class=\"mv\">???</div><span class=\"mn\">tab[1][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I contatori</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x101C</span><div class=\"mv\">1</div><span class=\"mn\">j</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "Il ciclo di dentro scorre le colonne: j = 2. <code>tab[1][2] = 1 * 3 + 2 = 5</code>. 5 è anche la sua posizione nella fila della memoria, contando da 0.",
+            "hi": [
+              "tab[1][2]",
+              "j"
+            ],
+            "v": {
+              "tab[0][0]": 0,
+              "tab[0][1]": 1,
+              "tab[0][2]": 2,
+              "tab[1][0]": 3,
+              "tab[1][1]": 4,
+              "tab[1][2]": 5,
+              "i": 1,
+              "j": 2
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria della matrice\"><p class=\"mzone\"><code>tab[0]</code>, la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">tab[0][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">1</div><span class=\"mn\">tab[0][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">2</div><span class=\"mn\">tab[0][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab[1]</code>, la riga 1: in memoria viene subito dopo la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">3</div><span class=\"mn\">tab[1][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">4</div><span class=\"mn\">tab[1][1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1014</span><div class=\"mv\">5</div><span class=\"mn\">tab[1][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I contatori</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x101C</span><div class=\"mv\">2</div><span class=\"mn\">j</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "j vale 3: 3 &lt; 3 è falso, la riga 1 è finita.",
+            "hi": "j",
+            "v": {
+              "tab[0][0]": 0,
+              "tab[0][1]": 1,
+              "tab[0][2]": 2,
+              "tab[1][0]": 3,
+              "tab[1][1]": 4,
+              "tab[1][2]": 5,
+              "i": 1,
+              "j": 3
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria della matrice\"><p class=\"mzone\"><code>tab[0]</code>, la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">tab[0][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">1</div><span class=\"mn\">tab[0][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">2</div><span class=\"mn\">tab[0][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab[1]</code>, la riga 1: in memoria viene subito dopo la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">3</div><span class=\"mn\">tab[1][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">4</div><span class=\"mn\">tab[1][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1014</span><div class=\"mv\">5</div><span class=\"mn\">tab[1][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I contatori</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x101C</span><div class=\"mv\">3</div><span class=\"mn\">j</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "i vale 2: 2 &lt; 2 è falso, la matrice è piena.",
+            "hi": "i",
+            "v": {
+              "tab[0][0]": 0,
+              "tab[0][1]": 1,
+              "tab[0][2]": 2,
+              "tab[1][0]": 3,
+              "tab[1][1]": 4,
+              "tab[1][2]": 5,
+              "i": 2,
+              "j": 3
+            },
+            "out": "",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria della matrice\"><p class=\"mzone\"><code>tab[0]</code>, la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">tab[0][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">1</div><span class=\"mn\">tab[0][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">2</div><span class=\"mn\">tab[0][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab[1]</code>, la riga 1: in memoria viene subito dopo la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">3</div><span class=\"mn\">tab[1][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">4</div><span class=\"mn\">tab[1][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1014</span><div class=\"mv\">5</div><span class=\"mn\">tab[1][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I contatori</p><div class=\"mrow\"><div class=\"mb hi\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x101C</span><div class=\"mv\">3</div><span class=\"mn\">j</span><span class=\"mto\"></span></div></div></div>"
+          },
+          {
+            "ln": 6,
+            "t": "<code>tab[1][2]</code>: riga 1, colonna 2. Vale 5: nella fila della memoria è il numero 1 × 3 + 2 = 5.",
+            "v": {
+              "tab[0][0]": 0,
+              "tab[0][1]": 1,
+              "tab[0][2]": 2,
+              "tab[1][0]": 3,
+              "tab[1][1]": 4,
+              "tab[1][2]": 5,
+              "i": 2,
+              "j": 3
+            },
+            "out": "5\n",
+            "mem": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria della matrice\"><p class=\"mzone\"><code>tab[0]</code>, la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">0</div><span class=\"mn\">tab[0][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">1</div><span class=\"mn\">tab[0][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">2</div><span class=\"mn\">tab[0][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\"><code>tab[1]</code>, la riga 1: in memoria viene subito dopo la riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x100C</span><div class=\"mv\">3</div><span class=\"mn\">tab[1][0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1010</span><div class=\"mv\">4</div><span class=\"mn\">tab[1][1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1014</span><div class=\"mv\">5</div><span class=\"mn\">tab[1][2]</span><span class=\"mto\"></span></div></div><p class=\"mzone\">I contatori</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x1018</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x101C</span><div class=\"mv\">3</div><span class=\"mn\">j</span><span class=\"mto\"></span></div></div></div>"
+          }
+        ]
+      }
+    ],
+    "wide": true
+  },
+  "check": {
+    "intro": "<p>Un'altra matrice, <code>int posti[3][4];</code>, già piena di numeri da 10 a 21. Le scatole sono divise per righe. Clicca ogni scatola e leggi cos'è. Poi la verifica.</p>",
+    "svg": "<div class=\"mzones\" role=\"group\" aria-label=\"La memoria della matrice posti\"><p class=\"mzone\">La riga 0</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x2000</span><button class=\"mv part\" data-p=\"r0c0\" tabindex=\"0\" aria-label=\"posti, valore 10\">10</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x2004</span><button class=\"mv part\" data-p=\"r0c1\" tabindex=\"0\" aria-label=\"posti, valore 11\">11</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x2008</span><button class=\"mv part\" data-p=\"r0c2\" tabindex=\"0\" aria-label=\"posti, valore 12\">12</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x200C</span><button class=\"mv part\" data-p=\"r0c3\" tabindex=\"0\" aria-label=\"posti, valore 13\">13</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">La riga 1</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x2010</span><button class=\"mv part\" data-p=\"r1c0\" tabindex=\"0\" aria-label=\"posti, valore 14\">14</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x2014</span><button class=\"mv part\" data-p=\"r1c1\" tabindex=\"0\" aria-label=\"posti, valore 15\">15</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x2018</span><button class=\"mv part\" data-p=\"r1c2\" tabindex=\"0\" aria-label=\"posti, valore 16\">16</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x201C</span><button class=\"mv part\" data-p=\"r1c3\" tabindex=\"0\" aria-label=\"posti, valore 17\">17</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div></div><p class=\"mzone\">La riga 2</p><div class=\"mrow\"><div class=\"mb\"><span class=\"ma mono\">0x2020</span><button class=\"mv part\" data-p=\"r2c0\" tabindex=\"0\" aria-label=\"posti, valore 18\">18</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x2024</span><button class=\"mv part\" data-p=\"r2c1\" tabindex=\"0\" aria-label=\"posti, valore 19\">19</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x2028</span><button class=\"mv part\" data-p=\"r2c2\" tabindex=\"0\" aria-label=\"posti, valore 20\">20</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x202C</span><button class=\"mv part\" data-p=\"r2c3\" tabindex=\"0\" aria-label=\"posti, valore 21\">21</button><span class=\"mn\">posti</span><span class=\"mto\"></span></div></div></div>",
+    "parts": {
+      "r0c0": {
+        "name": "la scatola 1"
+      },
+      "r0c1": {
+        "name": "la scatola 2"
+      },
+      "r0c2": {
+        "name": "la scatola 3"
+      },
+      "r0c3": {
+        "name": "la scatola 4"
+      },
+      "r1c0": {
+        "name": "la scatola 5"
+      },
+      "r1c1": {
+        "name": "la scatola 6"
+      },
+      "r1c2": {
+        "name": "la scatola 7"
+      },
+      "r1c3": {
+        "name": "la scatola 8"
+      },
+      "r2c0": {
+        "name": "la scatola 9"
+      },
+      "r2c1": {
+        "name": "la scatola 10"
+      },
+      "r2c2": {
+        "name": "la scatola 11"
+      },
+      "r2c3": {
+        "name": "la scatola 12"
+      }
+    },
+    "checks": [
+      {
+        "q": "Il programma è <code>int posti[3][4];</code>: 3 righe, 4 colonne. <b>Clicca <code>posti[1][2]</code>.</b>",
+        "a": [
+          "r1c2"
+        ],
+        "why": {
+          "r0c0": "Questa è nella riga 0: il primo indice dice la riga, e la riga giusta è la 1.",
+          "r0c1": "Questa è nella riga 0: il primo indice dice la riga, e la riga giusta è la 1.",
+          "r0c2": "Questa è nella riga 0: il primo indice dice la riga, e la riga giusta è la 1.",
+          "r0c3": "Questa è nella riga 0: il primo indice dice la riga, e la riga giusta è la 1.",
+          "r1c0": "La riga è giusta, ma questa è la colonna 0: le colonne si contano da 0, da sinistra.",
+          "r1c1": "La riga è giusta, ma questa è la colonna 1: le colonne si contano da 0, da sinistra.",
+          "r1c3": "La riga è giusta, ma questa è la colonna 3: le colonne si contano da 0, da sinistra.",
+          "r2c0": "Questa è nella riga 2: il primo indice dice la riga, e la riga giusta è la 1.",
+          "r2c1": "Questa è nella riga 2: il primo indice dice la riga, e la riga giusta è la 1.",
+          "r2c2": "Questa è nella riga 2: il primo indice dice la riga, e la riga giusta è la 1.",
+          "r2c3": "Questa è nella riga 2: il primo indice dice la riga, e la riga giusta è la 1."
+        },
+        "ex": "Un altro esempio: al cinema «fila 1, posto 2», se le file e i posti si contano da 0, è la seconda fila, terzo posto.",
+        "ok": "Giusto: riga 1, colonna 2. Vale 16."
+      },
+      {
+        "q": "In memoria gli elementi sono in fila. L'elemento <code>posti[i][j]</code> è il numero <code>i × 4 + j</code> della fila, contando da 0. <b>Clicca il numero 9.</b>",
+        "a": [
+          "r2c1"
+        ],
+        "why": {
+          "r0c0": "Questa è la numero 0 della fila (riga 0 × 4 + colonna 0). Cerca i e j con i × 4 + j = 9: 2 × 4 + 1.",
+          "r0c1": "Questa è la numero 1 della fila (riga 0 × 4 + colonna 1). Cerca i e j con i × 4 + j = 9: 2 × 4 + 1.",
+          "r0c2": "Questa è la numero 2 della fila (riga 0 × 4 + colonna 2). Cerca i e j con i × 4 + j = 9: 2 × 4 + 1.",
+          "r0c3": "Questa è la numero 3 della fila (riga 0 × 4 + colonna 3). Cerca i e j con i × 4 + j = 9: 2 × 4 + 1.",
+          "r1c0": "Questa è la numero 4 della fila (riga 1 × 4 + colonna 0). Cerca i e j con i × 4 + j = 9: 2 × 4 + 1.",
+          "r1c1": "Questa è la numero 5 della fila (riga 1 × 4 + colonna 1). Cerca i e j con i × 4 + j = 9: 2 × 4 + 1.",
+          "r1c2": "Questa è la numero 6 della fila (riga 1 × 4 + colonna 2). Cerca i e j con i × 4 + j = 9: 2 × 4 + 1.",
+          "r1c3": "Questa è la numero 7 della fila (riga 1 × 4 + colonna 3). Cerca i e j con i × 4 + j = 9: 2 × 4 + 1.",
+          "r2c0": "Questa è la numero 8 della fila (riga 2 × 4 + colonna 0). Cerca i e j con i × 4 + j = 9: 2 × 4 + 1.",
+          "r2c2": "Questa è la numero 10 della fila (riga 2 × 4 + colonna 2). Cerca i e j con i × 4 + j = 9: 2 × 4 + 1.",
+          "r2c3": "Questa è la numero 11 della fila (riga 2 × 4 + colonna 3). Cerca i e j con i × 4 + j = 9: 2 × 4 + 1."
+        },
+        "ex": "Un altro esempio: in un calendario con le settimane da 7 giorni, il giorno numero 9 (da 0) è nella seconda settimana (1 × 7 = 7), il terzo giorno.",
+        "ok": "Giusto: 9 = 2 × 4 + 1, cioè <code>posti[2][1]</code>."
+      },
+      {
+        "q": "<b>Clicca l'elemento che in memoria viene subito dopo <code>posti[0][3]</code>.</b>",
+        "a": [
+          "r1c0"
+        ],
+        "why": {
+          "r0c0": "Questa è la numero 0 della fila (riga 0 × 4 + colonna 0). <code>posti[0][3]</code> è il numero 3; subito dopo c'è il 4, il primo della riga dopo.",
+          "r0c1": "Questa è la numero 1 della fila (riga 0 × 4 + colonna 1). <code>posti[0][3]</code> è il numero 3; subito dopo c'è il 4, il primo della riga dopo.",
+          "r0c2": "Questa è la numero 2 della fila (riga 0 × 4 + colonna 2). <code>posti[0][3]</code> è il numero 3; subito dopo c'è il 4, il primo della riga dopo.",
+          "r0c3": "Questa è la numero 3 della fila (riga 0 × 4 + colonna 3). <code>posti[0][3]</code> è il numero 3; subito dopo c'è il 4, il primo della riga dopo.",
+          "r1c1": "Questa è la numero 5 della fila (riga 1 × 4 + colonna 1). <code>posti[0][3]</code> è il numero 3; subito dopo c'è il 4, il primo della riga dopo.",
+          "r1c2": "Questa è la numero 6 della fila (riga 1 × 4 + colonna 2). <code>posti[0][3]</code> è il numero 3; subito dopo c'è il 4, il primo della riga dopo.",
+          "r1c3": "Questa è la numero 7 della fila (riga 1 × 4 + colonna 3). <code>posti[0][3]</code> è il numero 3; subito dopo c'è il 4, il primo della riga dopo.",
+          "r2c0": "Questa è la numero 8 della fila (riga 2 × 4 + colonna 0). <code>posti[0][3]</code> è il numero 3; subito dopo c'è il 4, il primo della riga dopo.",
+          "r2c1": "Questa è la numero 9 della fila (riga 2 × 4 + colonna 1). <code>posti[0][3]</code> è il numero 3; subito dopo c'è il 4, il primo della riga dopo.",
+          "r2c2": "Questa è la numero 10 della fila (riga 2 × 4 + colonna 2). <code>posti[0][3]</code> è il numero 3; subito dopo c'è il 4, il primo della riga dopo.",
+          "r2c3": "Questa è la numero 11 della fila (riga 2 × 4 + colonna 3). <code>posti[0][3]</code> è il numero 3; subito dopo c'è il 4, il primo della riga dopo."
+        },
+        "ex": "Un altro esempio: dopo l'ultima pagina di un capitolo viene la prima pagina del capitolo dopo, non un'altra pagina dello stesso.",
+        "ok": "Giusto: finita la riga 0, in memoria comincia la riga 1. È <code>posti[1][0]</code>, il numero 4."
+      },
+      {
+        "q": "In verifica vedi solo l'indirizzo del primo elemento di ogni riga. Un int occupa 4 byte e posti comincia da <code>0x2000</code>. <b>Clicca l'elemento che comincia da <code>0x2014</code>.</b>",
+        "a": [
+          "r1c1"
+        ],
+        "why": {
+          "r0c0": "Questa è la numero 0 della fila (riga 0 × 4 + colonna 0). <code>0x14</code> è 20: 20 byte dal primo, cioè 20 / 4 = 5 elementi.",
+          "r0c1": "Questa è la numero 1 della fila (riga 0 × 4 + colonna 1). <code>0x14</code> è 20: 20 byte dal primo, cioè 20 / 4 = 5 elementi.",
+          "r0c2": "Questa è la numero 2 della fila (riga 0 × 4 + colonna 2). <code>0x14</code> è 20: 20 byte dal primo, cioè 20 / 4 = 5 elementi.",
+          "r0c3": "Questa è la numero 3 della fila (riga 0 × 4 + colonna 3). <code>0x14</code> è 20: 20 byte dal primo, cioè 20 / 4 = 5 elementi.",
+          "r1c0": "Questa è la numero 4 della fila (riga 1 × 4 + colonna 0). <code>0x14</code> è 20: 20 byte dal primo, cioè 20 / 4 = 5 elementi.",
+          "r1c2": "Questa è la numero 6 della fila (riga 1 × 4 + colonna 2). <code>0x14</code> è 20: 20 byte dal primo, cioè 20 / 4 = 5 elementi.",
+          "r1c3": "Questa è la numero 7 della fila (riga 1 × 4 + colonna 3). <code>0x14</code> è 20: 20 byte dal primo, cioè 20 / 4 = 5 elementi.",
+          "r2c0": "Questa è la numero 8 della fila (riga 2 × 4 + colonna 0). <code>0x14</code> è 20: 20 byte dal primo, cioè 20 / 4 = 5 elementi.",
+          "r2c1": "Questa è la numero 9 della fila (riga 2 × 4 + colonna 1). <code>0x14</code> è 20: 20 byte dal primo, cioè 20 / 4 = 5 elementi.",
+          "r2c2": "Questa è la numero 10 della fila (riga 2 × 4 + colonna 2). <code>0x14</code> è 20: 20 byte dal primo, cioè 20 / 4 = 5 elementi.",
+          "r2c3": "Questa è la numero 11 della fila (riga 2 × 4 + colonna 3). <code>0x14</code> è 20: 20 byte dal primo, cioè 20 / 4 = 5 elementi."
+        },
+        "ex": "Un altro esempio: se ogni gradino è alto 4 cm, a 20 cm di altezza sei sul quinto gradino dopo quello di partenza.",
+        "ok": "Giusto: 0x2014 - 0x2000 = 0x14 = 20 byte, cioè 5 int. Il numero 5 è <code>posti[1][1]</code>."
+      }
+    ],
+    "what": {
+      "r0c0": "Un elemento di <code>posti</code>, nella riga 0. Vale 10. Comincia da <code>0x2000</code>.",
+      "r0c1": "Un elemento di <code>posti</code>, nella riga 0. Vale 11. Comincia da <code>0x2004</code>.",
+      "r0c2": "Un elemento di <code>posti</code>, nella riga 0. Vale 12. Comincia da <code>0x2008</code>.",
+      "r0c3": "Un elemento di <code>posti</code>, nella riga 0. Vale 13. Comincia da <code>0x200C</code>.",
+      "r1c0": "Un elemento di <code>posti</code>, nella riga 1. Vale 14. Comincia da <code>0x2010</code>.",
+      "r1c1": "Un elemento di <code>posti</code>, nella riga 1. Vale 15. Comincia da <code>0x2014</code>.",
+      "r1c2": "Un elemento di <code>posti</code>, nella riga 1. Vale 16. Comincia da <code>0x2018</code>.",
+      "r1c3": "Un elemento di <code>posti</code>, nella riga 1. Vale 17. Comincia da <code>0x201C</code>.",
+      "r2c0": "Un elemento di <code>posti</code>, nella riga 2. Vale 18. Comincia da <code>0x2020</code>.",
+      "r2c1": "Un elemento di <code>posti</code>, nella riga 2. Vale 19. Comincia da <code>0x2024</code>.",
+      "r2c2": "Un elemento di <code>posti</code>, nella riga 2. Vale 20. Comincia da <code>0x2028</code>.",
+      "r2c3": "Un elemento di <code>posti</code>, nella riga 2. Vale 21. Comincia da <code>0x202C</code>."
+    },
+    "hide": "noaddr",
+    "need": 4,
+    "start": "<p style=\"margin:0\">Comincia da una scatola qualunque: ne bastano 4 per passare alla verifica.</p>",
+    "done": "<p><b>Sai leggere una matrice.</b> Sotto trovi la prova sulla macchina vera.</p>"
+  },
+  "prova": {
+    "intro": "<p>In laboratorio, nella cartella <code>/lab/7_array</code>, c'è <code>7_array.c</code>.</p>",
+    "steps": "<li>Leggilo con vim: una matrice di 6 righe e 7 colonne, riempita con <code>(i*N_COLONNE) + j</code>. Prima di avviarlo, scrivi quanto vale <code>mat[2][6]</code>.</li>\n    <li>Compilalo in <code>bin</code> e avvialo: guarda le due stampe. Perché la seconda, su una riga sola, ha gli stessi numeri in ordine?</li>\n    <li>Metti 5 al posto di 7 in <code>#define N_COLONNE</code>. Prevedi l'ultimo numero stampato, poi prova.</li>",
+    "help": "<code>mat[2][6]</code> vale 2 × 7 + 6 = 20. La seconda stampa legge la memoria come una fila sola, con l'aritmetica dei puntatori: siccome la matrice è riga dopo riga, i numeri escono in ordine da 0 a 41. Con 5 colonne gli elementi sono 6 × 5 = 30: l'ultimo è 29."
+  },
+  "deep": "<h4>Dalla dispensa</h4>\n   <blockquote>«in memoria lo spazio allocato è lineare e contiguo (la RAM ha una struttura monodimensionale)»\n    <cite>2cornot2c, <a href=\"https://github.com/TheBitPoets/2cornot2c#array-bidimensionali\">Array bidimensionali</a></cite></blockquote>\n   <h4>Una riga è un vettore</h4>\n   <p><code>tab[1]</code>, con un indice solo, è la riga 1: un vettore di 3 int. Per questo una matrice si chiama anche «vettore di vettori». E <code>tab[1][2]</code> è l'elemento 2 di quel vettore.</p>\n   <h4>Dare i valori subito</h4>\n   <p>Si può scrivere <code>int tab[2][3] = {{0, 1, 2}, {3, 4, 5}};</code>: una coppia di graffe per ogni riga. Come per i vettori, i valori che mancano diventano 0.</p>\n   <h4>Per chi conosce le matrici</h4>\n   <p>È proprio la matrice della matematica, con gli indici da 0: a<sub>11</sub> è <code>tab[0][0]</code>. Il C la memorizza «per righe» (in inglese <i>row-major</i>): l'elemento (i, j) di una matrice con n colonne sta nella posizione i·n + j. Altri linguaggi, come il Fortran, la memorizzano per colonne.</p>",
+  "remember": "\n   <li><code>int tab[R][C];</code> = R righe, C colonne. <code>tab[i][j]</code>: riga i, colonna j, tutti e due da 0.</li>\n   <li>Per riempirla: un <code>for</code> per le righe, dentro un <code>for</code> per le colonne.</li>\n   <li>In memoria è una fila sola, riga dopo riga: <code>tab[i][j]</code> è il numero <code>i × C + j</code>.</li>"
+}

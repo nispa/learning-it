@@ -1,0 +1,382 @@
+{
+  "id": "m6",
+  "goals": "\n  <li>Cos'è una <b>stringa</b> in C: un vettore di <code>char</code> che finisce con <code>\\0</code>.</li>\n  <li>Come si stampa una stringa, con <code>%s</code>.</li>\n  <li>La differenza tra <code>sizeof</code> (quanto è grande il vettore) e <code>strlen</code> (quante lettere ha la stringa).</li>",
+  "intro": "<p>Il C non ha un tipo per il testo: un testo è un <b>vettore di char</b>, una lettera per elemento. Le lettere sono numeri della tabella ASCII (la hai vista in <a href=\"?progetto=c-dati#m5\">Dati e operatori, Missione 5</a>).</p>\n <p>Chi legge la stringa deve sapere dove finisce. Per questo dopo l'ultima lettera c'è sempre un char speciale, <code>\\0</code>, che vale 0. <b>È come il punto alla fine di una frase</b>: dice «qui il testo finisce». Il testo si scrive tra <b>virgolette doppie</b>: <code>\"gatto\"</code>. Segui il programma con «Avanti».</p>",
+  "game": {
+    "star": "p6-str",
+    "title": "Il punto finale",
+    "howto": "Premi «Avanti» fino alla fine. Poi la verifica su un'altra stringa."
+  },
+  "trace": {
+    "code": [
+      "char animale[8] = \"gatto\";",
+      "for (int i = 0; i &lt; 8; i++)",
+      "    printf(\"%d \", animale[i]);",
+      "printf(\"\\n%s\\n\", animale);",
+      "animale[0] = 'p';",
+      "printf(\"%s\\n\", animale);",
+      "printf(\"%zu %zu\\n\", sizeof animale, strlen(animale));"
+    ],
+    "runs": [
+      {
+        "label": "Avvia",
+        "steps": [
+          {
+            "ln": 0,
+            "t": "Una stringa è un <b>vettore di char</b>. «gatto» ha 5 lettere; il computer aggiunge un sesto char, <code>\\0</code>, il <b>carattere di fine stringa</b>: vale 0. Il vettore ha 8 posti: gli ultimi due, senza valore, diventano 0 anche loro. Un char occupa 1 byte: gli indirizzi vanno di 1 in 1.",
+            "hi": [
+              "animale[0]",
+              "animale[1]",
+              "animale[2]",
+              "animale[3]",
+              "animale[4]",
+              "animale[5]",
+              "animale[6]",
+              "animale[7]"
+            ],
+            "v": {
+              "animale[0]": "'g'",
+              "animale[1]": "'a'",
+              "animale[2]": "'t'",
+              "animale[3]": "'t'",
+              "animale[4]": "'o'",
+              "animale[5]": "'\\0'",
+              "animale[6]": "'\\0'",
+              "animale[7]": "'\\0'"
+            },
+            "out": "",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">—</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i = 0: <code>animale[0]</code> è <code>'g'</code>. Con <code>%d</code> si stampa il suo numero ASCII: 103.",
+            "hi": "i",
+            "v": {
+              "animale[0]": "'g'",
+              "animale[1]": "'a'",
+              "animale[2]": "'t'",
+              "animale[3]": "'t'",
+              "animale[4]": "'o'",
+              "animale[5]": "'\\0'",
+              "animale[6]": "'\\0'",
+              "animale[7]": "'\\0'",
+              "i": 0
+            },
+            "out": "103 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">0</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i = 1: <code>animale[1]</code> è <code>'a'</code>. Con <code>%d</code> si stampa il suo numero ASCII: 97.",
+            "hi": "i",
+            "v": {
+              "animale[0]": "'g'",
+              "animale[1]": "'a'",
+              "animale[2]": "'t'",
+              "animale[3]": "'t'",
+              "animale[4]": "'o'",
+              "animale[5]": "'\\0'",
+              "animale[6]": "'\\0'",
+              "animale[7]": "'\\0'",
+              "i": 1
+            },
+            "out": "103 97 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">1</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i = 2: <code>animale[2]</code> è <code>'t'</code>. Con <code>%d</code> si stampa il suo numero ASCII: 116.",
+            "hi": "i",
+            "v": {
+              "animale[0]": "'g'",
+              "animale[1]": "'a'",
+              "animale[2]": "'t'",
+              "animale[3]": "'t'",
+              "animale[4]": "'o'",
+              "animale[5]": "'\\0'",
+              "animale[6]": "'\\0'",
+              "animale[7]": "'\\0'",
+              "i": 2
+            },
+            "out": "103 97 116 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">2</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i = 3: <code>animale[3]</code> è <code>'t'</code>. Con <code>%d</code> si stampa il suo numero ASCII: 116.",
+            "hi": "i",
+            "v": {
+              "animale[0]": "'g'",
+              "animale[1]": "'a'",
+              "animale[2]": "'t'",
+              "animale[3]": "'t'",
+              "animale[4]": "'o'",
+              "animale[5]": "'\\0'",
+              "animale[6]": "'\\0'",
+              "animale[7]": "'\\0'",
+              "i": 3
+            },
+            "out": "103 97 116 116 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">3</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i = 4: <code>animale[4]</code> è <code>'o'</code>. Con <code>%d</code> si stampa il suo numero ASCII: 111.",
+            "hi": "i",
+            "v": {
+              "animale[0]": "'g'",
+              "animale[1]": "'a'",
+              "animale[2]": "'t'",
+              "animale[3]": "'t'",
+              "animale[4]": "'o'",
+              "animale[5]": "'\\0'",
+              "animale[6]": "'\\0'",
+              "animale[7]": "'\\0'",
+              "i": 4
+            },
+            "out": "103 97 116 116 111 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">4</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i = 5: <code>animale[5]</code> è <code>\\0</code>, il numero 0. Non è il carattere <code>'0'</code>, che in ASCII vale 48.",
+            "hi": "i",
+            "v": {
+              "animale[0]": "'g'",
+              "animale[1]": "'a'",
+              "animale[2]": "'t'",
+              "animale[3]": "'t'",
+              "animale[4]": "'o'",
+              "animale[5]": "'\\0'",
+              "animale[6]": "'\\0'",
+              "animale[7]": "'\\0'",
+              "i": 5
+            },
+            "out": "103 97 116 116 111 0 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">5</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i = 6: <code>animale[6]</code> è <code>\\0</code>, il numero 0. Non è il carattere <code>'0'</code>, che in ASCII vale 48.",
+            "hi": "i",
+            "v": {
+              "animale[0]": "'g'",
+              "animale[1]": "'a'",
+              "animale[2]": "'t'",
+              "animale[3]": "'t'",
+              "animale[4]": "'o'",
+              "animale[5]": "'\\0'",
+              "animale[6]": "'\\0'",
+              "animale[7]": "'\\0'",
+              "i": 6
+            },
+            "out": "103 97 116 116 111 0 0 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">6</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 2,
+            "t": "i = 7: <code>animale[7]</code> è <code>\\0</code>, il numero 0. Non è il carattere <code>'0'</code>, che in ASCII vale 48.",
+            "hi": "i",
+            "v": {
+              "animale[0]": "'g'",
+              "animale[1]": "'a'",
+              "animale[2]": "'t'",
+              "animale[3]": "'t'",
+              "animale[4]": "'o'",
+              "animale[5]": "'\\0'",
+              "animale[6]": "'\\0'",
+              "animale[7]": "'\\0'",
+              "i": 7
+            },
+            "out": "103 97 116 116 111 0 0 0 ",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb hi\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">7</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 3,
+            "t": "<code>%s</code> stampa una <b>stringa</b>: parte dall'indirizzo del primo char e stampa i char uno dopo l'altro, fino al primo <code>\\0</code>. Stampa «gatto».",
+            "v": {
+              "animale[0]": "'g'",
+              "animale[1]": "'a'",
+              "animale[2]": "'t'",
+              "animale[3]": "'t'",
+              "animale[4]": "'o'",
+              "animale[5]": "'\\0'",
+              "animale[6]": "'\\0'",
+              "animale[7]": "'\\0'",
+              "i": 7
+            },
+            "out": "103 97 116 116 111 0 0 0 \ngatto\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'g'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">7</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 4,
+            "t": "Una stringa in un vettore si può cambiare, un char alla volta: il primo ora è <code>'p'</code>.",
+            "hi": "animale[0]",
+            "v": {
+              "animale[0]": "'p'",
+              "animale[1]": "'a'",
+              "animale[2]": "'t'",
+              "animale[3]": "'t'",
+              "animale[4]": "'o'",
+              "animale[5]": "'\\0'",
+              "animale[6]": "'\\0'",
+              "animale[7]": "'\\0'",
+              "i": 7
+            },
+            "out": "103 97 116 116 111 0 0 0 \ngatto\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb hi\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'p'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">7</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 5,
+            "t": "Stampa «patto».",
+            "v": {
+              "animale[0]": "'p'",
+              "animale[1]": "'a'",
+              "animale[2]": "'t'",
+              "animale[3]": "'t'",
+              "animale[4]": "'o'",
+              "animale[5]": "'\\0'",
+              "animale[6]": "'\\0'",
+              "animale[7]": "'\\0'",
+              "i": 7
+            },
+            "out": "103 97 116 116 111 0 0 0 \ngatto\npatto\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'p'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">7</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          },
+          {
+            "ln": 6,
+            "t": "<code>sizeof animale</code>: i byte di tutto il vettore, 8. <code>strlen(animale)</code>: i char prima del <code>\\0</code>, 5. <code>%zu</code> è il segnaposto per questi due numeri. <code>strlen</code> è nel file <code>string.h</code>: il programma deve avere <code>#include &lt;string.h&gt;</code>.",
+            "v": {
+              "animale[0]": "'p'",
+              "animale[1]": "'a'",
+              "animale[2]": "'t'",
+              "animale[3]": "'t'",
+              "animale[4]": "'o'",
+              "animale[5]": "'\\0'",
+              "animale[6]": "'\\0'",
+              "animale[7]": "'\\0'",
+              "i": 7
+            },
+            "out": "103 97 116 116 111 0 0 0 \ngatto\npatto\n8 5\n",
+            "mem": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria\"><div class=\"mb\"><span class=\"ma mono\">0x1000</span><div class=\"mv\">'p'</div><span class=\"mn\">animale[0]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1001</span><div class=\"mv\">'a'</div><span class=\"mn\">animale[1]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1002</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[2]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1003</span><div class=\"mv\">'t'</div><span class=\"mn\">animale[3]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1004</span><div class=\"mv\">'o'</div><span class=\"mn\">animale[4]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1005</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[5]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1006</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[6]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1007</span><div class=\"mv\">'\\0'</div><span class=\"mn\">animale[7]</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x1008</span><div class=\"mv\">7</div><span class=\"mn\">i</span><span class=\"mto\"></span></div></div>"
+          }
+        ]
+      }
+    ],
+    "wide": true
+  },
+  "check": {
+    "intro": "<p>Un'altra stringa, <code>char citta[7] = \"Roma\";</code>, nelle sue 7 celle. Clicca ogni cella e leggi cosa contiene. Poi la verifica.</p>",
+    "svg": "<div class=\"mrow\" role=\"group\" aria-label=\"La memoria della stringa citta\"><div class=\"mb\"><span class=\"ma mono\">0x2000</span><button class=\"mv part\" data-p=\"c0\" tabindex=\"0\" aria-label=\"citta, valore 'R'\">'R'</button><span class=\"mn\">citta</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x2001</span><button class=\"mv part\" data-p=\"c1\" tabindex=\"0\" aria-label=\"citta, valore 'o'\">'o'</button><span class=\"mn\">citta</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x2002</span><button class=\"mv part\" data-p=\"c2\" tabindex=\"0\" aria-label=\"citta, valore 'm'\">'m'</button><span class=\"mn\">citta</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x2003</span><button class=\"mv part\" data-p=\"c3\" tabindex=\"0\" aria-label=\"citta, valore 'a'\">'a'</button><span class=\"mn\">citta</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x2004</span><button class=\"mv part\" data-p=\"c4\" tabindex=\"0\" aria-label=\"citta, valore '\\0'\">'\\0'</button><span class=\"mn\">citta</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x2005</span><button class=\"mv part\" data-p=\"c5\" tabindex=\"0\" aria-label=\"citta, valore '\\0'\">'\\0'</button><span class=\"mn\">citta</span><span class=\"mto\"></span></div><div class=\"mb\"><span class=\"ma mono\">0x2006</span><button class=\"mv part\" data-p=\"c6\" tabindex=\"0\" aria-label=\"citta, valore '\\0'\">'\\0'</button><span class=\"mn\">citta</span><span class=\"mto\"></span></div></div>",
+    "parts": {
+      "c0": {
+        "name": "la cella 1"
+      },
+      "c1": {
+        "name": "la cella 2"
+      },
+      "c2": {
+        "name": "la cella 3"
+      },
+      "c3": {
+        "name": "la cella 4"
+      },
+      "c4": {
+        "name": "la cella 5"
+      },
+      "c5": {
+        "name": "la cella 6"
+      },
+      "c6": {
+        "name": "la cella 7"
+      }
+    },
+    "checks": [
+      {
+        "q": "Il programma è <code>char citta[7] = \"Roma\";</code>. <b>Clicca il carattere di fine stringa</b> che chiude «Roma».",
+        "a": [
+          "c4"
+        ],
+        "why": {
+          "c0": "Questa è una lettera di «Roma».",
+          "c1": "Questa è una lettera di «Roma».",
+          "c2": "Questa è una lettera di «Roma».",
+          "c3": "Questa è una lettera di «Roma».",
+          "c5": "Anche questa vale 0, ma la stringa finisce al <b>primo</b> <code>\\0</code>, e questa viene dopo.",
+          "c6": "Anche questa vale 0, ma la stringa finisce al <b>primo</b> <code>\\0</code>."
+        },
+        "ex": "Un altro esempio: in un tema la frase finisce al primo punto. Se dopo ci sono righe vuote, non fanno parte della frase.",
+        "ok": "Giusto: <code>citta[4]</code> è il primo <code>\\0</code>: lì finisce «Roma»."
+      },
+      {
+        "q": "<code>strlen(citta)</code> conta i char prima del <code>\\0</code>. <b>Clicca l'ultimo char che conta.</b>",
+        "a": [
+          "c3"
+        ],
+        "why": {
+          "c0": "Dopo questa ci sono altre lettere, prima del \\0.",
+          "c1": "Dopo questa ci sono altre lettere, prima del \\0.",
+          "c2": "Dopo questa c'è ancora una lettera.",
+          "c4": "Il <code>\\0</code> non si conta.",
+          "c5": "Dopo il primo \\0 strlen ha già smesso di contare.",
+          "c6": "Dopo il primo \\0 strlen ha già smesso di contare."
+        },
+        "ex": "Un altro esempio: per sapere quante lettere ha una parola non conti il punto alla fine.",
+        "ok": "Giusto: R, o, m, a. <code>strlen(citta)</code> vale 4, mentre <code>sizeof citta</code> vale 7."
+      },
+      {
+        "q": "Ora il programma fa <code>citta[4] = '!';</code>. <code>printf(\"%s\", citta)</code> stampa «Roma!». <b>Clicca la cella dove si ferma.</b>",
+        "a": [
+          "c5"
+        ],
+        "why": {
+          "c4": "Qui adesso c'è <code>'!'</code>: non è più la fine. %s lo stampa e va avanti.",
+          "c6": "Si ferma al primo 0 che trova, e ce n'è uno prima.",
+          "c0": "Questa è una lettera di «Roma».",
+          "c1": "Questa è una lettera di «Roma».",
+          "c2": "Questa è una lettera di «Roma».",
+          "c3": "Questa è una lettera di «Roma»."
+        },
+        "ex": "Un altro esempio: leggi una lista fino alla prima riga vuota. Se scrivi qualcosa su quella riga, continui fino alla riga vuota dopo.",
+        "ok": "Giusto: si ferma a <code>citta[5]</code>, il primo <code>\\0</code> rimasto. Qui va bene perché il vettore ne aveva altri; senza, %s andrebbe oltre la fine."
+      },
+      {
+        "q": "Riparti da «Roma». Il programma fa <code>citta[1] = '0';</code> (il carattere zero). <b>Clicca l'ultima cella</b> che <code>printf(\"%s\", citta)</code> stampa.",
+        "a": [
+          "c3"
+        ],
+        "why": {
+          "c0": "<code>'0'</code> non è <code>\\0</code>: non ferma la stringa. %s va avanti dopo R.",
+          "c1": "<code>'0'</code> è una cifra, ASCII 48: si stampa, e la stringa continua.",
+          "c2": "Dopo questa c'è ancora una lettera.",
+          "c4": "<code>\\0</code> non si stampa: ferma la stampa.",
+          "c5": "La stampa si è già fermata prima.",
+          "c6": "La stampa si è già fermata prima."
+        },
+        "ex": "Un altro esempio: la lettera «O» e il numero 0 sembrano uguali, ma sulla tastiera sono due tasti diversi.",
+        "ok": "Giusto: stampa «R0ma». <code>'0'</code> è una cifra come le altre; solo <code>\\0</code> chiude la stringa."
+      }
+    ],
+    "bar": false,
+    "wide": true,
+    "start": "<p style=\"margin:0\">Comincia dalla prima cella a sinistra.</p>",
+    "what": {
+      "c0": "Contiene <code>'R'</code>, ASCII 82. Indirizzo <code>0x2000</code>.",
+      "c1": "Contiene <code>'o'</code>, ASCII 111. Indirizzo <code>0x2001</code>.",
+      "c2": "Contiene <code>'m'</code>, ASCII 109. Indirizzo <code>0x2002</code>.",
+      "c3": "Contiene <code>'a'</code>, ASCII 97. Indirizzo <code>0x2003</code>.",
+      "c4": "Contiene <code>\\0</code>: vale 0. Indirizzo <code>0x2004</code>.",
+      "c5": "Contiene <code>\\0</code>: vale 0. Indirizzo <code>0x2005</code>.",
+      "c6": "Contiene <code>\\0</code>: vale 0. Indirizzo <code>0x2006</code>."
+    },
+    "done": "<p><b>Sai com'è fatta una stringa.</b> Sotto trovi la prova sulla macchina vera.</p>"
+  },
+  "prova": {
+    "intro": "<p>In laboratorio, in <code>/lab/8_strings</code>, ci sono <code>0_strings.c</code> e <code>4_strings.c</code>.</p>",
+    "steps": "<li>Leggi <code>0_strings.c</code>. Prevedi le due righe che stampa, poi compila e prova.</li>\n    <li>Metti <code>\"ciao!\"</code> al posto di <code>\"ciao\"</code>, e lascia il vettore di 5. Cosa stampa la seconda riga? C'è ancora lo 0?</li>\n    <li>Scrivi un programma tuo con <code>char testo[10] = \"ciao\";</code> che stampa <code>sizeof testo</code> e <code>strlen(testo)</code>. Prima prevedi i due numeri.</li>\n    <li>Leggi <code>4_strings.c</code>: quattro <code>printf</code> con <code>%s</code>. Cosa stampano?</li>",
+    "help": "<code>0_strings.c</code> stampa <code>c i a o</code> (il <code>\\0</code> non si vede) e poi <code>99 105 97 111 0</code>. Con <code>\"ciao!\"</code> stampa <code>99 105 97 111 33</code>: lo 0 non c'è più. Il C lo permette senza avvisare: le 5 lettere riempiono il vettore e il <code>\\0</code> resta fuori. Così non è più una stringa: usarla con <code>%s</code> sarebbe un comportamento indefinito. Il tuo programma stampa 10 e 4 (ricorda <code>#include &lt;string.h&gt;</code> e <code>%zu</code>). <code>4_strings.c</code> stampa «ciao» quattro volte: i tre modi di scrivere una stringa li confronti nella <a href=\"#m7\">Missione 7</a>."
+  },
+  "cpp": "<p>In C++ c'è <code>std::string</code>: una stringa che sa quanto è lunga e cresce da sola, senza pensare al <code>\\0</code>. Le stringhe del C funzionano anche in C++. Vedi il percorso <a href=\"?progetto=cpp-base#home\">Dal C al C++</a>.</p>",
+  "deep": "<h4>Dalla dispensa</h4>\n   <blockquote>«Il carattere di fine stringa \\0 è diverso dal carattere '0' (il valore in ASCII del carattere '0' è 48).»\n    <cite>2cornot2c, <a href=\"https://github.com/TheBitPoets/2cornot2c#le-stringhe\">Le stringhe</a></cite></blockquote>\n   <h4>Virgolette doppie e singole</h4>\n   <p><code>'a'</code> con le virgolette singole è un <b>char</b>: un numero, 97. <code>\"a\"</code> con le doppie è una <b>stringa</b>: due char, <code>'a'</code> e <code>\\0</code>. Non si scambiano.</p>\n   <h4>Tre numeri diversi</h4>\n   <p>Per <code>char testo[10] = \"ciao\";</code> la dispensa distingue tre cose. La <b>dimensione</b> del vettore: <code>sizeof testo</code>, 10 byte. La <b>lunghezza</b> della stringa: <code>strlen(testo)</code>, 4. La <b>capacità</b>: la stringa più lunga che ci sta, 10 - 1 = 9 lettere, perché un posto serve al <code>\\0</code>. Lo trovi nella sezione <a href=\"https://github.com/TheBitPoets/2cornot2c#dimensione-dellarray-lunghezza-della-stringa-e-capacit%C3%A0\">Dimensione dell'array, lunghezza della stringa e capacità</a>.</p>\n   <h4>Per chi conosce le serie di dati</h4>\n   <p>Una stringa è come una serie di misure che finisce con un valore speciale «fine dati». Chi legge non sa quanti dati ci sono: va avanti finché lo trova. Se il valore manca, continua a leggere oltre.</p>",
+  "remember": "\n   <li>Una stringa è un vettore di char che finisce con <code>\\0</code> (vale 0). <code>\"gatto\"</code> occupa 6 char.</li>\n   <li><code>'\\0'</code> (vale 0) non è <code>'0'</code> (la cifra, vale 48).</li>\n   <li><code>printf(\"%s\", s)</code> stampa da s fino al primo <code>\\0</code>.</li>\n   <li><code>sizeof</code> = i byte del vettore. <code>strlen</code> = le lettere prima del <code>\\0</code>.</li>"
+}
