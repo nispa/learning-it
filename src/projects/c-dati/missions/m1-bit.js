@@ -8,7 +8,6 @@
    Al primo errore: perché, più un esempio diverso (le monete); al secondo: si illuminano gli interruttori giusti. */
 (function (root) {
 const LI = root.LI;
-const H = (t, b) => `<h3 style="margin-top:0">${t}</h3>${b}`;
 const hex = v => v.toString(16).toUpperCase();
 
 // Esempio diverso per il primo errore: le monete (da 8, 4, 2, 1 euro).

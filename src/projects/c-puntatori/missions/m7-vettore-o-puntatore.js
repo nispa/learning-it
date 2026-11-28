@@ -7,7 +7,6 @@
    Poi la prova sulla macchina vera con /lab/6_pointers/6_pointers.c e /lab/8_strings/5_strings.c. */
 (function (root) {
 const LI = root.LI;
-const H = (t, b) => `<h3 style="margin-top:0">${t}</h3>${b}`;
 const C = s => LI.esc(s);
 const ch = c => (c === 0 ? "'\\0'" : `'${c}'`);
 
@@ -62,34 +61,35 @@ const CHECKS = [
    ex: 'Un altro esempio: sulla lavagna puoi cancellare la prima lettera di una parola e scriverne un\'altra.',
    ok: 'Giusto: <code>nome[0] = \'E\';</code> cambia un char del vettore. Ora nome è «Eda».' }];
 
-LI.mission('c-puntatori', {
+LI.traceMission('c-puntatori', {
   id: 'm7', num: 7, nav: 'Vettore o puntatore?', title: 'Vettore o puntatore?',
   desc: 'Un vettore non è un puntatore: cosa si può cambiare in un vettore, in un puntatore e in un letterale stringa.',
-  html: String.raw`
- <h1>Missione 7 · Vettore o puntatore?</h1>
- <div class="goals"><h3>Cosa imparerai</h3><ul>
+  goals: String.raw`
   <li>Che un vettore <b>non</b> è un puntatore, anche se il suo nome in un calcolo diventa un indirizzo.</li>
   <li>Cosa si può cambiare: i char di un vettore sì, il vettore intero no; un puntatore si può spostare.</li>
-  <li>Cos'è un <b>letterale stringa</b>, e perché si usa <code>const char *</code>.</li></ul></div>
-
- <p>Ci sono due modi di avere una stringa: un <b>vettore</b> di char con la sua copia del testo, o un <b>puntatore</b> che indica un testo che c'è già. Un vettore <b>è come una lavagna appesa al muro</b>: puoi riscrivere le lettere, ma non puoi spostare la lavagna. Un puntatore è il dito che indica: lo puoi spostare quando vuoi. Segui il programma con «Avanti».</p>
- <div id="g-p7a"></div>
-
- <div class="card lock" data-until="p7-mod"><p style="margin:0">La parte successiva si apre quando finisci <b>La lavagna e il dito</b>, qui sopra.</p></div>
- <div data-after="p7-mod">
-  <div class="card"><h3 style="margin-top:0">Prova sulla macchina vera</h3>
-   <p>In laboratorio ci sono <code>/lab/6_pointers/6_pointers.c</code> e <code>/lab/8_strings/5_strings.c</code>.</p>
-   <ol><li><code>6_pointers.c</code> non si compila apposta: compilalo e leggi cosa dice gcc. A quali righe si riferisce ogni messaggio?</li>
+  <li>Cos'è un <b>letterale stringa</b>, e perché si usa <code>const char *</code>.</li>`,
+  intro: String.raw`<p>Ci sono due modi di avere una stringa: un <b>vettore</b> di char con la sua copia del testo, o un <b>puntatore</b> che indica un testo che c'è già. Un vettore <b>è come una lavagna appesa al muro</b>: puoi riscrivere le lettere, ma non puoi spostare la lavagna. Un puntatore è il dito che indica: lo puoi spostare quando vuoi. Segui il programma con «Avanti».</p>`,
+  game: { star: 'p7-mod', title: 'La lavagna e il dito', howto: 'Premi «Avanti» fino alla fine. Poi la verifica su un altro programma.' },
+  trace: { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], wide: true, mem },
+  check: {
+    intro: `
+      <div class="scroll"><table class="rtable"><tr><th></th><th>Vettore <code>char gioco[] = "dama";</code></th><th>Puntatore <code>const char *msg = "sole";</code></th></tr>
+      <tr><td>Cambiare un char</td><td><code>gioco[0] = 'l';</code> sì</td><td><code>msg[0] = 'S';</code> no</td></tr>
+      <tr><td>Cambiare tutto</td><td><code>gioco = "lago";</code> no</td><td><code>msg = "luna";</code> sì</td></tr></table></div>
+      <p>Per un vettore di int vale lo stesso: gli elementi si cambiano, il vettore intero no. Ora un altro programma: le righe da 6 a 11 sono sei prove diverse, da scrivere <b>una alla volta</b> dopo le prime quattro. Clicca le righe con il bordo e leggi cosa c'è a sinistra e a destra dell'uguale. Poi la verifica.</p>`,
+    svg: LI.codeTrace.pic(PROG, 'Il programma della verifica'), parts: PARTS, checks: CHECKS, bar: false, wide: true,
+    start: '<p style="margin:0">Comincia dalla riga 6.</p>',
+    what: WHAT,
+    done: '<p><b>Sai cosa si può cambiare.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso: il prossimo è «Funzioni e memoria».</p>' },
+  prova: {
+    intro: String.raw`<p>In laboratorio ci sono <code>/lab/6_pointers/6_pointers.c</code> e <code>/lab/8_strings/5_strings.c</code>.</p>`,
+    steps: String.raw`<li><code>6_pointers.c</code> non si compila apposta: compilalo e leggi cosa dice gcc. A quali righe si riferisce ogni messaggio?</li>
     <li>Leggi <code>5_strings.c</code> e prevedi cosa stampa (una delle righe è vuota). Poi compila e prova.</li>
     <li>Togli il commento alla riga <code>ciao = "miao";</code> e compila. Cosa dice gcc? Poi rimetti il commento.</li>
-    <li>Sotto la riga <code>ciao_ = "miao";</code> aggiungi <code>ciao_[0] = 'm';</code> e compila.</li></ol>
-   <details><summary>Se ti blocchi</summary><p>In <code>6_pointers.c</code>: per <code>a = p;</code> gcc scrive <i>assignment to expression with array type</i>; per <code>a++</code> <i>lvalue required as increment operand</i>. Per <code>p = &amp;a;</code> scrive solo un avviso (warning): <code>&amp;a</code> si può scrivere, ma è l'indirizzo di tutto il vettore, che ha un altro tipo. <code>5_strings.c</code> stampa miao, ciao, una riga vuota, ciao e miao. <code>ciao = "miao";</code> dà lo stesso errore di <code>a = p;</code>: ciao è un vettore. <code>ciao_[0] = 'm';</code> dà <i>assignment of read-only location</i>: ciao_ è un <code>const char *</code>.</p></details></div>
-
-  <details class="cpp"><summary>E in C++?</summary><div>
-   <p>In C++ un letterale stringa è sempre <code>const</code>: <code>char *s = "ciao";</code> senza const non è permesso, e il compilatore te lo segnala. Si scrive <code>const char *s = "ciao";</code>, oppure si usa <code>std::string</code>. Vedi il percorso <a href="?progetto=cpp-base#home">Dal C al C++</a>.</p></div></details>
-
-  <details class="deep"><summary>Approfondimenti</summary><div>
-   <h4>Dalla dispensa</h4>
+    <li>Sotto la riga <code>ciao_ = "miao";</code> aggiungi <code>ciao_[0] = 'm';</code> e compila.</li>`,
+    help: String.raw`In <code>6_pointers.c</code>: per <code>a = p;</code> gcc scrive <i>assignment to expression with array type</i>; per <code>a++</code> <i>lvalue required as increment operand</i>. Per <code>p = &amp;a;</code> scrive solo un avviso (warning): <code>&amp;a</code> si può scrivere, ma è l'indirizzo di tutto il vettore, che ha un altro tipo. <code>5_strings.c</code> stampa miao, ciao, una riga vuota, ciao e miao. <code>ciao = "miao";</code> dà lo stesso errore di <code>a = p;</code>: ciao è un vettore. <code>ciao_[0] = 'm';</code> dà <i>assignment of read-only location</i>: ciao_ è un <code>const char *</code>.` },
+  cpp: String.raw`<p>In C++ un letterale stringa è sempre <code>const</code>: <code>char *s = "ciao";</code> senza const non è permesso, e il compilatore te lo segnala. Si scrive <code>const char *s = "ciao";</code>, oppure si usa <code>std::string</code>. Vedi il percorso <a href="?progetto=cpp-base#home">Dal C al C++</a>.</p>`,
+  deep: String.raw`<h4>Dalla dispensa</h4>
    <blockquote>«un array non è un puntatore»
     <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#relazione-tra-array-e-puntatori">Relazione tra array e puntatori</a></cite></blockquote>
    <blockquote>«tentare di modificare il letterale produce comportamento indefinito»
@@ -101,32 +101,11 @@ LI.mission('c-puntatori', {
    <h4>Copiare una stringa in un vettore</h4>
    <p><code>strcpy(gioco, "lago");</code> (in <code>string.h</code>) copia i char uno alla volta, <code>\0</code> compreso. Non controlla lo spazio: gioco deve avere almeno 5 posti.</p>
    <h4>Per chi conosce le tabelle</h4>
-   <p>Il vettore è la tabella: i suoi valori si cambiano, ma la tabella resta quella. Il puntatore è un segno che indica una riga: si sposta su un'altra riga, o su un'altra tabella.</p></div></details>
-
-  <div class="remember"><h3>Ricorda</h3><ul>
+   <p>Il vettore è la tabella: i suoi valori si cambiano, ma la tabella resta quella. Il puntatore è un segno che indica una riga: si sposta su un'altra riga, o su un'altra tabella.</p>`,
+  remember: String.raw`
    <li>Un vettore <b>non</b> si riassegna: <code>v = …;</code> e <code>v++</code> non si compilano. I suoi elementi sì: <code>v[0] = …;</code>.</li>
    <li>Un puntatore si sposta: <code>p = …;</code>, <code>p++</code>.</li>
    <li><code>char s[] = "ciao";</code> = una copia tua, che puoi cambiare. <code>const char *s = "ciao";</code> = punta a un letterale, che non si cambia.</li>
-   <li>Per copiare una stringa in un vettore: <code>strcpy</code>, se c'è spazio.</li></ul></div>
- </div>
-`,
-  init() {
-    const { $, gameBox } = LI;
-    $('#g-p7a').innerHTML = gameBox('p7-mod', 'm7', 'La lavagna e il dito', 'Premi «Avanti» fino alla fine. Poi la verifica su un altro programma.');
-    const G = $('#g-p7a .gb');
-    G.innerHTML = `<div class="trace"></div><div class="tgame" hidden><h4>Ora tocca a te</h4>
-      <div class="scroll"><table class="rtable"><tr><th></th><th>Vettore <code>char gioco[] = "dama";</code></th><th>Puntatore <code>const char *msg = "sole";</code></th></tr>
-      <tr><td>Cambiare un char</td><td><code>gioco[0] = 'l';</code> sì</td><td><code>msg[0] = 'S';</code> no</td></tr>
-      <tr><td>Cambiare tutto</td><td><code>gioco = "lago";</code> no</td><td><code>msg = "luna";</code> sì</td></tr></table></div>
-      <p>Per un vettore di int vale lo stesso: gli elementi si cambiano, il vettore intero no. Ora un altro programma: le righe da 6 a 11 sono sei prove diverse, da scrivere <b>una alla volta</b> dopo le prime quattro. Clicca le righe con il bordo e leggi cosa c'è a sinistra e a destra dell'uguale. Poi la verifica.</p><div class="tg"></div></div>`;
-    const show = () => { G.querySelector('.tgame').hidden = false; };
-    LI.codeTrace(G.querySelector('.trace'), { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], wide: true, mem, onEnd: show });
-    if (LI.hasStar('p7-mod')) show();
-    LI.exploreCheck(G.querySelector('.tg'), {
-      svg: LI.codeTrace.pic(PROG, 'Il programma della verifica'), parts: PARTS, checks: CHECKS, star: 'p7-mod', bar: false, wide: true,
-      start: '<p style="margin:0">Comincia dalla riga 6.</p>',
-      show: k => H(PARTS[k].name, `<p style="margin:0">${WHAT[k]}</p>`),
-      done: '<p><b>Sai cosa si può cambiare.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso: il prossimo è «Funzioni e memoria».</p>' });
-  },
+   <li>Per copiare una stringa in un vettore: <code>strcpy</code>, se c'è spazio.</li>`,
 });
 })(typeof window !== 'undefined' ? window : globalThis);

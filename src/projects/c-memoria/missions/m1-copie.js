@@ -7,7 +7,6 @@
    Poi la prova sulla macchina vera con /lab/9_functions/1_functions.c. */
 (function (root) {
 const LI = root.LI;
-const H = (t, b) => `<h3 style="margin-top:0">${t}</h3>${b}`;
 const C = s => LI.esc(s);
 const { of } = LI.memBoxes;
 
@@ -56,33 +55,30 @@ const CHECKS = [
    ex: 'Un altro esempio: finito il conto, il foglio di brutta si butta. Il foglio del compito resta.',
    ok: 'Giusto: x e y sono nella zona di cambia, e la zona sparisce quando la funzione finisce.' }];
 
-LI.mission('c-memoria', {
+LI.traceMission('c-memoria', {
   id: 'm1', num: 1, nav: 'Copie e stack', title: 'Le copie e lo stack',
   desc: 'Dove sta la copia di un parametro: una scatola nuova nella zona della funzione, che sparisce quando la funzione finisce.',
-  html: String.raw`
- <h1>Missione 1 · Le copie e lo stack</h1>
- <div class="goals"><h3>Cosa imparerai</h3><ul>
+  goals: String.raw`
   <li>Dove stanno le variabili di una funzione: nello <b>stack</b>, in una zona che il computer prepara a ogni chiamata.</li>
   <li>Che il parametro è una <b>scatola nuova</b>, con un altro indirizzo: per questo cambiarlo non cambia la variabile del chiamante.</li>
-  <li>Che la zona della funzione <b>sparisce</b> quando la funzione finisce.</li></ul></div>
-
- <p>Nella <a href="?progetto=c-base#m3">Missione 3 di C-Quest</a> hai visto che un parametro riceve una copia del valore. Ora guardi la memoria, con gli indirizzi. Quando chiami una funzione, il computer le prepara una zona di memoria. <b>È come un foglio di brutta</b>: ci copia i dati, la funzione fa i suoi conti, il risultato torna a chi ha chiamato, e il foglio si butta. Segui il programma con «Avanti».</p>
- <div id="g-g1a"></div>
-
- <div class="card lock" data-until="g1-copia"><p style="margin:0">La parte successiva si apre quando finisci <b>Il foglio di brutta</b>, qui sopra.</p></div>
- <div data-after="g1-copia">
-  <div class="card"><h3 style="margin-top:0">Prova sulla macchina vera</h3>
-   <p>In laboratorio, nella cartella <code>/lab/9_functions</code>, c'è <code>1_functions.c</code>.</p>
-   <ol><li>Leggilo con vim. Prima di avviarlo, scrivi su un foglio quanto valgono <code>valore</code> e <code>risultato</code> alla fine.</li>
+  <li>Che la zona della funzione <b>sparisce</b> quando la funzione finisce.</li>`,
+  intro: String.raw`<p>Nella <a href="?progetto=c-base#m3">Missione 3 di C-Quest</a> hai visto che un parametro riceve una copia del valore. Ora guardi la memoria, con gli indirizzi. Quando chiami una funzione, il computer le prepara una zona di memoria. <b>È come un foglio di brutta</b>: ci copia i dati, la funzione fa i suoi conti, il risultato torna a chi ha chiamato, e il foglio si butta. Segui il programma con «Avanti».</p>`,
+  game: { star: 'g1-copia', title: 'Il foglio di brutta', howto: 'Premi «Avanti» fino alla fine. Poi la verifica su un altro programma.' },
+  trace: { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], mem },
+  check: {
+    intro: `<p>Un altro programma. Il computer è dentro <code>cambia</code>, fermo un attimo prima del <code>return</code>:</p>${LI.codeTrace.pic(PROG, 'Il programma della verifica')}<p>Questa è la memoria in quel momento. Clicca ogni scatola e leggi cos'è. Poi la verifica.</p>`,
+    svg: LI.memBoxes.zones(ZONES, 'La memoria del programma della verifica'), parts: PARTS, checks: CHECKS, bar: false, wide: false,
+    start: '<p style="margin:0">Comincia da punti.</p>',
+    what: WHAT,
+    done: '<p><b>Sai dove sta la copia.</b> Sotto trovi la prova sulla macchina vera.</p>' },
+  prova: {
+    intro: String.raw`<p>In laboratorio, nella cartella <code>/lab/9_functions</code>, c'è <code>1_functions.c</code>.</p>`,
+    steps: String.raw`<li>Leggilo con vim. Prima di avviarlo, scrivi su un foglio quanto valgono <code>valore</code> e <code>risultato</code> alla fine.</li>
     <li>Compilalo in <code>bin</code> e avvialo. Confronta <code>&amp;valore</code> e <code>&amp;valore_f</code>: sono uguali? Quale è più piccolo?</li>
-    <li>Nella chiamata metti 10 al posto di 3. Cosa cambia, e cosa resta uguale?</li></ol>
-   <details><summary>Se ti blocchi</summary><p><code>valore</code> resta 100 e <code>risultato</code> vale 103. Gli indirizzi sono diversi: <code>valore_f</code> è un'altra scatola, nella zona di <code>incrementa</code>, e di solito ha l'indirizzo più piccolo, perché lo stack cresce verso il basso. Con 10, risultato vale 110 e valore resta 100. L'indirizzo di valore_f è lo stesso a ogni giro del ciclo: è sempre la stessa scatola.</p></details></div>
-
-  <details class="cpp"><summary>E in C++?</summary><div>
-   <p>In C++ un parametro può essere un <b>riferimento</b> (<code>int &amp;n</code>): allora non c'è la copia, e la funzione lavora sulla scatola del chiamante. Lo vedi in <a href="?progetto=cpp-base#m2">Dal C al C++, Missione 2</a>.</p></div></details>
-
-  <details class="deep"><summary>Approfondimenti</summary><div>
-   <h4>Dalla dispensa</h4>
+    <li>Nella chiamata metti 10 al posto di 3. Cosa cambia, e cosa resta uguale?</li>`,
+    help: String.raw`<code>valore</code> resta 100 e <code>risultato</code> vale 103. Gli indirizzi sono diversi: <code>valore_f</code> è un'altra scatola, nella zona di <code>incrementa</code>, e di solito ha l'indirizzo più piccolo, perché lo stack cresce verso il basso. Con 10, risultato vale 110 e valore resta 100. L'indirizzo di valore_f è lo stesso a ogni giro del ciclo: è sempre la stessa scatola.` },
+  cpp: String.raw`<p>In C++ un parametro può essere un <b>riferimento</b> (<code>int &amp;n</code>): allora non c'è la copia, e la funzione lavora sulla scatola del chiamante. Lo vedi in <a href="?progetto=cpp-base#m2">Dal C al C++, Missione 2</a>.</p>`,
+  deep: String.raw`<h4>Dalla dispensa</h4>
    <blockquote>«I parametri di ingresso di una funzione sono passati sempre per valore»
     <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#passaggio-di-parametri-per-valore">Passaggio di parametri per valore</a></cite></blockquote>
    <h4>Cosa c'è ancora nella zona</h4>
@@ -90,28 +86,11 @@ LI.mission('c-memoria', {
    <h4>Restituire una variabile locale</h4>
    <p><code>return n;</code> va bene: restituisce una copia del valore. Restituire l'<b>indirizzo</b> di una variabile locale (<code>return &amp;n;</code>) invece è un errore: quando la funzione finisce, quella scatola non c'è più. gcc ti avvisa con un warning.</p>
    <h4>Per chi conosce le funzioni composte</h4>
-   <p>Per calcolare f(g(x)) serve prima g. Nello stack la zona di g si apre dopo quella di f e si chiude prima: l'ultima zona aperta è la prima a chiudersi. Per questo si chiama <i>stack</i>, «pila»: come una pila di piatti, si prende sempre quello in cima.</p></div></details>
-
-  <div class="remember"><h3>Ricorda</h3><ul>
+   <p>Per calcolare f(g(x)) serve prima g. Nello stack la zona di g si apre dopo quella di f e si chiude prima: l'ultima zona aperta è la prima a chiudersi. Per questo si chiama <i>stack</i>, «pila»: come una pila di piatti, si prende sempre quello in cima.</p>`,
+  remember: String.raw`
    <li>A ogni chiamata il computer prepara una <b>zona nello stack</b> per la funzione: parametri e variabili locali.</li>
    <li>Il parametro è una <b>scatola nuova</b>, con un altro indirizzo: riceve una copia del valore.</li>
    <li>Cambiare il parametro <b>non</b> cambia la variabile del chiamante.</li>
-   <li>Quando la funzione finisce, la sua zona sparisce. Resta solo il valore del <code>return</code>.</li></ul></div>
- </div>
-`,
-  init() {
-    const { $, gameBox } = LI;
-    $('#g-g1a').innerHTML = gameBox('g1-copia', 'm1', 'Il foglio di brutta', 'Premi «Avanti» fino alla fine. Poi la verifica su un altro programma.');
-    const G = $('#g-g1a .gb');
-    G.innerHTML = `<div class="trace"></div><div class="tgame" hidden><h4>Ora tocca a te</h4><p>Un altro programma. Il computer è dentro <code>cambia</code>, fermo un attimo prima del <code>return</code>:</p>${LI.codeTrace.pic(PROG, 'Il programma della verifica')}<p>Questa è la memoria in quel momento. Clicca ogni scatola e leggi cos'è. Poi la verifica.</p><div class="tg"></div></div>`;
-    const show = () => { G.querySelector('.tgame').hidden = false; };
-    LI.codeTrace(G.querySelector('.trace'), { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], mem, onEnd: show });
-    if (LI.hasStar('g1-copia')) show();
-    LI.exploreCheck(G.querySelector('.tg'), {
-      svg: LI.memBoxes.zones(ZONES, 'La memoria del programma della verifica'), parts: PARTS, checks: CHECKS, star: 'g1-copia', bar: false,
-      start: '<p style="margin:0">Comincia da punti.</p>',
-      show: k => H(PARTS[k].name, `<p style="margin:0">${WHAT[k]}</p>`),
-      done: '<p><b>Sai dove sta la copia.</b> Sotto trovi la prova sulla macchina vera.</p>' });
-  },
+   <li>Quando la funzione finisce, la sua zona sparisce. Resta solo il valore del <code>return</code>.</li>`,
 });
 })(typeof window !== 'undefined' ? window : globalThis);

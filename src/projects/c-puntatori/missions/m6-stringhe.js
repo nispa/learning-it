@@ -6,7 +6,6 @@
    Poi la prova sulla macchina vera con /lab/8_strings/0_strings.c e 4_strings.c. */
 (function (root) {
 const LI = root.LI;
-const H = (t, b) => `<h3 style="margin-top:0">${t}</h3>${b}`;
 const C = s => LI.esc(s);
 const ch = c => (c === 0 ? "'\\0'" : `'${c}'`);
 
@@ -52,35 +51,32 @@ const CHECKS = [
    ex: 'Un altro esempio: la lettera «O» e il numero 0 sembrano uguali, ma sulla tastiera sono due tasti diversi.',
    ok: 'Giusto: stampa «R0ma». <code>\'0\'</code> è una cifra come le altre; solo <code>\\0</code> chiude la stringa.' }];
 
-LI.mission('c-puntatori', {
+LI.traceMission('c-puntatori', {
   id: 'm6', num: 6, nav: 'Stringhe', title: 'Stringhe: testo che finisce con \\0',
   desc: 'Una stringa è un vettore di char che finisce con \\0. Come si stampa con %s, quanto è lunga con strlen.',
-  html: String.raw`
- <h1>Missione 6 · Stringhe: testo che finisce con \0</h1>
- <div class="goals"><h3>Cosa imparerai</h3><ul>
+  goals: String.raw`
   <li>Cos'è una <b>stringa</b> in C: un vettore di <code>char</code> che finisce con <code>\0</code>.</li>
   <li>Come si stampa una stringa, con <code>%s</code>.</li>
-  <li>La differenza tra <code>sizeof</code> (quanto è grande il vettore) e <code>strlen</code> (quante lettere ha la stringa).</li></ul></div>
-
- <p>Il C non ha un tipo per il testo: un testo è un <b>vettore di char</b>, una lettera per elemento. Le lettere sono numeri della tabella ASCII (la hai vista in <a href="?progetto=c-dati#m5">Dati e operatori, Missione 5</a>).</p>
- <p>Chi legge la stringa deve sapere dove finisce. Per questo dopo l'ultima lettera c'è sempre un char speciale, <code>\0</code>, che vale 0. <b>È come il punto alla fine di una frase</b>: dice «qui il testo finisce». Il testo si scrive tra <b>virgolette doppie</b>: <code>"gatto"</code>. Segui il programma con «Avanti».</p>
- <div id="g-p6a"></div>
-
- <div class="card lock" data-until="p6-str"><p style="margin:0">La parte successiva si apre quando finisci <b>Il punto finale</b>, qui sopra.</p></div>
- <div data-after="p6-str">
-  <div class="card"><h3 style="margin-top:0">Prova sulla macchina vera</h3>
-   <p>In laboratorio, in <code>/lab/8_strings</code>, ci sono <code>0_strings.c</code> e <code>4_strings.c</code>.</p>
-   <ol><li>Leggi <code>0_strings.c</code>. Prevedi le due righe che stampa, poi compila e prova.</li>
+  <li>La differenza tra <code>sizeof</code> (quanto è grande il vettore) e <code>strlen</code> (quante lettere ha la stringa).</li>`,
+  intro: String.raw`<p>Il C non ha un tipo per il testo: un testo è un <b>vettore di char</b>, una lettera per elemento. Le lettere sono numeri della tabella ASCII (la hai vista in <a href="?progetto=c-dati#m5">Dati e operatori, Missione 5</a>).</p>
+ <p>Chi legge la stringa deve sapere dove finisce. Per questo dopo l'ultima lettera c'è sempre un char speciale, <code>\0</code>, che vale 0. <b>È come il punto alla fine di una frase</b>: dice «qui il testo finisce». Il testo si scrive tra <b>virgolette doppie</b>: <code>"gatto"</code>. Segui il programma con «Avanti».</p>`,
+  game: { star: 'p6-str', title: 'Il punto finale', howto: 'Premi «Avanti» fino alla fine. Poi la verifica su un\'altra stringa.' },
+  trace: { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], wide: true, mem: (v, hi) => LI.memBoxes(LI.memBoxes.of(MEM, v, hi)) },
+  check: {
+    intro: '<p>Un\'altra stringa, <code>char citta[7] = "Roma";</code>, nelle sue 7 celle. Clicca ogni cella e leggi cosa contiene. Poi la verifica.</p>',
+    svg: LI.memBoxes(CELLS, 'La memoria della stringa citta'), parts: PARTS, checks: CHECKS, bar: false, wide: true,
+    start: '<p style="margin:0">Comincia dalla prima cella a sinistra.</p>',
+    what: WHAT,
+    done: '<p><b>Sai com\'è fatta una stringa.</b> Sotto trovi la prova sulla macchina vera.</p>' },
+  prova: {
+    intro: String.raw`<p>In laboratorio, in <code>/lab/8_strings</code>, ci sono <code>0_strings.c</code> e <code>4_strings.c</code>.</p>`,
+    steps: String.raw`<li>Leggi <code>0_strings.c</code>. Prevedi le due righe che stampa, poi compila e prova.</li>
     <li>Metti <code>"ciao!"</code> al posto di <code>"ciao"</code>, e lascia il vettore di 5. Cosa stampa la seconda riga? C'è ancora lo 0?</li>
     <li>Scrivi un programma tuo con <code>char testo[10] = "ciao";</code> che stampa <code>sizeof testo</code> e <code>strlen(testo)</code>. Prima prevedi i due numeri.</li>
-    <li>Leggi <code>4_strings.c</code>: quattro <code>printf</code> con <code>%s</code>. Cosa stampano?</li></ol>
-   <details><summary>Se ti blocchi</summary><p><code>0_strings.c</code> stampa <code>c i a o</code> (il <code>\0</code> non si vede) e poi <code>99 105 97 111 0</code>. Con <code>"ciao!"</code> stampa <code>99 105 97 111 33</code>: lo 0 non c'è più. Il C lo permette senza avvisare: le 5 lettere riempiono il vettore e il <code>\0</code> resta fuori. Così non è più una stringa: usarla con <code>%s</code> sarebbe un comportamento indefinito. Il tuo programma stampa 10 e 4 (ricorda <code>#include &lt;string.h&gt;</code> e <code>%zu</code>). <code>4_strings.c</code> stampa «ciao» quattro volte: i tre modi di scrivere una stringa li confronti nella <a href="#m7">Missione 7</a>.</p></details></div>
-
-  <details class="cpp"><summary>E in C++?</summary><div>
-   <p>In C++ c'è <code>std::string</code>: una stringa che sa quanto è lunga e cresce da sola, senza pensare al <code>\0</code>. Le stringhe del C funzionano anche in C++. Vedi il percorso <a href="?progetto=cpp-base#home">Dal C al C++</a>.</p></div></details>
-
-  <details class="deep"><summary>Approfondimenti</summary><div>
-   <h4>Dalla dispensa</h4>
+    <li>Leggi <code>4_strings.c</code>: quattro <code>printf</code> con <code>%s</code>. Cosa stampano?</li>`,
+    help: String.raw`<code>0_strings.c</code> stampa <code>c i a o</code> (il <code>\0</code> non si vede) e poi <code>99 105 97 111 0</code>. Con <code>"ciao!"</code> stampa <code>99 105 97 111 33</code>: lo 0 non c'è più. Il C lo permette senza avvisare: le 5 lettere riempiono il vettore e il <code>\0</code> resta fuori. Così non è più una stringa: usarla con <code>%s</code> sarebbe un comportamento indefinito. Il tuo programma stampa 10 e 4 (ricorda <code>#include &lt;string.h&gt;</code> e <code>%zu</code>). <code>4_strings.c</code> stampa «ciao» quattro volte: i tre modi di scrivere una stringa li confronti nella <a href="#m7">Missione 7</a>.` },
+  cpp: String.raw`<p>In C++ c'è <code>std::string</code>: una stringa che sa quanto è lunga e cresce da sola, senza pensare al <code>\0</code>. Le stringhe del C funzionano anche in C++. Vedi il percorso <a href="?progetto=cpp-base#home">Dal C al C++</a>.</p>`,
+  deep: String.raw`<h4>Dalla dispensa</h4>
    <blockquote>«Il carattere di fine stringa \0 è diverso dal carattere '0' (il valore in ASCII del carattere '0' è 48).»
     <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#le-stringhe">Le stringhe</a></cite></blockquote>
    <h4>Virgolette doppie e singole</h4>
@@ -88,28 +84,11 @@ LI.mission('c-puntatori', {
    <h4>Tre numeri diversi</h4>
    <p>Per <code>char testo[10] = "ciao";</code> la dispensa distingue tre cose. La <b>dimensione</b> del vettore: <code>sizeof testo</code>, 10 byte. La <b>lunghezza</b> della stringa: <code>strlen(testo)</code>, 4. La <b>capacità</b>: la stringa più lunga che ci sta, 10 - 1 = 9 lettere, perché un posto serve al <code>\0</code>. Lo trovi nella sezione <a href="https://github.com/TheBitPoets/2cornot2c#dimensione-dellarray-lunghezza-della-stringa-e-capacit%C3%A0">Dimensione dell'array, lunghezza della stringa e capacità</a>.</p>
    <h4>Per chi conosce le serie di dati</h4>
-   <p>Una stringa è come una serie di misure che finisce con un valore speciale «fine dati». Chi legge non sa quanti dati ci sono: va avanti finché lo trova. Se il valore manca, continua a leggere oltre.</p></div></details>
-
-  <div class="remember"><h3>Ricorda</h3><ul>
+   <p>Una stringa è come una serie di misure che finisce con un valore speciale «fine dati». Chi legge non sa quanti dati ci sono: va avanti finché lo trova. Se il valore manca, continua a leggere oltre.</p>`,
+  remember: String.raw`
    <li>Una stringa è un vettore di char che finisce con <code>\0</code> (vale 0). <code>"gatto"</code> occupa 6 char.</li>
    <li><code>'\0'</code> (vale 0) non è <code>'0'</code> (la cifra, vale 48).</li>
    <li><code>printf("%s", s)</code> stampa da s fino al primo <code>\0</code>.</li>
-   <li><code>sizeof</code> = i byte del vettore. <code>strlen</code> = le lettere prima del <code>\0</code>.</li></ul></div>
- </div>
-`,
-  init() {
-    const { $, gameBox } = LI;
-    $('#g-p6a').innerHTML = gameBox('p6-str', 'm6', 'Il punto finale', 'Premi «Avanti» fino alla fine. Poi la verifica su un\'altra stringa.');
-    const G = $('#g-p6a .gb');
-    G.innerHTML = '<div class="trace"></div><div class="tgame" hidden><h4>Ora tocca a te</h4><p>Un\'altra stringa, <code>char citta[7] = "Roma";</code>, nelle sue 7 celle. Clicca ogni cella e leggi cosa contiene. Poi la verifica.</p><div class="tg"></div></div>';
-    const show = () => { G.querySelector('.tgame').hidden = false; };
-    LI.codeTrace(G.querySelector('.trace'), { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], wide: true, mem: (v, hi) => LI.memBoxes(LI.memBoxes.of(MEM, v, hi)), onEnd: show });
-    if (LI.hasStar('p6-str')) show();
-    LI.exploreCheck(G.querySelector('.tg'), {
-      svg: LI.memBoxes(CELLS, 'La memoria della stringa citta'), parts: PARTS, checks: CHECKS, star: 'p6-str', bar: false, wide: true,
-      start: '<p style="margin:0">Comincia dalla prima cella a sinistra.</p>',
-      show: k => H(PARTS[k].name, `<p style="margin:0">${WHAT[k]}</p>`),
-      done: '<p><b>Sai com\'è fatta una stringa.</b> Sotto trovi la prova sulla macchina vera.</p>' });
-  },
+   <li><code>sizeof</code> = i byte del vettore. <code>strlen</code> = le lettere prima del <code>\0</code>.</li>`,
 });
 })(typeof window !== 'undefined' ? window : globalThis);

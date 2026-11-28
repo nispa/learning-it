@@ -6,7 +6,6 @@
    Poi la prova sulla macchina vera con /lab/7_array (0, 1, 2, 3, 5_array.c). */
 (function (root) {
 const LI = root.LI;
-const H = (t, b) => `<h3 style="margin-top:0">${t}</h3>${b}`;
 const C = s => LI.esc(s);
 
 /* ---- Il programma da seguire, in tre avvii ---- */
@@ -53,43 +52,40 @@ const CHECKS = [
    ex: 'Un altro esempio: le case di una via numerate di 4 in 4: 0, 4, 8, 12. La casa numero 8 è la terza.',
    ok: 'Giusto: 0x3000, 0x3004, 0x3008. È <code>posti[2]</code>, il terzo.' }];
 
-LI.mission('c-puntatori', {
+LI.traceMission('c-puntatori', {
   id: 'm4', num: 4, nav: 'Vettori', title: 'Vettori: tanti valori in fila',
   desc: 'Un vettore (array): tanti valori dello stesso tipo, uno dopo l\'altro, scelti con un indice che parte da 0.',
-  html: String.raw`
- <h1>Missione 4 · Vettori: tanti valori in fila</h1>
- <div class="goals"><h3>Cosa imparerai</h3><ul>
+  goals: String.raw`
   <li>Cos'è un <b>vettore</b> (in inglese <i>array</i>): tanti valori dello stesso tipo, in fila nella memoria.</li>
   <li>Come si sceglie un elemento con l'<b>indice</b>: <code>gol[0]</code> è il primo.</li>
-  <li>Come si danno i valori a un vettore, e perché non si va mai oltre l'ultimo elemento.</li></ul></div>
-
- <p>Un vettore è <b>come una fila di armadietti uguali</b>, numerati da 0. Si scrive così:</p>
+  <li>Come si danno i valori a un vettore, e perché non si va mai oltre l'ultimo elemento.</li>`,
+  intro: String.raw`<p>Un vettore è <b>come una fila di armadietti uguali</b>, numerati da 0. Si scrive così:</p>
  <div class="code"><div class="ln"><span class="tx">tipo nome[quanti];       per esempio:   int gol[4];</span></div></div>
- <p><code>int gol[4];</code> crea 4 int, uno dopo l'altro, con un nome solo: <code>gol</code>. Ognuno si chiama <b>elemento</b>. Per sceglierne uno scrivi il suo numero tra quadre, l'<b>indice</b>: <code>gol[0]</code>, <code>gol[1]</code>, <code>gol[2]</code>, <code>gol[3]</code>. Segui il programma con «Avanti», in tutti e tre gli avvii.</p>
- <div id="g-p4a"></div>
-
- <div class="card lock" data-until="p4-vet"><p style="margin:0">La parte successiva si apre quando finisci <b>Gli armadietti</b>, qui sopra.</p></div>
- <div data-after="p4-vet">
-  <div class="card"><h3 style="margin-top:0">Quanti elementi ha un vettore?</h3>
+ <p><code>int gol[4];</code> crea 4 int, uno dopo l'altro, con un nome solo: <code>gol</code>. Ognuno si chiama <b>elemento</b>. Per sceglierne uno scrivi il suo numero tra quadre, l'<b>indice</b>: <code>gol[0]</code>, <code>gol[1]</code>, <code>gol[2]</code>, <code>gol[3]</code>. Segui il programma con «Avanti», in tutti e tre gli avvii.</p>`,
+  game: { star: 'p4-vet', title: 'Gli armadietti', howto: 'Premi «Avanti» fino alla fine, con tutti e tre gli avvii. Poi la verifica su un altro vettore.' },
+  trace: { code: RUNS[0].code, runs: RUNS, wide: true, mem: (v, hi) => LI.memBoxes(LI.memBoxes.of(MEM, v, hi)) },
+  check: {
+    intro: '<p>Un altro vettore, <code>posti</code>, nella sua memoria. Clicca ogni scatola e leggi cos\'è. Poi la verifica.</p>',
+    svg: LI.memBoxes(CELLS, 'La memoria del vettore posti'), parts: PARTS, checks: CHECKS, bar: false, wide: true,
+    start: '<p style="margin:0">Comincia dalla prima scatola a sinistra.</p>',
+    what: WHAT,
+    hide: 'noaddr',
+    done: '<p><b>Sai usare un vettore.</b> Sotto trovi la prova sulla macchina vera.</p>' },
+  after: String.raw`<div class="card"><h3 style="margin-top:0">Quanti elementi ha un vettore?</h3>
    <p><code>sizeof</code> (lo hai visto in <a href="?progetto=c-dati#m6">Dati e operatori</a>) con il nome di un vettore dà i byte di <b>tutto</b> il vettore. Diviso i byte di un elemento, dà quanti elementi ci sono:</p>
    <div class="code"><div class="ln"><span class="tx">int gol[4];
 sizeof(gol)                    16 byte (4 elementi da 4 byte)
 sizeof(gol[0])                 4 byte
-sizeof(gol) / sizeof(gol[0])   4 elementi</span></div></div></div>
-
-  <div class="card"><h3 style="margin-top:0">Prova sulla macchina vera</h3>
-   <p>In laboratorio, nella cartella <code>/lab/7_array</code>, ci sono <code>0_array.c</code>, <code>1_array.c</code>, <code>2_array.c</code>, <code>3_array.c</code> e <code>5_array.c</code>.</p>
-   <ol><li>Leggi i primi tre con vim: cosa stampano? Compilali in <code>bin</code> e controlla.</li>
+sizeof(gol) / sizeof(gol[0])   4 elementi</span></div></div></div>`,
+  prova: {
+    intro: String.raw`<p>In laboratorio, nella cartella <code>/lab/7_array</code>, ci sono <code>0_array.c</code>, <code>1_array.c</code>, <code>2_array.c</code>, <code>3_array.c</code> e <code>5_array.c</code>.</p>`,
+    steps: String.raw`<li>Leggi i primi tre con vim: cosa stampano? Compilali in <code>bin</code> e controlla.</li>
     <li>In <code>2_array.c</code> metti <code>{7}</code> al posto di <code>{0}</code>. Prima di provare, scrivi cosa ti aspetti.</li>
     <li><code>3_array.c</code> usa <code>#define N 5</code>. Vuoi un vettore di 8 elementi: quali righe devi cambiare?</li>
-    <li>In <code>5_array.c</code> prevedi i tre numeri che stampa. Poi metti 10 al posto di 100 e prova di nuovo.</li></ol>
-   <details><summary>Se ti blocchi</summary><p><code>0_array.c</code> e <code>1_array.c</code> stampano <code>1 2 3 4 5</code>; <code>2_array.c</code> stampa <code>0 0 0 0 0</code>. Con <code>{7}</code> stampa <code>7 0 0 0 0</code>, non 7 7 7 7 7: le graffe danno 7 solo al primo, gli altri diventano 0. In <code>3_array.c</code> basta cambiare la riga del <code>#define</code>: N è usato sia nella dichiarazione sia nel ciclo. <code>5_array.c</code> stampa 400, 4 e 100; con 10 stampa 40, 4 e 10.</p></details></div>
-
-  <details class="cpp"><summary>E in C++?</summary><div>
-   <p>I vettori del C funzionano uguali anche in C++. Di solito però in C++ si usano <code>std::array</code> e <code>std::vector</code>, che sanno quanti elementi hanno e possono controllare l'indice. Vedi il percorso <a href="?progetto=cpp-base#home">Dal C al C++</a>.</p></div></details>
-
-  <details class="deep"><summary>Approfondimenti</summary><div>
-   <h4>Dalla dispensa</h4>
+    <li>In <code>5_array.c</code> prevedi i tre numeri che stampa. Poi metti 10 al posto di 100 e prova di nuovo.</li>`,
+    help: String.raw`<code>0_array.c</code> e <code>1_array.c</code> stampano <code>1 2 3 4 5</code>; <code>2_array.c</code> stampa <code>0 0 0 0 0</code>. Con <code>{7}</code> stampa <code>7 0 0 0 0</code>, non 7 7 7 7 7: le graffe danno 7 solo al primo, gli altri diventano 0. In <code>3_array.c</code> basta cambiare la riga del <code>#define</code>: N è usato sia nella dichiarazione sia nel ciclo. <code>5_array.c</code> stampa 400, 4 e 100; con 10 stampa 40, 4 e 10.` },
+  cpp: String.raw`<p>I vettori del C funzionano uguali anche in C++. Di solito però in C++ si usano <code>std::array</code> e <code>std::vector</code>, che sanno quanti elementi hanno e possono controllare l'indice. Vedi il percorso <a href="?progetto=cpp-base#home">Dal C al C++</a>.</p>`,
+  deep: String.raw`<h4>Dalla dispensa</h4>
    <blockquote>«Il primo elemento di un vettore ha indice zero»
     <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#vettori">Vettori</a></cite></blockquote>
    <blockquote>«Se si accede oltre il limite massimo il comportamento del programma è indefinito»
@@ -99,31 +95,11 @@ sizeof(gol) / sizeof(gol[0])   4 elementi</span></div></div></div>
    <h4>La grandezza è una costante</h4>
    <p>Il numero tra quadre nella dichiarazione è una <b>costante</b>, come 4 o <code>N</code> di un <code>#define</code>. Per questo si usa spesso <code>#define</code>: se cambi la grandezza, la cambi in un posto solo. Un vettore non può crescere mentre il programma gira: per questo c'è la memoria dinamica, nel percorso «Funzioni e memoria».</p>
    <h4>Per chi conosce i vettori della matematica</h4>
-   <p>In matematica v = (v<sub>1</sub>, …, v<sub>n</sub>) parte da 1. In C si parte da 0: <code>v[0]</code> è v<sub>1</sub> e <code>v[n-1]</code> è v<sub>n</sub>. E <code>v[n]</code> non esiste.</p></div></details>
-
-  <div class="remember"><h3>Ricorda</h3><ul>
+   <p>In matematica v = (v<sub>1</sub>, …, v<sub>n</sub>) parte da 1. In C si parte da 0: <code>v[0]</code> è v<sub>1</sub> e <code>v[n-1]</code> è v<sub>n</sub>. E <code>v[n]</code> non esiste.</p>`,
+  remember: String.raw`
    <li><code>int gol[4];</code> = 4 int in fila, con un nome solo. Tutti dello stesso tipo.</li>
    <li>Gli indici vanno da <b>0</b> a <b>N - 1</b>. <code>gol[4]</code> è fuori: non scriverci mai.</li>
    <li><code>{2, 0, 3, 1}</code> dà i valori in ordine; quelli che mancano diventano 0. <code>int gol[] = {…}</code> conta da solo.</li>
-   <li>Quanti elementi: <code>sizeof(v) / sizeof(v[0])</code>.</li></ul></div>
- </div>
-`,
-  init() {
-    const { $, gameBox } = LI;
-    $('#g-p4a').innerHTML = gameBox('p4-vet', 'm4', 'Gli armadietti', 'Premi «Avanti» fino alla fine, con tutti e tre gli avvii. Poi la verifica su un altro vettore.');
-    const G = $('#g-p4a .gb');
-    G.innerHTML = '<div class="trace"></div><div class="tgame" hidden><h4>Ora tocca a te</h4><p>Un altro vettore, <code>posti</code>, nella sua memoria. Clicca ogni scatola e leggi cos\'è. Poi la verifica.</p><div class="tg"></div></div>';
-    const ended = new Set(), show = () => { G.querySelector('.tgame').hidden = false; };
-    LI.codeTrace(G.querySelector('.trace'), { code: RUNS[0].code, runs: RUNS, wide: true, mem: (v, hi) => LI.memBoxes(LI.memBoxes.of(MEM, v, hi)),
-      onEnd: ri => { ended.add(ri); if (ended.size === RUNS.length) show(); } });
-    if (LI.hasStar('p4-vet')) show();
-    const tg = G.querySelector('.tg');
-    LI.exploreCheck(tg, {
-      svg: LI.memBoxes(CELLS, 'La memoria del vettore posti'), parts: PARTS, checks: CHECKS, star: 'p4-vet', bar: false, wide: true,
-      start: '<p style="margin:0">Comincia dalla prima scatola a sinistra.</p>',
-      show: k => H(PARTS[k].name, `<p style="margin:0">${WHAT[k]}</p>`),
-      onCheck: () => tg.classList.add('noaddr'),
-      done: '<p><b>Sai usare un vettore.</b> Sotto trovi la prova sulla macchina vera.</p>' });
-  },
+   <li>Quanti elementi: <code>sizeof(v) / sizeof(v[0])</code>.</li>`,
 });
 })(typeof window !== 'undefined' ? window : globalThis);

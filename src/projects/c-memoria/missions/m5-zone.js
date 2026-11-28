@@ -7,7 +7,6 @@
    Poi la prova sulla macchina vera con /lab/1_variables/1_static_local.c. */
 (function (root) {
 const LI = root.LI;
-const H = (t, b) => `<h3 style="margin-top:0">${t}</h3>${b}`;
 const C = s => LI.esc(s);
 const { of } = LI.memBoxes;
 
@@ -71,30 +70,29 @@ const CHECKS = [
    ex: 'Un altro esempio: il ricettario sta sullo scaffale e non cambia; le pentole sul fuoco sono un\'altra cosa.',
    ok: 'Giusto: le istruzioni stanno nel text, in sola lettura.' }];
 
-LI.mission('c-memoria', {
+LI.traceMission('c-memoria', {
   id: 'm5', num: 5, nav: 'Le zone', title: 'Le zone della memoria',
   desc: 'Text, data, BSS, heap e stack: dove sta ogni cosa di un programma. Le variabili static, che durano per tutto il programma.',
-  html: String.raw`
- <h1>Missione 5 · Le zone della memoria</h1>
- <div class="goals"><h3>Cosa imparerai</h3><ul>
+  goals: String.raw`
   <li>In quali <b>zone</b> il sistema operativo divide la memoria di un programma: text, data, BSS, heap, stack.</li>
   <li>Quali variabili partono da 0 da sole, e quali no.</li>
-  <li>Cosa fa <code>static</code> su una variabile dentro una funzione.</li></ul></div>
-
- <p>Hai visto lo stack (<a href="#m1">Missione 1</a>) e l'heap (<a href="#m4">Missione 4</a>). Ci sono altre zone. <b>È come un palazzo a piani</b>: al piano più basso le istruzioni del programma (<b>text</b>); sopra le variabili che durano per tutto il programma (<b>data</b> e <b>BSS</b>); poi la memoria in prestito (<b>heap</b>); in cima le variabili delle funzioni (<b>stack</b>). Segui il programma con «Avanti»: <code>gioca</code> viene chiamata due volte.</p>
- <div id="g-g5a"></div>
-
- <div class="card lock" data-until="g5-zone"><p style="margin:0">La parte successiva si apre quando finisci <b>Il palazzo</b>, qui sopra.</p></div>
- <div data-after="g5-zone">
-  <div class="card"><h3 style="margin-top:0">Prova sulla macchina vera</h3>
-   <p>In laboratorio, nella cartella <code>/lab/1_variables</code>, c'è <code>1_static_local.c</code>.</p>
-   <ol><li>Leggilo: main chiama <code>call_me</code> cinque volte. Dentro ci sono <code>count</code> (static) e <code>bad_count</code> (normale). Prevedi i due valori all'ultima chiamata.</li>
+  <li>Cosa fa <code>static</code> su una variabile dentro una funzione.</li>`,
+  intro: String.raw`<p>Hai visto lo stack (<a href="#m1">Missione 1</a>) e l'heap (<a href="#m4">Missione 4</a>). Ci sono altre zone. <b>È come un palazzo a piani</b>: al piano più basso le istruzioni del programma (<b>text</b>); sopra le variabili che durano per tutto il programma (<b>data</b> e <b>BSS</b>); poi la memoria in prestito (<b>heap</b>); in cima le variabili delle funzioni (<b>stack</b>). Segui il programma con «Avanti»: <code>gioca</code> viene chiamata due volte.</p>`,
+  game: { star: 'g5-zone', title: 'Il palazzo', howto: 'Premi «Avanti» fino alla fine. Poi la verifica: dove sta ogni cosa.' },
+  trace: { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], wide: true, mem },
+  check: {
+    intro: '<p>Le zone della memoria di un programma, dagli indirizzi alti (in cima) a quelli bassi. Clicca ogni zona e leggi cosa contiene. Poi la verifica, su cose di altri programmi.</p>',
+    svg: ZPIC, parts: PARTS, checks: CHECKS, bar: false, wide: false,
+    start: '<p style="margin:0">Comincia dallo stack, in cima.</p>',
+    what: WHAT,
+    done: '<p><b>Sai dove sta ogni cosa.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso: il prossimo è «Matrici e strutture».</p>' },
+  prova: {
+    intro: String.raw`<p>In laboratorio, nella cartella <code>/lab/1_variables</code>, c'è <code>1_static_local.c</code>.</p>`,
+    steps: String.raw`<li>Leggilo: main chiama <code>call_me</code> cinque volte. Dentro ci sono <code>count</code> (static) e <code>bad_count</code> (normale). Prevedi i due valori all'ultima chiamata.</li>
     <li>Compila e avvia. Confronta gli indirizzi di count e di bad_count: sono vicini?</li>
-    <li>Togli <code>static</code> e riprova. Cosa cambia?</li></ol>
-   <details><summary>Se ti blocchi</summary><p>Alla quinta chiamata count vale 5 e bad_count vale 1: count dura per tutto il programma, bad_count nasce a ogni chiamata con 0 e diventa 1. Gli indirizzi sono lontani: count sta nel BSS, vicino al codice (un numero che spesso comincia con <code>0x55</code> o <code>0x56</code>), bad_count nello stack (spesso <code>0x7ff…</code>). Senza static, count è una variabile locale senza valore iniziale: ha un valore sporco. Può stampare numeri a caso, o anche sembrare giusta per caso, perché a ogni chiamata la funzione riusa le stesse celle dello stack. Non ci si può contare.</p></details></div>
-
-  <details class="deep"><summary>Approfondimenti</summary><div>
-   <h4>Dalla dispensa</h4>
+    <li>Togli <code>static</code> e riprova. Cosa cambia?</li>`,
+    help: String.raw`Alla quinta chiamata count vale 5 e bad_count vale 1: count dura per tutto il programma, bad_count nasce a ogni chiamata con 0 e diventa 1. Gli indirizzi sono lontani: count sta nel BSS, vicino al codice (un numero che spesso comincia con <code>0x55</code> o <code>0x56</code>), bad_count nello stack (spesso <code>0x7ff…</code>). Senza static, count è una variabile locale senza valore iniziale: ha un valore sporco. Può stampare numeri a caso, o anche sembrare giusta per caso, perché a ogni chiamata la funzione riusa le stesse celle dello stack. Non ci si può contare.` },
+  deep: String.raw`<h4>Dalla dispensa</h4>
    <blockquote>«quando il puntatore allo stack incontra il puntatore all'heap, lo spazio di memoria libera per il programma è esaurito.»
     <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#sezioni-di-memoria-di-un-programma-c">Sezioni di memoria di un programma C</a></cite></blockquote>
    <h4>Chi parte da 0</h4>
@@ -104,27 +102,10 @@ LI.mission('c-memoria', {
    <h4>E i letterali stringa?</h4>
    <p>I letterali come <code>"ciao"</code> (<a href="?progetto=c-puntatori#m7">Puntatori, Missione 7</a>) stanno in una parte in sola lettura, vicino al text. Per questo non vanno cambiati.</p>
    <h4>Per chi conosce i grafici di memoria</h4>
-   <p>Se metti gli indirizzi su un asse verticale, dal basso all'alto: text, data, BSS, poi l'heap che sale e lo stack che scende dall'alto. Lo spazio libero è in mezzo, e si consuma dai due lati.</p></div></details>
-
-  <div class="remember"><h3>Ricorda</h3><ul>
+   <p>Se metti gli indirizzi su un asse verticale, dal basso all'alto: text, data, BSS, poi l'heap che sale e lo stack che scende dall'alto. Lo spazio libero è in mezzo, e si consuma dai due lati.</p>`,
+  remember: String.raw`
    <li><b>Text</b>: le istruzioni. <b>Data</b>: globali e static con un valore. <b>BSS</b>: globali e static senza valore, a 0.</li>
    <li><b>Heap</b>: la memoria di malloc, finché non chiami free. <b>Stack</b>: parametri e variabili locali, finché la funzione non finisce.</li>
-   <li><code>static int n;</code> dentro una funzione: parte da 0, si vede solo lì, e tiene il valore da una chiamata all'altra.</li></ul></div>
- </div>
-`,
-  init() {
-    const { $, gameBox } = LI;
-    $('#g-g5a').innerHTML = gameBox('g5-zone', 'm5', 'Il palazzo', 'Premi «Avanti» fino alla fine. Poi la verifica: dove sta ogni cosa.');
-    const G = $('#g-g5a .gb');
-    G.innerHTML = '<div class="trace"></div><div class="tgame" hidden><h4>Ora tocca a te</h4><p>Le zone della memoria di un programma, dagli indirizzi alti (in cima) a quelli bassi. Clicca ogni zona e leggi cosa contiene. Poi la verifica, su cose di altri programmi.</p><div class="tg"></div></div>';
-    const show = () => { G.querySelector('.tgame').hidden = false; };
-    LI.codeTrace(G.querySelector('.trace'), { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], wide: true, mem, onEnd: show });
-    if (LI.hasStar('g5-zone')) show();
-    LI.exploreCheck(G.querySelector('.tg'), {
-      svg: ZPIC, parts: PARTS, checks: CHECKS, star: 'g5-zone', bar: false,
-      start: '<p style="margin:0">Comincia dallo stack, in cima.</p>',
-      show: k => H(PARTS[k].name, `<p style="margin:0">${WHAT[k]}</p>`),
-      done: '<p><b>Sai dove sta ogni cosa.</b> Sotto trovi la prova sulla macchina vera. Hai finito il percorso: il prossimo è «Matrici e strutture».</p>' });
-  },
+   <li><code>static int n;</code> dentro una funzione: parte da 0, si vede solo lì, e tiene il valore da una chiamata all'altra.</li>`,
 });
 })(typeof window !== 'undefined' ? window : globalThis);

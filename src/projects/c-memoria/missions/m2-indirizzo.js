@@ -6,7 +6,6 @@
    Poi la prova sulla macchina vera con /lab/9_functions/2_functions.c. */
 (function (root) {
 const LI = root.LI;
-const H = (t, b) => `<h3 style="margin-top:0">${t}</h3>${b}`;
 const C = s => LI.esc(s);
 const { of } = LI.memBoxes;
 
@@ -58,33 +57,30 @@ const CHECKS = [
    ex: 'Un altro esempio: se ti dimentichi di versare l\'acqua nel bicchiere vuoto, alla fine versi «niente» nel secondo bicchiere.',
    ok: 'Giusto: <code>int t = *a;</code> mette da parte il vecchio valore di x. Senza, t ha un valore sporco.' }];
 
-LI.mission('c-memoria', {
+LI.traceMission('c-memoria', {
   id: 'm2', num: 2, nav: 'Passare l\'indirizzo', title: 'Passare l\'indirizzo',
   desc: 'Il passaggio per indirizzo: con un parametro puntatore, una funzione può cambiare la variabile di chi la chiama.',
-  html: String.raw`
- <h1>Missione 2 · Passare l'indirizzo</h1>
- <div class="goals"><h3>Cosa imparerai</h3><ul>
+  goals: String.raw`
   <li>Come una funzione può cambiare una variabile del <b>chiamante</b>: le passi il suo <b>indirizzo</b>.</li>
   <li>Come si scrive: <code>f(&amp;x)</code> nella chiamata, <code>int *p</code> nel parametro, <code>*p</code> nella funzione.</li>
-  <li>A cosa serve: per esempio a <b>scambiare</b> due variabili, o a dare più di un risultato.</li></ul></div>
-
- <p>Nella <a href="#m1">Missione 1</a> la funzione lavorava su una copia, e la copia spariva. Se invece passi l'<b>indirizzo</b> della variabile, il parametro è un puntatore (lo hai visto in <a href="?progetto=c-puntatori#m2">Puntatori, Missione 2</a>), e con <code>*</code> la funzione arriva alla scatola vera. <b>È come dare a qualcuno l'indirizzo di casa tua</b> invece di una foto della casa: con l'indirizzo può venire a cambiare le cose. Segui il programma con «Avanti», nei due avvii.</p>
- <div id="g-g2a"></div>
-
- <div class="card lock" data-until="g2-ind"><p style="margin:0">La parte successiva si apre quando finisci <b>L'indirizzo di casa</b>, qui sopra.</p></div>
- <div data-after="g2-ind">
-  <div class="card"><h3 style="margin-top:0">Prova sulla macchina vera</h3>
-   <p>In laboratorio, in <code>/lab/9_functions</code>, c'è <code>2_functions.c</code>: è come <code>1_functions.c</code> della Missione 1, ma con il passaggio per indirizzo.</p>
-   <ol><li>Trova le tre cose che cambiano rispetto a <code>1_functions.c</code>: nel prototipo, nella chiamata, dentro la funzione.</li>
+  <li>A cosa serve: per esempio a <b>scambiare</b> due variabili, o a dare più di un risultato.</li>`,
+  intro: String.raw`<p>Nella <a href="#m1">Missione 1</a> la funzione lavorava su una copia, e la copia spariva. Se invece passi l'<b>indirizzo</b> della variabile, il parametro è un puntatore (lo hai visto in <a href="?progetto=c-puntatori#m2">Puntatori, Missione 2</a>), e con <code>*</code> la funzione arriva alla scatola vera. <b>È come dare a qualcuno l'indirizzo di casa tua</b> invece di una foto della casa: con l'indirizzo può venire a cambiare le cose. Segui il programma con «Avanti», nei due avvii.</p>`,
+  game: { star: 'g2-ind', title: 'L\'indirizzo di casa', howto: 'Premi «Avanti» fino alla fine, nei due avvii. Poi la verifica su un altro programma.' },
+  trace: { code: CODE_P, runs: RUNS, mem },
+  check: {
+    intro: `<p>Un altro programma: <code>scambia</code> scambia i valori di x e y. Questa è la memoria quando il computer entra in scambia:</p>${LI.memBoxes.zones(ZONES, 'La memoria quando inizia scambia')}<p>Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>`,
+    svg: LI.codeTrace.pic(PROG, 'Il programma della verifica'), parts: PARTS, checks: CHECKS, bar: false, wide: true,
+    start: '<p style="margin:0">Comincia dalla riga 2.</p>',
+    what: WHAT,
+    done: '<p><b>Sai passare un indirizzo.</b> Sotto trovi la prova sulla macchina vera.</p>' },
+  prova: {
+    intro: String.raw`<p>In laboratorio, in <code>/lab/9_functions</code>, c'è <code>2_functions.c</code>: è come <code>1_functions.c</code> della Missione 1, ma con il passaggio per indirizzo.</p>`,
+    steps: String.raw`<li>Trova le tre cose che cambiano rispetto a <code>1_functions.c</code>: nel prototipo, nella chiamata, dentro la funzione.</li>
     <li>Prevedi quanto vale <code>valore</code> alla fine. Poi compila e prova.</li>
-    <li>Confronta <code>&amp;valore</code> in main con l'indirizzo che stampa la funzione: cosa noti?</li></ol>
-   <details><summary>Se ti blocchi</summary><p>Il prototipo ha <code>int *</code> al posto di <code>int</code>; la chiamata passa <code>&amp;valore</code>; dentro la funzione si scrive <code>(*valore_f)++</code>. Alla fine valore vale 103. L'indirizzo stampato dalla funzione è uguale a <code>&amp;valore</code>: il puntatore contiene l'indirizzo della scatola di main.</p></details></div>
-
-  <details class="cpp"><summary>E in C++?</summary><div>
-   <p>In C++ lo stesso lavoro si fa più spesso con un <b>riferimento</b>: <code>void ricarica(int &amp;c, int quanti)</code>, e la chiamata è <code>ricarica(credito, 10)</code>, senza <code>&amp;</code> e senza <code>*</code>. Vedi <a href="?progetto=cpp-base#m2">Dal C al C++, Missione 2</a>.</p></div></details>
-
-  <details class="deep"><summary>Approfondimenti</summary><div>
-   <h4>Dalla dispensa</h4>
+    <li>Confronta <code>&amp;valore</code> in main con l'indirizzo che stampa la funzione: cosa noti?</li>`,
+    help: String.raw`Il prototipo ha <code>int *</code> al posto di <code>int</code>; la chiamata passa <code>&amp;valore</code>; dentro la funzione si scrive <code>(*valore_f)++</code>. Alla fine valore vale 103. L'indirizzo stampato dalla funzione è uguale a <code>&amp;valore</code>: il puntatore contiene l'indirizzo della scatola di main.` },
+  cpp: String.raw`<p>In C++ lo stesso lavoro si fa più spesso con un <b>riferimento</b>: <code>void ricarica(int &amp;c, int quanti)</code>, e la chiamata è <code>ricarica(credito, 10)</code>, senza <code>&amp;</code> e senza <code>*</code>. Vedi <a href="?progetto=cpp-base#m2">Dal C al C++, Missione 2</a>.</p>`,
+  deep: String.raw`<h4>Dalla dispensa</h4>
    <blockquote>«ritornare più di un valore da una funzione»
     <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#passaggio-di-parametri-per-indirizzo">Passaggio di parametri per indirizzo</a>, uno dei due vantaggi</cite></blockquote>
    <h4>Ecco perché scanf vuole &amp;</h4>
@@ -94,28 +90,11 @@ LI.mission('c-memoria', {
    <h4>Il secondo vantaggio</h4>
    <p>La dispensa ne dice anche un altro: con un dato grande (per esempio un vettore) passare l'indirizzo evita di copiare tutto. Per i vettori il C lo fa sempre: lo vedi nella <a href="#m3">Missione 3</a>.</p>
    <h4>Per chi conosce le equazioni</h4>
-   <p>Una funzione C restituisce un solo valore, come una funzione matematica. Per un sistema con due incognite servono due risultati: si passano gli indirizzi di x e y, e la funzione li scrive tutti e due.</p></div></details>
-
-  <div class="remember"><h3>Ricorda</h3><ul>
+   <p>Una funzione C restituisce un solo valore, come una funzione matematica. Per un sistema con due incognite servono due risultati: si passano gli indirizzi di x e y, e la funzione li scrive tutti e due.</p>`,
+  remember: String.raw`
    <li>Per far cambiare a una funzione una variabile del chiamante: passale l'<b>indirizzo</b>.</li>
    <li>Nella chiamata <code>f(&amp;x)</code>; nel parametro <code>int *p</code>; nella funzione <code>*p = …</code>.</li>
    <li>Anche l'indirizzo arriva come copia: ma porta sempre alla stessa scatola.</li>
-   <li>Così una funzione può dare più di un risultato, come <code>scambia(&amp;x, &amp;y)</code>.</li></ul></div>
- </div>
-`,
-  init() {
-    const { $, gameBox } = LI;
-    $('#g-g2a').innerHTML = gameBox('g2-ind', 'm2', 'L\'indirizzo di casa', 'Premi «Avanti» fino alla fine, nei due avvii. Poi la verifica su un altro programma.');
-    const G = $('#g-g2a .gb');
-    G.innerHTML = `<div class="trace"></div><div class="tgame" hidden><h4>Ora tocca a te</h4><p>Un altro programma: <code>scambia</code> scambia i valori di x e y. Questa è la memoria quando il computer entra in scambia:</p>${LI.memBoxes.zones(ZONES, 'La memoria quando inizia scambia')}<p>Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p><div class="tg"></div></div>`;
-    const ended = new Set(), show = () => { G.querySelector('.tgame').hidden = false; };
-    LI.codeTrace(G.querySelector('.trace'), { code: CODE_P, runs: RUNS, mem, onEnd: ri => { ended.add(ri); if (ended.size === RUNS.length) show(); } });
-    if (LI.hasStar('g2-ind')) show();
-    LI.exploreCheck(G.querySelector('.tg'), {
-      svg: LI.codeTrace.pic(PROG, 'Il programma della verifica'), parts: PARTS, checks: CHECKS, star: 'g2-ind', bar: false, wide: true,
-      start: '<p style="margin:0">Comincia dalla riga 2.</p>',
-      show: k => H(PARTS[k].name, `<p style="margin:0">${WHAT[k]}</p>`),
-      done: '<p><b>Sai passare un indirizzo.</b> Sotto trovi la prova sulla macchina vera.</p>' });
-  },
+   <li>Così una funzione può dare più di un risultato, come <code>scambia(&amp;x, &amp;y)</code>.</li>`,
 });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -7,7 +7,6 @@
    Poi la prova sulla macchina vera con /lab/7_array/4_array.c e /lab/6_pointers (7, 8, 4_pointers.c). */
 (function (root) {
 const LI = root.LI;
-const H = (t, b) => `<h3 style="margin-top:0">${t}</h3>${b}`;
 const C = s => LI.esc(s);
 
 /* ---- Il programma da seguire ---- */
@@ -50,31 +49,30 @@ const CHECKS = [
    ex: 'Un altro esempio: «cammina finché sei prima del cancello». Quando arrivi al cancello ti fermi: non ci passi attraverso.',
    ok: 'Giusto: l\'ultima è prezzi[3]. <code>prezzi + 4</code> è l\'indirizzo subito dopo la fine: serve per fermarsi, non si legge.' }];
 
-LI.mission('c-puntatori', {
+LI.traceMission('c-puntatori', {
   id: 'm5', num: 5, nav: 'p + 1', title: 'Spostarsi con un puntatore',
   desc: 'L\'aritmetica dei puntatori: p + 1 è l\'elemento dopo. Il nome di un vettore e l\'indirizzo del primo elemento.',
-  html: String.raw`
- <h1>Missione 5 · Spostarsi con un puntatore</h1>
- <div class="goals"><h3>Cosa imparerai</h3><ul>
+  goals: String.raw`
   <li>Cosa vuol dire <code>p + 1</code>: l'indirizzo dell'<b>elemento</b> dopo, non del byte dopo.</li>
   <li>Che il nome di un vettore, in un calcolo, diventa l'indirizzo del primo elemento.</li>
-  <li>Che <code>t[i]</code> e <code>*(t + i)</code> sono la stessa cosa.</li></ul></div>
-
- <p>Con un puntatore puoi fare <code>+</code> e <code>-</code>: la dispensa lo chiama <b>aritmetica dei puntatori</b>. Serve per muoversi in un vettore. <b>È come camminare lungo la fila di armadietti</b>: ogni passo è lungo un armadietto intero. Quanti byte è lungo il passo lo dice il tipo del puntatore: 4 per un <code>int *</code>, 1 per un <code>char *</code>. Segui il programma con «Avanti».</p>
- <div id="g-p5a"></div>
-
- <div class="card lock" data-until="p5-arit"><p style="margin:0">La parte successiva si apre quando finisci <b>Passo dopo passo</b>, qui sopra.</p></div>
- <div data-after="p5-arit">
-  <div class="card"><h3 style="margin-top:0">Prova sulla macchina vera</h3>
-   <p>In laboratorio ci sono <code>/lab/7_array/4_array.c</code> e, in <code>/lab/6_pointers</code>, <code>7_pointers.c</code>, <code>8_pointers.c</code> e <code>4_pointers.c</code>.</p>
-   <ol><li><code>4_array.c</code> stampa gli indirizzi degli elementi. Di quanto cresce l'indirizzo da un elemento all'altro? Poi cambia <code>int</code> in <code>char</code> nella dichiarazione: di quanto cresce adesso?</li>
+  <li>Che <code>t[i]</code> e <code>*(t + i)</code> sono la stessa cosa.</li>`,
+  intro: String.raw`<p>Con un puntatore puoi fare <code>+</code> e <code>-</code>: la dispensa lo chiama <b>aritmetica dei puntatori</b>. Serve per muoversi in un vettore. <b>È come camminare lungo la fila di armadietti</b>: ogni passo è lungo un armadietto intero. Quanti byte è lungo il passo lo dice il tipo del puntatore: 4 per un <code>int *</code>, 1 per un <code>char *</code>. Segui il programma con «Avanti».</p>`,
+  game: { star: 'p5-arit', title: 'Passo dopo passo', howto: 'Premi «Avanti» fino alla fine. Poi la verifica su un altro vettore.' },
+  trace: { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], wide: true, mem: (v, hi) => LI.memBoxes(LI.memBoxes.of(MEM, v, hi)) },
+  check: {
+    intro: '<p>Un vettore di <code>double</code>, <code>prezzi</code>: ogni elemento occupa 8 byte. Clicca ogni scatola e leggi dove comincia. Poi la verifica.</p>',
+    svg: LI.memBoxes(CELLS, 'La memoria del vettore prezzi'), parts: PARTS, checks: CHECKS, bar: false, wide: true,
+    start: '<p style="margin:0">Comincia dalla prima scatola a sinistra.</p>',
+    what: WHAT,
+    done: '<p><b>Sai spostarti con un puntatore.</b> Sotto trovi la prova sulla macchina vera.</p>' },
+  prova: {
+    intro: String.raw`<p>In laboratorio ci sono <code>/lab/7_array/4_array.c</code> e, in <code>/lab/6_pointers</code>, <code>7_pointers.c</code>, <code>8_pointers.c</code> e <code>4_pointers.c</code>.</p>`,
+    steps: String.raw`<li><code>4_array.c</code> stampa gli indirizzi degli elementi. Di quanto cresce l'indirizzo da un elemento all'altro? Poi cambia <code>int</code> in <code>char</code> nella dichiarazione: di quanto cresce adesso?</li>
     <li><code>7_pointers.c</code> scorre lo stesso vettore in quattro modi. Trovali, e prevedi cosa stampa.</li>
     <li><code>8_pointers.c</code>: la prima riga stampa <code>q - p</code>, la seconda la differenza tra gli indirizzi trasformati in <code>long</code>. Perché due numeri diversi?</li>
-    <li><code>4_pointers.c</code> legge i 4 byte di un int con un <code>char *</code>. L'int vale <code>0x01020304</code>: in che ordine escono 1, 2, 3 e 4?</li></ol>
-   <details><summary>Se ti blocchi</summary><p>In <code>4_array.c</code> gli indirizzi crescono di 4 (in esadecimale le ultime cifre fanno 0, 4, 8, c, 10); con <code>char</code> crescono di 1. <code>7_pointers.c</code> stampa 300 quattro volte, con <code>a[i]</code>, <code>*p</code> e <code>p++</code>, <code>*(a + i)</code>, <code>p[i]</code>. In <code>8_pointers.c</code> <code>q - p</code> conta gli elementi (1); con <code>(long)</code> gli indirizzi diventano numeri normali e la differenza è in byte (4). Le ultime righe di quel file confrontano variabili che non sono in un vettore: il risultato dipende da dove il computer le ha messe. <code>4_pointers.c</code> stampa 4, 3, 2, 1: nella prima cella c'è il byte più piccolo. È il <i>little endian</i>, nella <a href="?progetto=c-dati#m1">Missione 1 di Dati e operatori</a>.</p></details></div>
-
-  <details class="deep"><summary>Approfondimenti</summary><div>
-   <h4>Dalla dispensa</h4>
+    <li><code>4_pointers.c</code> legge i 4 byte di un int con un <code>char *</code>. L'int vale <code>0x01020304</code>: in che ordine escono 1, 2, 3 e 4?</li>`,
+    help: String.raw`In <code>4_array.c</code> gli indirizzi crescono di 4 (in esadecimale le ultime cifre fanno 0, 4, 8, c, 10); con <code>char</code> crescono di 1. <code>7_pointers.c</code> stampa 300 quattro volte, con <code>a[i]</code>, <code>*p</code> e <code>p++</code>, <code>*(a + i)</code>, <code>p[i]</code>. In <code>8_pointers.c</code> <code>q - p</code> conta gli elementi (1); con <code>(long)</code> gli indirizzi diventano numeri normali e la differenza è in byte (4). Le ultime righe di quel file confrontano variabili che non sono in un vettore: il risultato dipende da dove il computer le ha messe. <code>4_pointers.c</code> stampa 4, 3, 2, 1: nella prima cella c'è il byte più piccolo. È il <i>little endian</i>, nella <a href="?progetto=c-dati#m1">Missione 1 di Dati e operatori</a>.` },
+  deep: String.raw`<h4>Dalla dispensa</h4>
    <blockquote>«L'aritmetica dei puntatori ci permette di spostarci, usando l'operatore +, nelle celle di memoria adiacenti a quella puntata dal puntatore.»
     <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#aritmetica-puntatori">Aritmetica puntatori</a></cite></blockquote>
    <h4>Solo dentro un vettore</h4>
@@ -82,28 +80,11 @@ LI.mission('c-puntatori', {
    <h4>Più e meno</h4>
    <p>Si può fare <code>p + 3</code>, <code>p - 1</code>, <code>p++</code>, <code>p--</code>, e la differenza tra due puntatori nello stesso vettore. Non si possono sommare due puntatori: <code>p + q</code> non vuol dire niente, come sommare due indirizzi di casa.</p>
    <h4>Per chi conosce le griglie</h4>
-   <p>Su una griglia di passo h, il punto k è x<sub>0</sub> + k·h. Qui x<sub>0</sub> è l'indirizzo del primo elemento, h è la grandezza di un elemento (<code>sizeof</code>), k è l'indice. Il compilatore fa la moltiplicazione per h al posto tuo: per questo devi dire il tipo del puntatore.</p></div></details>
-
-  <div class="remember"><h3>Ricorda</h3><ul>
+   <p>Su una griglia di passo h, il punto k è x<sub>0</sub> + k·h. Qui x<sub>0</sub> è l'indirizzo del primo elemento, h è la grandezza di un elemento (<code>sizeof</code>), k è l'indice. Il compilatore fa la moltiplicazione per h al posto tuo: per questo devi dire il tipo del puntatore.</p>`,
+  remember: String.raw`
    <li><code>p + 1</code> = l'elemento dopo. Si sposta di <code>sizeof</code> del tipo: 4 byte per un int, 8 per un double, 1 per un char.</li>
    <li>Il nome del vettore in un calcolo è l'indirizzo del primo elemento: <code>p = t;</code> è come <code>p = &amp;t[0];</code>.</li>
    <li><code>t[i]</code> = <code>*(t + i)</code>. Anche con un puntatore: <code>p[i]</code> = <code>*(p + i)</code>.</li>
-   <li><code>q - p</code> = quanti elementi ci sono tra due puntatori dello stesso vettore.</li></ul></div>
- </div>
-`,
-  init() {
-    const { $, gameBox } = LI;
-    $('#g-p5a').innerHTML = gameBox('p5-arit', 'm5', 'Passo dopo passo', 'Premi «Avanti» fino alla fine. Poi la verifica su un altro vettore.');
-    const G = $('#g-p5a .gb');
-    G.innerHTML = '<div class="trace"></div><div class="tgame" hidden><h4>Ora tocca a te</h4><p>Un vettore di <code>double</code>, <code>prezzi</code>: ogni elemento occupa 8 byte. Clicca ogni scatola e leggi dove comincia. Poi la verifica.</p><div class="tg"></div></div>';
-    const show = () => { G.querySelector('.tgame').hidden = false; };
-    LI.codeTrace(G.querySelector('.trace'), { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], wide: true, mem: (v, hi) => LI.memBoxes(LI.memBoxes.of(MEM, v, hi)), onEnd: show });
-    if (LI.hasStar('p5-arit')) show();
-    LI.exploreCheck(G.querySelector('.tg'), {
-      svg: LI.memBoxes(CELLS, 'La memoria del vettore prezzi'), parts: PARTS, checks: CHECKS, star: 'p5-arit', bar: false, wide: true,
-      start: '<p style="margin:0">Comincia dalla prima scatola a sinistra.</p>',
-      show: k => H(PARTS[k].name, `<p style="margin:0">${WHAT[k]}</p>`),
-      done: '<p><b>Sai spostarti con un puntatore.</b> Sotto trovi la prova sulla macchina vera.</p>' });
-  },
+   <li><code>q - p</code> = quanti elementi ci sono tra due puntatori dello stesso vettore.</li>`,
 });
 })(typeof window !== 'undefined' ? window : globalThis);

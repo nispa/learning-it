@@ -56,6 +56,36 @@ LI.mission('c-base', {
    Prefissali con l'id della missione se serve.
 5. Parole nuove → glossario in `project.js`: `['parola', 'spiegazione', 'm6']`.
 
+### Una missione con un programma da seguire: `LI.traceMission`
+
+Quasi tutte le missioni dei percorsi C hanno la stessa forma: un programma da seguire con «Avanti», poi la verifica su
+un programma diverso, poi (chiusi finché non hai la stella) la prova sulla macchina vera, «E in C++?», gli
+Approfondimenti e «Ricorda». Per queste non scrivere l'HTML né `init()`: scrivi solo i contenuti, e
+`LI.traceMission` costruisce la pagina, sempre uguale. Esempi: `c-memoria`, `c-puntatori`, `c-flusso` M2–M6.
+
+```js
+LI.traceMission('c-memoria', {
+  id: 'm6', num: 6, nav: 'Etichetta', title: 'Titolo', desc: 'Una riga per la scheda.',
+  goals: String.raw`<li>…</li><li>…</li>`,                     // Cosa imparerai
+  intro: String.raw`<p>Una frase, con la metafora dichiarata («È come…»).</p>`,
+  game: { star: 'g6-x', title: 'Nome della prova', howto: 'Premi «Avanti» fino alla fine. Poi la verifica…' },
+  trace: { code: CODE, runs: RUNS, mem, wide: true },           // opzioni di LI.codeTrace (senza onEnd)
+  check: {                                                      // opzioni di LI.exploreCheck (senza star)
+    intro: '<p>Un altro programma… Clicca le righe con il bordo. Poi la verifica.</p>',
+    svg: LI.codeTrace.pic(PROG, 'Il programma della verifica'), parts: PARTS, checks: CHECKS, what: WHAT,
+    hide: 'noarrow',                                            // facoltativo: toglie gli aiuti durante la verifica
+    start: '<p style="margin:0">Comincia dalla riga 2.</p>', done: '<p><b>…</b> Sotto trovi la prova sulla macchina vera.</p>' },
+  after: String.raw`<div class="card">…</div>`,                 // facoltativo: parti in più prima della prova
+  prova: { intro: String.raw`<p>In laboratorio…</p>`, steps: String.raw`<li>…</li>`, help: String.raw`…` },
+  cpp: String.raw`<p>…</p>`,                                    // facoltativo: solo dove il C++ è diverso
+  deep: String.raw`<h4>Dalla dispensa</h4><blockquote>…</blockquote>…`,
+  remember: String.raw`<li>…</li>`,
+});
+```
+
+La verifica si apre da sola quando lo studente ha seguito tutti gli avvii (o ha già la stella). `what` dà la
+spiegazione di ogni pezzo; se ti serve un'altra forma, passa `show` come in `LI.exploreCheck`.
+
 ### Le prove disponibili
 
 | Prova | Come | Stella quando |

@@ -7,7 +7,6 @@
    Poi la prova sulla macchina vera con /lab/10_dynamic_memory/0_malloc.c. */
 (function (root) {
 const LI = root.LI;
-const H = (t, b) => `<h3 style="margin-top:0">${t}</h3>${b}`;
 const C = s => LI.esc(s);
 const { of } = LI.memBoxes;
 
@@ -67,33 +66,30 @@ const CHECKS = [
    ex: 'Un altro esempio: restituire due volte la stessa chiave. La seconda volta il custode non sa più cosa stai restituendo.',
    ok: 'Giusto: chiamare <code>free</code> due volte sullo stesso indirizzo è un comportamento indefinito. Dopo il primo <code>free</code>, scrivi <code>t = NULL;</code>: <code>free(NULL)</code> non fa niente.' }];
 
-LI.mission('c-memoria', {
+LI.traceMission('c-memoria', {
   id: 'm4', num: 4, nav: 'malloc e free', title: 'Memoria su richiesta: malloc e free',
   desc: 'Chiedere memoria mentre il programma gira, con malloc, controllare NULL, e restituirla con free.',
-  html: String.raw`
- <h1>Missione 4 · Memoria su richiesta: malloc e free</h1>
- <div class="goals"><h3>Cosa imparerai</h3><ul>
+  goals: String.raw`
   <li>Come si chiede memoria mentre il programma gira, con <code>malloc</code>: arriva da una zona che si chiama <b>heap</b>.</li>
   <li>Perché si controlla se <code>malloc</code> ha restituito <code>NULL</code>.</li>
-  <li>Come si restituisce la memoria con <code>free</code>, e cosa non si fa dopo.</li></ul></div>
-
- <p>Un vettore come <code>int voti[3];</code> ha una grandezza decisa quando scrivi il programma. A volte però la grandezza si sa solo dopo l'avvio: per esempio la sceglie chi usa il programma. Allora la memoria si chiede mentre il programma gira, con <code>malloc</code> (è in <code>stdlib.h</code>). <b>È come prendere in prestito degli armadietti in più</b>: <code>malloc</code> ti dà la chiave (l'indirizzo), e con <code>free</code> la restituisci. Segui il programma con «Avanti», nei due avvii.</p>
- <div id="g-g4a"></div>
-
- <div class="card lock" data-until="g4-heap"><p style="margin:0">La parte successiva si apre quando finisci <b>Gli armadietti in prestito</b>, qui sopra.</p></div>
- <div data-after="g4-heap">
-  <div class="card"><h3 style="margin-top:0">Prova sulla macchina vera</h3>
-   <p>In laboratorio, nella cartella <code>/lab/10_dynamic_memory</code>, c'è <code>0_malloc.c</code>.</p>
-   <ol><li>Leggilo con vim: c'è un vettore normale e uno chiesto con <code>malloc</code>. Compila e avvia; quando chiede quanti elementi, scrivi 15.</li>
+  <li>Come si restituisce la memoria con <code>free</code>, e cosa non si fa dopo.</li>`,
+  intro: String.raw`<p>Un vettore come <code>int voti[3];</code> ha una grandezza decisa quando scrivi il programma. A volte però la grandezza si sa solo dopo l'avvio: per esempio la sceglie chi usa il programma. Allora la memoria si chiede mentre il programma gira, con <code>malloc</code> (è in <code>stdlib.h</code>). <b>È come prendere in prestito degli armadietti in più</b>: <code>malloc</code> ti dà la chiave (l'indirizzo), e con <code>free</code> la restituisci. Segui il programma con «Avanti», nei due avvii.</p>`,
+  game: { star: 'g4-heap', title: 'Gli armadietti in prestito', howto: 'Premi «Avanti» fino alla fine, nei due avvii. Poi la verifica su un altro programma.' },
+  trace: { code: CODE, runs: RUNS, wide: true, mem },
+  check: {
+    intro: '<p>Un altro programma, con un vettore di double chiesto con malloc. Ha due errori. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>',
+    svg: LI.codeTrace.pic(PROG, 'Il programma della verifica'), parts: PARTS, checks: CHECKS, bar: false, wide: true,
+    start: '<p style="margin:0">Comincia dalla riga 2.</p>',
+    what: WHAT,
+    done: '<p><b>Sai chiedere e restituire memoria.</b> Sotto trovi la prova sulla macchina vera.</p>' },
+  prova: {
+    intro: String.raw`<p>In laboratorio, nella cartella <code>/lab/10_dynamic_memory</code>, c'è <code>0_malloc.c</code>.</p>`,
+    steps: String.raw`<li>Leggilo con vim: c'è un vettore normale e uno chiesto con <code>malloc</code>. Compila e avvia; quando chiede quanti elementi, scrivi 15.</li>
     <li>Il programma non controlla se <code>malloc</code> ha restituito NULL. Aggiungi il controllo, nel posto giusto.</li>
-    <li>Metti la riga con <code>free</code> tra commenti. Il programma funziona lo stesso? Perché è sbagliato lo stesso?</li></ol>
-   <details><summary>Se ti blocchi</summary><p>Con 15 stampa <code>statico : 0 1 2 … 9</code> e <code>dinamico: 0 1 2 … 14</code>. Il controllo va subito dopo la riga con <code>malloc</code>, prima del ciclo: <code>if (dinamico == NULL) return 1;</code>. Senza <code>free</code> il programma funziona uguale: quando finisce, il sistema operativo riprende tutta la sua memoria. Ma in un programma che resta acceso e chiede memoria tante volte, la memoria mai restituita si accumula finché finisce: è un <b>memory leak</b>.</p></details></div>
-
-  <details class="cpp"><summary>E in C++?</summary><div>
-   <p>In C++ <code>malloc</code> c'è ancora, ma di solito si usa <code>new int[n]</code> con <code>delete[]</code>; e più spesso ancora <code>std::vector&lt;int&gt;</code>, che chiede e restituisce la memoria da solo. Vedi il percorso <a href="?progetto=cpp-base#home">Dal C al C++</a>.</p></div></details>
-
-  <details class="deep"><summary>Approfondimenti</summary><div>
-   <h4>Dalla dispensa</h4>
+    <li>Metti la riga con <code>free</code> tra commenti. Il programma funziona lo stesso? Perché è sbagliato lo stesso?</li>`,
+    help: String.raw`Con 15 stampa <code>statico : 0 1 2 … 9</code> e <code>dinamico: 0 1 2 … 14</code>. Il controllo va subito dopo la riga con <code>malloc</code>, prima del ciclo: <code>if (dinamico == NULL) return 1;</code>. Senza <code>free</code> il programma funziona uguale: quando finisce, il sistema operativo riprende tutta la sua memoria. Ma in un programma che resta acceso e chiede memoria tante volte, la memoria mai restituita si accumula finché finisce: è un <b>memory leak</b>.` },
+  cpp: String.raw`<p>In C++ <code>malloc</code> c'è ancora, ma di solito si usa <code>new int[n]</code> con <code>delete[]</code>; e più spesso ancora <code>std::vector&lt;int&gt;</code>, che chiede e restituisce la memoria da solo. Vedi il percorso <a href="?progetto=cpp-base#home">Dal C al C++</a>.</p>`,
+  deep: String.raw`<h4>Dalla dispensa</h4>
    <blockquote>«Tutta la memoria allocata dinamicamente deve essere rilasciata quando non più necessaria.»
     <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#allocazione-dinamica-della-memoria">Allocazione dinamica della memoria</a></cite></blockquote>
    <blockquote>«Chiamare free() su un puntatore nullo (NULL) non ha alcun effetto.»
@@ -105,28 +101,11 @@ LI.mission('c-memoria', {
    <h4>Stack e heap</h4>
    <p>Le variabili locali stanno nello stack e spariscono da sole alla fine della funzione (<a href="#m1">Missione 1</a>). La memoria dell'heap resta finché non chiami <code>free</code>, anche dopo la fine della funzione che l'ha chiesta. Le zone sono tutte nella <a href="#m5">Missione 5</a>.</p>
    <h4>Per chi conosce la simulazione numerica</h4>
-   <p>Una griglia con n punti, con n scelto da chi avvia la simulazione: il vettore dei valori si alloca con <code>malloc(n * sizeof(double))</code> dopo aver letto n, e si libera alla fine.</p></div></details>
-
-  <div class="remember"><h3>Ricorda</h3><ul>
+   <p>Una griglia con n punti, con n scelto da chi avvia la simulazione: il vettore dei valori si alloca con <code>malloc(n * sizeof(double))</code> dopo aver letto n, e si libera alla fine.</p>`,
+  remember: String.raw`
    <li><code>p = malloc(quanti * sizeof(tipo));</code> chiede memoria nell'<b>heap</b>. Poi <code>p[i]</code>, come un vettore.</li>
    <li>Subito dopo: <code>if (p == NULL)</code>. malloc può non riuscire.</li>
    <li><code>free(p);</code> quando hai finito. Poi <code>p = NULL;</code>.</li>
-   <li>Dopo <code>free</code>, mai più <code>p[i]</code> e mai un secondo <code>free(p)</code>.</li></ul></div>
- </div>
-`,
-  init() {
-    const { $, gameBox } = LI;
-    $('#g-g4a').innerHTML = gameBox('g4-heap', 'm4', 'Gli armadietti in prestito', 'Premi «Avanti» fino alla fine, nei due avvii. Poi la verifica su un altro programma.');
-    const G = $('#g-g4a .gb');
-    G.innerHTML = '<div class="trace"></div><div class="tgame" hidden><h4>Ora tocca a te</h4><p>Un altro programma, con un vettore di double chiesto con malloc. Ha due errori. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p><div class="tg"></div></div>';
-    const ended = new Set(), show = () => { G.querySelector('.tgame').hidden = false; };
-    LI.codeTrace(G.querySelector('.trace'), { code: CODE, runs: RUNS, wide: true, mem, onEnd: ri => { ended.add(ri); if (ended.size === RUNS.length) show(); } });
-    if (LI.hasStar('g4-heap')) show();
-    LI.exploreCheck(G.querySelector('.tg'), {
-      svg: LI.codeTrace.pic(PROG, 'Il programma della verifica'), parts: PARTS, checks: CHECKS, star: 'g4-heap', bar: false, wide: true,
-      start: '<p style="margin:0">Comincia dalla riga 2.</p>',
-      show: k => H(PARTS[k].name, `<p style="margin:0">${WHAT[k]}</p>`),
-      done: '<p><b>Sai chiedere e restituire memoria.</b> Sotto trovi la prova sulla macchina vera.</p>' });
-  },
+   <li>Dopo <code>free</code>, mai più <code>p[i]</code> e mai un secondo <code>free(p)</code>.</li>`,
 });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -7,7 +7,6 @@
    Poi la prova sulla macchina vera con /lab/9_functions/3_functions.c e /lab/6_pointers/5_pointers.c. */
 (function (root) {
 const LI = root.LI;
-const H = (t, b) => `<h3 style="margin-top:0">${t}</h3>${b}`;
 const C = s => LI.esc(s);
 const { of } = LI.memBoxes;
 
@@ -64,33 +63,30 @@ const CHECKS = [
    ex: 'Un altro esempio: sul tuo quaderno scrivi quello che vuoi; sul libro della biblioteca no.',
    ok: 'Giusto: tot e i sono variabili di conta, e si cambiano. È il vettore a essere protetto, non la funzione.' }];
 
-LI.mission('c-memoria', {
+LI.traceMission('c-memoria', {
   id: 'm3', num: 3, nav: 'Vettori e const', title: 'Vettori alle funzioni, e const',
   desc: 'Un vettore passato a una funzione: si passa l\'indirizzo del primo elemento, non i valori. const per non cambiarlo.',
-  html: String.raw`
- <h1>Missione 3 · Vettori alle funzioni, e const</h1>
- <div class="goals"><h3>Cosa imparerai</h3><ul>
+  goals: String.raw`
   <li>Cosa riceve una funzione quando le passi un vettore: l'<b>indirizzo</b> del primo elemento, non i valori.</li>
   <li>Perché si passa anche il <b>numero di elementi</b>.</li>
-  <li>Come si protegge il vettore con <code>const</code>: la funzione lo legge, ma non lo cambia.</li></ul></div>
-
- <p>Un vettore può avere mille elementi: copiarli tutti a ogni chiamata sarebbe lento. Per questo il C non li copia mai: alla funzione arriva solo l'indirizzo del primo. <b>È come dire a un collega dove sta lo scaffale</b>, invece di portargli tutti i libri; e gli dici anche quanti sono. Se aggiungi <code>const</code>, è come dirgli anche «guarda, ma non toccare». Segui il programma con «Avanti».</p>
- <div id="g-g3a"></div>
-
- <div class="card lock" data-until="g3-vet"><p style="margin:0">La parte successiva si apre quando finisci <b>Lo scaffale</b>, qui sopra.</p></div>
- <div data-after="g3-vet">
-  <div class="card"><h3 style="margin-top:0">Prova sulla macchina vera</h3>
-   <p>In laboratorio ci sono <code>/lab/9_functions/3_functions.c</code> e <code>/lab/6_pointers/5_pointers.c</code>.</p>
-   <ol><li><code>3_functions.c</code> ha due funzioni quasi uguali: una ha il parametro <code>int a[]</code>, l'altra <code>int *a</code>. Prevedi cosa stampano, poi compila e prova.</li>
+  <li>Come si protegge il vettore con <code>const</code>: la funzione lo legge, ma non lo cambia.</li>`,
+  intro: String.raw`<p>Un vettore può avere mille elementi: copiarli tutti a ogni chiamata sarebbe lento. Per questo il C non li copia mai: alla funzione arriva solo l'indirizzo del primo. <b>È come dire a un collega dove sta lo scaffale</b>, invece di portargli tutti i libri; e gli dici anche quanti sono. Se aggiungi <code>const</code>, è come dirgli anche «guarda, ma non toccare». Segui il programma con «Avanti».</p>`,
+  game: { star: 'g3-vet', title: 'Lo scaffale', howto: 'Premi «Avanti» fino alla fine. Poi la verifica su un\'altra funzione.' },
+  trace: { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], wide: true, mem },
+  check: {
+    intro: '<p>Un\'altra funzione, <code>conta</code>, che riceve un vettore. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>',
+    svg: LI.codeTrace.pic(PROG, 'La funzione della verifica'), parts: PARTS, checks: CHECKS, bar: false, wide: true,
+    start: '<p style="margin:0">Comincia dalla riga 2.</p>',
+    what: WHAT,
+    done: '<p><b>Sai passare un vettore a una funzione.</b> Sotto trovi la prova sulla macchina vera.</p>' },
+  prova: {
+    intro: String.raw`<p>In laboratorio ci sono <code>/lab/9_functions/3_functions.c</code> e <code>/lab/6_pointers/5_pointers.c</code>.</p>`,
+    steps: String.raw`<li><code>3_functions.c</code> ha due funzioni quasi uguali: una ha il parametro <code>int a[]</code>, l'altra <code>int *a</code>. Prevedi cosa stampano, poi compila e prova.</li>
     <li>Dentro <code>sum</code> aggiungi una riga che stampa <code>sizeof(a)</code> con <code>%zu</code>. Prima di compilare, scrivi cosa ti aspetti. Leggi anche cosa dice gcc.</li>
-    <li>In <code>5_pointers.c</code> main cambia le prime lettere della stringa, poi la passa a <code>leggi</code>. Togli il commento alla riga dentro <code>leggi</code> e compila.</li></ol>
-   <details><summary>Se ti blocchi</summary><p>Le due funzioni stampano tutte e due 100: <code>int a[]</code> in un parametro vuol dire proprio <code>int *a</code>. <code>sizeof(a)</code> dentro sum stampa 8, i byte di un puntatore; gcc ti avvisa (warning) che <code>sizeof</code> su un parametro vettore dà la grandezza di un <code>int *</code>. In <code>5_pointers.c</code> gcc dà l'errore <i>assignment of read-only location</i>: main può cambiare la stringa, <code>leggi</code> no, perché il suo parametro è <code>const char *</code>. Senza quella riga il programma stampa «xxx voglio essere modificata».</p></details></div>
-
-  <details class="cpp"><summary>E in C++?</summary><div>
-   <p>In C++ si usa spesso <code>std::vector</code>, che sa quanti elementi ha (<code>v.size()</code>). Per non copiarlo lo si passa come riferimento <code>const</code>: <code>int somma(const std::vector&lt;int&gt; &amp;v)</code>. Vedi il percorso <a href="?progetto=cpp-base#home">Dal C al C++</a>.</p></div></details>
-
-  <details class="deep"><summary>Approfondimenti</summary><div>
-   <h4>Dalla dispensa</h4>
+    <li>In <code>5_pointers.c</code> main cambia le prime lettere della stringa, poi la passa a <code>leggi</code>. Togli il commento alla riga dentro <code>leggi</code> e compila.</li>`,
+    help: String.raw`Le due funzioni stampano tutte e due 100: <code>int a[]</code> in un parametro vuol dire proprio <code>int *a</code>. <code>sizeof(a)</code> dentro sum stampa 8, i byte di un puntatore; gcc ti avvisa (warning) che <code>sizeof</code> su un parametro vettore dà la grandezza di un <code>int *</code>. In <code>5_pointers.c</code> gcc dà l'errore <i>assignment of read-only location</i>: main può cambiare la stringa, <code>leggi</code> no, perché il suo parametro è <code>const char *</code>. Senza quella riga il programma stampa «xxx voglio essere modificata».` },
+  cpp: String.raw`<p>In C++ si usa spesso <code>std::vector</code>, che sa quanti elementi ha (<code>v.size()</code>). Per non copiarlo lo si passa come riferimento <code>const</code>: <code>int somma(const std::vector&lt;int&gt; &amp;v)</code>. Vedi il percorso <a href="?progetto=cpp-base#home">Dal C al C++</a>.</p>`,
+  deep: String.raw`<h4>Dalla dispensa</h4>
    <blockquote>«gli elementi degli array non vengono mai copiati»
     <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#array-come-parametri-a-funzioni">Array come parametri a funzioni</a></cite></blockquote>
    <h4>int a[] e int *a</h4>
@@ -98,28 +94,11 @@ LI.mission('c-memoria', {
    <h4>Senza const la funzione può cambiare il vettore</h4>
    <p>Siccome arriva l'indirizzo, una funzione senza const può scrivere negli elementi: <code>v[0] = 0;</code> cambia il vettore di main. A volte è quello che vuoi (una funzione che azzera o ordina un vettore). Se invece la funzione deve solo leggere, scrivi <code>const</code>: un errore lo trova il compilatore, invece che tu dopo.</p>
    <h4>Per chi conosce le tabelle di dati</h4>
-   <p>Invece di ricopiare una tabella per un collega, gli dici in quale file è e quante righe ha. Lui la legge dall'originale; se scrive, cambia l'originale. «Sola lettura» sul file è il <code>const</code>.</p></div></details>
-
-  <div class="remember"><h3>Ricorda</h3><ul>
+   <p>Invece di ricopiare una tabella per un collega, gli dici in quale file è e quante righe ha. Lui la legge dall'originale; se scrive, cambia l'originale. «Sola lettura» sul file è il <code>const</code>.</p>`,
+  remember: String.raw`
    <li>A una funzione un vettore arriva come <b>indirizzo</b> del primo elemento. Gli elementi non si copiano.</li>
    <li>Passa sempre anche il <b>numero di elementi</b>: dentro la funzione <code>sizeof</code> dà 8, i byte del puntatore.</li>
    <li><code>int a[]</code> nel parametro = <code>int *a</code>.</li>
-   <li><code>const int *v</code>: la funzione legge gli elementi, ma non li cambia.</li></ul></div>
- </div>
-`,
-  init() {
-    const { $, gameBox } = LI;
-    $('#g-g3a').innerHTML = gameBox('g3-vet', 'm3', 'Lo scaffale', 'Premi «Avanti» fino alla fine. Poi la verifica su un\'altra funzione.');
-    const G = $('#g-g3a .gb');
-    G.innerHTML = '<div class="trace"></div><div class="tgame" hidden><h4>Ora tocca a te</h4><p>Un\'altra funzione, <code>conta</code>, che riceve un vettore. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p><div class="tg"></div></div>';
-    const show = () => { G.querySelector('.tgame').hidden = false; };
-    LI.codeTrace(G.querySelector('.trace'), { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], wide: true, mem, onEnd: show });
-    if (LI.hasStar('g3-vet')) show();
-    LI.exploreCheck(G.querySelector('.tg'), {
-      svg: LI.codeTrace.pic(PROG, 'La funzione della verifica'), parts: PARTS, checks: CHECKS, star: 'g3-vet', bar: false, wide: true,
-      start: '<p style="margin:0">Comincia dalla riga 2.</p>',
-      show: k => H(PARTS[k].name, `<p style="margin:0">${WHAT[k]}</p>`),
-      done: '<p><b>Sai passare un vettore a una funzione.</b> Sotto trovi la prova sulla macchina vera.</p>' });
-  },
+   <li><code>const int *v</code>: la funzione legge gli elementi, ma non li cambia.</li>`,
 });
 })(typeof window !== 'undefined' ? window : globalThis);

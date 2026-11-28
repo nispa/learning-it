@@ -76,37 +76,37 @@ const CHECKS = [
    ex: 'Un altro esempio: «gioca finché hai più di 0 gettoni». Con 0 gettoni non giochi. Per giocare anche con 0 la regola deve dire «0 o più».',
    ok: 'Giusto: con <code>k &gt; 0</code> il giro con k = 0 non si fa. Con <code>k &gt;= 0</code> stampa anche 0.' }];
 
-LI.mission('c-flusso', {
+LI.traceMission('c-flusso', {
   id: 'm5', num: 5, nav: 'for', title: 'Contare i giri: for',
   desc: 'Il ciclo for: inizio, condizione e passo sulla stessa riga. Ogni for si può scrivere con un while.',
-  html: String.raw`
- <h1>Missione 5 · Contare i giri: for</h1>
- <div class="goals"><h3>Cosa imparerai</h3><ul>
+  goals: String.raw`
   <li>Le tre parti del <code>for</code>: <span class="fp1">inizio</span>, <span class="fp2">condizione</span>, <span class="fp3">passo</span>.</li>
   <li>In che ordine il computer le fa.</li>
-  <li>Che ogni <code>for</code> si può scrivere con un <code>while</code>, e al contrario.</li></ul></div>
-
- <p>Spesso un ciclo deve fare un numero preciso di giri: si usa una variabile che conta. Il <code>for</code> mette tutto quello che serve per contare in <b>una riga</b>. <b>È come il cartellino di un allenamento</b>: da dove parti, fino a quando, di quanto avanzi.</p>
+  <li>Che ogni <code>for</code> si può scrivere con un <code>while</code>, e al contrario.</li>`,
+  intro: String.raw`<p>Spesso un ciclo deve fare un numero preciso di giri: si usa una variabile che conta. Il <code>for</code> mette tutto quello che serve per contare in <b>una riga</b>. <b>È come il cartellino di un allenamento</b>: da dove parti, fino a quando, di quanto avanzi.</p>
  <div class="code"><div class="ln"><span class="tx">for (<span class="fp1">inizio;</span> <span class="fp2">condizione;</span> <span class="fp3">passo</span>) {
     righe da ripetere
 }</span></div></div>
  <ul><li><span class="fp1">inizio</span>: si fa <b>una volta sola</b>, prima di tutto;</li>
   <li><span class="fp2">condizione</span>: si controlla <b>prima di ogni giro</b>, come nel while;</li>
   <li><span class="fp3">passo</span>: si fa <b>alla fine di ogni giro</b>.</li></ul>
- <p>Segui il for con «Avanti». Poi guarda lo stesso lavoro scritto con un while: i colori sono gli stessi.</p>
- <div id="g-f5a"></div>
-
- <div class="card lock" data-until="f5-for"><p style="margin:0">La parte successiva si apre quando finisci <b>Il cartellino</b>, qui sopra.</p></div>
- <div data-after="f5-for">
-  <div class="card"><h3 style="margin-top:0">Prova sulla macchina vera</h3>
-   <p>In laboratorio, nella cartella <code>/lab/5_control_statements</code>, c'è <code>for.c</code>.</p>
-   <ol><li>Leggilo con vim e trova le tre parti del for. Prima di avviarlo, scrivi su un foglio cosa stampa. Poi compilalo in <code>bin</code> e prova.</li>
+ <p>Segui il for con «Avanti». Poi guarda lo stesso lavoro scritto con un while: i colori sono gli stessi.</p>`,
+  game: { star: 'f5-for', title: 'Il cartellino', howto: 'Premi «Avanti» fino alla fine, con il for e con il while. Poi la verifica su un altro ciclo.' },
+  trace: { code: FOR, runs: RUNS, vars: ['i'] },
+  check: {
+    intro: '<p>Un altro ciclo, scritto nei due modi: un conto alla rovescia di 2 in 2. Clicca ogni pezzo con il bordo. Poi la verifica.</p>',
+    svg: PIC, parts: PARTS, checks: CHECKS, bar: false, wide: true,
+    start: '<p style="margin:0">Comincia dal for, a sinistra.</p>',
+    show: k => H(C(PARTS[k].name), `<p style="margin:0">${WHAT[k]}</p>`),
+    hide: 'nocolor',
+    done: '<p><b>Sai leggere un for.</b> Sotto trovi la prova sulla macchina vera.</p>' },
+  prova: {
+    intro: String.raw`<p>In laboratorio, nella cartella <code>/lab/5_control_statements</code>, c'è <code>for.c</code>.</p>`,
+    steps: String.raw`<li>Leggilo con vim e trova le tre parti del for. Prima di avviarlo, scrivi su un foglio cosa stampa. Poi compilalo in <code>bin</code> e prova.</li>
     <li>Cambia <b>una sola</b> parte perché stampi solo i numeri pari, da 0 a 8.</li>
-    <li>Ora cambialo perché conti all'indietro, da 9 a 0.</li></ol>
-   <details><summary>Se ti blocchi</summary><p>Stampa <code>0 1 2 3 4 5 6 7 8 9</code>. Per i pari cambia il passo: <code>i = i + 2</code>. Per contare all'indietro cambiano tutte e tre le parti: <code>for (int i = 9; i &gt;= 0; i--)</code>.</p></details></div>
-
-  <details class="deep"><summary>Approfondimenti</summary><div>
-   <h4>Dalla dispensa</h4>
+    <li>Ora cambialo perché conti all'indietro, da 9 a 0.</li>`,
+    help: String.raw`Stampa <code>0 1 2 3 4 5 6 7 8 9</code>. Per i pari cambia il passo: <code>i = i + 2</code>. Per contare all'indietro cambiano tutte e tre le parti: <code>for (int i = 9; i &gt;= 0; i--)</code>.` },
+  deep: String.raw`<h4>Dalla dispensa</h4>
    <blockquote>«I costrutti while e for sono equivalenti: ogni for può essere eseguito con un while e viceversa.»
     <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#while">while</a></cite></blockquote>
    <h4>La variabile del for vive solo nel for</h4>
@@ -114,30 +114,10 @@ LI.mission('c-flusso', {
    <h4>Le parti si possono lasciare vuote</h4>
    <p><code>for (;;)</code>, con tutte e tre le parti vuote, è un ciclo infinito: senza condizione, il C la considera sempre vera. In <code>break_continue.c</code> la dispensa lascia vuota solo la condizione, <code>for (int j = 0; ; j++)</code>, ed esce con un <code>break</code> (Missione 6).</p>
    <h4>Per chi conosce le sommatorie</h4>
-   <p>Un for è una sommatoria scritta per il computer: Σ da i = 1 a n diventa <code>for (int i = 1; i &lt;= n; i++) somma = somma + …;</code>. L'inizio è l'indice in basso, la condizione è l'estremo in alto.</p></div></details>
-
-  <div class="remember"><h3>Ricorda</h3><ul>
+   <p>Un for è una sommatoria scritta per il computer: Σ da i = 1 a n diventa <code>for (int i = 1; i &lt;= n; i++) somma = somma + …;</code>. L'inizio è l'indice in basso, la condizione è l'estremo in alto.</p>`,
+  remember: String.raw`
    <li><code>for (<span class="fp1">inizio</span>; <span class="fp2">condizione</span>; <span class="fp3">passo</span>)</code>: le tre parti sono separate da punti e virgola.</li>
    <li>Ordine: inizio (una volta), poi condizione → giro → passo, condizione → giro → passo…, finché la condizione è falsa.</li>
-   <li>Ogni for si può scrivere con un while: l'inizio va prima del ciclo, il passo in fondo al giro.</li></ul></div>
- </div>
-`,
-  init() {
-    const { $, gameBox } = LI;
-    $('#g-f5a').innerHTML = gameBox('f5-for', 'm5', 'Il cartellino', 'Premi «Avanti» fino alla fine, con il for e con il while. Poi la verifica su un altro ciclo.');
-    const G = $('#g-f5a .gb');
-    G.innerHTML = '<div class="trace"></div><div class="tgame" hidden><h4>Ora tocca a te</h4><p>Un altro ciclo, scritto nei due modi: un conto alla rovescia di 2 in 2. Clicca ogni pezzo con il bordo. Poi la verifica.</p><div class="tg"></div></div>';
-    const ended = new Set(), show = () => { G.querySelector('.tgame').hidden = false; };
-    LI.codeTrace(G.querySelector('.trace'), { code: FOR, runs: RUNS, vars: ['i'],
-      onEnd: ri => { ended.add(ri); if (ended.size === RUNS.length) show(); } });
-    if (LI.hasStar('f5-for')) show();
-    const T = G.querySelector('.tg');
-    LI.exploreCheck(T, {
-      svg: PIC, parts: PARTS, checks: CHECKS, star: 'f5-for', bar: false, wide: true,
-      start: '<p style="margin:0">Comincia dal for, a sinistra.</p>',
-      show: k => { T.querySelector('.fortwo').classList.remove('nocolor'); return H(C(PARTS[k].name), `<p style="margin:0">${WHAT[k]}</p>`); },
-      onCheck: () => T.querySelector('.fortwo').classList.add('nocolor'),
-      done: '<p><b>Sai leggere un for.</b> Sotto trovi la prova sulla macchina vera.</p>' });
-  },
+   <li>Ogni for si può scrivere con un while: l'inizio va prima del ciclo, il passo in fondo al giro.</li>`,
 });
 })(typeof window !== 'undefined' ? window : globalThis);

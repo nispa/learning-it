@@ -6,7 +6,6 @@
    Poi la prova sulla macchina vera con switch.c della dispensa. */
 (function (root) {
 const LI = root.LI;
-const H = (t, b) => `<h3 style="margin-top:0">${t}</h3>${b}`;
 const C = s => LI.esc(s);
 
 /* ---- Il programma da seguire: il menu di un gioco ---- */
@@ -65,17 +64,14 @@ const CHECKS = [
    ex: 'Un altro esempio: scendi al primo piano e la porta dell\'ascensore si apre: esci subito, senza fermarti agli altri piani.',
    ok: 'Giusto: dopo «Facile» il <code>break</code> della riga 5 fa uscire dallo switch.' }];
 
-LI.mission('c-flusso', {
+LI.traceMission('c-flusso', {
   id: 'm3', num: 3, nav: 'switch', title: 'Tante strade: switch',
   desc: 'switch, case, break, default: saltare alla strada giusta secondo un valore intero.',
-  html: String.raw`
- <h1>Missione 3 · Tante strade: switch</h1>
- <div class="goals"><h3>Cosa imparerai</h3><ul>
+  goals: String.raw`
   <li>Come <code>switch</code> salta al <code>case</code> con lo stesso valore.</li>
   <li>A cosa serve <code>break</code>, e cosa succede se manca.</li>
-  <li>Quando si fa <code>default</code>.</li></ul></div>
-
- <p>Quando le strade sono tante e dipendono da un valore preciso (un tasto, un numero del menu), invece di tanti <code>else if</code> si può usare <code>switch</code>. <b>È come i pulsanti di un ascensore</b>: il valore dice a quale piano scendere. Ogni piano è un <code>case</code>. Il <code>break</code> è la porta che si apre per uscire.</p>
+  <li>Quando si fa <code>default</code>.</li>`,
+  intro: String.raw`<p>Quando le strade sono tante e dipendono da un valore preciso (un tasto, un numero del menu), invece di tanti <code>else if</code> si può usare <code>switch</code>. <b>È come i pulsanti di un ascensore</b>: il valore dice a quale piano scendere. Ogni piano è un <code>case</code>. Il <code>break</code> è la porta che si apre per uscire.</p>
  <div class="code"><div class="ln"><span class="tx">switch (valore) {
     case 1:
         righe per il valore 1
@@ -86,20 +82,22 @@ LI.mission('c-flusso', {
     default:
         righe per tutti gli altri valori
 }</span></div></div>
- <p>Il valore deve essere un numero <b>intero</b>: va bene anche un <code>char</code>, che per il computer è un numero (<a href="?progetto=c-dati#m5">Dati e operatori, Missione 5</a>). Dopo <code>case</code> si scrive un valore fisso, non una variabile. Segui il programma con tutti e tre i tasti.</p>
- <div id="g-f3a"></div>
-
- <div class="card lock" data-until="f3-sw"><p style="margin:0">La parte successiva si apre quando finisci <b>L'ascensore</b>, qui sopra.</p></div>
- <div data-after="f3-sw">
-  <div class="card"><h3 style="margin-top:0">Prova sulla macchina vera</h3>
-   <p>In laboratorio, nella cartella <code>/lab/5_control_statements</code>, c'è <code>switch.c</code>. Chiede una lettera: scrivila e premi Invio.</p>
-   <ol><li>Leggilo con vim. Quale variabile aumenta con <code>A</code>? E con <code>b</code>? E con <code>z</code>?</li>
+ <p>Il valore deve essere un numero <b>intero</b>: va bene anche un <code>char</code>, che per il computer è un numero (<a href="?progetto=c-dati#m5">Dati e operatori, Missione 5</a>). Dopo <code>case</code> si scrive un valore fisso, non una variabile. Segui il programma con tutti e tre i tasti.</p>`,
+  game: { star: 'f3-sw', title: 'L\'ascensore', howto: 'Premi «Avanti» fino alla fine, con tutti e tre i tasti. Poi la verifica su un altro switch.' },
+  trace: { code: RUNS[0].code, runs: RUNS, vars: ['tasto'] },
+  check: {
+    intro: '<p>Un altro switch, per scegliere il livello di un gioco. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>',
+    svg: LI.codeTrace.pic(LIV, 'Lo switch dei livelli'), parts: PARTS, checks: CHECKS, bar: false, wide: true,
+    start: '<p style="margin:0">Comincia dalla riga 4.</p>',
+    what: WHAT,
+    done: '<p><b>Sai seguire uno switch.</b> Sotto trovi la prova sulla macchina vera.</p>' },
+  prova: {
+    intro: String.raw`<p>In laboratorio, nella cartella <code>/lab/5_control_statements</code>, c'è <code>switch.c</code>. Chiede una lettera: scrivila e premi Invio.</p>`,
+    steps: String.raw`<li>Leggilo con vim. Quale variabile aumenta con <code>A</code>? E con <code>b</code>? E con <code>z</code>?</li>
     <li>Compilalo in <code>bin</code> e avvialo. Guarda i numeri della prima riga stampata: sono quelli che ti aspettavi?</li>
-    <li>Togli il <code>break</code> del <code>case 'b'</code> e <code>case 'B'</code>. Ricompila e prova con <code>b</code>: cosa cambia?</li></ol>
-   <details><summary>Se ti blocchi</summary><p>Con <code>A</code> aumenta <code>a</code>, con <code>b</code> aumenta <code>b</code>, con <code>z</code> aumenta <code>other</code>. I numeri della prima riga possono essere qualsiasi: le quattro variabili non hanno un valore iniziale, e la memoria contiene quello che c'era prima. Scrivi <code>int a = 0, b = 0, c = 0, other = 0;</code> e saranno tutti 0. Senza il break, con <code>b</code> aumentano sia <code>b</code> sia <code>c</code>.</p></details></div>
-
-  <details class="deep"><summary>Approfondimenti</summary><div>
-   <h4>Dalla dispensa</h4>
+    <li>Togli il <code>break</code> del <code>case 'b'</code> e <code>case 'B'</code>. Ricompila e prova con <code>b</code>: cosa cambia?</li>`,
+    help: String.raw`Con <code>A</code> aumenta <code>a</code>, con <code>b</code> aumenta <code>b</code>, con <code>z</code> aumenta <code>other</code>. I numeri della prima riga possono essere qualsiasi: le quattro variabili non hanno un valore iniziale, e la memoria contiene quello che c'era prima. Scrivi <code>int a = 0, b = 0, c = 0, other = 0;</code> e saranno tutti 0. Senza il break, con <code>b</code> aumentano sia <code>b</code> sia <code>c</code>.` },
+  deep: String.raw`<h4>Dalla dispensa</h4>
    <blockquote>«la mancanza di break determina il proseguimento dell'esecuzione del codice associato al case successivo»
     <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#switch">switch</a></cite></blockquote>
    <h4>switch o if?</h4>
@@ -107,28 +105,10 @@ LI.mission('c-flusso', {
    <h4>Il default non deve essere per forza l'ultimo</h4>
    <p>La dispensa ricorda che <code>default</code> può stare in qualunque punto dello switch. Se non è l'ultimo, gli serve il suo <code>break</code>, come agli altri case.</p>
    <h4>Per chi conosce le tabelle</h4>
-   <p>Con molti case vicini (1, 2, 3, …) il compilatore spesso costruisce una tabella di indirizzi: il valore è l'indice, e il salto è immediato, senza confrontare un case alla volta.</p></div></details>
-
-  <div class="remember"><h3>Ricorda</h3><ul>
+   <p>Con molti case vicini (1, 2, 3, …) il compilatore spesso costruisce una tabella di indirizzi: il valore è l'indice, e il salto è immediato, senza confrontare un case alla volta.</p>`,
+  remember: String.raw`
    <li><code>switch (valore)</code> salta al <code>case</code> con lo stesso valore. Il valore deve essere intero (anche un <code>char</code>).</li>
    <li><code>break</code> esce dallo switch. <b>Senza break</b> si continua con le righe del case sotto.</li>
-   <li><code>default</code> è la strada per tutti i valori che non hanno un case.</li></ul></div>
- </div>
-`,
-  init() {
-    const { $, gameBox } = LI;
-    $('#g-f3a').innerHTML = gameBox('f3-sw', 'm3', 'L\'ascensore', 'Premi «Avanti» fino alla fine, con tutti e tre i tasti. Poi la verifica su un altro switch.');
-    const G = $('#g-f3a .gb');
-    G.innerHTML = '<div class="trace"></div><div class="tgame" hidden><h4>Ora tocca a te</h4><p>Un altro switch, per scegliere il livello di un gioco. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p><div class="tg"></div></div>';
-    const ended = new Set(), show = () => { G.querySelector('.tgame').hidden = false; };
-    LI.codeTrace(G.querySelector('.trace'), { code: RUNS[0].code, runs: RUNS, vars: ['tasto'],
-      onEnd: ri => { ended.add(ri); if (ended.size === RUNS.length) show(); } });
-    if (LI.hasStar('f3-sw')) show();
-    LI.exploreCheck(G.querySelector('.tg'), {
-      svg: LI.codeTrace.pic(LIV, 'Lo switch dei livelli'), parts: PARTS, checks: CHECKS, star: 'f3-sw', bar: false, wide: true,
-      start: '<p style="margin:0">Comincia dalla riga 4.</p>',
-      show: k => H(PARTS[k].name, `<p style="margin:0">${WHAT[k]}</p>`),
-      done: '<p><b>Sai seguire uno switch.</b> Sotto trovi la prova sulla macchina vera.</p>' });
-  },
+   <li><code>default</code> è la strada per tutti i valori che non hanno un case.</li>`,
 });
 })(typeof window !== 'undefined' ? window : globalThis);

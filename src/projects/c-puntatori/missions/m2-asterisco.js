@@ -6,7 +6,6 @@
    Poi la prova sulla macchina vera con /lab/6_pointers/1_pointers.c. */
 (function (root) {
 const LI = root.LI;
-const H = (t, b) => `<h3 style="margin-top:0">${t}</h3>${b}`;
 const C = s => LI.esc(s);
 
 /* ---- Il programma da seguire ---- */
@@ -50,64 +49,44 @@ const CHECKS = [
    ex: 'Un altro esempio: nella casella «indirizzo» di un modulo scrivi la tua età.',
    ok: 'Giusto: x è un puntatore, <code>*y</code> è un int. Con x = 9, x punterebbe alla cella 9, che non è del programma.' }];
 
-LI.mission('c-puntatori', {
+LI.traceMission('c-puntatori', {
   id: 'm2', num: 2, nav: 'L\'asterisco', title: 'Leggere e scrivere con *',
   desc: 'L\'operatore *: arrivare alla variabile dove punta un puntatore, per leggerla e per cambiarla.',
-  html: String.raw`
- <h1>Missione 2 · Leggere e scrivere con *</h1>
- <div class="goals"><h3>Cosa imparerai</h3><ul>
+  goals: String.raw`
   <li>Cosa vuol dire <code>*p</code>: la scatola dove punta p.</li>
   <li>Come si <b>legge</b> e si <b>scrive</b> una variabile attraverso un puntatore.</li>
-  <li>La differenza tra <code>p = …</code> (sposti la freccia) e <code>*p = …</code> (cambi la scatola indicata).</li></ul></div>
-
- <p>L'asterisco <code>*</code> ha due usi, e dipende da dove lo trovi:</p>
+  <li>La differenza tra <code>p = …</code> (sposti la freccia) e <code>*p = …</code> (cambi la scatola indicata).</li>`,
+  intro: String.raw`<p>L'asterisco <code>*</code> ha due usi, e dipende da dove lo trovi:</p>
  <ul><li><b>In una dichiarazione</b>, <code>int *p;</code>: dice «p è un puntatore». L'hai visto nella <a href="#m1">Missione 1</a>.</li>
   <li><b>In un calcolo</b>, <code>*p</code>: vuol dire «la scatola dove punta p». <b>È come seguire la freccia</b> fino alla scatola indicata. La dispensa lo chiama <b>operatore di dereferenziazione</b>.</li></ul>
- <p>Segui il programma con «Avanti» e guarda quale scatola cambia a ogni riga.</p>
- <div id="g-p2a"></div>
-
- <div class="card lock" data-until="p2-deref"><p style="margin:0">La parte successiva si apre quando finisci <b>Segui la freccia</b>, qui sopra.</p></div>
- <div data-after="p2-deref">
-  <div class="card"><h3 style="margin-top:0">Prova sulla macchina vera</h3>
-   <p>In laboratorio, in <code>/lab/6_pointers</code>, c'è <code>1_pointers.c</code>. In fondo ha quattro righe tra commenti, numerate da (1) a (4): sono come le quattro righe della verifica.</p>
-   <ol><li>Dopo la riga (4), prima della graffa, aggiungi una <code>printf</code> che stampa <code>i</code>, <code>j</code>, <code>*p</code> e <code>*q</code>.</li>
+ <p>Segui il programma con «Avanti» e guarda quale scatola cambia a ogni riga.</p>`,
+  game: { star: 'p2-deref', title: 'Segui la freccia', howto: 'Premi «Avanti» fino alla fine. Poi la verifica su un altro programma.' },
+  trace: { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], mem: (v, hi) => LI.memBoxes(LI.memBoxes.of(MEM, v, hi)) },
+  check: {
+    intro: `<p>Un altro programma. Le righe da 6 a 9 sono quattro prove diverse: immagina di scriverne <b>una sola</b> dopo le prime quattro righe. Questa è la memoria prima della prova:</p>${LI.memBoxes(CELLS, 'La memoria prima della prova')}<p>Clicca le righe con il bordo e leggi cosa c'è a sinistra e a destra dell'uguale. Poi la verifica.</p>`,
+    svg: LI.codeTrace.pic(PROG, 'Il programma della verifica'), parts: PARTS, checks: CHECKS, bar: false, wide: true,
+    start: '<p style="margin:0">Comincia dalla riga 6.</p>',
+    what: WHAT,
+    done: '<p><b>Sai usare l\'asterisco.</b> Sotto trovi la prova sulla macchina vera.</p>' },
+  prova: {
+    intro: String.raw`<p>In laboratorio, in <code>/lab/6_pointers</code>, c'è <code>1_pointers.c</code>. In fondo ha quattro righe tra commenti, numerate da (1) a (4): sono come le quattro righe della verifica.</p>`,
+    steps: String.raw`<li>Dopo la riga (4), prima della graffa, aggiungi una <code>printf</code> che stampa <code>i</code>, <code>j</code>, <code>*p</code> e <code>*q</code>.</li>
     <li>Togli il commento alla riga (1), e solo a quella. Prima di compilare, scrivi su un foglio cosa stamperà la tua printf. Poi compila e prova.</li>
     <li>Rimetti il commento alla (1) e fai lo stesso con la (2).</li>
-    <li>Poi prova la (3) e la (4): leggi cosa scrive il compilatore.</li></ol>
-   <details><summary>Se ti blocchi</summary><p>Con la (1), p punta a j: i = 42, j = 107, *p = 107, *q = 107. Con la (2), 107 viene copiato in i: i = 107, j = 107, *p = 107, *q = 107. Con la (3) e la (4) gcc scrive un avviso (warning) che dice «makes integer from pointer» o «makes pointer from integer»: stai mescolando un indirizzo e un numero. Con la (4), la tua printf usa <code>*p</code> con p = 107: il programma tocca la cella 107 e si ferma con <i>Segmentation fault</i> (lo vedi nella Missione 3).</p></details></div>
-
-  <details class="cpp"><summary>E in C++?</summary><div>
-   <p>In C++ le righe come <code>*x = y;</code> e <code>x = *y;</code> sono sempre <b>errori</b>, non avvisi: il C++ non mette mai da solo un indirizzo in un int, o un int in un puntatore. Vedi il percorso <a href="?progetto=cpp-base#home">Dal C al C++</a>.</p></div></details>
-
-  <details class="deep"><summary>Approfondimenti</summary><div>
-   <h4>Dalla dispensa</h4>
+    <li>Poi prova la (3) e la (4): leggi cosa scrive il compilatore.</li>`,
+    help: String.raw`Con la (1), p punta a j: i = 42, j = 107, *p = 107, *q = 107. Con la (2), 107 viene copiato in i: i = 107, j = 107, *p = 107, *q = 107. Con la (3) e la (4) gcc scrive un avviso (warning) che dice «makes integer from pointer» o «makes pointer from integer»: stai mescolando un indirizzo e un numero. Con la (4), la tua printf usa <code>*p</code> con p = 107: il programma tocca la cella 107 e si ferma con <i>Segmentation fault</i> (lo vedi nella Missione 3).` },
+  cpp: String.raw`<p>In C++ le righe come <code>*x = y;</code> e <code>x = *y;</code> sono sempre <b>errori</b>, non avvisi: il C++ non mette mai da solo un indirizzo in un int, o un int in un puntatore. Vedi il percorso <a href="?progetto=cpp-base#home">Dal C al C++</a>.</p>`,
+  deep: String.raw`<h4>Dalla dispensa</h4>
    <blockquote>«L'operazione di accesso alla locazione di memoria di una variabile attraverso un puntatore è detta dereferenziazione»
     <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#i-puntatori">I puntatori</a></cite></blockquote>
    <h4>Gli spazi intorno all'asterisco</h4>
    <p><code>int *p;</code>, <code>int* p;</code> e <code>int * p;</code> sono la stessa cosa. Attenzione però a <code>int* p, q;</code>: qui solo p è un puntatore, q è un int normale. Per avere due puntatori: <code>int *p, *q;</code>.</p>
    <h4>Per chi conosce gli indici</h4>
-   <p>Pensa a una successione x<sub>1</sub>, x<sub>2</sub>, … e a una variabile k che contiene un indice. k è il puntatore, x<sub>k</sub> è <code>*p</code>. Cambiare k (<code>p = …</code>) vuol dire guardare un altro termine; scrivere x<sub>k</sub> (<code>*p = …</code>) vuol dire cambiare il termine che stai guardando.</p></div></details>
-
-  <div class="remember"><h3>Ricorda</h3><ul>
+   <p>Pensa a una successione x<sub>1</sub>, x<sub>2</sub>, … e a una variabile k che contiene un indice. k è il puntatore, x<sub>k</sub> è <code>*p</code>. Cambiare k (<code>p = …</code>) vuol dire guardare un altro termine; scrivere x<sub>k</sub> (<code>*p = …</code>) vuol dire cambiare il termine che stai guardando.</p>`,
+  remember: String.raw`
    <li><code>int *p;</code> nella dichiarazione: p è un puntatore.</li>
    <li><code>*p</code> in un calcolo: la scatola dove punta p. Si può leggere (<code>x = *p;</code>) e scrivere (<code>*p = 5;</code>).</li>
    <li><code>p = q;</code> sposta la freccia. <code>*p = *q;</code> copia il valore da una scatola all'altra.</li>
-   <li>Un indirizzo va in un puntatore, un numero va in un int: non si mescolano.</li></ul></div>
- </div>
-`,
-  init() {
-    const { $, gameBox } = LI;
-    $('#g-p2a').innerHTML = gameBox('p2-deref', 'm2', 'Segui la freccia', 'Premi «Avanti» fino alla fine. Poi la verifica su un altro programma.');
-    const G = $('#g-p2a .gb');
-    G.innerHTML = `<div class="trace"></div><div class="tgame" hidden><h4>Ora tocca a te</h4><p>Un altro programma. Le righe da 6 a 9 sono quattro prove diverse: immagina di scriverne <b>una sola</b> dopo le prime quattro righe. Questa è la memoria prima della prova:</p>${LI.memBoxes(CELLS, 'La memoria prima della prova')}<p>Clicca le righe con il bordo e leggi cosa c'è a sinistra e a destra dell'uguale. Poi la verifica.</p><div class="tg"></div></div>`;
-    const show = () => { G.querySelector('.tgame').hidden = false; };
-    LI.codeTrace(G.querySelector('.trace'), { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], mem: (v, hi) => LI.memBoxes(LI.memBoxes.of(MEM, v, hi)), onEnd: show });
-    if (LI.hasStar('p2-deref')) show();
-    LI.exploreCheck(G.querySelector('.tg'), {
-      svg: LI.codeTrace.pic(PROG, 'Il programma della verifica'), parts: PARTS, checks: CHECKS, star: 'p2-deref', bar: false, wide: true,
-      start: '<p style="margin:0">Comincia dalla riga 6.</p>',
-      show: k => H(PARTS[k].name, `<p style="margin:0">${WHAT[k]}</p>`),
-      done: '<p><b>Sai usare l\'asterisco.</b> Sotto trovi la prova sulla macchina vera.</p>' });
-  },
+   <li>Un indirizzo va in un puntatore, un numero va in un int: non si mescolano.</li>`,
 });
 })(typeof window !== 'undefined' ? window : globalThis);

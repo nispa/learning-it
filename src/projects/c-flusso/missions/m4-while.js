@@ -6,7 +6,6 @@
    Poi la prova sulla macchina vera con while.c e do_while.c della dispensa. */
 (function (root) {
 const LI = root.LI;
-const H = (t, b) => `<h3 style="margin-top:0">${t}</h3>${b}`;
 const C = s => LI.esc(s);
 
 /* ---- I programmi da seguire ---- */
@@ -70,34 +69,33 @@ const CHECKS = [
    ex: 'Un altro esempio: assaggi la minestra e poi ti chiedi «ne voglio ancora?». Anche se la risposta è no, un cucchiaio l\'hai già mangiato.',
    ok: 'Giusto: il do-while entra senza controllare e stampa «Inforno». Solo dopo vede che 6 &lt; 3 è falso, ed esce.' }];
 
-LI.mission('c-flusso', {
+LI.traceMission('c-flusso', {
   id: 'm4', num: 4, nav: 'while', title: 'Ripetere: while e do-while',
   desc: 'I cicli while e do-while: ripetere delle righe finché una condizione è vera.',
-  html: String.raw`
- <h1>Missione 4 · Ripetere: while e do-while</h1>
- <div class="goals"><h3>Cosa imparerai</h3><ul>
+  goals: String.raw`
   <li>Cos'è un <b>ciclo</b>: righe che il programma ripete, un <b>giro</b> dopo l'altro.</li>
   <li>Come funziona <code>while</code>: controlla la condizione <b>prima</b> di ogni giro.</li>
-  <li>Come funziona <code>do-while</code>: la controlla <b>dopo</b>, quindi fa sempre almeno un giro.</li></ul></div>
-
- <p>Un <b>ciclo</b> fa ripetere delle righe. <b>È come girare su una pista</b>: c'è un cartello «ancora un giro?» e finché la risposta è sì, si fa un altro giro.</p>
+  <li>Come funziona <code>do-while</code>: la controlla <b>dopo</b>, quindi fa sempre almeno un giro.</li>`,
+  intro: String.raw`<p>Un <b>ciclo</b> fa ripetere delle righe. <b>È come girare su una pista</b>: c'è un cartello «ancora un giro?» e finché la risposta è sì, si fa un altro giro.</p>
  <div class="code"><div class="ln"><span class="tx">while (condizione) {
     righe da ripetere
 }</span></div></div>
- <p><code>while</code> vuol dire «finché». Il computer controlla la condizione: se è vera fa le righe tra le graffe, poi <b>torna su</b> e la controlla di nuovo. Quando è falsa, salta dopo la graffa. Segui il conto alla rovescia, poi prova gli altri due avvii.</p>
- <div id="g-f4a"></div>
-
- <div class="card lock" data-until="f4-loop"><p style="margin:0">La parte successiva si apre quando finisci <b>La pista</b>, qui sopra.</p></div>
- <div data-after="f4-loop">
-  <div class="card"><h3 style="margin-top:0">Prova sulla macchina vera</h3>
-   <p>In laboratorio, nella cartella <code>/lab/5_control_statements</code>, ci sono <code>while.c</code> e <code>do_while.c</code>.</p>
-   <ol><li>Leggili con vim. Prima di avviarli, scrivi su un foglio cosa stampano. Poi compilali in <code>bin</code> e prova.</li>
+ <p><code>while</code> vuol dire «finché». Il computer controlla la condizione: se è vera fa le righe tra le graffe, poi <b>torna su</b> e la controlla di nuovo. Quando è falsa, salta dopo la graffa. Segui il conto alla rovescia, poi prova gli altri due avvii.</p>`,
+  game: { star: 'f4-loop', title: 'La pista', howto: 'Premi «Avanti» fino alla fine, con tutti e tre gli avvii. Poi la verifica su un altro ciclo.' },
+  trace: { code: RUNS[0].code, runs: RUNS, vars: ['giri'] },
+  check: {
+    intro: '<p>Un altro ciclo: un forno che inforna tre teglie. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>',
+    svg: LI.codeTrace.pic(FORNO, 'Il programma del forno'), parts: PARTS, checks: CHECKS, bar: false, wide: true,
+    start: '<p style="margin:0">Comincia dalla riga 2.</p>',
+    what: WHAT,
+    done: '<p><b>Sai seguire un ciclo while.</b> Sotto trovi la prova sulla macchina vera.</p>' },
+  prova: {
+    intro: String.raw`<p>In laboratorio, nella cartella <code>/lab/5_control_statements</code>, ci sono <code>while.c</code> e <code>do_while.c</code>.</p>`,
+    steps: String.raw`<li>Leggili con vim. Prima di avviarli, scrivi su un foglio cosa stampano. Poi compilali in <code>bin</code> e prova.</li>
     <li>In <code>while.c</code> metti <code>int i = 10;</code> al posto di <code>int i = 0;</code>. Cosa stampa? E se fai lo stesso in <code>do_while.c</code>?</li>
-    <li>In <code>while.c</code> metti la riga <code>i++;</code> tra commenti. Avvialo: il ciclo non finisce mai. Per fermare il programma premi <b>Ctrl+C</b> (il tasto Ctrl insieme alla C).</li></ol>
-   <details><summary>Se ti blocchi</summary><p>Tutti e due stampano <code>0 1 2 3 4 5 6 7 8 9</code>. Con <code>i = 10</code>, <code>while.c</code> non stampa nessun numero (10 &lt; 10 è falso subito), <code>do_while.c</code> stampa <code>10</code>: un giro lo fa sempre. Senza <code>i++</code>, i resta 0 e il programma stampa 0 per sempre.</p></details></div>
-
-  <details class="deep"><summary>Approfondimenti</summary><div>
-   <h4>Dalla dispensa</h4>
+    <li>In <code>while.c</code> metti la riga <code>i++;</code> tra commenti. Avvialo: il ciclo non finisce mai. Per fermare il programma premi <b>Ctrl+C</b> (il tasto Ctrl insieme alla C).</li>`,
+    help: String.raw`Tutti e due stampano <code>0 1 2 3 4 5 6 7 8 9</code>. Con <code>i = 10</code>, <code>while.c</code> non stampa nessun numero (10 &lt; 10 è falso subito), <code>do_while.c</code> stampa <code>10</code>: un giro lo fa sempre. Senza <code>i++</code>, i resta 0 e il programma stampa 0 per sempre.` },
+  deep: String.raw`<h4>Dalla dispensa</h4>
    <blockquote>«Se la condizione è inizialmente falsa il blocco non viene mai eseguito.»
     <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#while">while</a></cite></blockquote>
    <blockquote>«il blocco di istruzioni nel ciclo viene eseguito almeno una volta»
@@ -107,28 +105,10 @@ LI.mission('c-flusso', {
    <h4>Quando si usa il do-while</h4>
    <p>Quando qualcosa va fatto almeno una volta prima di poter decidere: per esempio chiedere un numero con <code>scanf</code> e richiederlo finché non è giusto.</p>
    <h4>Per chi conosce i metodi iterativi</h4>
-   <p>Un ciclo while è la forma di ogni metodo iterativo: «finché l'errore è più grande della tolleranza, fai un altro passo». La condizione deve diventare falsa prima o poi, altrimenti il calcolo non termina.</p></div></details>
-
-  <div class="remember"><h3>Ricorda</h3><ul>
+   <p>Un ciclo while è la forma di ogni metodo iterativo: «finché l'errore è più grande della tolleranza, fai un altro passo». La condizione deve diventare falsa prima o poi, altrimenti il calcolo non termina.</p>`,
+  remember: String.raw`
    <li><code>while (condizione) { … }</code>: controlla <b>prima</b> di ogni giro. Se è falsa già all'inizio, zero giri.</li>
    <li><code>do { … } while (condizione);</code>: controlla <b>dopo</b>. Almeno un giro c'è sempre.</li>
-   <li>Dentro il ciclo qualcosa deve cambiare la condizione. Altrimenti il ciclo è <b>infinito</b>: nel terminale si ferma con Ctrl+C.</li></ul></div>
- </div>
-`,
-  init() {
-    const { $, gameBox } = LI;
-    $('#g-f4a').innerHTML = gameBox('f4-loop', 'm4', 'La pista', 'Premi «Avanti» fino alla fine, con tutti e tre gli avvii. Poi la verifica su un altro ciclo.');
-    const G = $('#g-f4a .gb');
-    G.innerHTML = '<div class="trace"></div><div class="tgame" hidden><h4>Ora tocca a te</h4><p>Un altro ciclo: un forno che inforna tre teglie. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p><div class="tg"></div></div>';
-    const ended = new Set(), show = () => { G.querySelector('.tgame').hidden = false; };
-    LI.codeTrace(G.querySelector('.trace'), { code: RUNS[0].code, runs: RUNS, vars: ['giri'],
-      onEnd: ri => { ended.add(ri); if (ended.size === RUNS.length) show(); } });
-    if (LI.hasStar('f4-loop')) show();
-    LI.exploreCheck(G.querySelector('.tg'), {
-      svg: LI.codeTrace.pic(FORNO, 'Il programma del forno'), parts: PARTS, checks: CHECKS, star: 'f4-loop', bar: false, wide: true,
-      start: '<p style="margin:0">Comincia dalla riga 2.</p>',
-      show: k => H(PARTS[k].name, `<p style="margin:0">${WHAT[k]}</p>`),
-      done: '<p><b>Sai seguire un ciclo while.</b> Sotto trovi la prova sulla macchina vera.</p>' });
-  },
+   <li>Dentro il ciclo qualcosa deve cambiare la condizione. Altrimenti il ciclo è <b>infinito</b>: nel terminale si ferma con Ctrl+C.</li>`,
 });
 })(typeof window !== 'undefined' ? window : globalThis);

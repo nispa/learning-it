@@ -6,7 +6,6 @@
    Poi la prova sulla macchina vera con break_continue.c della dispensa. */
 (function (root) {
 const LI = root.LI;
-const H = (t, b) => `<h3 style="margin-top:0">${t}</h3>${b}`;
 const C = s => LI.esc(s);
 
 /* ---- Il programma da seguire ---- */
@@ -57,32 +56,31 @@ const CHECKS = [
    ex: 'Un altro esempio: spegni la musica. Non passi a un\'altra canzone: la playlist è finita, e fai altro.',
    ok: 'Giusto: dopo il break il computer va alla prima riga dopo il ciclo e stampa «Fine».' }];
 
-LI.mission('c-flusso', {
+LI.traceMission('c-flusso', {
   id: 'm6', num: 6, nav: 'break, continue', title: 'Uscire e saltare: break e continue',
   desc: 'break esce da un ciclo; continue salta al giro dopo.',
-  html: String.raw`
- <h1>Missione 6 · Uscire e saltare: break e continue</h1>
- <div class="goals"><h3>Cosa imparerai</h3><ul>
+  goals: String.raw`
   <li>Come <code>break</code> fa uscire subito da un ciclo.</li>
-  <li>Come <code>continue</code> salta il resto del giro e passa al giro dopo.</li></ul></div>
-
- <p>A volte un ciclo deve fermarsi prima, o saltare un giro. Per questo ci sono due parole. <b>È come una playlist</b>:</p>
+  <li>Come <code>continue</code> salta il resto del giro e passa al giro dopo.</li>`,
+  intro: String.raw`<p>A volte un ciclo deve fermarsi prima, o saltare un giro. Per questo ci sono due parole. <b>È come una playlist</b>:</p>
  <ul><li><code>continue</code> è come premere «avanti»: la canzone di adesso finisce, la playlist continua con la prossima.</li>
   <li><code>break</code> è come spegnere la musica: la playlist finisce, e fai altro.</li></ul>
- <p><code>break</code> lo conosci già dallo <a href="#m3">switch</a>: fa la stessa cosa, esce. Di solito tutti e due stanno dentro un <code>if</code>. Segui il programma con «Avanti».</p>
- <div id="g-f6a"></div>
-
- <div class="card lock" data-until="f6-bc"><p style="margin:0">La parte successiva si apre quando finisci <b>La playlist</b>, qui sopra.</p></div>
- <div data-after="f6-bc">
-  <div class="card"><h3 style="margin-top:0">Prova sulla macchina vera</h3>
-   <p>In laboratorio, nella cartella <code>/lab/5_control_statements</code>, c'è <code>break_continue.c</code>. Ha due cicli: un <code>while (1)</code> e un <code>for</code> senza condizione.</p>
-   <ol><li>Leggilo con vim. Per ogni ciclo trova: dove esce, e quali numeri salta.</li>
+ <p><code>break</code> lo conosci già dallo <a href="#m3">switch</a>: fa la stessa cosa, esce. Di solito tutti e due stanno dentro un <code>if</code>. Segui il programma con «Avanti».</p>`,
+  game: { star: 'f6-bc', title: 'La playlist', howto: 'Premi «Avanti» fino alla fine. Poi la verifica su un altro ciclo.' },
+  trace: { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], vars: ['n'] },
+  check: {
+    intro: '<p>Un altro ciclo: stampa i multipli di 3. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>',
+    svg: LI.codeTrace.pic(PROG, 'Il ciclo dei multipli di 3'), parts: PARTS, checks: CHECKS, bar: false, wide: true,
+    start: '<p style="margin:0">Comincia dalla riga 2.</p>',
+    what: WHAT,
+    done: '<p><b>Sai usare break e continue.</b> Hai completato il percorso «Decisioni e cicli»! Sotto trovi la prova sulla macchina vera e il riassunto.</p>' },
+  prova: {
+    intro: String.raw`<p>In laboratorio, nella cartella <code>/lab/5_control_statements</code>, c'è <code>break_continue.c</code>. Ha due cicli: un <code>while (1)</code> e un <code>for</code> senza condizione.</p>`,
+    steps: String.raw`<li>Leggilo con vim. Per ogni ciclo trova: dove esce, e quali numeri salta.</li>
     <li>Prima di avviarlo, scrivi su un foglio le due righe che stampa. Poi compilalo in <code>bin</code> e prova.</li>
-    <li>Nel for, cambia <code>j % 2 == 0</code> in <code>j % 2 == 1</code>. Cosa stampa adesso?</li></ol>
-   <details><summary>Se ti blocchi</summary><p>Tutti e due i cicli saltano i pari con <code>continue</code> ed escono con <code>break</code> quando arrivano a 10: stampano <code>1 3 5 7 9</code> due volte. Con <code>j % 2 == 1</code> il for salta i dispari e stampa <code>0 2 4 6 8</code>.</p></details></div>
-
-  <details class="deep"><summary>Approfondimenti</summary><div>
-   <h4>Dalla dispensa</h4>
+    <li>Nel for, cambia <code>j % 2 == 0</code> in <code>j % 2 == 1</code>. Cosa stampa adesso?</li>`,
+    help: String.raw`Tutti e due i cicli saltano i pari con <code>continue</code> ed escono con <code>break</code> quando arrivano a 10: stampano <code>1 3 5 7 9</code> due volte. Con <code>j % 2 == 1</code> il for salta i dispari e stampa <code>0 2 4 6 8</code>.` },
+  deep: String.raw`<h4>Dalla dispensa</h4>
    <blockquote>«break termina immediatamente il ciclo più interno nel quale è contenuta»
     <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#break-e-continue">break e continue</a></cite></blockquote>
    <h4>Il ciclo più interno</h4>
@@ -90,27 +88,10 @@ LI.mission('c-flusso', {
    <h4>continue nel for e nel while</h4>
    <p>Nel <code>for</code>, <code>continue</code> salta al <b>passo</b> (per esempio <code>j++</code>) e poi alla condizione. Nel <code>while</code> salta direttamente alla condizione: se il passo era in fondo al giro, non si fa. Per questo in <code>break_continue.c</code>, nel while, c'è un <code>++i</code> prima del <code>continue</code>: senza, i resterebbe pari per sempre.</p>
    <h4>Per chi conosce gli algoritmi di ricerca</h4>
-   <p>Il <code>break</code> serve a fermare una ricerca appena si trova quello che si cerca: non serve guardare il resto. Il <code>continue</code> serve a scartare i casi che non interessano, senza un if che racchiude tutto il resto del giro.</p></div></details>
-
-  <div class="remember"><h3>Ricorda</h3><ul>
+   <p>Il <code>break</code> serve a fermare una ricerca appena si trova quello che si cerca: non serve guardare il resto. Il <code>continue</code> serve a scartare i casi che non interessano, senza un if che racchiude tutto il resto del giro.</p>`,
+  remember: String.raw`
    <li><code>break</code>: esce subito dal ciclo (o dallo switch). Il programma va alla riga dopo il ciclo.</li>
    <li><code>continue</code>: salta il resto del giro e passa al giro dopo. Nel for prima fa il passo.</li>
-   <li>Con <code>while (1)</code> o <code>for (;;)</code> il ciclo finisce solo con un <code>break</code>.</li></ul></div>
- </div>
-`,
-  init() {
-    const { $, gameBox } = LI;
-    $('#g-f6a').innerHTML = gameBox('f6-bc', 'm6', 'La playlist', 'Premi «Avanti» fino alla fine. Poi la verifica su un altro ciclo.');
-    const G = $('#g-f6a .gb');
-    G.innerHTML = '<div class="trace"></div><div class="tgame" hidden><h4>Ora tocca a te</h4><p>Un altro ciclo: stampa i multipli di 3. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p><div class="tg"></div></div>';
-    const show = () => { G.querySelector('.tgame').hidden = false; };
-    LI.codeTrace(G.querySelector('.trace'), { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], vars: ['n'], onEnd: show });
-    if (LI.hasStar('f6-bc')) show();
-    LI.exploreCheck(G.querySelector('.tg'), {
-      svg: LI.codeTrace.pic(PROG, 'Il ciclo dei multipli di 3'), parts: PARTS, checks: CHECKS, star: 'f6-bc', bar: false, wide: true,
-      start: '<p style="margin:0">Comincia dalla riga 2.</p>',
-      show: k => H(PARTS[k].name, `<p style="margin:0">${WHAT[k]}</p>`),
-      done: '<p><b>Sai usare break e continue.</b> Hai completato il percorso «Decisioni e cicli»! Sotto trovi la prova sulla macchina vera e il riassunto.</p>' });
-  },
+   <li>Con <code>while (1)</code> o <code>for (;;)</code> il ciclo finisce solo con un <code>break</code>.</li>`,
 });
 })(typeof window !== 'undefined' ? window : globalThis);

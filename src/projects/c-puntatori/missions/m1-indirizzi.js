@@ -5,7 +5,6 @@
    Poi la prova sulla macchina vera con /lab/6_pointers/0_pointers.c. */
 (function (root) {
 const LI = root.LI;
-const H = (t, b) => `<h3 style="margin-top:0">${t}</h3>${b}`;
 const C = s => LI.esc(s);
 
 /* ---- Il programma da seguire ---- */
@@ -48,36 +47,34 @@ const CHECKS = [
    ex: 'Un altro esempio: un portapenne ha i buchi tondi. Ci entrano le penne, non le gomme: ogni contenitore è fatto per una cosa.',
    ok: 'Giusto: lettera è un <code>char</code>, quindi <code>char *pl = &amp;lettera;</code> va bene.' }];
 
-LI.mission('c-puntatori', {
+LI.traceMission('c-puntatori', {
   id: 'm1', num: 1, nav: 'Indirizzi', title: 'Indirizzi e puntatori',
   desc: 'L\'indirizzo di una variabile, l\'operatore &, e una variabile che contiene un indirizzo: il puntatore.',
-  html: String.raw`
- <h1>Missione 1 · Indirizzi e puntatori</h1>
- <div class="goals"><h3>Cosa imparerai</h3><ul>
+  goals: String.raw`
   <li>Ogni variabile ha un <b>indirizzo</b>: <code>&amp;x</code> vuol dire «l'indirizzo di x».</li>
   <li>Come si stampa un indirizzo, con <code>%p</code>.</li>
-  <li>Cos'è un <b>puntatore</b>: una variabile che contiene un indirizzo. Si dichiara con <code>*</code>.</li></ul></div>
-
- <p>Nella <a href="?progetto=c-dati#m1">Missione 1 di Dati e operatori</a> hai visto che la memoria è fatta di celle, e che ogni cella ha un indirizzo. Ogni variabile occupa delle celle: il suo indirizzo è quello della prima.</p>
- <p>Un <b>puntatore</b> è una variabile che contiene un indirizzo. <b>È come una freccia</b>: indica un'altra scatola. Nei disegni la freccia è la scritta <b style="color:var(--addr)">↑ nome</b> sotto la scatola indicata. Segui il programma con «Avanti».</p>
- <div id="g-p1a"></div>
-
- <div class="card lock" data-until="p1-addr"><p style="margin:0">La parte successiva si apre quando finisci <b>Le frecce</b>, qui sopra.</p></div>
- <div data-after="p1-addr">
-  <div class="card"><h3 style="margin-top:0">Prova sulla macchina vera</h3>
-   <p>In laboratorio, nella cartella <code>/lab/6_pointers</code>, c'è <code>0_pointers.c</code>.</p>
-   <ol><li>Leggilo con vim. Ci sono due variabili, <code>i</code> e <code>j</code>, e due puntatori, <code>p</code> e <code>q</code>. A chi punta p? E q?</li>
+  <li>Cos'è un <b>puntatore</b>: una variabile che contiene un indirizzo. Si dichiara con <code>*</code>.</li>`,
+  intro: String.raw`<p>Nella <a href="?progetto=c-dati#m1">Missione 1 di Dati e operatori</a> hai visto che la memoria è fatta di celle, e che ogni cella ha un indirizzo. Ogni variabile occupa delle celle: il suo indirizzo è quello della prima.</p>
+ <p>Un <b>puntatore</b> è una variabile che contiene un indirizzo. <b>È come una freccia</b>: indica un'altra scatola. Nei disegni la freccia è la scritta <b style="color:var(--addr)">↑ nome</b> sotto la scatola indicata. Segui il programma con «Avanti».</p>`,
+  game: { star: 'p1-addr', title: 'Le frecce', howto: 'Premi «Avanti» fino alla fine. Poi la verifica su un altro programma.' },
+  trace: { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], mem: (v, hi) => LI.memBoxes(LI.memBoxes.of(MEM, v, hi)) },
+  check: {
+    intro: `<p>Un altro programma:</p>${LI.codeTrace.pic(PROG, 'Il programma della verifica')}<p>Qui sotto c'è la sua memoria. Clicca ogni scatola e leggi cosa contiene. Poi la verifica.</p>`,
+    svg: LI.memBoxes(CELLS, 'La memoria del programma della verifica'), parts: PARTS, checks: CHECKS, bar: false, wide: false,
+    start: '<p style="margin:0">Comincia da pp.</p>',
+    what: WHAT,
+    hide: 'noarrow',
+    done: '<p><b>Sai cos\'è un puntatore.</b> Sotto trovi la prova sulla macchina vera.</p>' },
+  prova: {
+    intro: String.raw`<p>In laboratorio, nella cartella <code>/lab/6_pointers</code>, c'è <code>0_pointers.c</code>.</p>`,
+    steps: String.raw`<li>Leggilo con vim. Ci sono due variabili, <code>i</code> e <code>j</code>, e due puntatori, <code>p</code> e <code>q</code>. A chi punta p? E q?</li>
     <li>Compilalo in <code>bin</code> e avvialo. La riga <code>getchar();</code> fa aspettare il programma: premi Invio per farlo continuare.</li>
     <li>Confronta i numeri: quali indirizzi stampati sono uguali tra loro?</li>
-    <li>Avvialo una seconda volta. Gli indirizzi sono gli stessi di prima? E 42 e 107?</li></ol>
-   <p>Le righe con <code>*p</code> e <code>*q</code> le capisci nella Missione 2: per ora guarda solo gli indirizzi.</p>
-   <details><summary>Se ti blocchi</summary><p><code>p = &amp;i</code>, quindi p punta a i; q punta a j. Il valore stampato di p è uguale a <code>&amp;i</code>, quello di q è uguale a <code>&amp;j</code>. L'ultima riga scrive «p =» ma stampa q: è un errore di battitura nel programma. Di solito gli indirizzi cambiano a ogni avvio, perché il sistema operativo mette il programma in un posto diverso della memoria; 42 e 107 restano uguali.</p></details></div>
-
-  <details class="cpp"><summary>E in C++?</summary><div>
-   <p>I puntatori si scrivono allo stesso modo. Il C++ ha anche il <b>riferimento</b> (<code>int &amp;r = voto;</code>): un altro nome per la stessa scatola, senza indirizzi da scrivere. Lo vedi in <a href="?progetto=cpp-base#m2">Dal C al C++, Missione 2</a>.</p></div></details>
-
-  <details class="deep"><summary>Approfondimenti</summary><div>
-   <h4>Dalla dispensa</h4>
+    <li>Avvialo una seconda volta. Gli indirizzi sono gli stessi di prima? E 42 e 107?</li>`,
+    more: String.raw`<p>Le righe con <code>*p</code> e <code>*q</code> le capisci nella Missione 2: per ora guarda solo gli indirizzi.</p>`,
+    help: String.raw`<code>p = &amp;i</code>, quindi p punta a i; q punta a j. Il valore stampato di p è uguale a <code>&amp;i</code>, quello di q è uguale a <code>&amp;j</code>. L'ultima riga scrive «p =» ma stampa q: è un errore di battitura nel programma. Di solito gli indirizzi cambiano a ogni avvio, perché il sistema operativo mette il programma in un posto diverso della memoria; 42 e 107 restano uguali.` },
+  cpp: String.raw`<p>I puntatori si scrivono allo stesso modo. Il C++ ha anche il <b>riferimento</b> (<code>int &amp;r = voto;</code>): un altro nome per la stessa scatola, senza indirizzi da scrivere. Lo vedi in <a href="?progetto=cpp-base#m2">Dal C al C++, Missione 2</a>.</p>`,
+  deep: String.raw`<h4>Dalla dispensa</h4>
    <blockquote>«Un puntatore è una variabile che contiene un indirizzo di memoria (di un'altra cella di memoria).»
     <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#i-puntatori">I puntatori</a></cite></blockquote>
    <h4>Quanto è grande un puntatore</h4>
@@ -85,30 +82,11 @@ LI.mission('c-puntatori', {
    <h4>Dove mette le variabili il computer</h4>
    <p>Il computer sceglie dove mettere ogni variabile: non sempre nell'ordine in cui le scrivi, e a volte lascia qualche cella vuota tra una e l'altra. Per questo nella verifica pp viene prima di passi, anche se nel programma è scritto dopo.</p>
    <h4>Per chi conosce le coordinate</h4>
-   <p>Un indirizzo è come la coordinata di un punto su una retta: le celle sono i punti, in ordine. Il puntatore non è il punto: è una variabile che contiene la sua coordinata.</p></div></details>
-
-  <div class="remember"><h3>Ricorda</h3><ul>
+   <p>Un indirizzo è come la coordinata di un punto su una retta: le celle sono i punti, in ordine. Il puntatore non è il punto: è una variabile che contiene la sua coordinata.</p>`,
+  remember: String.raw`
    <li><code>&amp;x</code> = l'indirizzo di x. Si stampa con <code>%p</code>.</li>
    <li><code>int *p;</code> = p è un <b>puntatore</b> a int: contiene l'indirizzo di un int.</li>
    <li><code>p = &amp;x;</code> = ora p <b>punta a</b> x.</li>
-   <li>L'indirizzo è scritto <b>sopra</b> la scatola; il valore è <b>dentro</b>.</li></ul></div>
- </div>
-`,
-  init() {
-    const { $, gameBox } = LI;
-    $('#g-p1a').innerHTML = gameBox('p1-addr', 'm1', 'Le frecce', 'Premi «Avanti» fino alla fine. Poi la verifica su un altro programma.');
-    const G = $('#g-p1a .gb');
-    G.innerHTML = `<div class="trace"></div><div class="tgame" hidden><h4>Ora tocca a te</h4><p>Un altro programma:</p>${LI.codeTrace.pic(PROG, 'Il programma della verifica')}<p>Qui sotto c'è la sua memoria. Clicca ogni scatola e leggi cosa contiene. Poi la verifica.</p><div class="tg"></div></div>`;
-    const show = () => { G.querySelector('.tgame').hidden = false; };
-    LI.codeTrace(G.querySelector('.trace'), { code: CODE, runs: [{ label: 'Avvia', steps: STEPS }], mem: (v, hi) => LI.memBoxes(LI.memBoxes.of(MEM, v, hi)), onEnd: show });
-    if (LI.hasStar('p1-addr')) show();
-    const tg = G.querySelector('.tg');
-    LI.exploreCheck(tg, {
-      svg: LI.memBoxes(CELLS, 'La memoria del programma della verifica'), parts: PARTS, checks: CHECKS, star: 'p1-addr', bar: false,
-      start: '<p style="margin:0">Comincia da pp.</p>',
-      show: k => H(PARTS[k].name, `<p style="margin:0">${WHAT[k]}</p>`),
-      onCheck: () => tg.classList.add('noarrow'),
-      done: '<p><b>Sai cos\'è un puntatore.</b> Sotto trovi la prova sulla macchina vera.</p>' });
-  },
+   <li>L'indirizzo è scritto <b>sopra</b> la scatola; il valore è <b>dentro</b>.</li>`,
 });
 })(typeof window !== 'undefined' ? window : globalThis);

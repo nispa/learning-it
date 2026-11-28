@@ -5,7 +5,6 @@
    Poi la prova sulla macchina vera con if.c e logical_relational_operators.c della dispensa. */
 (function (root) {
 const LI = root.LI;
-const H = (t, b) => `<h3 style="margin-top:0">${t}</h3>${b}`;
 const C = s => LI.esc(s);
 
 /* ---- Il programma da seguire ---- */
@@ -57,37 +56,36 @@ const CHECKS = [
    ex: 'Un altro esempio: un distributore dà acqua con il tasto 1, succo con il tasto 2, e per ogni altro tasto un messaggio «scegli 1 o 2». Il messaggio è l\'<code>else</code>.',
    ok: 'Giusto: tutte e due le domande sono false, quindi il computer fa l\'<code>else</code>. Stampa «Intero».' }];
 
-LI.mission('c-flusso', {
+LI.traceMission('c-flusso', {
   id: 'm2', num: 2, nav: 'if / else', title: 'Scegliere la strada: if ed else',
   desc: 'if, else, else if: il programma controlla una condizione e fa solo le righe della strada giusta.',
-  html: String.raw`
- <h1>Missione 2 · Scegliere la strada: if ed else</h1>
- <div class="goals"><h3>Cosa imparerai</h3><ul>
+  goals: String.raw`
   <li>Come <code>if</code> fa le righe tra graffe <b>solo se</b> la condizione è vera.</li>
   <li>Come <code>else</code> dà la strada di quando è falsa, ed <code>else if</code> le strade in più.</li>
-  <li>A seguire il programma riga per riga, per sapere quali righe si fanno.</li></ul></div>
-
- <p>Un programma fa le righe una dopo l'altra. Con <code>if</code> può <b>saltarne</b> alcune. <b>È come un bivio sulla strada</b>: il cartello è la condizione. Se è vera vai da una parte, se è falsa dall'altra.</p>
+  <li>A seguire il programma riga per riga, per sapere quali righe si fanno.</li>`,
+  intro: String.raw`<p>Un programma fa le righe una dopo l'altra. Con <code>if</code> può <b>saltarne</b> alcune. <b>È come un bivio sulla strada</b>: il cartello è la condizione. Se è vera vai da una parte, se è falsa dall'altra.</p>
  <div class="code"><div class="ln"><span class="tx">if (condizione) {
     righe da fare se la condizione è vera
 } else {
     righe da fare se la condizione è falsa
 }</span></div></div>
  <p>Le righe tra le graffe <code>{ }</code> sono un <b>blocco</b> (lo conosci da <a href="?progetto=c-base#m2">C-Quest</a>). L'<code>else</code> si può non scrivere: allora, se la condizione è falsa, non si fa niente e si va avanti.</p>
- <p>Segui il programma con «Avanti». Poi avvialo con l'altro valore e guarda che strada prende.</p>
- <div id="g-f2a"></div>
-
- <div class="card lock" data-until="f2-if"><p style="margin:0">La parte successiva si apre quando finisci <b>Il bivio</b>, qui sopra.</p></div>
- <div data-after="f2-if">
-  <div class="card"><h3 style="margin-top:0">Prova sulla macchina vera</h3>
-   <p>In laboratorio, nella cartella <code>/lab/5_control_statements</code>, ci sono gli esempi della dispensa. Questi due programmi ti chiedono dei valori con <code>scanf</code>: scrivi il valore e premi Invio.</p>
-   <ol><li><code>if.c</code>: leggilo con vim. Prima di avviarlo, scrivi su un foglio cosa stampa con 4 e con 7. Compilalo in <code>bin</code> e prova.</li>
+ <p>Segui il programma con «Avanti». Poi avvialo con l'altro valore e guarda che strada prende.</p>`,
+  game: { star: 'f2-if', title: 'Il bivio', howto: 'Premi «Avanti» fino alla fine, con tutti e due i valori. Poi la verifica sul programma del cinema.' },
+  trace: { code: CODE.map(C), runs: RUNS, vars: ['gradi'] },
+  check: {
+    intro: '<p>Un altro programma: il prezzo del cinema secondo l\'età. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p>',
+    svg: LI.codeTrace.pic(CINE, 'Il programma del cinema'), parts: PARTS, checks: CHECKS, bar: false, wide: true,
+    start: '<p style="margin:0">Comincia dalla riga 2.</p>',
+    what: WHAT,
+    done: '<p><b>Sai seguire un if-else.</b> Sotto trovi la prova sulla macchina vera.</p>' },
+  prova: {
+    intro: String.raw`<p>In laboratorio, nella cartella <code>/lab/5_control_statements</code>, ci sono gli esempi della dispensa. Questi due programmi ti chiedono dei valori con <code>scanf</code>: scrivi il valore e premi Invio.</p>`,
+    steps: String.raw`<li><code>if.c</code>: leggilo con vim. Prima di avviarlo, scrivi su un foglio cosa stampa con 4 e con 7. Compilalo in <code>bin</code> e prova.</li>
     <li><code>logical_relational_operators.c</code>: c'è un <code>if</code> dentro un altro <code>if</code>, ed <code>else if</code> con <code>&amp;&amp;</code>. Prevedi lo stipendio per: 25 anni; 40 anni con la laurea (S); 40 anni senza (N); 60 anni.</li>
-    <li>Ora prova con <b>30 anni</b>. Cosa stampa? Guarda bene le condizioni: perché?</li></ol>
-   <details><summary>Se ti blocchi</summary><p><code>if.c</code> usa <code>n % 2</code>, il resto della divisione per 2: 0 per i pari. Stampa «4 e' pari» e «7 e' dispari». Nell'altro: 1000, 3000, 1000, 5000. Con 30 anni: <code>eta &lt; 30</code> è falsa, e anche <code>eta &gt; 30</code> è falsa (30 non è maggiore di 30). Nessuna strada con le condizioni va bene, quindi si fa l'<code>else</code>: «Hai esperienza». Per i 30 anni servirebbe <code>&gt;=</code>.</p></details></div>
-
-  <details class="deep"><summary>Approfondimenti</summary><div>
-   <h4>Dalla dispensa</h4>
+    <li>Ora prova con <b>30 anni</b>. Cosa stampa? Guarda bene le condizioni: perché?</li>`,
+    help: String.raw`<code>if.c</code> usa <code>n % 2</code>, il resto della divisione per 2: 0 per i pari. Stampa «4 e' pari» e «7 e' dispari». Nell'altro: 1000, 3000, 1000, 5000. Con 30 anni: <code>eta &lt; 30</code> è falsa, e anche <code>eta &gt; 30</code> è falsa (30 non è maggiore di 30). Nessuna strada con le condizioni va bene, quindi si fa l'<code>else</code>: «Hai esperienza». Per i 30 anni servirebbe <code>&gt;=</code>.` },
+  deep: String.raw`<h4>Dalla dispensa</h4>
    <blockquote>«I blocchi di istruzioni istr1 e istr2 vengono eseguiti a seconda che l'espressione espr sia rispettivamente vera o falsa.»
     <cite>2cornot2c, <a href="https://github.com/TheBitPoets/2cornot2c#if-o-if-else">if o if-else</a></cite></blockquote>
    <h4>Senza graffe</h4>
@@ -95,30 +93,11 @@ LI.mission('c-flusso', {
    <h4>Ogni numero diverso da 0 è vero</h4>
    <p><code>if (n % 2)</code> è uguale a <code>if (n % 2 != 0)</code>: il resto è 1 per i dispari (vero) e 0 per i pari (falso). Per lo stesso motivo <code>if (x = 3)</code>, con un solo uguale, è sempre vero: mette 3 in x, e 3 non è 0. gcc con <code>-Wall</code> (<a href="?progetto=c-base#m4">C-Quest, Missione 4</a>) ti avvisa con un warning.</p>
    <h4>Un if dentro l'altro</h4>
-   <p>Dentro le graffe di un <code>if</code> ci può essere un altro <code>if</code>, come in <code>logical_relational_operators.c</code>. Spostare a destra le righe interne (l'<b>indentazione</b>) non cambia niente per il computer, ma aiuta te a vedere quale graffa chiude quale blocco.</p></div></details>
-
-  <div class="remember"><h3>Ricorda</h3><ul>
+   <p>Dentro le graffe di un <code>if</code> ci può essere un altro <code>if</code>, come in <code>logical_relational_operators.c</code>. Spostare a destra le righe interne (l'<b>indentazione</b>) non cambia niente per il computer, ma aiuta te a vedere quale graffa chiude quale blocco.</p>`,
+  remember: String.raw`
    <li><code>if (condizione) { … }</code>: le righe tra le graffe si fanno solo se la condizione è vera.</li>
    <li><code>else { … }</code>: le righe di quando la condizione è falsa. Si fa sempre <b>una sola</b> delle due strade.</li>
    <li>Con <code>else if</code> le condizioni si controllano in ordine: vince la <b>prima</b> vera, le altre non si guardano.</li>
-   <li>Dopo l'if-else, le righe si fanno sempre.</li></ul></div>
- </div>
-`,
-  init() {
-    const { $, gameBox } = LI;
-    $('#g-f2a').innerHTML = gameBox('f2-if', 'm2', 'Il bivio', 'Premi «Avanti» fino alla fine, con tutti e due i valori. Poi la verifica sul programma del cinema.');
-    const G = $('#g-f2a .gb');
-    G.innerHTML = '<div class="trace"></div><div class="tgame" hidden><h4>Ora tocca a te</h4><p>Un altro programma: il prezzo del cinema secondo l\'età. Clicca le righe con il bordo e leggi cosa fanno. Poi la verifica.</p><div class="tg"></div></div>';
-    const ended = new Set(), show = () => { G.querySelector('.tgame').hidden = false; };
-    // Il programma della verifica si apre quando hai seguito il programma con tutti e due i valori.
-    LI.codeTrace(G.querySelector('.trace'), { code: CODE.map(C), runs: RUNS, vars: ['gradi'],
-      onEnd: ri => { ended.add(ri); if (ended.size === RUNS.length) show(); } });
-    if (LI.hasStar('f2-if')) show();
-    LI.exploreCheck(G.querySelector('.tg'), {
-      svg: LI.codeTrace.pic(CINE, 'Il programma del cinema'), parts: PARTS, checks: CHECKS, star: 'f2-if', bar: false, wide: true,
-      start: '<p style="margin:0">Comincia dalla riga 2.</p>',
-      show: k => H(PARTS[k].name, `<p style="margin:0">${WHAT[k]}</p>`),
-      done: '<p><b>Sai seguire un if-else.</b> Sotto trovi la prova sulla macchina vera.</p>' });
-  },
+   <li>Dopo l'if-else, le righe si fanno sempre.</li>`,
 });
 })(typeof window !== 'undefined' ? window : globalThis);
