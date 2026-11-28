@@ -5,8 +5,9 @@ che hanno bisogno di un apprendimento personalizzato: struttura
 prevedibile, niente fretta, ogni parola spiegata, ogni errore spiegato.
 
 I progetti, nell'ordine del programma: **computer** (Prima di sedersi: com'è fatto un
-computer, i pezzi fuori e dentro il case, cosa fa ognuno), **informazione** (Rappresentare l'informazione: comunicazione e
-codici, analogico e digitale, basi e conversioni, immagini, suoni e video; fonte le slide UDA_1 del corso), **ambiente** (Il laboratorio: il computer del corso, cioè la
+computer, i pezzi fuori e dentro il case, cosa fa ognuno, come lavorano insieme, l'accensione), **informazione** (Rappresentare l'informazione: comunicazione e
+codici, analogico e digitale, basi e conversioni, immagini, suoni e video; fonte le slide UDA_1 del corso), **sistema-operativo** (Il sistema operativo: cosa fa, processi e
+scheduler, memoria e swap, file system, utenti e permessi; fonti generali, non c'è nella dispensa), **ambiente** (Il laboratorio: il computer del corso, cioè la
 VM Vagrant + VirtualBox con Ubuntu e i laboratori in `/lab`, il terminale, i comandi, vim; non parla
 di C), **c-base** (C-Quest: dal file `.c` al programma), **c-dati** (Dati e operatori: bit e byte,
 numeri negativi in complemento a due e somme in binario, tipi interi, cast, `char` e ASCII, costanti e operatori), **c-flusso**

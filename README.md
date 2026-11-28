@@ -12,8 +12,9 @@ Aprendo `index.html` si apre il **menu iniziale** con tutte le aree del programm
 
 | Progetto | Contenuto | Si apre con |
 |---|---|---|
-| **Prima di sedersi** (`computer`) | Com'è fatto un computer, i pezzi fuori e dentro il case e cosa fa ognuno. | `index.html?progetto=computer` |
+| **Prima di sedersi** (`computer`) | Come lavorano insieme i pezzi e cosa succede quando accendi; com'è fatto un computer, i pezzi fuori e dentro il case e cosa fa ognuno. | `index.html?progetto=computer` |
 | **Rappresentare l'informazione** (`informazione`) | Comunicazione e codici; analogico, digitale e binario; i sistemi posizionali; da base 10 a un'altra base con le divisioni ripetute (anche con la virgola); binario, ottale ed esadecimale a gruppi; immagini (pixel, RGB, peso, compressione, vettoriale); suoni e video. Sulle slide dell'Unità di apprendimento 1 del corso. | `index.html?progetto=informazione` |
+| **Il sistema operativo** (`sistema-operativo`) | Cosa fa il sistema operativo (strati, chiamate di sistema, kernel, driver); programmi e processi, multitasking e scheduler; la memoria dei processi, protezione e swap; file system, estensione, percorso, Cestino; utenti, permessi r/w/x, amministratore. | `index.html?progetto=sistema-operativo` |
 | **Il laboratorio** (`ambiente`) | Il computer del corso (VM VirtualBox + Vagrant con Ubuntu e `/lab`), il terminale, com'è fatto un comando, vim. Sulla dispensa [2cornot2c](https://github.com/TheBitPoets/2cornot2c). | `index.html?progetto=ambiente` |
 | **C-Quest** (`c-base`) | Gli attrezzi del C, le 4 fasi della compilazione, variabili, funzioni e passaggio per valore, gcc con più file, il preprocessore. Sulla dispensa [2cornot2c](https://github.com/TheBitPoets/2cornot2c). | `index.html?progetto=c-base` |
 | **Dati e operatori** (`c-dati`) | Bit, byte, esadecimale e celle di memoria; numeri negativi in complemento a due e somme in binario; tipi interi e overflow; cast, estensione e troncamento; `char` e tabella ASCII; costanti `const` e operatori (`=`, `+ - * / %`, `sizeof`, `++ --`). Sulla dispensa [2cornot2c](https://github.com/TheBitPoets/2cornot2c). | `index.html?progetto=c-dati` |

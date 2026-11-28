@@ -179,6 +179,16 @@ Le pagine (Dati e operatori, Missione 3) usano i valori della macchina del corso
   GDB delle pagine è una simulazione: i messaggi sono quelli veri, accorciati (niente indirizzi delle librerie, niente
   domande «y or n»).
 
+## Prima di sedersi (M2, M3) e Il sistema operativo
+
+- **Fonti.** Né la dispensa né le slide UDA_1 parlano di come lavorano insieme i pezzi, dell'avvio (firmware UEFI/BIOS,
+  bootloader) o del sistema operativo (processi, scheduler, memoria virtuale e swap, file system, utenti e permessi).
+  Queste pagine usano conoscenze generali e semplificano molto: per esempio la memoria è disegnata a «blocchi» (le pagine
+  vere sono di 4 KiB), lo scheduler come un giro di turni uguali (round robin), il file system come un registro nome →
+  blocchi. Se il corso ha un suo programma su questi argomenti, le pagine vanno allineate a quello.
+- **Prove sul computer vero.** Vengono prima del Laboratorio, quindi usano Windows (Gestione attività, Gestione dispositivi,
+  Esplora file, Proprietà → Sicurezza), non il terminale.
+
 ## Rappresentare l'informazione (slide UDA_1)
 
 Fonte: le 8 presentazioni in `lab/lessons/UDA_1`. Cose da correggere o aggiornare nelle slide:

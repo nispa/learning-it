@@ -22,7 +22,7 @@ test('ambiente: storageKey, id delle missioni e stelle importate non sono cambia
 test('computer: storageKey e id delle missioni non sono cambiati', () => {
   const p = LI.projects['computer'];
   assert.equal(p.storageKey, 'learning-it-computer-v1');
-  assert.deepEqual(p.missions.map(m => m.id), ['m1']);
+  assert.deepEqual(p.missions.map(m => m.id), ['m1', 'm2', 'm3']);
 });
 
 test('c-dati: storageKey e id delle missioni non sono cambiati', () => {
@@ -71,6 +71,12 @@ test('informazione: storageKey e id delle missioni non sono cambiati', () => {
   const p = LI.projects['informazione'];
   assert.equal(p.storageKey, 'learning-it-informazione-v1');
   assert.deepEqual(p.missions.map(m => m.id), ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7']);
+});
+
+test('sistema-operativo: storageKey e id delle missioni non sono cambiati', () => {
+  const p = LI.projects['sistema-operativo'];
+  assert.equal(p.storageKey, 'learning-it-sistema-operativo-v1');
+  assert.deepEqual(p.missions.map(m => m.id), ['m1', 'm2', 'm3', 'm4', 'm5']);
 });
 
 test('cpp-base: storageKey e id delle missioni non sono cambiati', () => {
