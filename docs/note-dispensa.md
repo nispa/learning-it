@@ -179,6 +179,25 @@ Le pagine (Dati e operatori, Missione 3) usano i valori della macchina del corso
   GDB delle pagine è una simulazione: i messaggi sono quelli veri, accorciati (niente indirizzi delle librerie, niente
   domande «y or n»).
 
+## Rappresentare l'informazione (slide UDA_1)
+
+Fonte: le 8 presentazioni in `lab/lessons/UDA_1`. Cose da correggere o aggiornare nelle slide:
+
+- **Unicode «16 bit (2 byte) con 2^16 possibili codici, 65.536»** (UA1_LEZ02, slide 31). Era vero per le prime
+  versioni; oggi Unicode ha più di un milione di posti (fino a U+10FFFF), e su Internet si usa quasi sempre UTF-8, da 1 a
+  4 byte per carattere. La Missione 2 lo dice negli Approfondimenti.
+- **MP3 «riduce di 12 volte l'ingombro dei file audio senza alterarne la qualità»** (UA1_LEZ07, slide 18). L'MP3 è una
+  compressione con perdita: la qualità cambia, anche se l'orecchio quasi non se ne accorge. Le pagine dicono «toglie i
+  suoni che l'orecchio non sente».
+- **Prefissi del byte** (UA1_LEZ02, slide 32): le slide calcolano i multipli come potenze di 2. Oggi kB = 1.000 byte e
+  KiB = 1.024 byte (prefissi binari IEC); molti programmi scrivono KB per tutti e due. La Missione 2 lo spiega.
+- **Refusi:** «LSM» al posto di LSB (UA1_LEZ02, slide 27); nelle conversioni da ottale ed esadecimale il titolo dice
+  «Convertiamo il numero binario» (UA1_LEZ03, slide 16–20); nella parte sull'esadecimale «Il sistema ottale viene usato…»
+  e «separiamo i bit a gruppi di 3» (UA1_LEZ05, slide 20 e 22, dove i gruppi sono di 4); «di\gitale» (UA1_LEZ06, slide 5);
+  una frase tagliata, «il file in RGB è più piccolo del 2…» (UA1_LEZ06, slide 18).
+- **Sistema operativo.** Né la dispensa né le slide UDA_1 parlano del sistema operativo prima del C: il percorso sul
+  sistema operativo usa fonti generali.
+
 ## Assembly
 
 - **NASM e SASM non sono nella macchina del corso.** `packer/provision/toolchain.sh` e il `Vagrantfile` installano gcc,

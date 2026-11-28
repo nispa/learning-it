@@ -10,7 +10,7 @@ LI.area({
   id: 'sedersi', num: 1,
   title: 'Prima di sedersi',
   desc: 'Com\'è fatto un computer e come funziona, prima ancora di usarlo.',
-  items: ['computer'],
+  items: ['computer', 'informazione'],
 });
 
 LI.area({

@@ -313,6 +313,15 @@ button.fold.sh{border-left:6px solid var(--star)}button.fold:hover{border-color:
 .fcard:hover{border-color:var(--cc)}.fcard:focus-visible{outline:3px solid var(--star);outline-offset:2px}
 .fcard.seen .nm{text-decoration:underline;text-decoration-color:var(--ok);text-decoration-thickness:2px}
 .fcard.sel{border-color:var(--star);border-width:3px;background:light-dark(#fff1c2,#3a3110)}
+.fcard .nm.tx{font-family:inherit;font-size:16px;text-align:center}
+/* Tabelle e griglie di Rappresentare l'informazione */
+.itab{border-collapse:collapse;margin:8px 0;font-size:15px}.itab th,.itab td{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.itab th{background:var(--panel)}.itab tr.hi td{background:light-dark(#fff1c2,#3a3110)}.itab .mono{font-family:"JetBrains Mono",monospace}
+.igrid{display:inline-grid;gap:2px;margin:8px 0;padding:4px;background:var(--line);border-radius:6px}
+.igrid span{width:26px;height:26px;display:grid;place-items:center;font:12px "JetBrains Mono",monospace;background:#fff;color:#141a2e}
+.igrid span.on{background:#141a2e;color:#fff}.igrid span.no{background:var(--panel);color:var(--soft)}
+.igroups{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.igroups span{font:16px "JetBrains Mono",monospace;border:2px solid var(--line);border-radius:8px;padding:4px 8px;text-align:center}
+.igroups span.hi{border-color:var(--star);background:light-dark(#fff1c2,#3a3110)}.igroups b{display:block;font-size:18px}
 .pcwrap.wide{grid-template-columns:1fr}
 /* La catena delle 4 fasi come disegno da cliccare: fasi o file sono pezzi (class="part") */
 .pipe .part{cursor:pointer}

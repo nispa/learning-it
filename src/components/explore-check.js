@@ -18,10 +18,13 @@
      onCheck funzione chiamata quando parte la verifica: toglie dal disegno gli aiuti dell'esplorazione
              (colori, evidenziazioni) che darebbero la risposta,
      need    quanti pezzi bisogna aver visto prima della verifica (di solito tutti) }.
-   LI.fileCard(id, icona, nome) = un file o una cartella come pezzo cliccabile, da mettere in <div class="fpic">. */
+   LI.fileCard(id, icona, nome) = un file o una cartella come pezzo cliccabile, da mettere in <div class="fpic">.
+   LI.cardPick([[id, icona, testo]], etichetta) = una fila di cartellini cliccabili con un testo qualsiasi. */
 (function (root) {
 const LI = root.LI;
 
+/* Cartellini da cliccare con icona e testo (non nomi di file): items = [[id, icona, testo]]. */
+LI.cardPick = (items, label) => `<div class="fpic" role="group" aria-label="${label}">${items.map(([id, ic, tx]) => `<button class="fcard part" data-p="${id}" tabindex="0">${ic ? `<span class="ic" aria-hidden="true">${ic}</span>` : ''}<span class="nm tx">${tx}</span></button>`).join('')}</div>`;
 LI.fileCard = (id, ic, label) => `<button class="fcard part" data-p="${id}" tabindex="0" aria-label="${label}"><span class="ic" aria-hidden="true">${ic}</span><span class="nm">${id}</span></button>`;
 
 /* Controllo per chi scrive le missioni (regola 3 di AGENTS.md): ogni pezzo che è una risposta sbagliata
