@@ -30,6 +30,16 @@ l'intero programma del corso in gioco, un progetto alla volta.
   progetto) e quelli futuri (`{ title, desc }`, mostrati come «In arrivo»).
 - Test: `npm test` (usa `node --test`, nessuna dipendenza da installare).
 
+## Ramo `react`: migrazione in corso
+
+Su questo ramo il sito attuale sta in **`legacy/`** (index.html, css, src, tests: tutto quello che il resto di questo file
+chiama `index.html`, `src/…`, `tests/…`). La versione nuova, React + TypeScript con Vite, cresce in `src/` alla radice,
+fase per fase: vedi `docs/migrazione-react.md`.
+- `npm run dev`: la versione nuova in sviluppo. `npm run build`: crea `dist/`, con dentro anche `legacy/`.
+- `npm test`: Vitest (versione nuova) e poi i test di `legacy/` con `node --test`. Tutti e due devono essere verdi.
+- Le correzioni ai contenuti si fanno ancora in `legacy/`, finché la missione non è convertita.
+- Su questo ramo le dipendenze npm sono permesse (Vite, React, TypeScript, Vitest): ogni dipendenza nuova va motivata.
+
 ## Struttura
 
 ```

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header id="top"></header>
+<main id="main"></main>
+<footer id="foot"></footer>
+
+<!-- Nucleo -->
+<script src="src/core/util.js"></script>
+<script src="src/core/progress.js"></script>
+<script src="src/core/games.js"></script>
+
+<!-- Componenti riutilizzabili -->
+<script src="src/components/command-anatomy.js"></script>
+<script src="src/components/shell.js"></script>
+<script src="src/components/explorer.js"></script>
+<script src="src/components/vim.js"></script>
+<script src="src/components/preprocessor.js"></script>
+<script src="src/components/c-to-js.js"></script>
+<script src="src/components/computer-svg.js"></script>
+<script src="src/components/folder-tree.js"></script>
+<script src="src/components/check-steps.js"></script>
+<script src="src/components/explore-check.js"></script>
+<script src="src/components/bit-switches.js"></script>
+<script src="src/components/code-trace.js"></script>
+<script src="src/components/mem-boxes.js"></script>
+<script src="src/components/reg-boxes.js"></script>
+<script src="src/components/gdb-sim.js"></script>
+<script src="src/components/trace-mission.js"></script>
+
+<!-- Il programma: aree e percorsi, nell'ordine del menu iniziale -->
+<script src="src/catalog.js"></script>
+
+<!-- Progetto: prima di sedersi (com'è fatto un computer) -->
+<script src="src/projects/computer/project.js"></script>
+<script src="src/projects/computer/missions/m1-pezzi.js"></script>
+<script src="src/projects/computer/missions/m2-insieme.js"></script>
+<script src="src/projects/computer/missions/m3-accensione.js"></script>
+<script src="src/projects/informazione/project.js"></script>
+<script src="src/projects/informazione/missions/m1-comunicazione.js"></script>
+<script src="src/projects/informazione/missions/m2-digitale.js"></script>
+<script src="src/projects/informazione/missions/m3-basi.js"></script>
+<script src="src/projects/informazione/missions/m4-conversioni.js"></script>
+<script src="src/projects/informazione/missions/m5-gruppi.js"></script>
+<script src="src/projects/informazione/missions/m6-immagini.js"></script>
+<script src="src/projects/informazione/missions/m7-suoni.js"></script>
+<script src="src/projects/sistema-operativo/project.js"></script>
+<script src="src/projects/sistema-operativo/missions/m1-ruolo.js"></script>
+<script src="src/projects/sistema-operativo/missions/m2-processi.js"></script>
+<script src="src/projects/sistema-operativo/missions/m3-memoria.js"></script>
+<script src="src/projects/sistema-operativo/missions/m4-file.js"></script>
+<script src="src/projects/sistema-operativo/missions/m5-utenti.js"></script>
+
+<!-- Progetto: il laboratorio (computer del corso, terminale, vim) -->
+<script src="src/projects/ambiente/project.js"></script>
+<script src="src/projects/ambiente/commands.js"></script>
+<script src="src/projects/ambiente/missions/m1-computer.js"></script>
+<script src="src/projects/ambiente/missions/m2-terminale.js"></script>
+<script src="src/projects/ambiente/missions/m3-comandi.js"></script>
+<script src="src/projects/ambiente/missions/m4-vim.js"></script>
+
+<!-- Progetto: C base -->
+<script src="src/projects/c-base/project.js"></script>
+<script src="src/projects/c-base/commands.js"></script>
+<script src="src/projects/c-base/missions/m0-attrezzi.js"></script>
+<script src="src/projects/c-base/missions/m1-compilazione.js"></script>
+<script src="src/projects/c-base/missions/m2-variabili.js"></script>
+<script src="src/projects/c-base/missions/m3-funzioni.js"></script>
+<script src="src/projects/c-base/missions/m4-gcc.js"></script>
+<script src="src/projects/c-base/missions/m5-preprocessore.js"></script>
+
+<!-- Progetto: dati e operatori -->
+<script src="src/projects/c-dati/project.js"></script>
+<script src="src/projects/c-dati/missions/m1-bit.js"></script>
+<script src="src/projects/c-dati/missions/m2-negativi.js"></script>
+<script src="src/projects/c-dati/missions/m3-tipi.js"></script>
+<script src="src/projects/c-dati/missions/m4-cast.js"></script>
+<script src="src/projects/c-dati/missions/m5-char.js"></script>
+<script src="src/projects/c-dati/missions/m6-operatori.js"></script>
+
+<!-- Progetto: decisioni e cicli -->
+<script src="src/projects/c-flusso/project.js"></script>
+<script src="src/projects/c-flusso/missions/m1-condizioni.js"></script>
+<script src="src/projects/c-flusso/missions/m2-if.js"></script>
+<script src="src/projects/c-flusso/missions/m3-switch.js"></script>
+<script src="src/projects/c-flusso/missions/m4-while.js"></script>
+<script src="src/projects/c-flusso/missions/m5-for.js"></script>
+<script src="src/projects/c-flusso/missions/m6-break.js"></script>
+
+<!-- Progetto: puntatori, vettori e stringhe -->
+<script src="src/projects/c-puntatori/project.js"></script>
+<script src="src/projects/c-puntatori/missions/m1-indirizzi.js"></script>
+<script src="src/projects/c-puntatori/missions/m2-asterisco.js"></script>
+<script src="src/projects/c-puntatori/missions/m3-null.js"></script>
+<script src="src/projects/c-puntatori/missions/m4-vettori.js"></script>
+<script src="src/projects/c-puntatori/missions/m5-aritmetica.js"></script>
+<script src="src/projects/c-puntatori/missions/m6-stringhe.js"></script>
+<script src="src/projects/c-puntatori/missions/m7-vettore-o-puntatore.js"></script>
+
+<!-- Progetto: funzioni e memoria -->
+<script src="src/projects/c-memoria/project.js"></script>
+<script src="src/projects/c-memoria/missions/m1-copie.js"></script>
+<script src="src/projects/c-memoria/missions/m2-indirizzo.js"></script>
+<script src="src/projects/c-memoria/missions/m3-vettori.js"></script>
+<script src="src/projects/c-memoria/missions/m4-malloc.js"></script>
+<script src="src/projects/c-memoria/missions/m5-zone.js"></script>
+
+<!-- Progetto: matrici e strutture -->
+<script src="src/projects/c-strutture/project.js"></script>
+<script src="src/projects/c-strutture/missions/m1-matrici.js"></script>
+<script src="src/projects/c-strutture/missions/m2-liste.js"></script>
+<script src="src/projects/c-strutture/missions/m3-dinamiche.js"></script>
+<script src="src/projects/c-strutture/missions/m4-struct.js"></script>
+<script src="src/projects/c-strutture/missions/m5-funzioni.js"></script>
+<script src="src/projects/c-moduli/project.js"></script>
+<script src="src/projects/c-moduli/missions/m1-extern.js"></script>
+<script src="src/projects/c-moduli/missions/m2-static.js"></script>
+<script src="src/projects/c-moduli/missions/m3-linker.js"></script>
+<script src="src/projects/c-moduli/missions/m4-gdb.js"></script>
+<script src="src/projects/c-moduli/missions/m5-caccia.js"></script>
+<script src="src/projects/asm-base/project.js"></script>
+<script src="src/projects/asm-base/missions/m1-registri.js"></script>
+<script src="src/projects/asm-base/missions/m2-memoria.js"></script>
+<script src="src/projects/asm-base/missions/m3-flag.js"></script>
+<script src="src/projects/asm-base/missions/m4-salti.js"></script>
+<script src="src/projects/asm-base/missions/m5-syscall.js"></script>
+
+<!-- Progetto: dal C al C++ -->
+<script src="src/projects/cpp-base/project.js"></script>
+<script src="src/projects/cpp-base/missions/m1-primo.js"></script>
+<script src="src/projects/cpp-base/missions/m2-funzioni.js"></script>
+<script src="src/projects/cpp-base/missions/m3-tipi.js"></script>
+<script src="src/projects/cpp-base/missions/m4-string.js"></script>
+<script src="src/projects/cpp-base/missions/m5-vector.js"></script>
+<script src="src/projects/cpp-base/missions/m6-new.js"></script>
+<script src="src/projects/cpp-base/missions/m7-classi.js"></script>
+
+<!-- Avvio dell'interfaccia (sempre per ultimo) -->
+<script src="src/core/app.js"></script>
+</body>
+</html>

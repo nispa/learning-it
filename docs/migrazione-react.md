@@ -153,6 +153,19 @@ Cosa fa l'editor nella prima versione, solo per le missioni-dati, che sono la ma
 Durante le fasi 0–4 `master` resta com'è, e si può ancora correggere. Le correzioni dei testi si riportano nei JSON
 rifacendo la conversione, per le missioni-dati, o a mano.
 
+## Pubblicazione, durante la migrazione
+
+- **Fase 0 (fatta):** ramo `react`; sito vecchio in `legacy/`; Vite + React + TS; Vitest; `.github/workflows/ci.yml`
+  (test + build a ogni push su `master` e `react`). Il build copia `legacy/` in `dist/legacy`, quindi la versione
+  pubblicata ha sempre tutte le missioni.
+- **GitHub Pages, adesso:** Settings → Pages → «Deploy from a branch», ramo `master`, cartella `/ (root)`. `master` è il sito
+  statico di oggi: va online subito, senza build, su `https://nispa.github.io/learning-it/`.
+- **Cloudflare Pages, adesso:** Workers & Pages → Create → Pages → collega il repository. Ramo di produzione **`react`**,
+  comando `npm run build`, cartella `dist`. Così Cloudflare mostra la versione nuova (con `legacy/` dentro), e fa
+  un'anteprima per ogni push.
+- **Al cambio (fase 5):** `react` diventa `master`; GitHub Pages passa a «GitHub Actions» con un passo di pubblicazione di
+  `dist/` nel workflow; Cloudflare passa al ramo `master`.
+
 ## Test e controlli (in CI, a ogni push)
 
 - **Vitest:** la logica, come oggi, più la validazione di tutti i JSON di `content/`.
