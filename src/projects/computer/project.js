@@ -6,7 +6,7 @@ LI.project({
   id: 'computer',
   title: 'Prima di sedersi · com\'è fatto un computer',
   storageKey: 'learning-it-computer-v1',
-  desc: 'I pezzi del computer, fuori e dentro: a cosa serve ognuno e come lavorano insieme.',
+  desc: 'I pezzi del computer, fuori e dentro: a cosa serve ognuno, come lavorano insieme, e cosa succede quando lo accendi.',
   home: String.raw`
  <h1>Prima di sedersi</h1>
  <p class="lead">Accendere un computer è facile. Qui scopri cosa c'è dentro e cosa fa ogni pezzo. Si guarda, si clicca, si prova.</p>
@@ -25,6 +25,10 @@ LI.project({
  ['RAM (memoria)','Il pezzo che tiene quello che stai usando adesso. È velocissima, ma si svuota quando spegni il computer.','m1'],
  ['Scheda madre','La scheda grande a cui sono collegati tutti gli altri pezzi. Porta i dati da un pezzo all\'altro.','m1'],
  ['Scheda video','Il pezzo che prepara le immagini da mandare al monitor.','m1'],
+ ['Programma','Un elenco di istruzioni per la CPU, salvato in un file sul disco. Per usarlo, passa dal disco alla RAM.','m2'],
+ ['Firmware (UEFI, BIOS)','Il piccolo programma che sta in un chip della scheda madre: è il primo che parte quando accendi. Controlla i pezzi e cerca il sistema operativo.','m3'],
+ ['Avvio (boot)','Tutto quello che succede dall\'accensione al desktop: firmware, sistema operativo, accesso.','m3'],
+ ['Utente','La persona che usa il computer, con il suo nome, la sua password, i suoi file e le sue impostazioni.','m3'],
  ['Uscita (output)','Le informazioni che escono dal computer verso di te, ad esempio sul monitor o dalle casse.','m1']],
 });
 })(typeof window !== 'undefined' ? window : globalThis);
